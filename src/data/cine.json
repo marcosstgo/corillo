@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-30T06:14:25",
+ "actualizado": "2026-11-30T18:14:25",
  "pegao": [
   {
    "tmdb": 1003596,
@@ -36,38 +36,6 @@
    "pr": false
   },
   {
-   "tmdb": 1153576,
-   "title": "Street Fighter",
-   "original": "Street Fighter",
-   "estreno": "2026-10-15",
-   "clasificacion": "PG-13",
-   "duracion": 120,
-   "resumen": "En 1993, los distanciados luchadores Ryu y Ken Masters se ven obligados a volver a la acción cuando la misteriosa Chun-Li los recluta para el próximo Torneo Mundial de Guerreros.",
-   "generos": [
-    "Acción",
-    "Fantasía"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/j9Ukn1hRqSyv5qhHgDHd1s1Dhsg.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/zDE9hd1SG9695YncbZGjSf7Z9Jk.jpg",
-   "direccion": [
-    "Kitao Sakurai"
-   ],
-   "reparto": [
-    "Andrew Koji",
-    "Noah Centineo",
-    "Callina Liang",
-    "David Dastmalchian",
-    "Andrew Schulz",
-    "Cody Rhodes",
-    "Mel Jarnson",
-    "Roman Reigns"
-   ],
-   "trailer": "-MJAfIMUQ5s",
-   "dondeVer": [],
-   "popularidad": 213.1,
-   "pr": false
-  },
-  {
    "tmdb": 1300968,
    "title": "Los Juegos del Hambre: Amanecer en la cosecha",
    "original": "The Hunger Games: Sunrise on the Reaping",
@@ -101,39 +69,99 @@
    "pr": false
   },
   {
-   "tmdb": 1538497,
-   "title": "Hechizo: Bienvenidos a Hexe",
-   "original": "Hexed",
-   "estreno": "2026-11-25",
-   "clasificacion": "PG",
-   "duracion": 103,
-   "resumen": "Billie, una adolescente impulsiva y poco convencional, descubre que posee poderes mágicos secretos; al liberarlos, se ve arrastrada a un viaje espectacular que la lleva más allá de los suburbios y la adentra en Hexe, un vasto reino de brujas. Obligada a unir fuerzas con su cautelosa madre, Alice, ambas desvelan secretos familiares que podrían cambiar para siempre el mundo de las brujas.",
+   "tmdb": 1153576,
+   "title": "Street Fighter",
+   "original": "Street Fighter",
+   "estreno": "2026-10-15",
+   "clasificacion": "PG-13",
+   "duracion": 120,
+   "resumen": "En 1993, los distanciados luchadores Ryu y Ken Masters se ven obligados a volver a la acción cuando la misteriosa Chun-Li los recluta para el próximo Torneo Mundial de Guerreros.",
    "generos": [
-    "Aventura",
-    "Animación",
-    "Fantasía",
-    "Familia",
-    "Comedia"
+    "Acción",
+    "Fantasía"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/tTt3P9jEL3VmQ6DKhq04AhlADYz.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/wdjW11Tp4w9EfDBxbjyBJvDVHDA.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/j9Ukn1hRqSyv5qhHgDHd1s1Dhsg.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/4ZQoQ5OeTHI2gsKMwRhb6UStG6y.jpg",
    "direccion": [
-    "Jason Hand",
-    "ฝน วีระสุนทร"
+    "Kitao Sakurai"
    ],
    "reparto": [
-    "Hailee Steinfeld",
-    "Rashida Jones",
-    "Jodie Foster",
-    "Walton Goggins",
-    "Henry Winkler",
-    "Dan Stevens",
-    "Brett Gelman",
-    "Tracey Ullman"
+    "Andrew Koji",
+    "Noah Centineo",
+    "Callina Liang",
+    "David Dastmalchian",
+    "Andrew Schulz",
+    "Cody Rhodes",
+    "Mel Jarnson",
+    "Roman Reigns"
    ],
-   "trailer": "wkr5TpxKOTw",
+   "trailer": "-MJAfIMUQ5s",
    "dondeVer": [],
-   "popularidad": 100.6,
+   "popularidad": 213.1,
+   "pr": false
+  },
+  {
+   "tmdb": 1255833,
+   "title": "La caída de la ballena",
+   "original": "Whalefall",
+   "estreno": "2026-10-15",
+   "clasificacion": "PG-13",
+   "duracion": 106,
+   "resumen": "Tras la muerte de su padre, Jay Gardiner se sumerge en la costa central de California en busca de sus restos, hasta que es tragado por una enorme ballena.",
+   "generos": [
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/5d8BZCZQaO3gCdP9JaA5B5qGFsH.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/shW2jHkQLZVv4Fko2rJDqTGU0gx.jpg",
+   "direccion": [
+    "Brian Duffield"
+   ],
+   "reparto": [
+    "Austin Abrams",
+    "Josh Brolin",
+    "Elisabeth Shue",
+    "John Ortiz",
+    "Jane Levy",
+    "Emily Rudd",
+    "Kamy D. Bruder",
+    "Mark Meloro Jr."
+   ],
+   "trailer": "67ho3OxCmmM",
+   "dondeVer": [],
+   "popularidad": 23.3,
+   "pr": false
+  },
+  {
+   "tmdb": 969681,
+   "title": "Spider-Man: Un nuevo día",
+   "original": "Spider-Man: Brand New Day",
+   "estreno": "2026-07-30",
+   "clasificacion": "PG-13",
+   "duracion": 145,
+   "resumen": "A medida qué Spider-Man está en la cima de su carrera protegiendo la ciudad de Nueva York, una serie de crímenes inusuales lo arrastran a una red de misterios más grande de lo que jamás haya enfrentado.",
+   "generos": [
+    "Ciencia ficción",
+    "Acción",
+    "Aventura"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/fBFjaDWfNslvrs6bJjknmG27wOS.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+   "direccion": [
+    "Destin Daniel Cretton"
+   ],
+   "reparto": [
+    "Tom Holland",
+    "Sadie Sink",
+    "Tramell Tillman",
+    "Zendaya",
+    "Jacob Batalon",
+    "Jon Bernthal",
+    "Mark Ruffalo",
+    "Florence Pugh"
+   ],
+   "trailer": "owfWVJoxXR4",
+   "dondeVer": [],
+   "popularidad": 274.0,
    "pr": false
   },
   {
@@ -202,69 +230,39 @@
    "pr": false
   },
   {
-   "tmdb": 969681,
-   "title": "Spider-Man: Un nuevo día",
-   "original": "Spider-Man: Brand New Day",
-   "estreno": "2026-07-30",
-   "clasificacion": "PG-13",
-   "duracion": 145,
-   "resumen": "A medida qué Spider-Man está en la cima de su carrera protegiendo la ciudad de Nueva York, una serie de crímenes inusuales lo arrastran a una red de misterios más grande de lo que jamás haya enfrentado.",
+   "tmdb": 1538497,
+   "title": "Hechizo: Bienvenidos a Hexe",
+   "original": "Hexed",
+   "estreno": "2026-11-25",
+   "clasificacion": "PG",
+   "duracion": 103,
+   "resumen": "Billie, una adolescente impulsiva y poco convencional, descubre que posee poderes mágicos secretos; al liberarlos, se ve arrastrada a un viaje espectacular que la lleva más allá de los suburbios y la adentra en Hexe, un vasto reino de brujas. Obligada a unir fuerzas con su cautelosa madre, Alice, ambas desvelan secretos familiares que podrían cambiar para siempre el mundo de las brujas.",
    "generos": [
-    "Ciencia ficción",
-    "Acción",
-    "Aventura"
+    "Animación",
+    "Aventura",
+    "Fantasía",
+    "Familia",
+    "Comedia"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/fBFjaDWfNslvrs6bJjknmG27wOS.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/tTt3P9jEL3VmQ6DKhq04AhlADYz.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/wdjW11Tp4w9EfDBxbjyBJvDVHDA.jpg",
    "direccion": [
-    "Destin Daniel Cretton"
+    "Jason Hand",
+    "ฝน วีระสุนทร"
    ],
    "reparto": [
-    "Tom Holland",
-    "Sadie Sink",
-    "Tramell Tillman",
-    "Zendaya",
-    "Jacob Batalon",
-    "Jon Bernthal",
-    "Mark Ruffalo",
-    "Florence Pugh"
+    "Hailee Steinfeld",
+    "Rashida Jones",
+    "Jodie Foster",
+    "Walton Goggins",
+    "Henry Winkler",
+    "Dan Stevens",
+    "Brett Gelman",
+    "Tracey Ullman"
    ],
-   "trailer": "owfWVJoxXR4",
+   "trailer": "wkr5TpxKOTw",
    "dondeVer": [],
-   "popularidad": 274.0,
-   "pr": false
-  },
-  {
-   "tmdb": 1400940,
-   "title": "Clayface",
-   "original": "Clayface",
-   "estreno": "2026-10-22",
-   "clasificacion": "R",
-   "duracion": 109,
-   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
-   "generos": [
-    "Terror",
-    "Suspense",
-    "Ciencia ficción"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg",
-   "direccion": [
-    "James Watkins"
-   ],
-   "reparto": [
-    "Tom Rhys Harries",
-    "Naomi Ackie",
-    "Eddie Marsan",
-    "Max Minghella",
-    "David Dencik",
-    "Francesca Corney",
-    "Ruby Sear",
-    "Wil Coban"
-   ],
-   "trailer": "WGOv9Pzh9cE",
-   "dondeVer": [],
-   "popularidad": 84.9,
+   "popularidad": 100.6,
    "pr": false
   },
   {
@@ -307,6 +305,71 @@
    "pr": false
   },
   {
+   "tmdb": 1765072,
+   "title": "Puedes verlo todo",
+   "original": "You Can See Everything",
+   "estreno": "2026-10-16",
+   "clasificacion": "R",
+   "duracion": 175,
+   "resumen": "Treinta y cuatro días antes de ser enviada a prisión, la infame Elizabeth Holmes, fundadora de Silicon Valley, invita a un escéptico equipo de filmación a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo de una enigmática delincuente se convierte en un viaje alucinante de tres años hacia el abismo.",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/rIrr6Elak31uAw1UlxVC5iiY9jn.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+   "direccion": [
+    "Nathan Fielder",
+    "Lance Oppenheim"
+   ],
+   "reparto": [
+    "Elizabeth Holmes",
+    "Nathan Fielder",
+    "Billy Evans",
+    "Amanda Seyfried",
+    "Christopher Abbott",
+    "Lance Oppenheim",
+    "Christian Rasmus Holmes IV",
+    "Noel Anne Holmes"
+   ],
+   "trailer": "-B-gh1BlS4w",
+   "dondeVer": [],
+   "popularidad": 127.5,
+   "pr": false
+  },
+  {
+   "tmdb": 1400940,
+   "title": "Clayface",
+   "original": "Clayface",
+   "estreno": "2026-10-22",
+   "clasificacion": "R",
+   "duracion": 109,
+   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
+   "generos": [
+    "Terror",
+    "Suspense",
+    "Ciencia ficción"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg",
+   "direccion": [
+    "James Watkins"
+   ],
+   "reparto": [
+    "Tom Rhys Harries",
+    "Naomi Ackie",
+    "Eddie Marsan",
+    "Max Minghella",
+    "David Dencik",
+    "Francesca Corney",
+    "Ruby Sear",
+    "Wil Coban"
+   ],
+   "trailer": "WGOv9Pzh9cE",
+   "dondeVer": [],
+   "popularidad": 84.9,
+   "pr": false
+  },
+  {
    "tmdb": 1480665,
    "title": "Quasimodo, l'âme de Paris",
    "original": "Quasimodo, l'âme de Paris",
@@ -342,6 +405,71 @@
     }
    ],
    "popularidad": 86.4,
+   "pr": false
+  },
+  {
+   "tmdb": 1417668,
+   "title": "Star Wars: Starfighter",
+   "original": "Star Wars: Starfighter",
+   "estreno": "2027-05-28",
+   "clasificacion": null,
+   "duracion": null,
+   "resumen": "",
+   "generos": [
+    "Ciencia ficción",
+    "Aventura",
+    "Acción"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/6LJetiEQjXUE9kDpXavXpZN1Vjk.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/oVjiUAsIQ4WZ9W6p7ElnXneoho3.jpg",
+   "direccion": [
+    "Shawn Levy"
+   ],
+   "reparto": [
+    "Ryan Gosling",
+    "Flynn Gray",
+    "Mia Goth",
+    "Matt Smith",
+    "Amy Adams",
+    "Aaron Pierre",
+    "Daniel Ings",
+    "Simon Bird"
+   ],
+   "trailer": "-2--8j4JRcI",
+   "dondeVer": [],
+   "popularidad": 3.3,
+   "pr": false
+  },
+  {
+   "tmdb": 1281331,
+   "title": "El poder de la red",
+   "original": "The Social Reckoning",
+   "estreno": "2026-10-08",
+   "clasificacion": "R",
+   "duracion": 113,
+   "resumen": "Explora las prácticas internas de Facebook, la difusión de información falsa, el impacto en la salud mental de los adolescentes y la conexión con los eventos del 6 de enero en el Capitolio.",
+   "generos": [
+    "Drama",
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/i1oqIRjI7DKhHBtJkWu1qbPDUoJ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/wXTaGcqX3jvdXSKCJAkl5jZyrKp.jpg",
+   "direccion": [
+    "Aaron Sorkin"
+   ],
+   "reparto": [
+    "Mikey Madison",
+    "Jeremy Allen White",
+    "Jeremy Strong",
+    "Wunmi Mosaku",
+    "Betty Gilpin",
+    "Billy Magnussen",
+    "Bill Burr",
+    "Gbenga Akinnagbe"
+   ],
+   "trailer": "naaubL5GycY",
+   "dondeVer": [],
+   "popularidad": 64.8,
    "pr": false
   },
   {
@@ -383,70 +511,6 @@
    "pr": false
   },
   {
-   "tmdb": 1765072,
-   "title": "Puedes verlo todo",
-   "original": "You Can See Everything",
-   "estreno": "2026-10-16",
-   "clasificacion": "R",
-   "duracion": 175,
-   "resumen": "Treinta y cuatro días antes de ser enviada a prisión, la infame Elizabeth Holmes, fundadora de Silicon Valley, invita a un escéptico equipo de filmación a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo de una enigmática delincuente se convierte en un viaje alucinante de tres años hacia el abismo.",
-   "generos": [
-    "Documental"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/rIrr6Elak31uAw1UlxVC5iiY9jn.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
-   "direccion": [
-    "Nathan Fielder",
-    "Lance Oppenheim"
-   ],
-   "reparto": [
-    "Elizabeth Holmes",
-    "Nathan Fielder",
-    "Billy Evans",
-    "Amanda Seyfried",
-    "Christopher Abbott",
-    "Lance Oppenheim",
-    "Christian Rasmus Holmes IV",
-    "Noel Anne Holmes"
-   ],
-   "trailer": "-B-gh1BlS4w",
-   "dondeVer": [],
-   "popularidad": 127.5,
-   "pr": false
-  },
-  {
-   "tmdb": 1281331,
-   "title": "El poder de la red",
-   "original": "The Social Reckoning",
-   "estreno": "2026-10-08",
-   "clasificacion": "R",
-   "duracion": 113,
-   "resumen": "Explora las prácticas internas de Facebook, la difusión de información falsa, el impacto en la salud mental de los adolescentes y la conexión con los eventos del 6 de enero en el Capitolio.",
-   "generos": [
-    "Drama",
-    "Suspense"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/i1oqIRjI7DKhHBtJkWu1qbPDUoJ.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/wXTaGcqX3jvdXSKCJAkl5jZyrKp.jpg",
-   "direccion": [
-    "Aaron Sorkin"
-   ],
-   "reparto": [
-    "Mikey Madison",
-    "Jeremy Allen White",
-    "Jeremy Strong",
-    "Wunmi Mosaku",
-    "Betty Gilpin",
-    "Billy Magnussen",
-    "Bill Burr",
-    "Gbenga Akinnagbe"
-   ],
-   "trailer": "naaubL5GycY",
-   "dondeVer": [],
-   "popularidad": 64.8,
-   "pr": false
-  },
-  {
    "tmdb": 1195803,
    "title": "El hombre de mis fantasias",
    "original": "Wicker",
@@ -478,6 +542,38 @@
    "trailer": "jA5zfiikcu8",
    "dondeVer": [],
    "popularidad": 82.8,
+   "pr": false
+  },
+  {
+   "tmdb": 1400336,
+   "title": "La nueva Focker",
+   "original": "Focker In-Law",
+   "estreno": "2026-11-25",
+   "clasificacion": "PG-13",
+   "duracion": 105,
+   "resumen": "Henry, el hijo de Greg y Pam Focker, se enfrenta al caos familiar cuando decide casarse con una mujer de carácter fuerte que parece ser totalmente incompatible con él.",
+   "generos": [
+    "Comedia",
+    "Romance"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/kiagXCuuvdE28GspcvOXlfFI0J3.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/6IfsmHoVWwgJwzxA9DLim2XZbSn.jpg",
+   "direccion": [
+    "John Hamburg"
+   ],
+   "reparto": [
+    "Ben Stiller",
+    "Robert De Niro",
+    "Ariana Grande",
+    "Skyler Gisondo",
+    "Teri Polo",
+    "Beanie Feldstein",
+    "Eduardo Franco",
+    "Owen Wilson"
+   ],
+   "trailer": "j0MROuSV-pA",
+   "dondeVer": [],
+   "popularidad": 69.2,
    "pr": false
   },
   {
@@ -524,35 +620,35 @@
    "pr": false
   },
   {
-   "tmdb": 1400336,
-   "title": "La nueva Focker",
-   "original": "Focker In-Law",
-   "estreno": "2026-11-25",
-   "clasificacion": "PG-13",
-   "duracion": 105,
-   "resumen": "Henry, el hijo de Greg y Pam Focker, se enfrenta al caos familiar cuando decide casarse con una mujer de carácter fuerte que parece ser totalmente incompatible con él.",
+   "tmdb": 1078446,
+   "title": "Noche sin paz 2",
+   "original": "Violent Night 2",
+   "estreno": "2026-12-04",
+   "clasificacion": "R",
+   "duracion": 110,
+   "resumen": "Cuando Santa olvida el verdadero significado de la Navidad, se encuentra en el corazón de un animado centro comercial que necesita desesperadamente su ayuda. Sin su magia, deberá buscar otra forma de enfrentarse a los matones que amenazan el lugar, y el tiempo se agota. Santa tendrá que recuperar su fe en la bondad y pedir refuerzos de última hora a la única persona con la que ningún villano quiere meterse: la señora Claus.",
    "generos": [
-    "Comedia",
-    "Romance"
+    "Acción",
+    "Comedia"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/kiagXCuuvdE28GspcvOXlfFI0J3.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/6IfsmHoVWwgJwzxA9DLim2XZbSn.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/bMGudrgP3ZVD9IPF73BYLdnrNSE.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/78dChJs7doULSEhIiOvGUcXQRGU.jpg",
    "direccion": [
-    "John Hamburg"
+    "Tommy Wirkola"
    ],
    "reparto": [
-    "Ben Stiller",
-    "Robert De Niro",
-    "Ariana Grande",
-    "Skyler Gisondo",
-    "Teri Polo",
-    "Beanie Feldstein",
-    "Eduardo Franco",
-    "Owen Wilson"
+    "David Harbour",
+    "Kristen Bell",
+    "Daniela Melchior",
+    "Jared Harris",
+    "Joe Pantoliano",
+    "Maxwell Jacob Friedman",
+    "Andrew Bachelor",
+    "Maggie Robertson"
    ],
-   "trailer": "j0MROuSV-pA",
+   "trailer": "kAExvESKk1c",
    "dondeVer": [],
-   "popularidad": 69.2,
+   "popularidad": 17.6,
    "pr": false
   },
   {
@@ -586,116 +682,6 @@
    "trailer": "d6oszs7f5aI",
    "dondeVer": [],
    "popularidad": 156.8,
-   "pr": false
-  },
-  {
-   "tmdb": 1611767,
-   "title": "Rivales en la nieve",
-   "original": "Clashing Through the Snow",
-   "estreno": "2026-11-23",
-   "clasificacion": "PG-13",
-   "duracion": 110,
-   "resumen": "Los editores rivales Ryan Mitchell y Hannah Hendricks quedan atrapados en una tormenta de nieve y deben compartir un auto alquilado para ir a Nueva York, donde los espera un contrato que salvará sus carreras. Se acumulan los percances en el camino y las desviaciones obligadas, mas el espíritu navideño derrite su feroz rivalidad y la transforma en algo inesperado.",
-   "generos": [
-    "Romance",
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/1oljTBjhbuIzd6UDRAhVpvbxxnY.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/b3MbHuttVNFZgGp3whfo6Pk3yYV.jpg",
-   "direccion": [
-    "Carlson Young"
-   ],
-   "reparto": [
-    "Christopher Briney",
-    "Michelle Randolph",
-    "Lukas Gage",
-    "Julia Fox",
-    "Paris Hilton",
-    "Zarna Garg",
-    "Tan France",
-    "P.J. Byrne"
-   ],
-   "trailer": "PW952Ngo9IA",
-   "dondeVer": [
-    {
-     "name": "Amazon Prime Video"
-    },
-    {
-     "name": "Amazon Prime Video with Ads"
-    }
-   ],
-   "popularidad": 58.6,
-   "pr": false
-  },
-  {
-   "tmdb": 1496696,
-   "title": "El criadero",
-   "original": "Breeder",
-   "estreno": "2026-10-28",
-   "clasificacion": "R",
-   "duracion": 97,
-   "resumen": "Un estudiante desesperado por financiar su investigación recurre a una adinerada ex criadora de perros. Pero su oferta oculta una retorcida condición.",
-   "generos": [
-    "Terror",
-    "Suspense"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/alsb3UC17kxIcytLWvwkmL0STgU.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/jUZPTTNTlom7VaSesvAZpnL4IGe.jpg",
-   "direccion": [
-    "Alex Goyette"
-   ],
-   "reparto": [
-    "Daniel Doheny",
-    "Dot-Marie Jones",
-    "Maddie Phillips",
-    "Tanaya Beatty",
-    "Lillian Doucet-Roche",
-    "Isla Spencer",
-    "Paige McGarvin",
-    "John Murphy"
-   ],
-   "trailer": "9MeILB0M274",
-   "dondeVer": [],
-   "popularidad": 98.8,
-   "pr": false
-  },
-  {
-   "tmdb": 1078446,
-   "title": "Noche sin paz 2",
-   "original": "Violent Night 2",
-   "estreno": "2026-12-04",
-   "clasificacion": "R",
-   "duracion": 110,
-   "resumen": "Cuando Santa olvida el verdadero significado de la Navidad, se encuentra en el corazón de un animado centro comercial que necesita desesperadamente su ayuda. Sin su magia, deberá buscar otra forma de enfrentarse a los matones que amenazan el lugar, y el tiempo se agota. Santa tendrá que recuperar su fe en la bondad y pedir refuerzos de última hora a la única persona con la que ningún villano quiere meterse: la señora Claus.",
-   "generos": [
-    "Acción",
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/bMGudrgP3ZVD9IPF73BYLdnrNSE.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/78dChJs7doULSEhIiOvGUcXQRGU.jpg",
-   "direccion": [
-    "Tommy Wirkola"
-   ],
-   "reparto": [
-    "David Harbour",
-    "Kristen Bell",
-    "Daniela Melchior",
-    "Jared Harris",
-    "Joe Pantoliano",
-    "Maxwell Jacob Friedman",
-    "Andrew Bachelor",
-    "Maggie Robertson"
-   ],
-   "trailer": "kAExvESKk1c",
-   "dondeVer": [
-    {
-     "name": "Peacock Premium"
-    },
-    {
-     "name": "Peacock Premium Plus"
-    }
-   ],
-   "popularidad": 17.6,
    "pr": false
   }
  ],
@@ -781,8 +767,8 @@
    "duracion": 103,
    "resumen": "Billie, una adolescente impulsiva y poco convencional, descubre que posee poderes mágicos secretos; al liberarlos, se ve arrastrada a un viaje espectacular que la lleva más allá de los suburbios y la adentra en Hexe, un vasto reino de brujas. Obligada a unir fuerzas con su cautelosa madre, Alice, ambas desvelan secretos familiares que podrían cambiar para siempre el mundo de las brujas.",
    "generos": [
-    "Aventura",
     "Animación",
+    "Aventura",
     "Fantasía",
     "Familia",
     "Comedia"
@@ -806,6 +792,39 @@
    "trailer": "wkr5TpxKOTw",
    "dondeVer": [],
    "popularidad": 100.6,
+   "pr": false
+  },
+  {
+   "tmdb": 1400940,
+   "title": "Clayface",
+   "original": "Clayface",
+   "estreno": "2026-10-22",
+   "clasificacion": "R",
+   "duracion": 109,
+   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
+   "generos": [
+    "Terror",
+    "Suspense",
+    "Ciencia ficción"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg",
+   "direccion": [
+    "James Watkins"
+   ],
+   "reparto": [
+    "Tom Rhys Harries",
+    "Naomi Ackie",
+    "Eddie Marsan",
+    "Max Minghella",
+    "David Dencik",
+    "Francesca Corney",
+    "Ruby Sear",
+    "Wil Coban"
+   ],
+   "trailer": "WGOv9Pzh9cE",
+   "dondeVer": [],
+   "popularidad": 84.9,
    "pr": false
   },
   {
@@ -843,39 +862,6 @@
    "pr": false
   },
   {
-   "tmdb": 1400940,
-   "title": "Clayface",
-   "original": "Clayface",
-   "estreno": "2026-10-22",
-   "clasificacion": "R",
-   "duracion": 109,
-   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
-   "generos": [
-    "Terror",
-    "Suspense",
-    "Ciencia ficción"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg",
-   "direccion": [
-    "James Watkins"
-   ],
-   "reparto": [
-    "Tom Rhys Harries",
-    "Naomi Ackie",
-    "Eddie Marsan",
-    "Max Minghella",
-    "David Dencik",
-    "Francesca Corney",
-    "Ruby Sear",
-    "Wil Coban"
-   ],
-   "trailer": "WGOv9Pzh9cE",
-   "dondeVer": [],
-   "popularidad": 84.9,
-   "pr": false
-  },
-  {
    "tmdb": 1400336,
    "title": "La nueva Focker",
    "original": "Focker In-Law",
@@ -905,6 +891,38 @@
    "trailer": "j0MROuSV-pA",
    "dondeVer": [],
    "popularidad": 69.2,
+   "pr": false
+  },
+  {
+   "tmdb": 1567605,
+   "title": "Ebenezer: Los fantasmas de Navidad",
+   "original": "Ebenezer",
+   "estreno": "2026-11-12",
+   "clasificacion": "PG-13",
+   "duracion": 115,
+   "resumen": "Una emocionante historia de fantasmas ambientada en el Londres de Dickens, que sigue el viaje sobrenatural de un hombre para enfrentar su pasado, presente y futuro mientras lucha por una segunda oportunidad de redención.",
+   "generos": [
+    "Fantasía",
+    "Comedia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/ekfB30eDEJAHHEW7yI4gLcq0k3A.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/274ahmbkJSzdmcWrWSTu9DFv5rp.jpg",
+   "direccion": [
+    "Ti West"
+   ],
+   "reparto": [
+    "Johnny Depp",
+    "Rupert Grint",
+    "Daisy Ridley",
+    "Ian McKellen",
+    "Andrea Riseborough",
+    "Sam Claflin",
+    "Tramell Tillman",
+    "Arthur Conti"
+   ],
+   "trailer": "A7lyvgnDuDE",
+   "dondeVer": [],
+   "popularidad": 56.6,
    "pr": false
   },
   {
@@ -938,38 +956,6 @@
    "trailer": "kw0YhiqOPFg",
    "dondeVer": [],
    "popularidad": 56.3,
-   "pr": false
-  },
-  {
-   "tmdb": 1567605,
-   "title": "Ebenezer: Los fantasmas de Navidad",
-   "original": "Ebenezer",
-   "estreno": "2026-11-12",
-   "clasificacion": "PG-13",
-   "duracion": 115,
-   "resumen": "Una emocionante historia de fantasmas ambientada en el Londres de Dickens, que sigue el viaje sobrenatural de un hombre para enfrentar su pasado, presente y futuro mientras lucha por una segunda oportunidad de redención.",
-   "generos": [
-    "Fantasía",
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/ekfB30eDEJAHHEW7yI4gLcq0k3A.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/274ahmbkJSzdmcWrWSTu9DFv5rp.jpg",
-   "direccion": [
-    "Ti West"
-   ],
-   "reparto": [
-    "Johnny Depp",
-    "Rupert Grint",
-    "Daisy Ridley",
-    "Ian McKellen",
-    "Andrea Riseborough",
-    "Sam Claflin",
-    "Tramell Tillman",
-    "Arthur Conti"
-   ],
-   "trailer": "A7lyvgnDuDE",
-   "dondeVer": [],
-   "popularidad": 56.6,
    "pr": false
   },
   {
@@ -1039,6 +1025,38 @@
    "pr": false
   },
   {
+   "tmdb": 1457866,
+   "title": "Las nuevas desventuras de Cliff Booth",
+   "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+   "estreno": "2026-11-25",
+   "clasificacion": null,
+   "duracion": 141,
+   "resumen": "Ocho años después de los sucesos de Érase una vez en... Hollywood, Cliff Booth regresa a un Los Ángeles en plena transformación. Ahora, trabajando como intermediario en las sombras del sistema de estudios de Hollywood, Cliff se ve envuelto en una peligrosa red de secretos, crímenes y traiciones que pondrá a prueba todo lo que sabe sobre lealtad y supervivencia.",
+   "generos": [
+    "Suspense",
+    "Crimen"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/40bbOEa0ISI1KQmQmy2zQ2DD0tD.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/aRO4TuqF8dkRCb5tPlsSlpJbmQD.jpg",
+   "direccion": [
+    "David Fincher"
+   ],
+   "reparto": [
+    "Brad Pitt",
+    "Elizabeth Debicki",
+    "Scott Caan",
+    "Yahya Abdul-Mateen II",
+    "Carla Gugino",
+    "Peter Weller",
+    "Matt Groove",
+    "JB Tadena"
+   ],
+   "trailer": "RjEZaUBbUvU",
+   "dondeVer": [],
+   "popularidad": 30.5,
+   "pr": false
+  },
+  {
    "tmdb": 1117898,
    "title": "El gato con sombrero",
    "original": "The Cat in the Hat",
@@ -1072,38 +1090,6 @@
    "trailer": "bRMu8S6FQ9c",
    "dondeVer": [],
    "popularidad": 30.2,
-   "pr": false
-  },
-  {
-   "tmdb": 1457866,
-   "title": "Las nuevas desventuras de Cliff Booth",
-   "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
-   "estreno": "2026-11-25",
-   "clasificacion": null,
-   "duracion": 141,
-   "resumen": "Ocho años después de los sucesos de Érase una vez en... Hollywood, Cliff Booth regresa a un Los Ángeles en plena transformación. Ahora, trabajando como intermediario en las sombras del sistema de estudios de Hollywood, Cliff se ve envuelto en una peligrosa red de secretos, crímenes y traiciones que pondrá a prueba todo lo que sabe sobre lealtad y supervivencia.",
-   "generos": [
-    "Suspense",
-    "Crimen"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/40bbOEa0ISI1KQmQmy2zQ2DD0tD.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/aRO4TuqF8dkRCb5tPlsSlpJbmQD.jpg",
-   "direccion": [
-    "David Fincher"
-   ],
-   "reparto": [
-    "Brad Pitt",
-    "Elizabeth Debicki",
-    "Scott Caan",
-    "Yahya Abdul-Mateen II",
-    "Carla Gugino",
-    "Peter Weller",
-    "Matt Groove",
-    "JB Tadena"
-   ],
-   "trailer": "RjEZaUBbUvU",
-   "dondeVer": [],
-   "popularidad": 30.5,
    "pr": false
   },
   {
@@ -1304,6 +1290,38 @@
    "pr": false
   },
   {
+   "tmdb": 1088548,
+   "title": "Amarga Navidad",
+   "original": "Amarga Navidad",
+   "estreno": "2026-11-25",
+   "clasificacion": "R",
+   "duracion": 111,
+   "resumen": "Tras el fallecimiento de su madre en diciembre, Elsa, directora de publicidad, se sumerge en el trabajo para afrontar la situación. Cuando un ataque de pánico la obliga a tomarse un descanso, decide viajar a Lanzarote con su amiga Patricia mientras su pareja, Bonifacio, se queda en Madrid.",
+   "generos": [
+    "Drama",
+    "Comedia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/ji29dXqoeIsQiVnXAkzI4nzxMjr.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/vkaujALtN1SZGr4M54selGTImVY.jpg",
+   "direccion": [
+    "Pedro Almodóvar"
+   ],
+   "reparto": [
+    "Bárbara Lennie",
+    "Leonardo Sbaraglia",
+    "Aitana Sánchez-Gijón",
+    "Victoria Luengo",
+    "Patrick Criado",
+    "Milena Smit",
+    "Quim Gutiérrez",
+    "Rossy de Palma"
+   ],
+   "trailer": "SNbVMk-nLu4",
+   "dondeVer": [],
+   "popularidad": 6.0,
+   "pr": false
+  },
+  {
    "tmdb": 1458099,
    "title": "The Only Living Pickpocket in New York",
    "original": "The Only Living Pickpocket in New York",
@@ -1337,38 +1355,6 @@
    "pr": false
   },
   {
-   "tmdb": 1088548,
-   "title": "Amarga Navidad",
-   "original": "Amarga Navidad",
-   "estreno": "2026-11-25",
-   "clasificacion": "R",
-   "duracion": 111,
-   "resumen": "Tras el fallecimiento de su madre en diciembre, Elsa, directora de publicidad, se sumerge en el trabajo para afrontar la situación. Cuando un ataque de pánico la obliga a tomarse un descanso, decide viajar a Lanzarote con su amiga Patricia mientras su pareja, Bonifacio, se queda en Madrid.",
-   "generos": [
-    "Drama",
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/ji29dXqoeIsQiVnXAkzI4nzxMjr.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/vkaujALtN1SZGr4M54selGTImVY.jpg",
-   "direccion": [
-    "Pedro Almodóvar"
-   ],
-   "reparto": [
-    "Bárbara Lennie",
-    "Leonardo Sbaraglia",
-    "Aitana Sánchez-Gijón",
-    "Victoria Luengo",
-    "Patrick Criado",
-    "Milena Smit",
-    "Quim Gutiérrez",
-    "Rossy de Palma"
-   ],
-   "trailer": "SNbVMk-nLu4",
-   "dondeVer": [],
-   "popularidad": 6.0,
-   "pr": false
-  },
-  {
    "tmdb": 1603262,
    "title": "Everest: La otra cara",
    "original": "Everest: The Other Side",
@@ -1395,37 +1381,6 @@
    "trailer": "8gjOXAjeisY",
    "dondeVer": [],
    "popularidad": 2.9,
-   "pr": false
-  },
-  {
-   "tmdb": 1021848,
-   "title": "Queen at Sea",
-   "original": "Queen at Sea",
-   "estreno": "2026-11-12",
-   "clasificacion": "NR",
-   "duracion": 121,
-   "resumen": "",
-   "generos": [
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/ueYawr1nldKchzyP8Q9KJpn31SK.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/308iVAhH5ByQb0wvaJmY3o79apn.jpg",
-   "direccion": [
-    "Lance Hammer"
-   ],
-   "reparto": [
-    "Juliette Binoche",
-    "Tom Courtenay",
-    "Anna Calder-Marshall",
-    "Florence Hunt",
-    "Steven Cree",
-    "Michelle Jeram",
-    "Elizabeth Rushbrook",
-    "Noah Hunt Basden"
-   ],
-   "trailer": "AyYaNvtC2i0",
-   "dondeVer": [],
-   "popularidad": 2.5,
    "pr": false
   },
   {
@@ -1459,6 +1414,37 @@
    "trailer": "zql0pXIpELI",
    "dondeVer": [],
    "popularidad": 2.8,
+   "pr": false
+  },
+  {
+   "tmdb": 1021848,
+   "title": "Queen at Sea",
+   "original": "Queen at Sea",
+   "estreno": "2026-11-12",
+   "clasificacion": "NR",
+   "duracion": 121,
+   "resumen": "",
+   "generos": [
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/ueYawr1nldKchzyP8Q9KJpn31SK.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/308iVAhH5ByQb0wvaJmY3o79apn.jpg",
+   "direccion": [
+    "Lance Hammer"
+   ],
+   "reparto": [
+    "Juliette Binoche",
+    "Tom Courtenay",
+    "Anna Calder-Marshall",
+    "Florence Hunt",
+    "Steven Cree",
+    "Michelle Jeram",
+    "Elizabeth Rushbrook",
+    "Noah Hunt Basden"
+   ],
+   "trailer": "AyYaNvtC2i0",
+   "dondeVer": [],
+   "popularidad": 2.5,
    "pr": false
   },
   {
@@ -1523,35 +1509,6 @@
    "trailer": null,
    "dondeVer": [],
    "popularidad": 0.5,
-   "pr": true
-  },
-  {
-   "tmdb": 1632359,
-   "title": "El amor que nunca llega",
-   "original": "El amor que nunca llega",
-   "estreno": "2026-11-05",
-   "clasificacion": "NR",
-   "duracion": 89,
-   "resumen": "",
-   "generos": [
-    "Romance",
-    "Drama",
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/3lnXgU7zAD625JlxZayQlFHgOOb.jpg",
-   "fondo": null,
-   "direccion": [
-    "Eduardo J. Villanueva"
-   ],
-   "reparto": [
-    "Cristina Sesto",
-    "Luis Enrique Romero",
-    "Ruben Pazo",
-    "Paola tirado"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 0.2,
    "pr": true
   },
   {
@@ -1634,6 +1591,35 @@
     "Miquel Fernández",
     "Mari Carmen Sánchez",
     "Eric Yamil Cruz"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 0.2,
+   "pr": true
+  },
+  {
+   "tmdb": 1632359,
+   "title": "El amor que nunca llega",
+   "original": "El amor que nunca llega",
+   "estreno": "2026-11-05",
+   "clasificacion": "NR",
+   "duracion": 89,
+   "resumen": "",
+   "generos": [
+    "Romance",
+    "Drama",
+    "Comedia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/3lnXgU7zAD625JlxZayQlFHgOOb.jpg",
+   "fondo": null,
+   "direccion": [
+    "Eduardo J. Villanueva"
+   ],
+   "reparto": [
+    "Cristina Sesto",
+    "Luis Enrique Romero",
+    "Ruben Pazo",
+    "Paola tirado"
    ],
    "trailer": null,
    "dondeVer": [],
@@ -1764,14 +1750,7 @@
     "Maggie Robertson"
    ],
    "trailer": "kAExvESKk1c",
-   "dondeVer": [
-    {
-     "name": "Peacock Premium"
-    },
-    {
-     "name": "Peacock Premium Plus"
-    }
-   ],
+   "dondeVer": [],
    "popularidad": 17.6,
    "pr": false
   },
@@ -1974,37 +1953,6 @@
    "pr": false
   },
   {
-   "tmdb": 1154730,
-   "title": "La Gradiva",
-   "original": "La Gradiva",
-   "estreno": "2026-12-18",
-   "clasificacion": null,
-   "duracion": 145,
-   "resumen": "",
-   "generos": [
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/aFrhFiIhdf2klvXq8VFcB06b5pS.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/kt8bR6HCWto7MRzLy1J67OVeOpy.jpg",
-   "direccion": [
-    "Marine Atlan"
-   ],
-   "reparto": [
-    "Colas Quignard",
-    "Antonia Buresi",
-    "Mitia Capellier-Audat",
-    "Suzanne Gerin",
-    "Hadya Fofana",
-    "Rouge Isaac",
-    "Lou-Ann Le Glorennec",
-    "Chamathka Warahena"
-   ],
-   "trailer": "5yY6V9MbEoE",
-   "dondeVer": [],
-   "popularidad": 4.6,
-   "pr": false
-  },
-  {
    "tmdb": 1045968,
    "title": "The Fox",
    "original": "The Fox",
@@ -2034,6 +1982,37 @@
    "trailer": "_XEZHlWlZ_o",
    "dondeVer": [],
    "popularidad": 5.2,
+   "pr": false
+  },
+  {
+   "tmdb": 1154730,
+   "title": "La Gradiva",
+   "original": "La Gradiva",
+   "estreno": "2026-12-18",
+   "clasificacion": null,
+   "duracion": 145,
+   "resumen": "",
+   "generos": [
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/aFrhFiIhdf2klvXq8VFcB06b5pS.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/kt8bR6HCWto7MRzLy1J67OVeOpy.jpg",
+   "direccion": [
+    "Marine Atlan"
+   ],
+   "reparto": [
+    "Colas Quignard",
+    "Antonia Buresi",
+    "Mitia Capellier-Audat",
+    "Suzanne Gerin",
+    "Hadya Fofana",
+    "Rouge Isaac",
+    "Lou-Ann Le Glorennec",
+    "Chamathka Warahena"
+   ],
+   "trailer": "5yY6V9MbEoE",
+   "dondeVer": [],
+   "popularidad": 4.6,
    "pr": false
   },
   {
@@ -2067,6 +2046,38 @@
    "trailer": "80xR3G5eowo",
    "dondeVer": [],
    "popularidad": 4.6,
+   "pr": false
+  },
+  {
+   "tmdb": 1473784,
+   "title": "Bunker",
+   "original": "Bunker",
+   "estreno": "2026-12-11",
+   "clasificacion": "R",
+   "duracion": 118,
+   "resumen": "",
+   "generos": [
+    "Drama",
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/rGuzyTaghYm6Uo3dbNufsUInUOX.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/6wGVsj5R33KSSCiZpQy6akylJ0y.jpg",
+   "direccion": [
+    "Florian Zeller"
+   ],
+   "reparto": [
+    "Javier Bardem",
+    "Penélope Cruz",
+    "Stephen Graham",
+    "Paul Dano",
+    "Patrick Schwarzenegger",
+    "Chloe Conh",
+    "Leah Conh",
+    "Mark Gatiss"
+   ],
+   "trailer": "fdkwGvMB5zQ",
+   "dondeVer": [],
+   "popularidad": 3.7,
    "pr": false
   },
   {
@@ -2104,35 +2115,36 @@
    "pr": false
   },
   {
-   "tmdb": 1473784,
-   "title": "Bunker",
-   "original": "Bunker",
-   "estreno": "2026-12-11",
-   "clasificacion": "R",
-   "duracion": 118,
+   "tmdb": 1287520,
+   "title": "November 1963",
+   "original": "November 1963",
+   "estreno": "2026-12-04",
+   "clasificacion": null,
+   "duracion": 120,
    "resumen": "",
    "generos": [
-    "Drama",
-    "Suspense"
+    "Crimen",
+    "Suspense",
+    "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/rGuzyTaghYm6Uo3dbNufsUInUOX.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/6wGVsj5R33KSSCiZpQy6akylJ0y.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/ujp2aHu1lWMjAGoletnsmv3mcMn.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/ppQKMpC4WhEumnzu4aAcWjAr7WU.jpg",
    "direccion": [
-    "Florian Zeller"
+    "Roland Joffé"
    ],
    "reparto": [
-    "Javier Bardem",
-    "Penélope Cruz",
-    "Stephen Graham",
-    "Paul Dano",
-    "Patrick Schwarzenegger",
-    "Chloe Conh",
-    "Leah Conh",
-    "Mark Gatiss"
+    "John Travolta",
+    "Robert Carlyle",
+    "Dermot Mulroney",
+    "Jefferson White",
+    "Mandy Patinkin",
+    "Thomas Fiscella",
+    "Neil Jackson",
+    "Victoria Baldesarra"
    ],
-   "trailer": "fdkwGvMB5zQ",
+   "trailer": "8N9e-skJ3hw",
    "dondeVer": [],
-   "popularidad": 3.7,
+   "popularidad": 3.4,
    "pr": false
   },
   {
@@ -2165,39 +2177,6 @@
    "trailer": "_LE1L4Huyys",
    "dondeVer": [],
    "popularidad": 3.3,
-   "pr": false
-  },
-  {
-   "tmdb": 1287520,
-   "title": "November 1963",
-   "original": "November 1963",
-   "estreno": "2026-12-04",
-   "clasificacion": null,
-   "duracion": 120,
-   "resumen": "",
-   "generos": [
-    "Crimen",
-    "Suspense",
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/ujp2aHu1lWMjAGoletnsmv3mcMn.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/ppQKMpC4WhEumnzu4aAcWjAr7WU.jpg",
-   "direccion": [
-    "Roland Joffé"
-   ],
-   "reparto": [
-    "John Travolta",
-    "Robert Carlyle",
-    "Dermot Mulroney",
-    "Jefferson White",
-    "Mandy Patinkin",
-    "Thomas Fiscella",
-    "Neil Jackson",
-    "Victoria Baldesarra"
-   ],
-   "trailer": "8N9e-skJ3hw",
-   "dondeVer": [],
-   "popularidad": 3.4,
    "pr": false
   },
   {
@@ -2332,7 +2311,7 @@
    "original": "వృషకర్మ",
    "estreno": "2026-12-04",
    "clasificacion": "NR",
-   "duracion": 185,
+   "duracion": 188,
    "resumen": "",
    "generos": [
     "Fantasía",
@@ -2355,37 +2334,6 @@
    "trailer": null,
    "dondeVer": [],
    "popularidad": 2.2,
-   "pr": false
-  },
-  {
-   "tmdb": 1534221,
-   "title": "A Long Winter",
-   "original": "A Long Winter",
-   "estreno": "2026-12-04",
-   "clasificacion": "R",
-   "duracion": 119,
-   "resumen": "",
-   "generos": [
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/wj4CICdz6ikL37KzFG3D5MNk4LC.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/xdW7S5tc4D3lM53k5UbtWUhQh45.jpg",
-   "direccion": [
-    "Andrew Haigh"
-   ],
-   "reparto": [
-    "Fred Hechinger",
-    "Ebon Moss-Bachrach",
-    "Caitríona Balfe",
-    "Kit Connor",
-    "D'Pharaoh Woon-A-Tai",
-    "David Furr",
-    "Manuel García-Rulfo",
-    "Martin Freeman"
-   ],
-   "trailer": "MpIwPydkWac",
-   "dondeVer": [],
-   "popularidad": 2.1,
    "pr": false
   },
   {
@@ -2425,6 +2373,37 @@
    "pr": false
   },
   {
+   "tmdb": 1534221,
+   "title": "A Long Winter",
+   "original": "A Long Winter",
+   "estreno": "2026-12-04",
+   "clasificacion": "R",
+   "duracion": 119,
+   "resumen": "",
+   "generos": [
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/wj4CICdz6ikL37KzFG3D5MNk4LC.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/xdW7S5tc4D3lM53k5UbtWUhQh45.jpg",
+   "direccion": [
+    "Andrew Haigh"
+   ],
+   "reparto": [
+    "Fred Hechinger",
+    "Ebon Moss-Bachrach",
+    "Caitríona Balfe",
+    "Kit Connor",
+    "D'Pharaoh Woon-A-Tai",
+    "David Furr",
+    "Manuel García-Rulfo",
+    "Martin Freeman"
+   ],
+   "trailer": "MpIwPydkWac",
+   "dondeVer": [],
+   "popularidad": 2.1,
+   "pr": false
+  },
+  {
    "tmdb": 1213227,
    "title": "Train",
    "original": "ட்ரெயின்",
@@ -2455,36 +2434,6 @@
    "trailer": null,
    "dondeVer": [],
    "popularidad": 2.0,
-   "pr": false
-  },
-  {
-   "tmdb": 1489396,
-   "title": "Eetha",
-   "original": "ईथा",
-   "estreno": "2026-12-04",
-   "clasificacion": "NR",
-   "duracion": 150,
-   "resumen": "",
-   "generos": [
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/fWyiD2s9bxwbpEv18FRDNNwStp4.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/oXPQa5s46wjo5kDRt2rQ5Pjev68.jpg",
-   "direccion": [
-    "Laxman Utekar"
-   ],
-   "reparto": [
-    "Shraddha Kapoor",
-    "Randeep Hooda",
-    "Mohammed Zeeshan Ayyub",
-    "Siddharth Jadhav",
-    "Anant Joshi",
-    "नाना पाटेकर",
-    "Ulka Gupta"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 1.7,
    "pr": false
   },
   {
@@ -2520,67 +2469,90 @@
    "pr": false
   },
   {
-   "tmdb": 1213643,
-   "title": "Killing Castro",
-   "original": "Killing Castro",
-   "estreno": "2026-12-11",
-   "clasificacion": "R",
-   "duracion": 113,
-   "resumen": "",
+   "tmdb": 1125822,
+   "title": "Más Allá Del Tiempo",
+   "original": "Eternal Return",
+   "estreno": "2026-12-04",
+   "clasificacion": null,
+   "duracion": 115,
+   "resumen": "Cass ha llegado a un punto personal de invulnerabilidad emocional, hasta que conoce a Virgil. Junto con su compañero Malcolm, intentarán viajar en el tiempo para despertar de nuevo el amor en Cass.",
    "generos": [
-    "Drama",
-    "Historia"
+    "Romance",
+    "Fantasía"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/pxiUYMlevGn56mnfPqfADdvo9ab.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/ilTcnOBtYq5M7gMrVKvQHNitkOq.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/vbyd7Q5b2WHVlefq8pAmA21xoPa.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/1v5YyPDfLpAhcyaU7pWsOcM2MGY.jpg",
    "direccion": [
-    "Eif Rivera"
+    "Yaniv Raz"
    ],
    "reparto": [
-    "Diego Boneta",
-    "Xolo Maridueña",
-    "KiKi Layne",
-    "Al Pacino",
-    "Alexander Ludwig",
-    "Kendrick Sampson",
-    "Logan Marshall-Green",
-    "Ron Livingston"
+    "Naomi Scott",
+    "Kit Harington",
+    "Sonoya Mizuno",
+    "Jay Lycurgo",
+    "Simon Callow"
    ],
-   "trailer": "cal1RfsmHUI",
+   "trailer": "2iIBYPng3uI",
    "dondeVer": [],
-   "popularidad": 1.5,
+   "popularidad": 1.8,
    "pr": false
   },
   {
-   "tmdb": 1358274,
-   "title": "Starlight",
-   "original": "Starlight",
-   "estreno": "2026-12-12",
-   "clasificacion": "PG-13",
-   "duracion": 180,
+   "tmdb": 1489396,
+   "title": "Eetha",
+   "original": "ईथा",
+   "estreno": "2026-12-04",
+   "clasificacion": "NR",
+   "duracion": 150,
    "resumen": "",
    "generos": [
-    "Drama",
-    "Romance"
+    "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/9f7zQjgjSeBuqHpNiwJClCPD9aZ.jpg",
-   "fondo": null,
+   "afiche": "https://image.tmdb.org/t/p/w342/fWyiD2s9bxwbpEv18FRDNNwStp4.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/oXPQa5s46wjo5kDRt2rQ5Pjev68.jpg",
    "direccion": [
-    "Michael Brando"
+    "Laxman Utekar"
    ],
    "reparto": [
-    "Michael Brando",
-    "Irmena Chichikova",
-    "Cassie Clare",
-    "Ruby Kammer",
-    "Brice Bexter",
-    "Lesley Conroy",
-    "Craig Russell",
-    "Michaela Longden"
+    "Shraddha Kapoor",
+    "Randeep Hooda",
+    "Mohammed Zeeshan Ayyub",
+    "Siddharth Jadhav",
+    "Anant Joshi",
+    "नाना पाटेकर",
+    "Ulka Gupta"
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.5,
+   "popularidad": 1.7,
+   "pr": false
+  },
+  {
+   "tmdb": 1713050,
+   "title": "Alias Rukmini",
+   "original": "అలియాస్ రుక్మిణీ",
+   "estreno": "2026-12-04",
+   "clasificacion": "NR",
+   "duracion": 140,
+   "resumen": "",
+   "generos": [
+    "Romance",
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/uPjaz6v4Ti8GZQQFihK1rjrFH3A.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/zM8b3Zq2dAswk4kpGYvG9Y2A0Bb.jpg",
+   "direccion": [
+    "Murali Kanth Devasoth"
+   ],
+   "reparto": [
+    "Nithiin",
+    "Aafiya Sayed",
+    "Sai Kumar",
+    "Harshavardhan"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 1.6,
    "pr": false
   },
   {
@@ -2616,32 +2588,35 @@
    "pr": false
   },
   {
-   "tmdb": 1125822,
-   "title": "Más Allá Del Tiempo",
-   "original": "Eternal Return",
-   "estreno": "2026-12-04",
-   "clasificacion": null,
-   "duracion": 115,
-   "resumen": "Cass ha llegado a un punto personal de invulnerabilidad emocional, hasta que conoce a Virgil. Junto con su compañero Malcolm, intentarán viajar en el tiempo para despertar de nuevo el amor en Cass.",
+   "tmdb": 1630464,
+   "title": "Clarissa",
+   "original": "Clarissa",
+   "estreno": "2026-12-11",
+   "clasificacion": "R",
+   "duracion": 125,
+   "resumen": "",
    "generos": [
-    "Romance",
-    "Fantasía"
+    "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/vbyd7Q5b2WHVlefq8pAmA21xoPa.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/1v5YyPDfLpAhcyaU7pWsOcM2MGY.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/9qS8heXhQdLoyGsqZHHb3HkrK62.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/3oJ8dw7suJJjLdUV9bG2eFMXKm5.jpg",
    "direccion": [
-    "Yaniv Raz"
+    "Chuko Esiri",
+    "Arie Esiri"
    ],
    "reparto": [
-    "Naomi Scott",
-    "Kit Harington",
-    "Sonoya Mizuno",
-    "Jay Lycurgo",
-    "Simon Callow"
+    "Sophie Okonedo",
+    "David Oyelowo",
+    "India Ria Amarteifio",
+    "Ayo Edebiri",
+    "Toheeb Jimoh",
+    "Nikki Amuka-Bird",
+    "Jude Akuwudike",
+    "Kehinde Cardoso"
    ],
-   "trailer": "2iIBYPng3uI",
+   "trailer": "sJAqmdXaM8U",
    "dondeVer": [],
-   "popularidad": 1.8,
+   "popularidad": 1.5,
    "pr": false
   }
  ]
