@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-30T18:14:25",
+ "actualizado": "2026-12-01T06:13:25",
  "pegao": [
   {
    "tmdb": 1003596,
@@ -32,7 +32,38 @@
    ],
    "trailer": "kZ2Nhqkx3-I",
    "dondeVer": [],
-   "popularidad": 263.1,
+   "popularidad": 267.8,
+   "pr": false
+  },
+  {
+   "tmdb": 1255833,
+   "title": "La caída de la ballena",
+   "original": "Whalefall",
+   "estreno": "2026-10-15",
+   "clasificacion": "PG-13",
+   "duracion": 106,
+   "resumen": "Tras la muerte de su padre, Jay Gardiner se sumerge en la costa central de California en busca de sus restos, hasta que es tragado por una enorme ballena.",
+   "generos": [
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/5d8BZCZQaO3gCdP9JaA5B5qGFsH.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/uCA9Uz9Iq7PxCc21S5cRrjyEn2x.jpg",
+   "direccion": [
+    "Brian Duffield"
+   ],
+   "reparto": [
+    "Austin Abrams",
+    "Josh Brolin",
+    "Elisabeth Shue",
+    "John Ortiz",
+    "Jane Levy",
+    "Emily Rudd",
+    "Kamy D. Bruder",
+    "Mark Meloro Jr."
+   ],
+   "trailer": "67ho3OxCmmM",
+   "dondeVer": [],
+   "popularidad": 71.2,
    "pr": false
   },
   {
@@ -49,14 +80,14 @@
     "Aventura"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/8K4lZ5oepk3kArMWfQuqSegxSRe.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/3JCU7NkZeljHmEVgGGhfWouuewP.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/oRsu3HqtGOQlPZIIT0XLYGf0Z60.jpg",
    "direccion": [
     "Francis Lawrence"
    ],
    "reparto": [
     "Joseph Zada",
-    "Mckenna Grace",
     "Jesse Plemons",
+    "Mckenna Grace",
     "Ralph Fiennes",
     "Glenn Close",
     "Whitney Peak",
@@ -65,7 +96,7 @@
    ],
    "trailer": "bwZzXTUcaQo",
    "dondeVer": [],
-   "popularidad": 314.3,
+   "popularidad": 293.9,
    "pr": false
   },
   {
@@ -97,38 +128,39 @@
    ],
    "trailer": "-MJAfIMUQ5s",
    "dondeVer": [],
-   "popularidad": 213.1,
+   "popularidad": 220.7,
    "pr": false
   },
   {
-   "tmdb": 1255833,
-   "title": "La caída de la ballena",
-   "original": "Whalefall",
-   "estreno": "2026-10-15",
+   "tmdb": 1170608,
+   "title": "Duna: Parte tres",
+   "original": "Dune: Part Three",
+   "estreno": "2026-12-17",
    "clasificacion": "PG-13",
-   "duracion": 106,
-   "resumen": "Tras la muerte de su padre, Jay Gardiner se sumerge en la costa central de California en busca de sus restos, hasta que es tragado por una enorme ballena.",
+   "duracion": 150,
+   "resumen": "Como emperador, Paul Atreides se enfrenta a las consecuencias de su ascenso al poder, mientras conspiraciones políticas y una guerra santa que abarca toda la galaxia amenazan el futuro que solo él puede prever.",
    "generos": [
-    "Suspense"
+    "Ciencia ficción",
+    "Aventura"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/5d8BZCZQaO3gCdP9JaA5B5qGFsH.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/shW2jHkQLZVv4Fko2rJDqTGU0gx.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/5myJqI5SeZckhC8B2vMz7Nbl46z.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg",
    "direccion": [
-    "Brian Duffield"
+    "Denis Villeneuve"
    ],
    "reparto": [
-    "Austin Abrams",
-    "Josh Brolin",
-    "Elisabeth Shue",
-    "John Ortiz",
-    "Jane Levy",
-    "Emily Rudd",
-    "Kamy D. Bruder",
-    "Mark Meloro Jr."
+    "Timothée Chalamet",
+    "Zendaya",
+    "Jason Momoa",
+    "Florence Pugh",
+    "Rebecca Ferguson",
+    "Isaach de Bankolé",
+    "Charlotte Rampling",
+    "Anya Taylor-Joy"
    ],
-   "trailer": "67ho3OxCmmM",
+   "trailer": "qdfXYN5kMBY",
    "dondeVer": [],
-   "popularidad": 23.3,
+   "popularidad": 62.9,
    "pr": false
   },
   {
@@ -161,39 +193,40 @@
    ],
    "trailer": "owfWVJoxXR4",
    "dondeVer": [],
-   "popularidad": 274.0,
+   "popularidad": 251.1,
    "pr": false
   },
   {
-   "tmdb": 1170608,
-   "title": "Duna: Parte tres",
-   "original": "Dune: Part Three",
-   "estreno": "2026-12-17",
-   "clasificacion": "PG-13",
-   "duracion": 150,
-   "resumen": "Como emperador, Paul Atreides se enfrenta a las consecuencias de su ascenso al poder, mientras conspiraciones políticas y una guerra santa que abarca toda la galaxia amenazan el futuro que solo él puede prever.",
+   "tmdb": 1400940,
+   "title": "Clayface",
+   "original": "Clayface",
+   "estreno": "2026-10-22",
+   "clasificacion": "R",
+   "duracion": 109,
+   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
    "generos": [
-    "Ciencia ficción",
-    "Aventura"
+    "Terror",
+    "Suspense",
+    "Ciencia ficción"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/5myJqI5SeZckhC8B2vMz7Nbl46z.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg",
    "direccion": [
-    "Denis Villeneuve"
+    "James Watkins"
    ],
    "reparto": [
-    "Timothée Chalamet",
-    "Zendaya",
-    "Jason Momoa",
-    "Florence Pugh",
-    "Rebecca Ferguson",
-    "Isaach de Bankolé",
-    "Charlotte Rampling",
-    "Anya Taylor-Joy"
+    "Tom Rhys Harries",
+    "Naomi Ackie",
+    "Eddie Marsan",
+    "Max Minghella",
+    "David Dencik",
+    "Francesca Corney",
+    "Ruby Sear",
+    "Wil Coban"
    ],
-   "trailer": "qdfXYN5kMBY",
+   "trailer": "WGOv9Pzh9cE",
    "dondeVer": [],
-   "popularidad": 54.6,
+   "popularidad": 103.4,
    "pr": false
   },
   {
@@ -226,7 +259,39 @@
    ],
    "trailer": "X9nUrOnHlz0",
    "dondeVer": [],
-   "popularidad": 274.2,
+   "popularidad": 235.0,
+   "pr": false
+  },
+  {
+   "tmdb": 1765072,
+   "title": "Puedes verlo todo",
+   "original": "You Can See Everything",
+   "estreno": "2026-10-16",
+   "clasificacion": "R",
+   "duracion": 175,
+   "resumen": "Treinta y cuatro días antes de ser enviada a prisión, la infame Elizabeth Holmes, fundadora de Silicon Valley, invita a un escéptico equipo de filmación a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo de una enigmática delincuente se convierte en un viaje alucinante de tres años hacia el abismo.",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/rIrr6Elak31uAw1UlxVC5iiY9jn.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+   "direccion": [
+    "Nathan Fielder",
+    "Lance Oppenheim"
+   ],
+   "reparto": [
+    "Elizabeth Holmes",
+    "Nathan Fielder",
+    "Billy Evans",
+    "Amanda Seyfried",
+    "Christopher Abbott",
+    "Lance Oppenheim",
+    "Christian Rasmus Holmes IV",
+    "Noel Anne Holmes"
+   ],
+   "trailer": "-B-gh1BlS4w",
+   "dondeVer": [],
+   "popularidad": 125.5,
    "pr": false
   },
   {
@@ -262,7 +327,7 @@
    ],
    "trailer": "wkr5TpxKOTw",
    "dondeVer": [],
-   "popularidad": 100.6,
+   "popularidad": 99.7,
    "pr": false
   },
   {
@@ -301,72 +366,7 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 106.7,
-   "pr": false
-  },
-  {
-   "tmdb": 1765072,
-   "title": "Puedes verlo todo",
-   "original": "You Can See Everything",
-   "estreno": "2026-10-16",
-   "clasificacion": "R",
-   "duracion": 175,
-   "resumen": "Treinta y cuatro días antes de ser enviada a prisión, la infame Elizabeth Holmes, fundadora de Silicon Valley, invita a un escéptico equipo de filmación a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo de una enigmática delincuente se convierte en un viaje alucinante de tres años hacia el abismo.",
-   "generos": [
-    "Documental"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/rIrr6Elak31uAw1UlxVC5iiY9jn.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
-   "direccion": [
-    "Nathan Fielder",
-    "Lance Oppenheim"
-   ],
-   "reparto": [
-    "Elizabeth Holmes",
-    "Nathan Fielder",
-    "Billy Evans",
-    "Amanda Seyfried",
-    "Christopher Abbott",
-    "Lance Oppenheim",
-    "Christian Rasmus Holmes IV",
-    "Noel Anne Holmes"
-   ],
-   "trailer": "-B-gh1BlS4w",
-   "dondeVer": [],
-   "popularidad": 127.5,
-   "pr": false
-  },
-  {
-   "tmdb": 1400940,
-   "title": "Clayface",
-   "original": "Clayface",
-   "estreno": "2026-10-22",
-   "clasificacion": "R",
-   "duracion": 109,
-   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
-   "generos": [
-    "Terror",
-    "Suspense",
-    "Ciencia ficción"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg",
-   "direccion": [
-    "James Watkins"
-   ],
-   "reparto": [
-    "Tom Rhys Harries",
-    "Naomi Ackie",
-    "Eddie Marsan",
-    "Max Minghella",
-    "David Dencik",
-    "Francesca Corney",
-    "Ruby Sear",
-    "Wil Coban"
-   ],
-   "trailer": "WGOv9Pzh9cE",
-   "dondeVer": [],
-   "popularidad": 84.9,
+   "popularidad": 103.3,
    "pr": false
   },
   {
@@ -404,72 +404,7 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 86.4,
-   "pr": false
-  },
-  {
-   "tmdb": 1417668,
-   "title": "Star Wars: Starfighter",
-   "original": "Star Wars: Starfighter",
-   "estreno": "2027-05-28",
-   "clasificacion": null,
-   "duracion": null,
-   "resumen": "",
-   "generos": [
-    "Ciencia ficción",
-    "Aventura",
-    "Acción"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/6LJetiEQjXUE9kDpXavXpZN1Vjk.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/oVjiUAsIQ4WZ9W6p7ElnXneoho3.jpg",
-   "direccion": [
-    "Shawn Levy"
-   ],
-   "reparto": [
-    "Ryan Gosling",
-    "Flynn Gray",
-    "Mia Goth",
-    "Matt Smith",
-    "Amy Adams",
-    "Aaron Pierre",
-    "Daniel Ings",
-    "Simon Bird"
-   ],
-   "trailer": "-2--8j4JRcI",
-   "dondeVer": [],
-   "popularidad": 3.3,
-   "pr": false
-  },
-  {
-   "tmdb": 1281331,
-   "title": "El poder de la red",
-   "original": "The Social Reckoning",
-   "estreno": "2026-10-08",
-   "clasificacion": "R",
-   "duracion": 113,
-   "resumen": "Explora las prácticas internas de Facebook, la difusión de información falsa, el impacto en la salud mental de los adolescentes y la conexión con los eventos del 6 de enero en el Capitolio.",
-   "generos": [
-    "Drama",
-    "Suspense"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/i1oqIRjI7DKhHBtJkWu1qbPDUoJ.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/wXTaGcqX3jvdXSKCJAkl5jZyrKp.jpg",
-   "direccion": [
-    "Aaron Sorkin"
-   ],
-   "reparto": [
-    "Mikey Madison",
-    "Jeremy Allen White",
-    "Jeremy Strong",
-    "Wunmi Mosaku",
-    "Betty Gilpin",
-    "Billy Magnussen",
-    "Bill Burr",
-    "Gbenga Akinnagbe"
-   ],
-   "trailer": "naaubL5GycY",
-   "dondeVer": [],
-   "popularidad": 64.8,
+   "popularidad": 85.8,
    "pr": false
   },
   {
@@ -507,7 +442,39 @@
      "name": "Apple TV Amazon Channel"
     }
    ],
-   "popularidad": 95.8,
+   "popularidad": 98.4,
+   "pr": false
+  },
+  {
+   "tmdb": 1281331,
+   "title": "El poder de la red",
+   "original": "The Social Reckoning",
+   "estreno": "2026-10-08",
+   "clasificacion": "R",
+   "duracion": 113,
+   "resumen": "Explora las prácticas internas de Facebook, la difusión de información falsa, el impacto en la salud mental de los adolescentes y la conexión con los eventos del 6 de enero en el Capitolio.",
+   "generos": [
+    "Drama",
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/i1oqIRjI7DKhHBtJkWu1qbPDUoJ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/wXTaGcqX3jvdXSKCJAkl5jZyrKp.jpg",
+   "direccion": [
+    "Aaron Sorkin"
+   ],
+   "reparto": [
+    "Mikey Madison",
+    "Jeremy Allen White",
+    "Jeremy Strong",
+    "Betty Gilpin",
+    "Wunmi Mosaku",
+    "Billy Magnussen",
+    "Bill Burr",
+    "Gbenga Akinnagbe"
+   ],
+   "trailer": "naaubL5GycY",
+   "dondeVer": [],
+   "popularidad": 55.8,
    "pr": false
   },
   {
@@ -541,7 +508,7 @@
    ],
    "trailer": "jA5zfiikcu8",
    "dondeVer": [],
-   "popularidad": 82.8,
+   "popularidad": 76.7,
    "pr": false
   },
   {
@@ -573,7 +540,7 @@
    ],
    "trailer": "j0MROuSV-pA",
    "dondeVer": [],
-   "popularidad": 69.2,
+   "popularidad": 65.7,
    "pr": false
   },
   {
@@ -616,39 +583,78 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 111.4,
+   "popularidad": 101.6,
    "pr": false
   },
   {
-   "tmdb": 1078446,
-   "title": "Noche sin paz 2",
-   "original": "Violent Night 2",
-   "estreno": "2026-12-04",
-   "clasificacion": "R",
-   "duracion": 110,
-   "resumen": "Cuando Santa olvida el verdadero significado de la Navidad, se encuentra en el corazón de un animado centro comercial que necesita desesperadamente su ayuda. Sin su magia, deberá buscar otra forma de enfrentarse a los matones que amenazan el lugar, y el tiempo se agota. Santa tendrá que recuperar su fe en la bondad y pedir refuerzos de última hora a la única persona con la que ningún villano quiere meterse: la señora Claus.",
+   "tmdb": 1457866,
+   "title": "Las nuevas desventuras de Cliff Booth",
+   "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+   "estreno": "2026-11-25",
+   "clasificacion": null,
+   "duracion": 141,
+   "resumen": "Ocho años después de los sucesos de Érase una vez en... Hollywood, Cliff Booth regresa a un Los Ángeles en plena transformación. Ahora, trabajando como intermediario en las sombras del sistema de estudios de Hollywood, Cliff se ve envuelto en una peligrosa red de secretos, crímenes y traiciones que pondrá a prueba todo lo que sabe sobre lealtad y supervivencia.",
    "generos": [
-    "Acción",
-    "Comedia"
+    "Suspense",
+    "Crimen"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/bMGudrgP3ZVD9IPF73BYLdnrNSE.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/78dChJs7doULSEhIiOvGUcXQRGU.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/40bbOEa0ISI1KQmQmy2zQ2DD0tD.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/aRO4TuqF8dkRCb5tPlsSlpJbmQD.jpg",
    "direccion": [
-    "Tommy Wirkola"
+    "David Fincher"
    ],
    "reparto": [
-    "David Harbour",
-    "Kristen Bell",
-    "Daniela Melchior",
-    "Jared Harris",
-    "Joe Pantoliano",
-    "Maxwell Jacob Friedman",
-    "Andrew Bachelor",
-    "Maggie Robertson"
+    "Brad Pitt",
+    "Elizabeth Debicki",
+    "Scott Caan",
+    "Yahya Abdul-Mateen II",
+    "Carla Gugino",
+    "Peter Weller",
+    "Matt Groove",
+    "JB Tadena"
    ],
-   "trailer": "kAExvESKk1c",
+   "trailer": "RjEZaUBbUvU",
    "dondeVer": [],
-   "popularidad": 17.6,
+   "popularidad": 32.0,
+   "pr": false
+  },
+  {
+   "tmdb": 1611767,
+   "title": "Rivales en la nieve",
+   "original": "Clashing Through the Snow",
+   "estreno": "2026-11-23",
+   "clasificacion": "PG-13",
+   "duracion": 110,
+   "resumen": "Los editores rivales Ryan Mitchell y Hannah Hendricks quedan atrapados en una tormenta de nieve y deben compartir un auto alquilado para ir a Nueva York, donde los espera un contrato que salvará sus carreras. Se acumulan los percances en el camino y las desviaciones obligadas, mas el espíritu navideño derrite su feroz rivalidad y la transforma en algo inesperado.",
+   "generos": [
+    "Romance",
+    "Comedia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/1oljTBjhbuIzd6UDRAhVpvbxxnY.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/b3MbHuttVNFZgGp3whfo6Pk3yYV.jpg",
+   "direccion": [
+    "Carlson Young"
+   ],
+   "reparto": [
+    "Christopher Briney",
+    "Michelle Randolph",
+    "Lukas Gage",
+    "Julia Fox",
+    "Paris Hilton",
+    "Zarna Garg",
+    "Tan France",
+    "P.J. Byrne"
+   ],
+   "trailer": "PW952Ngo9IA",
+   "dondeVer": [
+    {
+     "name": "Amazon Prime Video"
+    },
+    {
+     "name": "Amazon Prime Video with Ads"
+    }
+   ],
+   "popularidad": 48.7,
    "pr": false
   },
   {
@@ -681,7 +687,7 @@
    ],
    "trailer": "d6oszs7f5aI",
    "dondeVer": [],
-   "popularidad": 156.8,
+   "popularidad": 131.3,
    "pr": false
   }
  ],
@@ -700,14 +706,14 @@
     "Aventura"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/8K4lZ5oepk3kArMWfQuqSegxSRe.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/3JCU7NkZeljHmEVgGGhfWouuewP.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/oRsu3HqtGOQlPZIIT0XLYGf0Z60.jpg",
    "direccion": [
     "Francis Lawrence"
    ],
    "reparto": [
     "Joseph Zada",
-    "Mckenna Grace",
     "Jesse Plemons",
+    "Mckenna Grace",
     "Ralph Fiennes",
     "Glenn Close",
     "Whitney Peak",
@@ -716,7 +722,7 @@
    ],
    "trailer": "bwZzXTUcaQo",
    "dondeVer": [],
-   "popularidad": 314.3,
+   "popularidad": 293.9,
    "pr": false
   },
   {
@@ -755,7 +761,40 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 106.7,
+   "popularidad": 103.3,
+   "pr": false
+  },
+  {
+   "tmdb": 1400940,
+   "title": "Clayface",
+   "original": "Clayface",
+   "estreno": "2026-10-22",
+   "clasificacion": "R",
+   "duracion": 109,
+   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
+   "generos": [
+    "Terror",
+    "Suspense",
+    "Ciencia ficción"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg",
+   "direccion": [
+    "James Watkins"
+   ],
+   "reparto": [
+    "Tom Rhys Harries",
+    "Naomi Ackie",
+    "Eddie Marsan",
+    "Max Minghella",
+    "David Dencik",
+    "Francesca Corney",
+    "Ruby Sear",
+    "Wil Coban"
+   ],
+   "trailer": "WGOv9Pzh9cE",
+   "dondeVer": [],
+   "popularidad": 103.4,
    "pr": false
   },
   {
@@ -791,40 +830,7 @@
    ],
    "trailer": "wkr5TpxKOTw",
    "dondeVer": [],
-   "popularidad": 100.6,
-   "pr": false
-  },
-  {
-   "tmdb": 1400940,
-   "title": "Clayface",
-   "original": "Clayface",
-   "estreno": "2026-10-22",
-   "clasificacion": "R",
-   "duracion": 109,
-   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
-   "generos": [
-    "Terror",
-    "Suspense",
-    "Ciencia ficción"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg",
-   "direccion": [
-    "James Watkins"
-   ],
-   "reparto": [
-    "Tom Rhys Harries",
-    "Naomi Ackie",
-    "Eddie Marsan",
-    "Max Minghella",
-    "David Dencik",
-    "Francesca Corney",
-    "Ruby Sear",
-    "Wil Coban"
-   ],
-   "trailer": "WGOv9Pzh9cE",
-   "dondeVer": [],
-   "popularidad": 84.9,
+   "popularidad": 99.7,
    "pr": false
   },
   {
@@ -858,7 +864,7 @@
    ],
    "trailer": "jA5zfiikcu8",
    "dondeVer": [],
-   "popularidad": 82.8,
+   "popularidad": 76.7,
    "pr": false
   },
   {
@@ -890,7 +896,7 @@
    ],
    "trailer": "j0MROuSV-pA",
    "dondeVer": [],
-   "popularidad": 69.2,
+   "popularidad": 65.7,
    "pr": false
   },
   {
@@ -922,7 +928,7 @@
    ],
    "trailer": "A7lyvgnDuDE",
    "dondeVer": [],
-   "popularidad": 56.6,
+   "popularidad": 51.8,
    "pr": false
   },
   {
@@ -955,7 +961,7 @@
    ],
    "trailer": "kw0YhiqOPFg",
    "dondeVer": [],
-   "popularidad": 56.3,
+   "popularidad": 52.9,
    "pr": false
   },
   {
@@ -988,7 +994,7 @@
    ],
    "trailer": "qWX1ba0f-Qg",
    "dondeVer": [],
-   "popularidad": 41.8,
+   "popularidad": 37.6,
    "pr": false
   },
   {
@@ -1021,7 +1027,7 @@
    ],
    "trailer": "9NNU-vSeOB0",
    "dondeVer": [],
-   "popularidad": 41.5,
+   "popularidad": 35.9,
    "pr": false
   },
   {
@@ -1053,7 +1059,7 @@
    ],
    "trailer": "RjEZaUBbUvU",
    "dondeVer": [],
-   "popularidad": 30.5,
+   "popularidad": 32.0,
    "pr": false
   },
   {
@@ -1089,7 +1095,7 @@
    ],
    "trailer": "bRMu8S6FQ9c",
    "dondeVer": [],
-   "popularidad": 30.2,
+   "popularidad": 28.4,
    "pr": false
   },
   {
@@ -1120,7 +1126,7 @@
    ],
    "trailer": "0gdRZZVoinM",
    "dondeVer": [],
-   "popularidad": 25.4,
+   "popularidad": 23.7,
    "pr": false
   },
   {
@@ -1153,7 +1159,7 @@
    ],
    "trailer": "ORxw68y3lyw",
    "dondeVer": [],
-   "popularidad": 22.8,
+   "popularidad": 21.4,
    "pr": false
   },
   {
@@ -1186,7 +1192,7 @@
    ],
    "trailer": "Haw_sznA5aQ",
    "dondeVer": [],
-   "popularidad": 21.9,
+   "popularidad": 23.3,
    "pr": false
   },
   {
@@ -1219,7 +1225,7 @@
    ],
    "trailer": "MLwTyQOhBkw",
    "dondeVer": [],
-   "popularidad": 17.4,
+   "popularidad": 18.3,
    "pr": false
   },
   {
@@ -1253,7 +1259,7 @@
    ],
    "trailer": "wlm_vxf4PaM",
    "dondeVer": [],
-   "popularidad": 11.6,
+   "popularidad": 11.3,
    "pr": false
   },
   {
@@ -1286,39 +1292,7 @@
    ],
    "trailer": "Dihu6iM__rI",
    "dondeVer": [],
-   "popularidad": 7.2,
-   "pr": false
-  },
-  {
-   "tmdb": 1088548,
-   "title": "Amarga Navidad",
-   "original": "Amarga Navidad",
-   "estreno": "2026-11-25",
-   "clasificacion": "R",
-   "duracion": 111,
-   "resumen": "Tras el fallecimiento de su madre en diciembre, Elsa, directora de publicidad, se sumerge en el trabajo para afrontar la situación. Cuando un ataque de pánico la obliga a tomarse un descanso, decide viajar a Lanzarote con su amiga Patricia mientras su pareja, Bonifacio, se queda en Madrid.",
-   "generos": [
-    "Drama",
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/ji29dXqoeIsQiVnXAkzI4nzxMjr.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/vkaujALtN1SZGr4M54selGTImVY.jpg",
-   "direccion": [
-    "Pedro Almodóvar"
-   ],
-   "reparto": [
-    "Bárbara Lennie",
-    "Leonardo Sbaraglia",
-    "Aitana Sánchez-Gijón",
-    "Victoria Luengo",
-    "Patrick Criado",
-    "Milena Smit",
-    "Quim Gutiérrez",
-    "Rossy de Palma"
-   ],
-   "trailer": "SNbVMk-nLu4",
-   "dondeVer": [],
-   "popularidad": 6.0,
+   "popularidad": 7.6,
    "pr": false
   },
   {
@@ -1351,7 +1325,39 @@
    ],
    "trailer": "iXA7BmrBBxs",
    "dondeVer": [],
-   "popularidad": 5.9,
+   "popularidad": 6.4,
+   "pr": false
+  },
+  {
+   "tmdb": 1088548,
+   "title": "Amarga Navidad",
+   "original": "Amarga Navidad",
+   "estreno": "2026-11-25",
+   "clasificacion": "R",
+   "duracion": 111,
+   "resumen": "Tras el fallecimiento de su madre en diciembre, Elsa, directora de publicidad, se sumerge en el trabajo para afrontar la situación. Cuando un ataque de pánico la obliga a tomarse un descanso, decide viajar a Lanzarote con su amiga Patricia mientras su pareja, Bonifacio, se queda en Madrid.",
+   "generos": [
+    "Drama",
+    "Comedia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/ji29dXqoeIsQiVnXAkzI4nzxMjr.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/vkaujALtN1SZGr4M54selGTImVY.jpg",
+   "direccion": [
+    "Pedro Almodóvar"
+   ],
+   "reparto": [
+    "Bárbara Lennie",
+    "Leonardo Sbaraglia",
+    "Aitana Sánchez-Gijón",
+    "Victoria Luengo",
+    "Patrick Criado",
+    "Milena Smit",
+    "Quim Gutiérrez",
+    "Rossy de Palma"
+   ],
+   "trailer": "SNbVMk-nLu4",
+   "dondeVer": [],
+   "popularidad": 5.8,
    "pr": false
   },
   {
@@ -1380,7 +1386,7 @@
    ],
    "trailer": "8gjOXAjeisY",
    "dondeVer": [],
-   "popularidad": 2.9,
+   "popularidad": 3.6,
    "pr": false
   },
   {
@@ -1413,7 +1419,7 @@
    ],
    "trailer": "zql0pXIpELI",
    "dondeVer": [],
-   "popularidad": 2.8,
+   "popularidad": 2.7,
    "pr": false
   },
   {
@@ -1444,7 +1450,7 @@
    ],
    "trailer": "AyYaNvtC2i0",
    "dondeVer": [],
-   "popularidad": 2.5,
+   "popularidad": 2.6,
    "pr": false
   },
   {
@@ -1475,7 +1481,7 @@
    ],
    "trailer": "3vVLiARu62s",
    "dondeVer": [],
-   "popularidad": 1.5,
+   "popularidad": 1.4,
    "pr": false
   },
   {
@@ -1508,7 +1514,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.5,
+   "popularidad": 0.4,
    "pr": true
   },
   {
@@ -1651,7 +1657,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.1,
+   "popularidad": 0.2,
    "pr": true
   }
  ],
@@ -1687,7 +1693,7 @@
    ],
    "trailer": "kZ2Nhqkx3-I",
    "dondeVer": [],
-   "popularidad": 263.1,
+   "popularidad": 267.8,
    "pr": false
   },
   {
@@ -1719,7 +1725,7 @@
    ],
    "trailer": "qdfXYN5kMBY",
    "dondeVer": [],
-   "popularidad": 54.6,
+   "popularidad": 62.9,
    "pr": false
   },
   {
@@ -1751,7 +1757,7 @@
    ],
    "trailer": "kAExvESKk1c",
    "dondeVer": [],
-   "popularidad": 17.6,
+   "popularidad": 28.5,
    "pr": false
   },
   {
@@ -1785,7 +1791,7 @@
    ],
    "trailer": "-EFxXA0mPII",
    "dondeVer": [],
-   "popularidad": 10.9,
+   "popularidad": 11.5,
    "pr": false
   },
   {
@@ -1817,7 +1823,7 @@
    ],
    "trailer": "I6tMFYT9s7E",
    "dondeVer": [],
-   "popularidad": 9.7,
+   "popularidad": 12.6,
    "pr": false
   },
   {
@@ -1835,7 +1841,7 @@
     "Misterio"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/beGZqhL2Eb3lmAMLBGOmXPRuUnc.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/hhBoWDKmq9u8V2qi0Rtm3XGiydn.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/un5fEbM3dDqe4V5i0z7VjKX6kmA.jpg",
    "direccion": [
     "Brad Bird"
    ],
@@ -1851,7 +1857,7 @@
    ],
    "trailer": "VL-xjzQFWsY",
    "dondeVer": [],
-   "popularidad": 9.4,
+   "popularidad": 10.3,
    "pr": false
   },
   {
@@ -1884,7 +1890,7 @@
    ],
    "trailer": "J6MRNchmZkY",
    "dondeVer": [],
-   "popularidad": 7.8,
+   "popularidad": 7.3,
    "pr": false
   },
   {
@@ -1917,7 +1923,7 @@
    ],
    "trailer": "clyzHmBx43E",
    "dondeVer": [],
-   "popularidad": 7.0,
+   "popularidad": 7.2,
    "pr": false
   },
   {
@@ -1949,7 +1955,7 @@
    ],
    "trailer": "JpZ7y72u-c8",
    "dondeVer": [],
-   "popularidad": 5.7,
+   "popularidad": 6.3,
    "pr": false
   },
   {
@@ -1981,7 +1987,7 @@
    ],
    "trailer": "_XEZHlWlZ_o",
    "dondeVer": [],
-   "popularidad": 5.2,
+   "popularidad": 4.7,
    "pr": false
   },
   {
@@ -2012,7 +2018,7 @@
    ],
    "trailer": "5yY6V9MbEoE",
    "dondeVer": [],
-   "popularidad": 4.6,
+   "popularidad": 4.5,
    "pr": false
   },
   {
@@ -2045,7 +2051,7 @@
    ],
    "trailer": "80xR3G5eowo",
    "dondeVer": [],
-   "popularidad": 4.6,
+   "popularidad": 4.8,
    "pr": false
   },
   {
@@ -2075,9 +2081,9 @@
     "Leah Conh",
     "Mark Gatiss"
    ],
-   "trailer": "fdkwGvMB5zQ",
+   "trailer": "-wMb6boOztg",
    "dondeVer": [],
-   "popularidad": 3.7,
+   "popularidad": 3.6,
    "pr": false
   },
   {
@@ -2111,7 +2117,7 @@
    ],
    "trailer": "IXZMB2cSnls",
    "dondeVer": [],
-   "popularidad": 3.5,
+   "popularidad": 3.8,
    "pr": false
   },
   {
@@ -2207,7 +2213,7 @@
    ],
    "trailer": "uO4wsV7HEUY",
    "dondeVer": [],
-   "popularidad": 3.2,
+   "popularidad": 3.9,
    "pr": false
   },
   {
@@ -2239,7 +2245,7 @@
    ],
    "trailer": "2ZW9QDB_PHA",
    "dondeVer": [],
-   "popularidad": 2.9,
+   "popularidad": 4.2,
    "pr": false
   },
   {
@@ -2270,7 +2276,7 @@
    ],
    "trailer": "H_NwyHRY9yk",
    "dondeVer": [],
-   "popularidad": 2.6,
+   "popularidad": 2.3,
    "pr": false
   },
   {
@@ -2302,38 +2308,7 @@
    ],
    "trailer": "-CDgxJgiQY4",
    "dondeVer": [],
-   "popularidad": 2.3,
-   "pr": false
-  },
-  {
-   "tmdb": 1395627,
-   "title": "Vrushakarma",
-   "original": "వృషకర్మ",
-   "estreno": "2026-12-04",
-   "clasificacion": "NR",
-   "duracion": 188,
-   "resumen": "",
-   "generos": [
-    "Fantasía",
-    "Suspense",
-    "Misterio",
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/amNYQ0qy5NNn29ZRXdy9RdwIp1G.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/q5GrH7opo6RBVGsJTiIwmFrMxRb.jpg",
-   "direccion": [
-    "Karthik Varma Dandu"
-   ],
-   "reparto": [
-    "Naga Chaitanya Akkineni",
-    "Meenakshi Chaudhary",
-    "स्पर्श श्रीवास्तव",
-    "Jayaram",
-    "Satya"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 2.2,
+   "popularidad": 2.6,
    "pr": false
   },
   {
@@ -2369,7 +2344,37 @@
    ],
    "trailer": "oqZaJgF4sfE",
    "dondeVer": [],
-   "popularidad": 2.1,
+   "popularidad": 2.2,
+   "pr": false
+  },
+  {
+   "tmdb": 1395627,
+   "title": "Vrushakarma",
+   "original": "వృషకర్మ",
+   "estreno": "2026-12-04",
+   "clasificacion": "NR",
+   "duracion": 188,
+   "resumen": "",
+   "generos": [
+    "Misterio",
+    "Suspense",
+    "Aventura"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/amNYQ0qy5NNn29ZRXdy9RdwIp1G.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/q5GrH7opo6RBVGsJTiIwmFrMxRb.jpg",
+   "direccion": [
+    "Karthik Varma Dandu"
+   ],
+   "reparto": [
+    "Naga Chaitanya Akkineni",
+    "Meenakshi Chaudhary",
+    "स्पर्श श्रीवास्तव",
+    "Jayaram",
+    "Satya"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 2.2,
    "pr": false
   },
   {
@@ -2400,7 +2405,7 @@
    ],
    "trailer": "MpIwPydkWac",
    "dondeVer": [],
-   "popularidad": 2.1,
+   "popularidad": 2.0,
    "pr": false
   },
   {
@@ -2433,7 +2438,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 2.0,
+   "popularidad": 2.4,
    "pr": false
   },
   {
@@ -2465,7 +2470,7 @@
    ],
    "trailer": "HXtSfylbGeA",
    "dondeVer": [],
-   "popularidad": 1.8,
+   "popularidad": 1.7,
    "pr": false
   },
   {
@@ -2494,7 +2499,7 @@
    ],
    "trailer": "2iIBYPng3uI",
    "dondeVer": [],
-   "popularidad": 1.8,
+   "popularidad": 2.1,
    "pr": false
   },
   {
@@ -2524,7 +2529,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.7,
+   "popularidad": 2.0,
    "pr": false
   },
   {
@@ -2552,7 +2557,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.6,
+   "popularidad": 1.7,
    "pr": false
   },
   {
@@ -2584,7 +2589,7 @@
    ],
    "trailer": "ld465IU0NGY",
    "dondeVer": [],
-   "popularidad": 1.6,
+   "popularidad": 1.4,
    "pr": false
   },
   {
@@ -2616,7 +2621,7 @@
    ],
    "trailer": "sJAqmdXaM8U",
    "dondeVer": [],
-   "popularidad": 1.5,
+   "popularidad": 1.9,
    "pr": false
   }
  ]
