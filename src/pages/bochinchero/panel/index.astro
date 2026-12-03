@@ -161,7 +161,7 @@ import SiteShell from '../../../layouts/SiteShell.astro';
         <div class="bp-top"><h1>El Bochin<span>chero</span> · panel</h1>
           <select id="server" style="width:auto">${yo.servers.map(s => `<option value="${esc(s.id)}" ${s.id === st.gid ? 'selected' : ''}>${esc(s.nombre)}</option>`).join('')}</select>
           <div class="yo">${av}${esc(yo.nombre)} <button class="bp-btn sec peq" id="salir">Salir</button></div></div>
-        <ul class="bp-tabs">${(yo.dueno ? [...TABS, ['afiliados', 'Afiliados']] : TABS).map(([k, t]) => `<li><button data-tab="${k}" class="${k === st.tab ? 'on' : ''}">${t}<span class="n" id="n-${k}" hidden></span></button></li>`).join('')}</ul>
+        <ul class="bp-tabs">${(yo.dueno ? [...TABS, ['afiliados', 'Afiliados'], ['saldos', 'Saldos de IA']] : TABS).map(([k, t]) => `<li><button data-tab="${k}" class="${k === st.tab ? 'on' : ''}">${t}<span class="n" id="n-${k}" hidden></span></button></li>`).join('')}</ul>
         <section id="vista"><p class="bp-vacio">Cargando…</p></section>`;
       $('#server').onchange = e => { st.gid = e.target.value; localStorage.setItem('boch_server', st.gid); pintarApp(); };
       $('#salir').onclick = salir;
@@ -241,6 +241,29 @@ import SiteShell from '../../../layouts/SiteShell.astro';
             }
           };
         });
+      },
+
+      // Solo Marcos: lo que gasta el bot en Gemini y los saldos que se pueden leer (3-dic-2026).
+      async saldos(v) {
+        const { gemini: g, otros } = await api('GET', '/admin/saldos');
+        const usd = n => '$' + n.toFixed(2);
+        const alerta = t => `<p class="bp-dev" style="background:#ff5d6c22;color:#ff8a95"><b>${t}</b></p>`;
+        const bajos = otros.servicios.filter(s => s.saldo != null && s.saldo < otros.minimo);
+        const viejo = !otros.ts || Date.now() / 1000 - otros.ts > 2 * 86400;
+        v.innerHTML = `
+          ${g.sin_saldo ? alerta(`Gemini está rechazando el pago (${hace(g.ultimo_402)}). Recarga, o el bot no puede pensar ni grabar voces nuevas.`) : ''}
+          ${bajos.map(s => alerta(`${esc(s.servicio)} tiene el saldo bajo: ${usd(s.saldo)}`)).join('')}
+          <div class="bp-grid">
+            <div class="bp-card bp-stat"><small>Gemini</small><b style="font-size:1.2rem">${g.sin_saldo ? 'Sin saldo' : g.ultimo_ok ? 'Funcionando' : 'Sin datos todavía'}</b><small>${g.ultimo_ok ? 'Última respuesta buena: ' + hace(g.ultimo_ok) : ''}</small></div>
+            <div class="bp-card bp-stat"><small>Gastado hoy (estimado)</small><b>${usd(g.hoy)}</b></div>
+            <div class="bp-card bp-stat"><small>Gastado este mes (estimado)</small><b>${usd(g.mes)}</b><small>${g.llamadas_mes} llamadas</small></div>
+          </div>
+          <div class="bp-card"><h2>Gemini</h2>
+            <p class="bp-vacio" style="margin:0 0 12px">Google no deja consultar el saldo desde aquí. El gasto es solo el del Bochinchero, contado desde el 3 de diciembre de 2026; otras cosas de Corillo que usan Gemini no salen.${g.sin_precio.length ? ' Sin precio conocido, no sumado: ' + g.sin_precio.map(esc).join(', ') + '.' : ''}</p>
+            <a class="bp-btn sec peq" href="https://aistudio.google.com/billing" target="_blank" rel="noopener">Ver el saldo en AI Studio</a></div>
+          <div class="bp-card"><h2>Otros servicios</h2>
+            ${otros.servicios.length ? `<ul class="bp-lista">${otros.servicios.map(s => `<li><div class="t"><b>${esc(s.servicio)}</b><small>${esc(s.texto)}</small></div></li>`).join('')}</ul>` : ''}
+            <p class="bp-vacio" style="margin:12px 0 0">Revisado ${hace(otros.ts)}; se actualiza una vez al día.${viejo ? ' ⚠️ Está atrasado.' : ''}</p></div>`;
       },
 
       async ajustes(v) {
