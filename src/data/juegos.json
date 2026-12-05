@@ -1,705 +1,705 @@
 {
- "actualizado": "2026-12-03T06:13-04:00",
+ "actualizado": "2026-12-05T06:11-04:00",
  "juegos": [
   {
-   "appid": 570,
+   "appid": 730,
    "puesto": 1,
-   "ahora": 675657,
-   "pico": 772723,
+   "ahora": 808468,
+   "pico": 1228342,
    "cambio": 0
   },
   {
-   "appid": 730,
+   "appid": 570,
    "puesto": 2,
-   "ahora": 650038,
-   "pico": 1223777,
-   "cambio": 0
+   "ahora": 775129,
+   "pico": 1028561,
+   "cambio": 1
   },
   {
    "appid": 578080,
    "puesto": 3,
-   "ahora": 370334,
-   "pico": 825775,
+   "ahora": 444387,
+   "pico": 827856,
+   "cambio": -1
+  },
+  {
+   "appid": 4262460,
+   "puesto": 4,
+   "ahora": 209403,
+   "pico": 412937,
    "cambio": 0
   },
   {
    "appid": 3419430,
-   "puesto": 4,
-   "ahora": 186861,
-   "pico": 202017,
-   "cambio": 0
-  },
-  {
-   "appid": 4262460,
    "puesto": 5,
-   "ahora": 155922,
-   "pico": 402347,
-   "cambio": 0
-  },
-  {
-   "appid": 440,
-   "puesto": 6,
-   "ahora": 89537,
-   "pico": 112782,
-   "cambio": 1
-  },
-  {
-   "appid": 5052450,
-   "puesto": 7,
-   "ahora": 85427,
-   "pico": 85427,
-   "cambio": null
+   "ahora": 193415,
+   "pico": 199334,
+   "cambio": 17
   },
   {
    "appid": 1172470,
+   "puesto": 6,
+   "ahora": 119879,
+   "pico": 225595,
+   "cambio": 0
+  },
+  {
+   "appid": 252490,
+   "puesto": 7,
+   "ahora": 104401,
+   "pico": 136865,
+   "cambio": 6
+  },
+  {
+   "appid": 440,
    "puesto": 8,
-   "ahora": 82671,
-   "pico": 222692,
+   "ahora": 103493,
+   "pico": 113200,
+   "cambio": -1
+  },
+  {
+   "appid": 1422450,
+   "puesto": 9,
+   "ahora": 101627,
+   "pico": 189567,
    "cambio": 0
   },
   {
    "appid": 431960,
-   "puesto": 9,
-   "ahora": 81590,
-   "pico": 109994,
+   "puesto": 10,
+   "ahora": 98663,
+   "pico": 112309,
    "cambio": 0
   },
   {
-   "appid": 1422450,
-   "puesto": 10,
-   "ahora": 79650,
-   "pico": 178153,
+   "appid": 3240220,
+   "puesto": 11,
+   "ahora": 90475,
+   "pico": 113851,
+   "cambio": -3
+  },
+  {
+   "appid": 2868840,
+   "puesto": 12,
+   "ahora": 83669,
+   "pico": 123031,
    "cambio": 0
   },
   {
    "appid": 3393110,
-   "puesto": 11,
-   "ahora": 79111,
-   "pico": 112637,
+   "puesto": 13,
+   "ahora": 82451,
+   "pico": 103399,
+   "cambio": -5
+  },
+  {
+   "appid": 271590,
+   "puesto": 14,
+   "ahora": 73626,
+   "pico": 86646,
+   "cambio": -4
+  },
+  {
+   "appid": 1938090,
+   "puesto": 15,
+   "ahora": 73113,
+   "pico": 97992,
+   "cambio": 0
+  },
+  {
+   "appid": 4115450,
+   "puesto": 16,
+   "ahora": 69330,
+   "pico": 94164,
+   "cambio": -11
+  },
+  {
+   "appid": 1174180,
+   "puesto": 17,
+   "ahora": 68916,
+   "pico": 84184,
+   "cambio": 1
+  },
+  {
+   "appid": 1091500,
+   "puesto": 18,
+   "ahora": 66691,
+   "pico": 78445,
+   "cambio": 0
+  },
+  {
+   "appid": 2507950,
+   "puesto": 19,
+   "ahora": 66195,
+   "pico": 95370,
+   "cambio": -1
+  },
+  {
+   "appid": 236390,
+   "puesto": 20,
+   "ahora": 65931,
+   "pico": 86397,
+   "cambio": 1
+  },
+  {
+   "appid": 3678970,
+   "puesto": 21,
+   "ahora": 58594,
+   "pico": 59411,
    "cambio": -2
   },
   {
    "appid": 1973530,
-   "puesto": 12,
-   "ahora": 69654,
-   "pico": 71002,
-   "cambio": -1
-  },
-  {
-   "appid": 3240220,
-   "puesto": 13,
-   "ahora": 67337,
-   "pico": 112786,
+   "puesto": 22,
+   "ahora": 55916,
+   "pico": 66536,
    "cambio": -2
   },
   {
-   "appid": 2868840,
-   "puesto": 14,
-   "ahora": 65347,
-   "pico": 119507,
-   "cambio": 0
-  },
-  {
-   "appid": 3678970,
-   "puesto": 15,
-   "ahora": 58190,
-   "pico": 65724,
-   "cambio": -8
-  },
-  {
-   "appid": 1938090,
-   "puesto": 16,
-   "ahora": 56211,
-   "pico": 81910,
-   "cambio": 0
-  },
-  {
-   "appid": 271590,
-   "puesto": 17,
-   "ahora": 53116,
-   "pico": 81599,
-   "cambio": -3
-  },
-  {
-   "appid": 2507950,
-   "puesto": 18,
-   "ahora": 50764,
-   "pico": 90140,
+   "appid": 230410,
+   "puesto": 23,
+   "ahora": 50845,
+   "pico": 59605,
    "cambio": 1
   },
   {
-   "appid": 1174180,
-   "puesto": 19,
-   "ahora": 48616,
-   "pico": 81118,
-   "cambio": 3
-  },
-  {
-   "appid": 1091500,
-   "puesto": 20,
-   "ahora": 47632,
-   "pico": 76200,
-   "cambio": 3
-  },
-  {
-   "appid": 4115450,
-   "puesto": 21,
-   "ahora": 43760,
-   "pico": 104933,
-   "cambio": -8
-  },
-  {
-   "appid": 252490,
-   "puesto": 22,
-   "ahora": 43221,
-   "pico": 75242,
-   "cambio": -4
-  },
-  {
-   "appid": 236390,
-   "puesto": 23,
-   "ahora": 41319,
-   "pico": 73166,
-   "cambio": 0
-  },
-  {
-   "appid": 230410,
+   "appid": 5052450,
    "puesto": 24,
-   "ahora": 40830,
-   "pico": 59858,
-   "cambio": 3
+   "ahora": 50459,
+   "pico": 72774,
+   "cambio": null
   },
   {
    "appid": 413150,
    "puesto": 25,
-   "ahora": 36313,
-   "pico": 69144,
-   "cambio": 1
+   "ahora": 50306,
+   "pico": 69853,
+   "cambio": -1
   },
   {
    "appid": 438100,
    "puesto": 26,
-   "ahora": 35278,
-   "pico": 54458,
-   "cambio": -2
-  },
-  {
-   "appid": 4348910,
-   "puesto": 27,
-   "ahora": 35008,
-   "pico": 56838,
-   "cambio": -8
-  },
-  {
-   "appid": 4530370,
-   "puesto": 28,
-   "ahora": 33744,
-   "pico": 56598,
-   "cambio": -4
-  },
-  {
-   "appid": 359550,
-   "puesto": 29,
-   "ahora": 31736,
-   "pico": 84337,
-   "cambio": 9
-  },
-  {
-   "appid": 4080220,
-   "puesto": 30,
-   "ahora": 28755,
-   "pico": 59430,
-   "cambio": 9
-  },
-  {
-   "appid": 1203220,
-   "puesto": 31,
-   "ahora": 27797,
-   "pico": 58672,
-   "cambio": 1
-  },
-  {
-   "appid": 322330,
-   "puesto": 32,
-   "ahora": 27511,
-   "pico": 51888,
-   "cambio": 9
-  },
-  {
-   "appid": 381210,
-   "puesto": 33,
-   "ahora": 27412,
-   "pico": 51609,
-   "cambio": -3
-  },
-  {
-   "appid": 250900,
-   "puesto": 34,
-   "ahora": 24236,
-   "pico": 38467,
+   "ahora": 46434,
+   "pico": 61523,
    "cambio": -1
   },
   {
-   "appid": 1366800,
-   "puesto": 35,
-   "ahora": 23707,
-   "pico": 39174,
-   "cambio": -3
+   "appid": 2272360,
+   "puesto": 27,
+   "ahora": 43885,
+   "pico": 65445,
+   "cambio": -27
   },
   {
-   "appid": 394360,
-   "puesto": 36,
-   "ahora": 23692,
-   "pico": 37350,
+   "appid": 4348910,
+   "puesto": 28,
+   "ahora": 43638,
+   "pico": 50444,
+   "cambio": -14
+  },
+  {
+   "appid": 4530370,
+   "puesto": 29,
+   "ahora": 42094,
+   "pico": 55391,
    "cambio": -2
   },
   {
+   "appid": 359550,
+   "puesto": 30,
+   "ahora": 41586,
+   "pico": 86645,
+   "cambio": 10
+  },
+  {
+   "appid": 322330,
+   "puesto": 31,
+   "ahora": 39589,
+   "pico": 54474,
+   "cambio": 2
+  },
+  {
+   "appid": 4080220,
+   "puesto": 32,
+   "ahora": 39199,
+   "pico": 72184,
+   "cambio": 7
+  },
+  {
    "appid": 322170,
+   "puesto": 33,
+   "ahora": 38909,
+   "pico": 55062,
+   "cambio": -1
+  },
+  {
+   "appid": 394360,
+   "puesto": 34,
+   "ahora": 38593,
+   "pico": 44424,
+   "cambio": -1
+  },
+  {
+   "appid": 381210,
+   "puesto": 35,
+   "ahora": 36834,
+   "pico": 54972,
+   "cambio": 1
+  },
+  {
+   "appid": 1203220,
+   "puesto": 36,
+   "ahora": 35642,
+   "pico": 61423,
+   "cambio": -1
+  },
+  {
+   "appid": 2357570,
    "puesto": 37,
-   "ahora": 22869,
-   "pico": 50055,
+   "ahora": 33150,
+   "pico": 55644,
+   "cambio": 4
+  },
+  {
+   "appid": 2767030,
+   "puesto": 38,
+   "ahora": 32791,
+   "pico": 70618,
+   "cambio": 1
+  },
+  {
+   "appid": 227300,
+   "puesto": 39,
+   "ahora": 32579,
+   "pico": 45616,
    "cambio": -2
   },
   {
    "appid": 289070,
-   "puesto": 38,
-   "ahora": 21964,
-   "pico": 33266,
-   "cambio": 0
-  },
-  {
-   "appid": 2767030,
-   "puesto": 39,
-   "ahora": 21928,
-   "pico": 57970,
-   "cambio": 1
-  },
-  {
-   "appid": 1867240,
    "puesto": 40,
-   "ahora": 21815,
-   "pico": 48443,
-   "cambio": -7
-  },
-  {
-   "appid": 3218350,
-   "puesto": 41,
-   "ahora": 21786,
-   "pico": 27835,
-   "cambio": null
-  },
-  {
-   "appid": 2357570,
-   "puesto": 42,
-   "ahora": 21458,
-   "pico": 42477,
-   "cambio": 1
-  },
-  {
-   "appid": 294100,
-   "puesto": 43,
-   "ahora": 20973,
-   "pico": 28367,
-   "cambio": -1
-  },
-  {
-   "appid": 227300,
-   "puesto": 44,
-   "ahora": 20691,
-   "pico": 43276,
-   "cambio": -1
-  },
-  {
-   "appid": 1086940,
-   "puesto": 45,
-   "ahora": 20544,
-   "pico": 39185,
-   "cambio": 4
-  },
-  {
-   "appid": 221100,
-   "puesto": 46,
-   "ahora": 20030,
-   "pico": 39369,
-   "cambio": 2
-  },
-  {
-   "appid": 1905180,
-   "puesto": 47,
-   "ahora": 19686,
-   "pico": 31025,
-   "cambio": 0
-  },
-  {
-   "appid": 1623730,
-   "puesto": 48,
-   "ahora": 19210,
-   "pico": 32047,
+   "ahora": 31519,
+   "pico": 36478,
    "cambio": -6
   },
   {
-   "appid": 3932890,
+   "appid": 1366800,
+   "puesto": 41,
+   "ahora": 31077,
+   "pico": 42460,
+   "cambio": -6
+  },
+  {
+   "appid": 250900,
+   "puesto": 42,
+   "ahora": 30542,
+   "pico": 39778,
+   "cambio": -2
+  },
+  {
+   "appid": 1623730,
+   "puesto": 43,
+   "ahora": 30151,
+   "pico": 33361,
+   "cambio": -4
+  },
+  {
+   "appid": 1086940,
+   "puesto": 44,
+   "ahora": 29593,
+   "pico": 40849,
+   "cambio": -2
+  },
+  {
+   "appid": 294100,
+   "puesto": 45,
+   "ahora": 29576,
+   "pico": 30372,
+   "cambio": 13
+  },
+  {
+   "appid": 105600,
+   "puesto": 46,
+   "ahora": 28484,
+   "pico": 35155,
+   "cambio": -1
+  },
+  {
+   "appid": 1867240,
+   "puesto": 47,
+   "ahora": 28460,
+   "pico": 51121,
+   "cambio": -7
+  },
+  {
+   "appid": 1426210,
+   "puesto": 48,
+   "ahora": 28137,
+   "pico": 58186,
+   "cambio": -5
+  },
+  {
+   "appid": 221100,
    "puesto": 49,
-   "ahora": 19140,
-   "pico": 31242,
-   "cambio": -10
+   "ahora": 27752,
+   "pico": 42052,
+   "cambio": -2
   },
   {
    "appid": 108600,
    "puesto": 50,
-   "ahora": 19022,
-   "pico": 31651,
-   "cambio": -4
+   "ahora": 27592,
+   "pico": 34187,
+   "cambio": -5
   },
   {
-   "appid": 105600,
+   "appid": 3932890,
    "puesto": 51,
-   "ahora": 18804,
-   "pico": 33374,
-   "cambio": 1
-  },
-  {
-   "appid": 238960,
-   "puesto": 52,
-   "ahora": 18735,
-   "pico": 34943,
-   "cambio": -26
-  },
-  {
-   "appid": 2344520,
-   "puesto": 53,
-   "ahora": 18571,
-   "pico": 26055,
+   "ahora": 26161,
+   "pico": 31968,
    "cambio": null
   },
   {
-   "appid": 1808500,
-   "puesto": 54,
-   "ahora": 17414,
-   "pico": 40048,
+   "appid": 3681610,
+   "puesto": 52,
+   "ahora": 25648,
+   "pico": 27602,
+   "cambio": null
+  },
+  {
+   "appid": 1905180,
+   "puesto": 53,
+   "ahora": 24697,
+   "pico": 32489,
    "cambio": 0
   },
   {
    "appid": 261550,
+   "puesto": 54,
+   "ahora": 23677,
+   "pico": 27278,
+   "cambio": -11
+  },
+  {
+   "appid": 2344520,
    "puesto": 55,
-   "ahora": 17155,
-   "pico": 26517,
+   "ahora": 23406,
+   "pico": 27034,
+   "cambio": null
+  },
+  {
+   "appid": 4000,
+   "puesto": 56,
+   "ahora": 23086,
+   "pico": 31438,
    "cambio": -4
   },
   {
-   "appid": 304930,
-   "puesto": 56,
-   "ahora": 17147,
-   "pico": 19565,
-   "cambio": null
-  },
-  {
-   "appid": 4623570,
+   "appid": 1808500,
    "puesto": 57,
-   "ahora": 16504,
-   "pico": 17582,
-   "cambio": null
+   "ahora": 23057,
+   "pico": 42053,
+   "cambio": -2
   },
   {
-   "appid": 218620,
+   "appid": 1281930,
    "puesto": 58,
-   "ahora": 16364,
-   "pico": 18214,
-   "cambio": null
+   "ahora": 22987,
+   "pico": 26912,
+   "cambio": -5
   },
   {
    "appid": 1142710,
    "puesto": 59,
-   "ahora": 15859,
-   "pico": 25815,
-   "cambio": -4
+   "ahora": 22635,
+   "pico": 26279,
+   "cambio": -10
   },
   {
-   "appid": 489830,
+   "appid": 238960,
    "puesto": 60,
-   "ahora": 15524,
-   "pico": 29839,
-   "cambio": -2
+   "ahora": 22388,
+   "pico": 30890,
+   "cambio": -32
   },
   {
-   "appid": 1364780,
+   "appid": 3218350,
    "puesto": 61,
-   "ahora": 15301,
-   "pico": 28086,
-   "cambio": 0
+   "ahora": 22295,
+   "pico": 27177,
+   "cambio": null
   },
   {
    "appid": 1245620,
    "puesto": 62,
-   "ahora": 15294,
-   "pico": 25948,
-   "cambio": 0
-  },
-  {
-   "appid": 1222670,
-   "puesto": 63,
-   "ahora": 14952,
-   "pico": 25880,
-   "cambio": -5
-  },
-  {
-   "appid": 1426210,
-   "puesto": 64,
-   "ahora": 14605,
-   "pico": 52182,
-   "cambio": 6
-  },
-  {
-   "appid": 4000,
-   "puesto": 65,
-   "ahora": 14162,
-   "pico": 27997,
-   "cambio": 1
-  },
-  {
-   "appid": 216150,
-   "puesto": 66,
-   "ahora": 14123,
-   "pico": 19995,
-   "cambio": null
-  },
-  {
-   "appid": 365670,
-   "puesto": 67,
-   "ahora": 14027,
-   "pico": 17049,
-   "cambio": null
-  },
-  {
-   "appid": 1281930,
-   "puesto": 68,
-   "ahora": 13803,
-   "pico": 23993,
-   "cambio": 0
-  },
-  {
-   "appid": 4162040,
-   "puesto": 69,
-   "ahora": 13785,
-   "pico": 27990,
-   "cambio": 34
-  },
-  {
-   "appid": 292030,
-   "puesto": 70,
-   "ahora": 13646,
-   "pico": 24426,
-   "cambio": -3
-  },
-  {
-   "appid": 3321460,
-   "puesto": 71,
-   "ahora": 13574,
-   "pico": 21905,
-   "cambio": -13
+   "ahora": 22069,
+   "pico": 27428,
+   "cambio": -2
   },
   {
    "appid": 2300320,
-   "puesto": 72,
-   "ahora": 13514,
-   "pico": 34874,
-   "cambio": -4
-  },
-  {
-   "appid": 892970,
-   "puesto": 73,
-   "ahora": 13366,
-   "pico": 36373,
-   "cambio": -9
-  },
-  {
-   "appid": 4126040,
-   "puesto": 74,
-   "ahora": 13335,
-   "pico": 18687,
-   "cambio": -7
+   "puesto": 63,
+   "ahora": 21919,
+   "pico": 34654,
+   "cambio": -10
   },
   {
    "appid": 2807960,
+   "puesto": 64,
+   "ahora": 21818,
+   "pico": 30525,
+   "cambio": -1
+  },
+  {
+   "appid": 292030,
+   "puesto": 65,
+   "ahora": 20997,
+   "pico": 24807,
+   "cambio": -9
+  },
+  {
+   "appid": 892970,
+   "puesto": 66,
+   "ahora": 20740,
+   "pico": 38181,
+   "cambio": -10
+  },
+  {
+   "appid": 489830,
+   "puesto": 67,
+   "ahora": 20527,
+   "pico": 30472,
+   "cambio": -9
+  },
+  {
+   "appid": 1364780,
+   "puesto": 68,
+   "ahora": 20300,
+   "pico": 28816,
+   "cambio": 0
+  },
+  {
+   "appid": 304930,
+   "puesto": 69,
+   "ahora": 20072,
+   "pico": 20074,
+   "cambio": null
+  },
+  {
+   "appid": 1222670,
+   "puesto": 70,
+   "ahora": 19750,
+   "pico": 28258,
+   "cambio": -6
+  },
+  {
+   "appid": 1449850,
+   "puesto": 71,
+   "ahora": 19508,
+   "pico": 31043,
+   "cambio": 7
+  },
+  {
+   "appid": 3321460,
+   "puesto": 72,
+   "ahora": 19447,
+   "pico": 21156,
+   "cambio": null
+  },
+  {
+   "appid": 251570,
+   "puesto": 73,
+   "ahora": 18847,
+   "pico": 23723,
+   "cambio": -7
+  },
+  {
+   "appid": 2246340,
+   "puesto": 74,
+   "ahora": 18507,
+   "pico": 24898,
+   "cambio": 12
+  },
+  {
+   "appid": 284160,
    "puesto": 75,
-   "ahora": 13205,
-   "pico": 27334,
+   "ahora": 18487,
+   "pico": 25641,
+   "cambio": 0
+  },
+  {
+   "appid": 1158310,
+   "puesto": 76,
+   "ahora": 18353,
+   "pico": 21573,
+   "cambio": -11
+  },
+  {
+   "appid": 550,
+   "puesto": 77,
+   "ahora": 18343,
+   "pico": 32538,
    "cambio": -1
   },
   {
    "appid": 1771300,
-   "puesto": 76,
-   "ahora": 13188,
-   "pico": 22728,
-   "cambio": null
-  },
-  {
-   "appid": 4356430,
-   "puesto": 77,
-   "ahora": 13020,
-   "pico": 22968,
-   "cambio": 10
-  },
-  {
-   "appid": 1158310,
    "puesto": 78,
-   "ahora": 12967,
-   "pico": 19472,
-   "cambio": -12
-  },
-  {
-   "appid": 251570,
-   "puesto": 79,
-   "ahora": 12947,
-   "pico": 22433,
-   "cambio": -9
+   "ahora": 18081,
+   "pico": 22329,
+   "cambio": null
   },
   {
    "appid": 2399830,
+   "puesto": 79,
+   "ahora": 17768,
+   "pico": 19214,
+   "cambio": null
+  },
+  {
+   "appid": 1203620,
    "puesto": 80,
-   "ahora": 12702,
-   "pico": 18885,
-   "cambio": null
+   "ahora": 17536,
+   "pico": 30374,
+   "cambio": -17
   },
   {
-   "appid": 2073620,
+   "appid": 4623570,
    "puesto": 81,
-   "ahora": 12214,
-   "pico": 23800,
-   "cambio": -3
-  },
-  {
-   "appid": 552990,
-   "puesto": 82,
-   "ahora": 12143,
-   "pico": 12143,
+   "ahora": 16896,
+   "pico": 16903,
    "cambio": null
-  },
-  {
-   "appid": 2139460,
-   "puesto": 83,
-   "ahora": 12135,
-   "pico": 17507,
-   "cambio": null
-  },
-  {
-   "appid": 550,
-   "puesto": 84,
-   "ahora": 12047,
-   "pico": 27057,
-   "cambio": 0
-  },
-  {
-   "appid": 1665460,
-   "puesto": 85,
-   "ahora": 12026,
-   "pico": 18767,
-   "cambio": 0
   },
   {
    "appid": 553850,
-   "puesto": 86,
-   "ahora": 11794,
-   "pico": 25314,
-   "cambio": -1
+   "puesto": 82,
+   "ahora": 16823,
+   "pico": 26221,
+   "cambio": -2
   },
   {
-   "appid": 1325860,
-   "puesto": 87,
-   "ahora": 11682,
-   "pico": 20167,
+   "appid": 2073620,
+   "puesto": 83,
+   "ahora": 16773,
+   "pico": 23913,
+   "cambio": -7
+  },
+  {
+   "appid": 4356430,
+   "puesto": 84,
+   "ahora": 16539,
+   "pico": 22652,
    "cambio": null
   },
   {
    "appid": 1818450,
-   "puesto": 88,
-   "ahora": 11297,
-   "pico": 23740,
+   "puesto": 85,
+   "ahora": 16212,
+   "pico": 24005,
    "cambio": null
+  },
+  {
+   "appid": 552990,
+   "puesto": 86,
+   "ahora": 15788,
+   "pico": 45223,
+   "cambio": 85
+  },
+  {
+   "appid": 813780,
+   "puesto": 87,
+   "ahora": 15555,
+   "pico": 21516,
+   "cambio": -6
+  },
+  {
+   "appid": 3405690,
+   "puesto": 88,
+   "ahora": 15513,
+   "pico": 23116,
+   "cambio": -4
   },
   {
    "appid": 1962700,
    "puesto": 89,
-   "ahora": 11250,
-   "pico": 26886,
-   "cambio": -48
-  },
-  {
-   "appid": 1449850,
-   "puesto": 90,
-   "ahora": 11204,
-   "pico": 15476,
-   "cambio": -2
-  },
-  {
-   "appid": 960090,
-   "puesto": 91,
-   "ahora": 11116,
-   "pico": 19842,
-   "cambio": 59
-  },
-  {
-   "appid": 766570,
-   "puesto": 92,
-   "ahora": 11061,
-   "pico": 16322,
-   "cambio": null
-  },
-  {
-   "appid": 813780,
-   "puesto": 93,
-   "ahora": 11024,
-   "pico": 19155,
-   "cambio": -5
-  },
-  {
-   "appid": 284160,
-   "puesto": 94,
-   "ahora": 11018,
-   "pico": 23091,
-   "cambio": -2
-  },
-  {
-   "appid": 1203620,
-   "puesto": 95,
-   "ahora": 10958,
-   "pico": 28602,
-   "cambio": -10
-  },
-  {
-   "appid": 376210,
-   "puesto": 96,
-   "ahora": 10928,
-   "pico": 18368,
-   "cambio": null
-  },
-  {
-   "appid": 1942280,
-   "puesto": 97,
-   "ahora": 10770,
-   "pico": 17939,
-   "cambio": -9
+   "ahora": 15495,
+   "pico": 25231,
+   "cambio": -61
   },
   {
    "appid": 346110,
-   "puesto": 98,
-   "ahora": 10676,
-   "pico": 16771,
+   "puesto": 90,
+   "ahora": 15147,
+   "pico": 17722,
    "cambio": null
   },
   {
-   "appid": 2246340,
-   "puesto": 99,
-   "ahora": 10483,
-   "pico": 19898,
-   "cambio": -2
+   "appid": 216150,
+   "puesto": 91,
+   "ahora": 15054,
+   "pico": 19394,
+   "cambio": null
   },
   {
-   "appid": 1085660,
+   "appid": 218620,
+   "puesto": 92,
+   "ahora": 14799,
+   "pico": 15505,
+   "cambio": null
+  },
+  {
+   "appid": 2483190,
+   "puesto": 93,
+   "ahora": 14789,
+   "pico": 21411,
+   "cambio": 0
+  },
+  {
+   "appid": 2139460,
+   "puesto": 94,
+   "ahora": 14768,
+   "pico": 18144,
+   "cambio": null
+  },
+  {
+   "appid": 1030300,
+   "puesto": 95,
+   "ahora": 14721,
+   "pico": 18427,
+   "cambio": 23
+  },
+  {
+   "appid": 4126040,
+   "puesto": 96,
+   "ahora": 14682,
+   "pico": 18954,
+   "cambio": -14
+  },
+  {
+   "appid": 4162040,
+   "puesto": 97,
+   "ahora": 14493,
+   "pico": 17997,
+   "cambio": 23
+  },
+  {
+   "appid": 548430,
+   "puesto": 98,
+   "ahora": 14332,
+   "pico": 22069,
+   "cambio": 76
+  },
+  {
+   "appid": 1942280,
+   "puesto": 99,
+   "ahora": 14312,
+   "pico": 18158,
+   "cambio": -11
+  },
+  {
+   "appid": 376210,
    "puesto": 100,
-   "ahora": 10435,
-   "pico": 20383,
-   "cambio": -5
+   "ahora": 14141,
+   "pico": 18720,
+   "cambio": null
   }
  ]
 }
