@@ -1,6 +1,15 @@
 {
- "actualizado": "2026-12-08T11:33:41+00:00",
+ "actualizado": "2026-12-08T16:24:09+00:00",
  "noticias": [
+  {
+   "gid": "1851095567591900",
+   "fecha": "2026-12-08",
+   "titulo_original": "Battlefield 6 | REDSEC Season 5 Frozen Aces Live Now",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567591900",
+   "imagen": "https://clan.akamai.steamstatic.com/images/45712411/ebb4ab3df2b93e7c5eb3c5beb724f3f4f86f2a31.png",
+   "titulo": "Battlefield 6 y REDSEC: Season 5 Frozen Aces ya está disponible",
+   "resumen": "La Season 5 trae Operation: High Roller en Las Vegas y Area 51, el evento FREEZEOUT con recompensas invernales, mejoras en Blackwell Fields y New Sobek City, y el cuchillo Karambit y el DMR MK 1 MOD 0."
+  },
   {
    "gid": "1851095567588007",
    "fecha": "2026-12-07",
@@ -99,15 +108,6 @@
    "imagen": "https://clan.akamai.steamstatic.com/images/45712411/d32e1d5453788cb06a23cd43bb544e7166a20d96.png",
    "titulo": "Season 5 Phase 2: mapa European Casino, evento Casino Heist y ajustes de armas",
    "resumen": "El 10 de noviembre llega el mapa solo de infantería European Casino, el evento Casino Heist con recompensas por DOUGH, la carabina NSW4, el Signal Jammer, el camión MRAS, cambios de armas, leaderboards y chat de proximidad en Rapid Royale."
-  },
-  {
-   "gid": "1847920302238933",
-   "fecha": "2026-10-30",
-   "titulo_original": "Battlefield 6 - Anticheat Metrics - September",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302238933",
-   "imagen": "https://clan.akamai.steamstatic.com/images/45712411/c6c4bd933b70e911ae5a8346dcfd6959e95412bc.png",
-   "titulo": "Métricas de anticheat de septiembre: la tasa de infección se mantiene estable",
-   "resumen": "En septiembre la tasa de partidas con tramposos rondó entre 3.27% y 3.64% y cerró en 3.41%. EA Javelin bloqueó 439,945 intentos de trampa y 107 de 111 programas de cheats rastreados reportan fallos o están fuera de línea."
   }
  ],
  "prensa": [
@@ -167,7 +167,7 @@
     {
      "id": "lfyjG4x1o2Q",
      "titulo": "🎮 BF6 | 😎 ¡LA ÚLTIMA BATALLA DEL DÍA! 🔥 UN RATITO DE DIVERSIÓN CON LOS CHANCLETEROS 🌙",
-     "detalle": "679 · Transmitido hace 9 días",
+     "detalle": "680 · Transmitido hace 9 días",
      "vivo": false,
      "directo": true
     },
