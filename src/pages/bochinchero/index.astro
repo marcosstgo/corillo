@@ -75,7 +75,7 @@ const ROADMAP = [
     ['Ve al escuadrón', 'Si 3 juegan lo mismo, los vacila o los manda a la sala de ese juego.'],
     ['Cumpleaños', 'Con /cumple: lo anuncia en el chat y te felicita en voz.'],
     ['No deja a nadie solo', 'Tras 15 minutos solo en una sala, entra con ánimo o con puya.'],
-    ['Planes Gratis y Premium', '7 días de Premium para cada server nuevo.'],
+    ['Planes Gratis, Básico y Premium', '7 días de Premium para cada server nuevo.'],
     ['/decir', 'Lo pones a hablar en tu sala.'],
     ['Sugerir y aprobar puyas', 'La gente sugiere, los admins aprueban con un botón.'],
     ['Ranking semanal de voz', 'Los domingos, en el canal del ranking.'],
@@ -112,7 +112,7 @@ const FAQ = [
   ['¿Cómo sabe mi cumpleaños?', 'Discord no se lo da a ningún bot. Lo pones tú con /cumple poner, solo día y mes (sin el año). Lo borras cuando quieras con /cumple borrar.'],
   ['¿Qué datos guarda?', 'Tu id de Discord, el nombre que ves en el server, cuándo entras y sales de las salas de voz (para el ranking y los momentos), las puyas y tu cumpleaños si lo pusiste. No escucha ni graba lo que hablan: entra sordo, habla y se va.'],
   ['¿Qué permisos pide?', 'Ver canales, mandar mensajes, conectarse a las salas y hablar. Nada de administrador.'],
-  ['¿Cuánto cuesta?', 'El plan Gratis no cuesta nada: saludos, despedidas, visitas, juegos, cumpleaños, ranking y 2 avisos. Premium cuesta $9.99 al mes por server y añade las puyas escritas con IA, /decir, hasta 15 avisos y más voces nuevas al día. Cada server nuevo tiene 7 días de Premium gratis para probarlo; /decir no entra en la prueba, es solo para Premium pagado.'],
+  ['¿Cuánto cuesta?', 'El plan Gratis no cuesta nada: saludos, despedidas, visitas, juegos, cumpleaños, ranking y 2 avisos. Básico cuesta $4.99 al mes por server y añade /decir (3 al día por persona), 5 avisos y 15 voces nuevas al día. Premium cuesta $9.99 al mes por server y añade las puyas escritas con IA, /decir (10 al día por persona), hasta 15 avisos y 40 voces nuevas al día. Cada server nuevo tiene 7 días de Premium gratis para probarlo; /decir no entra en la prueba, es solo de los planes pagados.'],
   ['¿Quién paga el Premium?', 'Cualquier miembro del server, no tiene que ser el dueño. Lo paga una persona y queda para todo el server.'],
   ['¿Lo puedo poner en mi server?', 'Sí. Dale a «Añadir a mi server», escoge tu server y abre /bochinche-ajustes. Llega con una bienvenida que te lleva paso a paso.'],
 ];
@@ -125,6 +125,8 @@ const LD = [
     author: { '@type': 'Organization', name: 'CORILLO', url: 'https://corillo.live/' },
     offers: [
       { '@type': 'Offer', name: 'Gratis', price: '0', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: 'Básico', price: '4.99', priceCurrency: 'USD',
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: '4.99', priceCurrency: 'USD', billingDuration: 'P1M' } },
       { '@type': 'Offer', name: 'Premium', price: '9.99', priceCurrency: 'USD',
         priceSpecification: { '@type': 'UnitPriceSpecification', price: '9.99', priceCurrency: 'USD', billingDuration: 'P1M' } },
     ] },
@@ -134,7 +136,7 @@ const LD = [
 ---
 <SiteShell
   title="El Bochinchero: bot de voz para Discord en español, hecho en Puerto Rico"
-  description="Bot de Discord en español que habla en las salas de voz: saluda con puyas, sabe qué juegas, felicita cumpleaños y publica el ranking de los más pegaos. Gratis, con Premium a $9.99."
+  description="Bot de Discord en español que habla en las salas de voz: saluda con puyas, sabe qué juegas, felicita cumpleaños y publica el ranking de los más pegaos. Gratis, con planes desde $4.99."
   canonical="https://corillo.live/bochinchero/"
   ogImage="/bochinchero/og.png"
 >
@@ -345,7 +347,7 @@ const LD = [
 
     <section class="bc-sec" id="planes">
       <h2>Planes</h2>
-      <p>El Bochinchero es un bot avanzado: usa inteligencia artificial para hablar con voz propia y para escribir puyas, y cada voz nueva cuesta. Por eso hay un plan gratis con lo que hace reír y un Premium con lo que más usa la IA.</p>
+      <p>El Bochinchero es un bot avanzado: usa inteligencia artificial para hablar con voz propia y para escribir puyas, y cada voz nueva cuesta. Por eso hay un plan gratis con lo que hace reír, un Básico para ponerlo a hablar y un Premium con lo que más usa la IA.</p>
       <div class="bc-planes">
         <div class="bc-card bc-plan">
           <b><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>Gratis</b>
@@ -359,13 +361,24 @@ const LD = [
             <li>5 voces nuevas al día (después repite las que ya tiene)</li>
           </ul>
         </div>
+        <div class="bc-card bc-plan">
+          <b><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i>Básico</b>
+          <div class="bc-precio">$4.99 <small>al mes por server</small></div>
+          <ul>
+            <li>Todo lo del plan Gratis</li>
+            <li><code>/decir</code>: 3 al día por persona, 5 por server</li>
+            <li>5 avisos en voz</li>
+            <li>15 voces nuevas al día</li>
+            <li>Sin puyas escritas con IA</li>
+          </ul>
+        </div>
         <div class="bc-card bc-plan bc-plan-pro">
           <b><i class="fa-solid fa-crown" aria-hidden="true"></i>Premium</b>
           <div class="bc-precio">$9.99 <small>al mes por server</small></div>
           <ul>
             <li>Todo lo del plan Gratis</li>
             <li>Puyas escritas con IA para cada persona</li>
-            <li><code>/decir</code>: lo pones a hablar en tu sala (hasta 10 al día por persona)</li>
+            <li><code>/decir</code>: 10 al día por persona, 20 por server</li>
             <li>Hasta 15 avisos en voz</li>
             <li>40 voces nuevas al día</li>
             <li>El panel web, cuando salga</li>
@@ -373,7 +386,7 @@ const LD = [
         </div>
         <div class="bc-card bc-plan">
           <b><i class="fa-solid fa-gift" aria-hidden="true"></i>7 días gratis</b>
-          Cada server nuevo empieza con 7 días de Premium, sin tarjeta, con 20 voces nuevas al día. <code>/decir</code> no entra en la prueba: es solo para Premium pagado. Al terminar se queda en Gratis, y sigue saludando.
+          Cada server nuevo empieza con 7 días de Premium, sin tarjeta, con 20 voces nuevas al día. <code>/decir</code> no entra en la prueba: es solo de los planes pagados. Al terminar se queda en Gratis, y sigue saludando.
           <em>El Premium lo puede pagar cualquier miembro, no tiene que ser el dueño: lo paga uno y queda para todo el server. El pago dentro de Discord se activa en los próximos días.</em>
         </div>
       </div>
