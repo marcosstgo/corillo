@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08T22:23:09+00:00",
+ "actualizado": "2026-12-09T01:23:06+00:00",
  "noticias": [
   {
    "gid": "1851095567591900",
@@ -171,8 +171,15 @@
    "id": "UCkMIq70Im_rSUo8KXMVDlXQ",
    "pr": true,
    "url": "https://www.youtube.com/@CaptMatojo07",
-   "en_vivo": null,
+   "en_vivo": "g8jsCjv2dt0",
    "videos": [
+    {
+     "id": "g8jsCjv2dt0",
+     "titulo": "🚨 BF6 | ¡NUEVA ACTUALIZACIÓN! 🔥 ¿NERFEO TOTAL? 🎮🔫 ¡PONEMOS A PRUEBA! ⚔️ LET'S GO!",
+     "detalle": "20 lo están viendo",
+     "vivo": true,
+     "directo": true
+    },
     {
      "id": "lfyjG4x1o2Q",
      "titulo": "🎮 BF6 | 😎 ¡LA ÚLTIMA BATALLA DEL DÍA! 🔥 UN RATITO DE DIVERSIÓN CON LOS CHANCLETEROS 🌙",
@@ -190,7 +197,7 @@
     {
      "id": "QuclFr_zafc",
      "titulo": "🚨 ✅ BF6 | ¡SAQUEAMOS LOS SERVIDORES! 📈🔥 DESTRUCCIÓN TOTAL 🚁⚔️ LET’S GO!",
-     "detalle": "617 · Transmitido hace 13 días",
+     "detalle": "618 · Transmitido hace 13 días",
      "vivo": false,
      "directo": true
     },
@@ -219,13 +226,6 @@
      "id": "1gCJosJ4Peo",
      "titulo": "🚨 BF6 | 🔥 ¡ZONA DE COMBATE ACTIVADA! ⚔️ CHANCLETEROS, ¡HOY SE LUCHA! 🚀 ¡LET’S GO!",
      "detalle": "551 · Transmitido hace 3 sem.",
-     "vivo": false,
-     "directo": true
-    },
-    {
-     "id": "wtIPex4Jl6M",
-     "titulo": "🚨 BF6 | 🎰🔥 ¡SÁBADO DE CASINO HEIST! 💰 APUESTAS AL LÍMITE, ¡EL BOTÍN NOS ESPERA! ⚔️ ¡LET’S GO!",
-     "detalle": "874 · Transmitido hace 3 sem.",
      "vivo": false,
      "directo": true
     }
