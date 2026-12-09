@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-22",
+ "actualizado": "2026-12-08",
  "eventos": [
   {
    "slug": "puerto-rico-sekaiju-con-winter-edition",
@@ -15,6 +15,21 @@
    "fuente_nombre": "Salón de la Fama del Gaming en Puerto Rico",
    "fuente_url": "https://salonfamagamingpr.org/calendario-de-eventos-de-videojuegos-y-esports-en-puerto-rico/",
    "voz_extra": ""
+  },
+  {
+   "slug": "puerto-rico-comic-con-2027",
+   "precio": "Boletos en Ticketera",
+   "web": "https://www.ticketera.com/events/detail/puerto-rico-comic-con-2027",
+   "voz_extra": "Es del 26 al 28 de marzo en el Centro de Convenciones, y los boletos están en Ticketera.",
+   "detalle": "La convención de cómics, cine, anime, videojuegos y cosplay más grande de la isla, en su 25 aniversario.",
+   "nombre": "Puerto Rico Comic Con 2027",
+   "inicio": "2027-03-26",
+   "fin": "2027-03-28",
+   "lugar": "Centro de Convenciones de Puerto Rico",
+   "municipio": "San Juan",
+   "confirmado": true,
+   "fuente_nombre": "Ticketera (boletos oficiales, El Tercer Hombre)",
+   "fuente_url": "https://www.ticketera.com/events/detail/puerto-rico-comic-con-2027"
   }
  ]
 }

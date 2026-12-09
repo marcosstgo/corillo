@@ -23,7 +23,7 @@ const ld = {
   <div class="ev">
     <header class="ev-hd">
       <h1>Eventos de videojuegos en Puerto Rico</h1>
-      <p>Torneos, convenciones y eventos gaming que vienen en la isla: cuándo son, dónde y cómo llegar.</p>
+      <p>Torneos, convenciones de videojuegos, anime y cómics, y eventos gaming que vienen en la isla: cuándo son, dónde y cómo llegar.</p>
     </header>
     {confirmados.length > 0 && <section><h2>Próximos</h2><ul class="ev-lista">
       {confirmados.map(e => <li><a href={`/eventos/${e.slug}/`}><time datetime={e.inicio}>{fechaEvento(e)}</time><b>{e.nombre}</b><span>{dondeEvento(e)}{e.precio && ` · ${e.precio}`}</span></a></li>)}
