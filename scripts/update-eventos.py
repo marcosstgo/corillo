@@ -26,6 +26,7 @@ import httpx
 REPO = Path(os.environ.get('CORILLO_REPO', Path.home() / 'Corillo/web'))
 SALIDA = REPO / 'src/data/eventos.json'
 PROPIOS = REPO / 'src/data/eventos-propios.json'
+PASADOS = REPO / 'src/data/eventos-pasados.json'   # confirmados que ya pasaron: su ficha se queda (8-dic-2026)
 SERVER = Path.home() / 'Corillo/server/scripts/server'
 FUENTE_NOMBRE = 'Salón de la Fama del Gaming en Puerto Rico'
 FUENTE_URL = 'https://salonfamagamingpr.org/calendario-de-eventos-de-videojuegos-y-esports-en-puerto-rico/'
@@ -87,7 +88,7 @@ def separar_lugar(completo: str) -> tuple[str, str]:
 
 
 def combinar(calendario: list[dict], propios: list[dict], hoy: date) -> list[dict]:
-    """Solo lo que no ha terminado. Lo propio gana: se reconoce por el mismo nombre."""
+    """Solo lo que no ha terminado (lo confirmado que pasó va a eventos-pasados.json). Lo propio gana: mismo nombre."""
     por_slug = {}
     for f in calendario:
         if not es_de_videojuegos(f) or f['fin'] < hoy.isoformat():
@@ -121,6 +122,15 @@ def main():
     eventos = combinar(cal, propios, hoy)
     viejo = json.loads(SALIDA.read_text()) if SALIDA.exists() else {}
     cambio = eventos != viejo.get('eventos')
+    # Los confirmados que salen de la lista porque ya pasaron van al archivo: así su ficha no da 404 (solo crece).
+    archivo = json.loads(PASADOS.read_text()) if PASADOS.exists() else {'eventos': []}
+    ya = {e['slug'] for e in archivo['eventos']}
+    nuevos_pasados = [e for e in viejo.get('eventos', []) if e.get('confirmado') and e['fin'] < hoy.isoformat() and e['slug'] not in ya]
+    if nuevos_pasados:
+        archivo['eventos'] += nuevos_pasados
+        PASADOS.write_text(json.dumps(archivo, ensure_ascii=False, indent=1) + '\n')
+        print('al archivo de pasados:', ', '.join(e['nombre'] for e in nuevos_pasados))
+        cambio = True
     print(f"calendario {len(cal)} filas · {len(eventos)} próximos ({sum(e['confirmado'] for e in eventos)} confirmados) · "
           f"{'CAMBIÓ' if cambio else 'sin cambios'}")
     for e in eventos:
@@ -129,7 +139,7 @@ def main():
         return
     SALIDA.write_text(json.dumps({'actualizado': hoy.isoformat(), 'eventos': eventos}, ensure_ascii=False, indent=1) + '\n')
     if '--publicar' in sys.argv:
-        subprocess.run(['git', '-C', str(REPO), 'add', str(SALIDA)], check=True)
+        subprocess.run(['git', '-C', str(REPO), 'add', str(SALIDA), str(PASADOS)], check=True)
         subprocess.run(['git', '-C', str(REPO), 'commit', '-qm', 'Eventos: calendario al día'], check=True)
         subprocess.run(['bash', str(SERVER / 'publicar_corillo.sh'), 'main'], check=True, timeout=1800)
 

@@ -9,5 +9,6 @@ Disallow: /webrtc/
 Disallow: /mediamtx-api/
 Disallow: /chat-api/
 Disallow: /twitch-api/
+Disallow: /api/
 
 Sitemap: https://corillo.live/sitemap-index.xml

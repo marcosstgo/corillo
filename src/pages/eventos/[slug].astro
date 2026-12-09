@@ -1,33 +1,40 @@
 ---
 /* Ficha de evento confirmado (1-nov-2026), con JSON-LD schema.org/Event. */
 import SiteShell from '../../layouts/SiteShell.astro';
-import { eventos, eventoLd, fechaEvento, dondeEvento, type Evento } from '../../data/eventos';
+import { eventos, pasados, eventoLd, fechaEvento, dondeEvento, type Evento } from '../../data/eventos';
 
 export async function getStaticPaths() {
-  return eventos().filter(e => e.confirmado).map(e => ({ params: { slug: e.slug }, props: { e } }));   // lo no confirmado no tiene ficha
+  // Lo no confirmado no tiene ficha. Lo confirmado que ya pasó conserva la suya (8-dic-2026).
+  return [...eventos().filter(e => e.confirmado), ...pasados()].map(e => ({ params: { slug: e.slug }, props: { e } }));
 }
 const { e } = Astro.props as { e: Evento };
 const canonical = `https://corillo.live/eventos/${e.slug}/`;
 const donde = dondeEvento(e);
+const yaPaso = pasados().some(p => p.slug === e.slug);
+const siguientes = eventos().filter(x => x.confirmado).slice(0, 3);
 const ld = [eventoLd(e, canonical), { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
   { '@type': 'ListItem', position: 1, name: 'Eventos', item: 'https://corillo.live/eventos/' },
   { '@type': 'ListItem', position: 2, name: e.nombre, item: canonical }] }];
 ---
-<SiteShell title={`${e.nombre}: fecha y lugar | CORILLO Eventos`} description={`${e.nombre}, el ${fechaEvento(e)} en ${donde}, Puerto Rico.`} canonical={canonical}>
+<SiteShell title={`${e.nombre}: fecha y lugar | CORILLO Eventos`} description={yaPaso ? `${e.nombre} fue el ${fechaEvento(e)} en ${donde}, Puerto Rico. Mira los próximos eventos de videojuegos en la isla.` : `${e.nombre}, el ${fechaEvento(e)} en ${donde}, Puerto Rico.`} canonical={canonical}>
   <Fragment slot="head">
-    <link rel="stylesheet" href="/assets/eventos.css?v=1">
+    <link rel="stylesheet" href="/assets/eventos.css?v=2">
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </Fragment>
   <article class="ev">
     <nav class="ev-migas" aria-label="Estás en"><a href="/eventos/">Eventos</a></nav>
     <header class="ev-hd"><h1>{e.nombre}</h1>{e.detalle && <p>{e.detalle}</p>}</header>
+    {yaPaso && <p class="ev-aviso">Este evento ya pasó: fue el {fechaEvento(e)}. Abajo tienes los próximos eventos de videojuegos en Puerto Rico.</p>}
     <dl class="ev-datos">
       <dt>Cuándo</dt><dd><time datetime={e.inicio}>{fechaEvento(e)}</time></dd>
       <dt>Dónde</dt><dd>{donde}</dd>
       {e.precio && <><dt>Entrada</dt><dd>{e.precio}</dd></>}
       <dt>Fuente</dt><dd><a href={e.fuente_url} rel="noopener" target="_blank">{e.fuente_nombre}</a></dd>
     </dl>
-    {e.web && <p><a class="ev-btn" href={e.web} rel="noopener" target="_blank">Ir a la página del evento</a></p>}
+    {e.web && <p><a class="ev-btn" href={e.web} rel="noopener" target="_blank">{yaPaso ? 'Página del organizador' : 'Ir a la página del evento'}</a></p>}
+    {yaPaso && siguientes.length > 0 && <section><h2>Próximos eventos</h2><ul class="ev-lista">
+      {siguientes.map(x => <li><a href={`/eventos/${x.slug}/`}><time datetime={x.inicio}>{fechaEvento(x)}</time><b>{x.nombre}</b><span>{dondeEvento(x)}</span></a></li>)}
+    </ul></section>}
     <p class="ev-pie"><a href="/eventos/">Ver todos los eventos en Puerto Rico</a> · Corillo no organiza este evento.</p>
   </article>
 </SiteShell>

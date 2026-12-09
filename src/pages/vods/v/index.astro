@@ -9,6 +9,8 @@ import { version } from '../../../../version.json';
   canonical="https://corillo.live/vods/v/"
 >
   <Fragment slot="head">
+    <!-- El video se carga en el navegador con ?id=: para Google es una página vacía (Soft 404). 8-dic-2026 -->
+    <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="var(--crl-ink)" />
     <link rel="stylesheet" href={`/assets/modo-cine.css?v=${version}`} />
     <script is:inline src={`/assets/modo-cine.js?v=${version}`}></script>

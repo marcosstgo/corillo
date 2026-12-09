@@ -19,3 +19,5 @@
 .ev-pie{margin-top:40px;color:var(--h2-mute);font:500 .9rem/1.6 var(--h2-body)}
 .ev-migas{margin-top:8px;font:600 .85rem var(--h2-body)}
 .ev-migas a{text-decoration:none}
+.ev-pasados a{opacity:.8}
+.ev-aviso{margin:0 0 8px}

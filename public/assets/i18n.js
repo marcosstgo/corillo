@@ -3,7 +3,7 @@
 (function () {
   var d = {};
   try { d = JSON.parse(document.getElementById('i18n').textContent); } catch (e) {}
-  window.LANG = document.documentElement.lang || 'es';
+  window.LANG = (document.documentElement.lang || 'es').slice(0, 2);   // 'es-PR' → 'es' (8-dic-2026)
   window.t = function (clave, vars) {
     vars = vars || {};
     var v = clave.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, d);

@@ -39,7 +39,7 @@ const resolvedOgDesc  = ogDescription ?? description;
 const OG_IMAGE = ogImage ? new URL(ogImage, 'https://corillo.live/').href : 'https://corillo.live/assets/og-corillo.jpg';
 ---
 <!doctype html>
-<html lang={lang} data-theme="dark">
+<html lang={lang === 'es' ? 'es-PR' : lang} data-theme="dark">
 <head>
   <script is:inline src="/assets/espectadores.js"></script>
   <meta charset="utf-8" />
@@ -281,6 +281,7 @@ const OG_IMAGE = ogImage ? new URL(ogImage, 'https://corillo.live/').href : 'htt
       <div class="foot-col-links"><div>
         <a href="/que-es-corillo/">Sobre Corillo</a>
         <a href="/noticias/">Noticias</a>
+        <a href="https://mesh.corillo.live/" target="_blank" rel="noopener">Red MeshCore PR</a>
         <a href="/faq/">FAQ</a>
         <a href="/legal/">Términos</a>
         <a href="/dmca/">DMCA</a>
