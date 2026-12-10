@@ -169,7 +169,9 @@ def gog():
 
 
 # ───────────────────── otras tiendas (CheapShark) ─────────────────────
-EXTRA = {'11': ('humble', 'Humble Store'), '15': ('fanatical', 'Fanatical'), '3': ('gmg', 'Green Man Gaming'), '2': ('gamersgate', 'GamersGate')}
+# Humble (storeID 11) fuera el 10-dic-2026: CheapShark la marcó inactiva (0 ofertas desde el 23-nov) y su lista vieja
+# seguía en la página. Si CheapShark la reactiva, se vuelve a poner aquí.
+EXTRA = {'15': ('fanatical', 'Fanatical'), '3': ('gmg', 'Green Man Gaming'), '2': ('gamersgate', 'GamersGate')}
 
 def cs_store(store_id, key):
     d = get_json('https://www.cheapshark.com/api/1.0/deals', params={'storeID': store_id, 'onSale': 1, 'pageSize': 60, 'sortBy': 'DealRating', 'upperPrice': 60})
@@ -259,7 +261,9 @@ def fix_images(items, state):
 # Reddit (r/buildapcsales) y Slickdeals bloquean las consultas desde este servidor; por eso esta fuente.
 DN = 'https://www.dealnews.com'
 DN_UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) ' + UA}
-DN_NS = {'dn': 'https://www.dealnews.com/ns/rss/1.0.htm', 'media': 'http://search.yahoo.com/mrss/'}
+# 9-dic-2026: dealnews pasó su feed a 1.1 (staffPick → curatorPick; el título redondea el precio: «$55» con 54.99).
+# Con el 1.0 no se leía nada y equipo/consola salían vacías.
+DN_NS = {'dn': 'https://www.dealnews.com/ns/rss/1.1.htm', 'media': 'http://search.yahoo.com/mrss/'}
 # lista -> categoría -> (ruta del feed, filtro: el título debe parecer de gaming; None = todo vale)
 DN_CATS = {
     'equipo': {
@@ -312,7 +316,7 @@ def dealnews(lista):
             if lista == 'consola' and re.search(DN_CATS['equipo']['portatiles'][1], name, re.I): continue   # controles y portátiles van en equipo
             try: price = float(pe.text)
             except (TypeError, ValueError): continue
-            if price <= 0 or abs(price - float(m.group(2).replace(',', ''))) > 0.01: continue        # el precio del título debe cuadrar con el del dato
+            if price <= 0 or abs(price - float(m.group(2).replace(',', ''))) >= 1: continue          # el precio del título (redondeado) debe cuadrar con el del dato
             did = 'dn:' + gid.group(1)
             if did in seen: continue
             seen.add(did)
@@ -326,7 +330,7 @@ def dealnews(lista):
             out.append({'id': did, 'slug': f"{slugify(name)}-{gid.group(1)}", 'title': name, 'cat': cat, 'catLabel': DN_LABEL[cat], 'list': lista,
                         'retailer': retailer, 'url': link, 'image': img, 'price': f'${price:,.2f}'.replace('.00', ''), 'priceNum': price,
                         'save': f"${save.group(1)}" if save else None, 'prime': 'w/ Prime' in extra, 'freeShip': 'free shipping' in extra.lower(),
-                        'staff': it.findtext('dn:staffPick', '', DN_NS) == 'true', 'expires': it.findtext('dn:expires', '', DN_NS) or None,
+                        'staff': (it.findtext('dn:curatorPick', '', DN_NS) or it.findtext('dn:staffPick', '', DN_NS)) == 'true', 'expires': it.findtext('dn:expires', '', DN_NS) or None,
                         'posted': dt.datetime.strptime(it.findtext('pubDate'), '%a, %d %b %Y %H:%M:%S %z').astimezone(dt.timezone.utc).isoformat(timespec='seconds'),
                         'summary': summary.strip()[:300] or None})
         time.sleep(1)                                                     # amable con dealnews: un feed por segundo
@@ -689,6 +693,7 @@ def main():
     except Exception: state = {}
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
     new = {k: prev.get(k, []) for k in LISTS}; asof = dict(prev.get('asOf', {})); errors = []
+    new['humble'] = []                                                     # sin fuente desde el 23-nov (ver EXTRA): no enseñar ofertas viejas
 
     def attempt(name, fn):
         try:

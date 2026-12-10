@@ -65,7 +65,7 @@ export const LISTAS: Lista[] = [
     blurb: 'Juegos que hoy cuestan lo mismo que su precio más bajo registrado, según CheapShark. Si buscas el mejor momento para comprar, es este.',
     items: D => cheapestPerGame(allPriced(D).filter(d => d.lowest)).sort(byScore) },
   { slug: 'menos-de-5-dolares', h1: 'Juegos por menos de $5', title: 'Juegos por menos de 5 dólares: las mejores ofertas de hoy',
-    blurb: 'Los juegos bien reseñados que cuestan $5 o menos ahora mismo en Steam, GOG, Humble, Fanatical, Green Man Gaming y GamersGate. Cuando un juego está en varias tiendas, mostramos la más barata.',
+    blurb: 'Los juegos bien reseñados que cuestan $5 o menos ahora mismo en Steam, GOG, Fanatical, Green Man Gaming y GamersGate. Cuando un juego está en varias tiendas, mostramos la más barata.',
     items: D => cheapestPerGame(allPriced(D).filter(d => priceOf(d) <= 5)).sort(byScore).slice(0, 60) },
 ];
 export const lista = (slug: string) => LISTAS.find(l => l.slug === slug)!;
