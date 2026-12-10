@@ -13,6 +13,7 @@ import { ordenarVitrina, cuando, vigente } from '../data/vitrina.js';
 import { catOf } from '../data/news';
 import PeliCard from '../components/cine/PeliCard.astro';
 import { hechoEnPR, pegao, cartelera, proximos } from '../data/cine';
+import { DISCORD_INVITE } from '../data/site';
 type Slide = { kind: 'nota' | 'gratis' | 'equipo'; kicker: string; title: string; sub: string; href: string; cta: string; img: string; img2?: string; meta?: string; fecha?: number; hasta?: string };
 const NOTAS = (await getCollection('noticias')).filter(p => p.data.image).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const nota = (p: typeof NOTAS[number]): Slide => ({
@@ -81,6 +82,7 @@ const OFERTAS_HOME: Oferta[] = [
     <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/home2.css?v=8">
     <link rel="stylesheet" href="/assets/cine.css?v=2">
+    <link rel="stylesheet" href="/assets/home3.css?v=1">
     <script is:inline>document.documentElement.setAttribute('data-theme','dark');</script>
   </Fragment>
 
@@ -152,6 +154,19 @@ const OFERTAS_HOME: Oferta[] = [
   </div>
 </section>
 
+<!-- ATAJOS (dic-2026): todo Corillo a un toque, sobre todo en el teléfono -->
+<nav class="h3-atajos" aria-label="Secciones de Corillo">
+  <a href="/streamers/" style="--tc:#ff2d55"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>En vivo</a>
+  <a href="/noticias/" style="--tc:#ff6a3d"><i class="fa-solid fa-newspaper" aria-hidden="true"></i>Noticias</a>
+  <a href="/ofertas/" style="--tc:#ffd23f"><i class="fa-solid fa-tags" aria-hidden="true"></i>Ofertas</a>
+  <a href="/ofertas/gratis/" style="--tc:#35e0a1"><i class="fa-solid fa-gift" aria-hidden="true"></i>Gratis</a>
+  <a href="/cine/" style="--tc:#ff7ac6"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i>Cine</a>
+  <a href="/juegos/" style="--tc:#6cb8ff"><i class="fa-solid fa-gamepad" aria-hidden="true"></i>Juegos</a>
+  <a href="/eventos/" style="--tc:#ffb547"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Eventos</a>
+  <a href="/mercado/" style="--tc:#35e0a1"><i class="fa-solid fa-store" aria-hidden="true"></i>Mercado</a>
+  <a href="/discord/" style="--tc:#8b95ff"><i class="fa-brands fa-discord" aria-hidden="true"></i>Discord</a>
+</nav>
+
 <main class="h2-main" id="mainLayout">
 
   <!-- EN VIVO AHORA (solo aparece si hay alguien transmitiendo) -->
@@ -188,21 +203,6 @@ const OFERTAS_HOME: Oferta[] = [
   </section>
   )}
 
-  <!-- CINE -->
-  {PELIS.length > 0 && (
-  <section class="h2-sec" aria-labelledby="secCine">
-    <div class="h2-sec-hd">
-      <h2 id="secCine">Cine</h2>
-      <span class="h2-count">Estrenos y cartelera en Puerto Rico</span>
-      <a href="/cine/" class="h2-more-link">Ver la cartelera</a>
-    </div>
-    <div class="cn-fila">
-      {PELIS.map(p => <PeliCard p={p} />)}
-    </div>
-    <p class="h2-credito">Datos e imágenes de películas: <a href="/cine/">TMDB</a>.</p>
-  </section>
-  )}
-
   <!-- OFERTAS DE LA SEMANA -->
   {OFERTAS_HOME.length > 0 && (
   <section class="h2-sec" id="secOfertas" aria-labelledby="secOfertasT">
@@ -226,11 +226,59 @@ const OFERTAS_HOME: Oferta[] = [
   </section>
   )}
 
-  <!-- INVITACIÓN -->
-  <section class="h2-join">
-    <h2>¿Tienes algo que transmitir?</h2>
-    <p>Sin algoritmos y sin baneos arbitrarios. Solo tú, tu setup y tu audiencia.</p>
-    <a href="/join/">Crear mi canal</a>
+  <!-- EL CORILLO AHORA (dic-2026): el Discord en vivo y el Bochinchero -->
+  <section class="h2-sec h3-comu" aria-labelledby="secComu">
+    <div class="h2-sec-hd">
+      <h2 id="secComu">El corillo ahora</h2>
+    </div>
+    <div class="h3-comu-grid">
+      <a class="h3-dc" href="/discord/">
+        <span class="h3-dc-top"><i class="h3-dot" aria-hidden="true"></i><b id="h3DcOn">Panas</b>&nbsp;en el Discord ahora</span>
+        <span class="h3-avas" id="h3DcAvas" aria-hidden="true"></span>
+        <span class="h3-dc-sub" id="h3DcSub">Gente de Puerto Rico jugando y hablando a toda hora.</span>
+        <span class="h3-btn"><i class="fa-brands fa-discord" aria-hidden="true"></i>Entrar al Discord</span>
+      </a>
+      <div class="h3-boch">
+        <img src="/bochinchero/icono-256.png" alt="" width="88" height="88" loading="lazy" decoding="async" />
+        <div>
+          <h3>El Bochinchero</h3>
+          <p>El bot de voz boricua para tu Discord: saluda con una puya, sabe a qué juegas y no deja a nadie solo.</p>
+          <div class="h3-boch-acc">
+            <button type="button" class="h3-oir" data-mp3="/bochinchero/saludo.mp3"><i class="fa-solid fa-play" aria-hidden="true"></i>Óyelo</button>
+            <a class="h3-btn h3-btn--ink" href="/bochinchero/">Conócelo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CINE -->
+  {PELIS.length > 0 && (
+  <section class="h2-sec" aria-labelledby="secCine">
+    <div class="h2-sec-hd">
+      <h2 id="secCine">Cine</h2>
+      <span class="h2-count">Estrenos y cartelera en Puerto Rico</span>
+      <a href="/cine/" class="h2-more-link">Ver la cartelera</a>
+    </div>
+    <div class="cn-fila">
+      {PELIS.map(p => <PeliCard p={p} />)}
+    </div>
+    <p class="h2-credito">Datos e imágenes de películas: <a href="/cine/">TMDB</a>.</p>
+  </section>
+  )}
+
+  <!-- CIERRE (dic-2026): Mercado y Tu canal -->
+  <section class="h2-sec h3-cierre">
+    <a class="h3-tile" href="/mercado/">
+      <small>Mercado</small>
+      <strong>Vende tu equipo a otro boricua</strong>
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </a>
+    <a class="h3-tile h3-tile--claro" href="/join/">
+      <small>Tu canal</small>
+      <strong>¿Tienes algo que transmitir?</strong>
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+    </a>
   </section>
 
 </main>
@@ -1022,3 +1070,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   [data-free-strip] [data-hide]{display:none!important}
 </style>
 </SiteShell>
+
+<script is:inline src="/assets/discord-live.js"></script>
+<script is:inline define:vars={{ invite: DISCORD_INVITE.split('/').pop() }}>
+  (function () {
+    var on = document.getElementById('h3DcOn'), avas = document.getElementById('h3DcAvas'), sub = document.getElementById('h3DcSub');
+    if (window.CorilloDiscord && on) window.CorilloDiscord.load(invite).then(function (d) {
+      on.textContent = d.online + (d.online === 1 ? ' pana' : ' panas');
+      d.members.filter(function (m) { return m.avatar; }).slice(0, 9).forEach(function (m) {
+        var i = document.createElement('img'); i.src = m.avatar; i.alt = ''; i.width = 36; i.height = 36; i.loading = 'lazy'; avas.appendChild(i);
+      });
+      if (d.games.length) sub.textContent = d.games.slice(0, 3).map(function (g) { return g.name + ' (' + g.count + ')'; }).join(' · ');
+    }).catch(function () {});
+    var audio;
+    document.querySelectorAll('.h3-oir').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (audio && !audio.paused) { audio.pause(); b.classList.remove('on'); return; }
+        audio = new Audio(b.dataset.mp3); audio.play(); b.classList.add('on');
+        audio.onended = function () { b.classList.remove('on'); };
+      });
+    });
+  })();
+</script>

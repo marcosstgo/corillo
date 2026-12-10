@@ -1,0 +1,102 @@
+/* ============================================================================
+   HOME 3 — renovación de dic-2026 (encima de home2.css)
+   Pedido de Marcos (10-dic): «más bonito… piensa en organización, piensa en el teléfono, y también en la PC».
+   Sigue el plan aprobado el 30-oct (docs/rediseno-2026.md): misma paleta Cobalto y tipografías; la portada como
+   punto de encuentro. Cambios: encabezado más bajo (en el teléfono ya se ve lo que sigue), atajos a todas las
+   secciones, «El corillo ahora» (Discord en vivo + Bochinchero), cine después de ofertas y cierre con Mercado / Tu canal.
+   ============================================================================ */
+
+/* ── Encabezado: deja ver lo que sigue ── */
+body.page-home .h2-stage .featured-video { height: clamp(420px, 64svh, 640px); }
+body.page-home .h2-vt-title { font-size: clamp(2.1rem, 4.4vw, 4.2rem); }
+body.page-home .h2-vt-txt { bottom: clamp(52px, 8vh, 84px); }
+@media (max-width: 720px) {
+  body.page-home .h2-stage .featured-video { height: clamp(380px, 58svh, 520px); }
+  body.page-home .h2-vt-title { font-size: clamp(1.7rem, 7.4vw, 2.4rem); line-height: .98; -webkit-line-clamp: 3; }
+  body.page-home .h2-vt-sub { font-size: .98rem; -webkit-line-clamp: 2; }
+  body.page-home .h2-vt-txt { bottom: 52px; gap: 8px; }
+  body.page-home .h2-stage .play-btn { padding: 11px 20px; }
+  body.page-home .h2-vt-nav { bottom: 16px; }
+}
+
+/* ── Atajos: una fila que se desliza en el teléfono y se reparte en la PC ── */
+.h3-atajos {
+  display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: 18px var(--h2-gutter) 4px; max-width: 1680px; margin: 0 auto; scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--h2-gutter);
+}
+.h3-atajos::-webkit-scrollbar { display: none; }
+.h3-atajos a {
+  flex: 0 0 auto; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 9px;
+  padding: 10px 16px 10px 10px; border-radius: 999px; text-decoration: none;
+  background: var(--h2-ink-2, #0d2260); color: var(--h2-bone); font: 600 .95rem/1 var(--h2-body);
+  box-shadow: inset 0 0 0 1px rgba(164,182,230,.16); transition: background .15s, box-shadow .15s, transform .15s;
+}
+.h3-atajos a i {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: .85rem;
+  color: var(--tc); background: color-mix(in srgb, var(--tc) 18%, transparent);
+}
+.h3-atajos a:hover { background: #173383; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tc) 55%, transparent); transform: translateY(-1px); }
+/* PC: una sola fila repartida en partes iguales */
+@media (min-width: 1200px) {
+  .h3-atajos { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); overflow: visible; }
+  .h3-atajos a { justify-content: center; padding: 9px 12px 9px 9px; font-size: .92rem; white-space: nowrap; }
+  .h3-atajos a i { width: 28px; height: 28px; }
+}
+
+/* ── Secciones: menos aire vacío en el teléfono ── */
+body.page-home .h2-sec { padding-top: clamp(40px, 7vw, 96px); }
+@media (max-width: 720px) { body.page-home .h2-sec-hd h2 { font-size: 1.75rem; } }
+
+/* ── El corillo ahora ── */
+.h3-comu-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px; }
+@media (max-width: 900px) { .h3-comu-grid { grid-template-columns: minmax(0, 1fr); } }
+.h3-dc, .h3-boch { border-radius: 24px; padding: clamp(20px, 2.6vw, 30px); }
+.h3-dc {
+  display: grid; gap: 14px; align-content: start; text-decoration: none; color: var(--h2-bone);
+  background: linear-gradient(140deg, #3b46c9 0%, #2a2f9a 100%); box-shadow: 0 24px 50px -30px rgba(59,70,201,.9);
+  transition: transform .15s;
+}
+.h3-dc:hover { transform: translateY(-2px); }
+.h3-dc-top { display: flex; align-items: center; font: 800 clamp(1.3rem, 2vw, 1.7rem)/1.1 var(--h2-display); letter-spacing: -.02em; }
+.h3-dot { width: 12px; height: 12px; border-radius: 50%; background: #35e0a1; margin-right: 10px; box-shadow: 0 0 0 4px rgba(53,224,161,.25); animation: h3-pulso 2s ease-in-out infinite; }
+@keyframes h3-pulso { 50% { box-shadow: 0 0 0 8px rgba(53,224,161,0); } }
+@media (prefers-reduced-motion: reduce) { .h3-dot { animation: none; } }
+.h3-avas { display: flex; min-height: 36px; }
+.h3-avas img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; margin-right: -8px; box-shadow: 0 0 0 3px #3340b4; background: #1b2470; }
+.h3-dc-sub { color: rgba(245,248,255,.82); font: 500 .98rem/1.4 var(--h2-body); }
+.h3-btn {
+  justify-self: start; display: inline-flex; align-items: center; gap: 9px; padding: 12px 20px; border-radius: 999px;
+  background: var(--h2-bone); color: #1b2470; font: 700 .95rem/1 var(--h2-body); text-decoration: none; border: 0; cursor: pointer;
+}
+.h3-btn--ink { background: var(--h2-ink, #06143f); color: var(--h2-bone); }
+.h3-boch {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center;
+  background: linear-gradient(120deg, #ff6a3d 0%, #ffa24a 100%); color: #1a0d05;
+}
+.h3-boch img { width: clamp(64px, 8vw, 88px); height: auto; border-radius: 22px; box-shadow: 0 14px 30px -12px rgba(26,13,5,.55); }
+.h3-boch h3 { margin: 0 0 6px; font: 800 clamp(1.5rem, 2.6vw, 2.2rem)/1 var(--h2-display); letter-spacing: -.03em; color: #1a0d05; text-transform: none; }
+.h3-boch p { margin: 0 0 14px; font: 500 1rem/1.4 var(--h2-body); color: rgba(26,13,5,.82); max-width: 52ch; }
+.h3-boch-acc { display: flex; flex-wrap: wrap; gap: 10px; }
+.h3-oir {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border-radius: 999px; border: 0; cursor: pointer;
+  background: rgba(26,13,5,.12); color: #1a0d05; font: 700 .95rem/1 var(--h2-body);
+}
+.h3-oir.on i::before { content: '\f04c'; }  /* pausa */
+@media (max-width: 520px) { .h3-boch { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+
+/* ── Cierre: Mercado y Tu canal ── */
+.h3-cierre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-bottom: clamp(40px, 6vw, 80px); }
+@media (max-width: 720px) { .h3-cierre { grid-template-columns: minmax(0, 1fr); } }
+.h3-tile {
+  position: relative; display: grid; gap: 6px; padding: 24px 64px 24px 26px; border-radius: 22px; text-decoration: none;
+  background: #0d2260; color: var(--h2-bone); box-shadow: inset 0 0 0 1px rgba(164,182,230,.16); transition: transform .15s, background .15s;
+}
+.h3-tile small { color: var(--h2-mute, #a4b6e6); font: 600 .85rem/1 var(--h2-body); }
+.h3-tile strong { font: 800 clamp(1.3rem, 2.2vw, 1.9rem)/1.05 var(--h2-display); letter-spacing: -.03em; }
+.h3-tile i { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; transition: transform .15s; }
+.h3-tile:hover { transform: translateY(-2px); background: #173383; }
+.h3-tile:hover i { transform: translate(4px, -50%); }
+.h3-tile--claro { background: var(--h2-bone, #f5f8ff); color: #06143f; }
+.h3-tile--claro small { color: #3a4c86; }
+.h3-tile--claro:hover { background: #fff; }
