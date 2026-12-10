@@ -16,6 +16,8 @@ Uso: update-deals.py [--dry-run] [--no-deploy]
 import argparse, datetime as dt, hashlib, html, json, os, re, subprocess, sys, time
 from pathlib import Path
 import httpx
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import itad_ofertas                                                   # Humble por IsThereAnyDeal (10-dic-2026)
 
 REPO = Path(os.environ.get('CORILLO_REPO', Path.home() / 'Corillo/web'))
 SERVER = Path.home() / 'Corillo/server/scripts/server'   # publicar_corillo.sh y avisar.sh (repo corillo-server)
@@ -169,8 +171,8 @@ def gog():
 
 
 # ───────────────────── otras tiendas (CheapShark) ─────────────────────
-# Humble (storeID 11) fuera el 10-dic-2026: CheapShark la marcó inactiva (0 ofertas desde el 23-nov) y su lista vieja
-# seguía en la página. Si CheapShark la reactiva, se vuelve a poner aquí.
+# Humble (storeID 11) fuera de CheapShark el 10-dic-2026: la marcó inactiva (0 ofertas desde el 23-nov). Ahora sale de
+# IsThereAnyDeal (scripts/itad_ofertas.py, llave ITAD_API_KEY).
 EXTRA = {'15': ('fanatical', 'Fanatical'), '3': ('gmg', 'Green Man Gaming'), '2': ('gamersgate', 'GamersGate')}
 
 def cs_store(store_id, key):
@@ -693,7 +695,6 @@ def main():
     except Exception: state = {}
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
     new = {k: prev.get(k, []) for k in LISTS}; asof = dict(prev.get('asOf', {})); errors = []
-    new['humble'] = []                                                     # sin fuente desde el 23-nov (ver EXTRA): no enseñar ofertas viejas
 
     def attempt(name, fn):
         try:
@@ -714,7 +715,8 @@ def main():
     if r is not None: new['freeSteam'] = r; log(f'steam gratis (100 % off): {len(r)}')
 
     priced = []                                                            # listas con precio: se ordenan y se marcan los mínimos históricos juntas
-    for name, fn, keep in (('steam', steam, 48), ('gog', gog, 24)) + tuple((k, (lambda sid=sid, k=k: cs_store(sid, k)), 24) for sid, (k, _) in EXTRA.items()):
+    for name, fn, keep in ((('steam', steam, 48), ('gog', gog, 24)) + tuple((k, (lambda sid=sid, k=k: cs_store(sid, k)), 24) for sid, (k, _) in EXTRA.items())
+                           + (('humble', lambda: itad_ofertas.tienda('humble', state), 24),)):   # Humble por IsThereAnyDeal (10-dic)
         r = attempt(name, fn)
         if r is None: continue
         if not r: errors.append(f'{name}: lista vacía'); log(f'{name}: lista vacía (se conserva la anterior)'); continue
