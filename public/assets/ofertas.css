@@ -77,3 +77,27 @@
 .sh-btn[hidden]{display:none}
 .hw-hot{background:var(--h2-cyan);color:var(--h2-ink)}
 .hw-pic{display:block}.hw-pic img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
+
+/* ── Renovación dic-2026: en el teléfono, dos ofertas por fila y menos texto ── */
+@media (max-width:720px){
+  .of-hd h1{font-size:2.6rem}
+  .of-hd p{font-size:.98rem;margin-top:10px}
+  .of-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:20px calc(-1 * var(--h2-gutter)) 6px;padding:0 var(--h2-gutter);scroll-padding-inline:var(--h2-gutter)}
+  .of-chips::-webkit-scrollbar{display:none}
+  .of-chip{flex:0 0 auto;height:40px}
+  .of-sec>p{font-size:.94rem}
+  .of-grid:not(.big){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+  .of-grid:not(.big) .of-card{border-radius:16px}
+  .of-grid:not(.big) .of-card:hover{transform:none}
+  .of-grid:not(.big) .of-flag{left:6px;top:6px;height:22px;padding:0 8px;font-size:.66rem}
+  .of-grid:not(.big) .of-low{left:6px;right:auto;top:auto;bottom:6px;height:20px;padding:0 7px;font-size:.62rem}
+  .of-grid:not(.big) .of-body{gap:6px;padding:10px 11px 12px}
+  .of-grid:not(.big) .of-body h3{font-size:.92rem;line-height:1.2}
+  .of-grid:not(.big) .of-price{gap:6px}
+  .of-grid:not(.big) .of-price b{font-size:1.25rem}
+  .of-grid:not(.big) .of-price s{font-size:.76rem}
+  .of-grid:not(.big) .of-price em{font-size:.7rem;padding:2px 6px}
+  .of-grid:not(.big) .of-meta{display:none}
+  .of-grid:not(.big) .of-go{height:36px;padding:0 8px;border-radius:10px;font-size:.8rem}
+  .of-grid.big .of-body{padding:14px 16px 16px}
+}

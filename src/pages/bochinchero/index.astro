@@ -239,8 +239,8 @@ const LD = [
     </section>
 
     <nav class="bc-nav" aria-label="En esta página">
-      <a href="#oyelo">Óyelo</a><a href="#que-hace">Qué hace</a><a href="#como-se-usa">Cómo se usa</a><a href="#instalar">Instalarlo</a>
-      <a href="#comandos">Comandos</a><a href="#ajustes">Ajustes</a><a href="#avisos">Avisos</a><a href="#puyas">Puyas</a><a href="#roadmap">Lo que viene</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a><a href="/bochinchero/ayuda/">Ayuda</a>
+      <a href="#oyelo">Óyelo</a><a href="#que-hace">Qué hace</a><a href="#planes">Planes</a><a href="#como-se-usa">Cómo se usa</a><a href="#instalar">Instalarlo</a>
+      <a href="#comandos">Comandos</a><a href="#ajustes">Ajustes</a><a href="#avisos">Avisos</a><a href="#puyas">Puyas</a><a href="#roadmap">Lo que viene</a><a href="#preguntas">Preguntas</a><a href="/bochinchero/ayuda/">Ayuda</a>
     </nav>
 
     <section class="bc-sec" id="oyelo">
@@ -261,6 +261,53 @@ const LD = [
       <p>Todo se puede prender o apagar por separado desde los ajustes del server.</p>
       <div class="bc-grid">
         {HACE.map(h => <div class="bc-card"><b><i class={`fa-solid ${h.i}`} aria-hidden="true"></i>{h.t}</b>{h.d}</div>)}
+      </div>
+    </section>
+
+    <section class="bc-sec" id="planes">
+      <h2>Planes</h2>
+      <p>El Bochinchero es un bot avanzado: usa inteligencia artificial para hablar con voz propia y para escribir puyas, y cada voz nueva cuesta. Por eso hay un plan gratis con lo que hace reír, un Básico para ponerlo a hablar y un Premium con lo que más usa la IA.</p>
+      <div class="bc-planes">
+        <div class="bc-card bc-plan">
+          <b><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>Gratis</b>
+          <div class="bc-precio">$0</div>
+          <ul>
+            <li>Saludos, despedidas y visitas sorpresa</li>
+            <li>Puyas por juego, «ese usa hacks» y el escuadrón</li>
+            <li>Cumpleaños, ranking semanal y la puya al que está solo</li>
+            <li>Puyas que ponen los admins</li>
+            <li>2 avisos en voz</li>
+            <li>5 voces nuevas al día (después repite las que ya tiene)</li>
+          </ul>
+        </div>
+        <div class="bc-card bc-plan">
+          <b><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i>Básico</b>
+          <div class="bc-precio">$4.99 <small>al mes por server</small></div>
+          <ul>
+            <li>Todo lo del plan Gratis</li>
+            <li><code>/decir</code>: 3 al día por persona, 5 por server</li>
+            <li>5 avisos en voz</li>
+            <li>15 voces nuevas al día</li>
+            <li>Sin puyas escritas con IA</li>
+          </ul>
+        </div>
+        <div class="bc-card bc-plan bc-plan-pro">
+          <b><i class="fa-solid fa-crown" aria-hidden="true"></i>Premium</b>
+          <div class="bc-precio">$9.99 <small>al mes por server</small></div>
+          <ul>
+            <li>Todo lo del plan Gratis</li>
+            <li>Puyas escritas con IA para cada persona</li>
+            <li><code>/decir</code>: 10 al día por persona, 20 por server</li>
+            <li>Hasta 15 avisos en voz</li>
+            <li>40 voces nuevas al día</li>
+            <li>El panel web, cuando salga</li>
+          </ul>
+        </div>
+        <div class="bc-card bc-plan">
+          <b><i class="fa-solid fa-gift" aria-hidden="true"></i>7 días gratis</b>
+          Cada server nuevo empieza con 7 días de Premium, sin tarjeta, con 20 voces nuevas al día. <code>/decir</code> no entra en la prueba: es solo de los planes pagados. Al terminar se queda en Gratis, y sigue saludando.
+          <em>El Premium lo puede pagar cualquier miembro, no tiene que ser el dueño: lo paga uno y queda para todo el server. El pago dentro de Discord se activa en los próximos días.</em>
+        </div>
       </div>
     </section>
 
@@ -342,53 +389,6 @@ const LD = [
             <ul>{c.items.map(([t, d]) => <li><strong>{t}</strong><small>{d}</small></li>)}</ul>
           </div>
         ))}
-      </div>
-    </section>
-
-    <section class="bc-sec" id="planes">
-      <h2>Planes</h2>
-      <p>El Bochinchero es un bot avanzado: usa inteligencia artificial para hablar con voz propia y para escribir puyas, y cada voz nueva cuesta. Por eso hay un plan gratis con lo que hace reír, un Básico para ponerlo a hablar y un Premium con lo que más usa la IA.</p>
-      <div class="bc-planes">
-        <div class="bc-card bc-plan">
-          <b><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>Gratis</b>
-          <div class="bc-precio">$0</div>
-          <ul>
-            <li>Saludos, despedidas y visitas sorpresa</li>
-            <li>Puyas por juego, «ese usa hacks» y el escuadrón</li>
-            <li>Cumpleaños, ranking semanal y la puya al que está solo</li>
-            <li>Puyas que ponen los admins</li>
-            <li>2 avisos en voz</li>
-            <li>5 voces nuevas al día (después repite las que ya tiene)</li>
-          </ul>
-        </div>
-        <div class="bc-card bc-plan">
-          <b><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i>Básico</b>
-          <div class="bc-precio">$4.99 <small>al mes por server</small></div>
-          <ul>
-            <li>Todo lo del plan Gratis</li>
-            <li><code>/decir</code>: 3 al día por persona, 5 por server</li>
-            <li>5 avisos en voz</li>
-            <li>15 voces nuevas al día</li>
-            <li>Sin puyas escritas con IA</li>
-          </ul>
-        </div>
-        <div class="bc-card bc-plan bc-plan-pro">
-          <b><i class="fa-solid fa-crown" aria-hidden="true"></i>Premium</b>
-          <div class="bc-precio">$9.99 <small>al mes por server</small></div>
-          <ul>
-            <li>Todo lo del plan Gratis</li>
-            <li>Puyas escritas con IA para cada persona</li>
-            <li><code>/decir</code>: 10 al día por persona, 20 por server</li>
-            <li>Hasta 15 avisos en voz</li>
-            <li>40 voces nuevas al día</li>
-            <li>El panel web, cuando salga</li>
-          </ul>
-        </div>
-        <div class="bc-card bc-plan">
-          <b><i class="fa-solid fa-gift" aria-hidden="true"></i>7 días gratis</b>
-          Cada server nuevo empieza con 7 días de Premium, sin tarjeta, con 20 voces nuevas al día. <code>/decir</code> no entra en la prueba: es solo de los planes pagados. Al terminar se queda en Gratis, y sigue saludando.
-          <em>El Premium lo puede pagar cualquier miembro, no tiene que ser el dueño: lo paga uno y queda para todo el server. El pago dentro de Discord se activa en los próximos días.</em>
-        </div>
       </div>
     </section>
 

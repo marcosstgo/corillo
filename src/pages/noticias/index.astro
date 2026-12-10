@@ -7,6 +7,7 @@ import { DISCORD_PATH } from '../../data/site';
 const posts = (await getCollection('noticias')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const [lead, ...rest] = posts;
 const leadCat = catOf(lead.data);
+const MOSTRAR = 24;   // las demás salen con «Ver más» (siguen en el HTML para Google)
 const counts = Object.fromEntries(CATEGORIES.map(c => [c.id, posts.filter(p => catOf(p.data).id === c.id).length]));
 ---
 <SiteShell
@@ -53,6 +54,35 @@ const counts = Object.fromEntries(CATEGORIES.map(c => [c.id, posts.filter(p => c
       .nw-dc span{color:var(--h2-mute);font:500 1rem var(--h2-body)}
       .nw-dc a{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;background:#5865f2;color:#fff;text-decoration:none;font:800 1rem var(--h2-body)}
       .nw-rss{margin-top:22px;color:var(--h2-mute);font:500 .9rem var(--h2-body)} .nw-rss a{color:var(--h2-bone)}
+      /* ── Renovación dic-2026: más ordenado en el teléfono ── */
+      .nw-grid:not(.nw-all) .nw-card.nw-mas{display:none}
+      .nw-masbtn{display:flex;justify-content:center;margin-top:22px}
+      .nw-masbtn button{height:50px;padding:0 28px;border:0;border-radius:999px;background:color-mix(in srgb,var(--h2-bone) 10%,transparent);color:var(--h2-bone);font:800 .98rem var(--h2-body);cursor:pointer;box-shadow:inset 0 0 0 1px var(--h2-line)}
+      .nw-masbtn button:hover{background:color-mix(in srgb,var(--h2-bone) 16%,transparent)}
+      .nw-card .nw-tags{display:none}
+      @media (max-width:720px){
+        .nw-hd h1{font-size:2.6rem}
+        .nw-hd p{font-size:.98rem;margin-top:10px}
+        .nw-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:20px calc(-1 * var(--h2-gutter)) 18px;padding:0 var(--h2-gutter);scroll-padding-inline:var(--h2-gutter)}
+        .nw-chips::-webkit-scrollbar{display:none}
+        .nw-chip{flex:0 0 auto;height:40px}
+        .nw-lead{padding:16px;border-radius:24px;gap:12px}
+        .nw-lead h2{font-size:1.7rem}
+        .nw-lead p{font-size:1rem;-webkit-line-clamp:3;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+        .nw-img-lead{border-radius:16px}
+        .nw-go{height:44px;padding:0 20px}
+        .nw-grid{gap:0;margin-top:8px}
+        .nw-card{grid-template-columns:38% minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;row-gap:6px;padding:14px 0;border-radius:0;background:none;box-shadow:none;border-bottom:1px solid var(--h2-line)}
+        .nw-card::before{display:none}
+        .nw-card:hover{transform:none;background:none}
+        .nw-card .nw-img{grid-row:1 / span 2;width:100%;margin:0;border-radius:12px;align-self:start}
+        .nw-card .nw-meta{gap:6px;font-size:.78rem}
+        .nw-card .nw-cat{height:auto;padding:0;background:none;font-size:.78rem}
+        .nw-card .nw-cat i{display:none}
+        .nw-card h2{font-size:1.02rem;line-height:1.22;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+        .nw-card p{display:none}
+        .nw-dc{padding:20px;border-radius:22px}
+      }
     </style>
   </Fragment>
 
@@ -78,10 +108,10 @@ const counts = Object.fromEntries(CATEGORIES.map(c => [c.id, posts.filter(p => c
     </a>
 
     <div class="nw-grid" id="nwGrid">
-      {rest.map(post => {
+      {rest.map((post, i) => {
         const c = catOf(post.data);
         return (
-          <a class="nw-card" data-cat={c.id} href={`/noticias/${post.id}/`} style={`--tc:${c.color}`}>
+          <a class={`nw-card${i >= MOSTRAR ? ' nw-mas' : ''}`} data-cat={c.id} href={`/noticias/${post.id}/`} style={`--tc:${c.color}`}>
             {post.data.image && <img class="nw-img" src={post.data.image} alt="" width="1600" height="900" loading="lazy" decoding="async" />}
             <div class="nw-meta"><span class="nw-cat"><i class={`fa-solid ${c.icon}`} aria-hidden="true"></i>{c.label}</span><span>{post.data.date}</span></div>
             <h2>{post.data.cardTitle || post.data.heroTitle}</h2>
@@ -91,6 +121,7 @@ const counts = Object.fromEntries(CATEGORIES.map(c => [c.id, posts.filter(p => c
         );
       })}
     </div>
+    {rest.length > MOSTRAR && <div class="nw-masbtn" id="nwMas"><button type="button">Ver más noticias ({rest.length - MOSTRAR})</button></div>}
     <p class="nw-empty" id="nwEmpty" hidden>Todavía no hay notas en esta área.</p>
 
     <div class="nw-dc">
@@ -102,8 +133,12 @@ const counts = Object.fromEntries(CATEGORIES.map(c => [c.id, posts.filter(p => c
 
   <script is:inline>
   (function () {
+    var grid = document.getElementById('nwGrid'), mas = document.getElementById('nwMas');
+    function todas() { grid.classList.add('nw-all'); if (mas) mas.hidden = true; }
+    if (mas) mas.querySelector('button').addEventListener('click', todas);
     var chips = document.querySelectorAll('.nw-chip'), lead = document.getElementById('nwLead'), cards = document.querySelectorAll('.nw-card'), empty = document.getElementById('nwEmpty');
     function apply(c) {
+      if (c) todas();
       chips.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.c === c)); });
       var shown = 0;
       [lead].concat([].slice.call(cards)).forEach(function (el) { var ok = !c || el.dataset.cat === c; el.hidden = !ok; if (ok) shown++; });
