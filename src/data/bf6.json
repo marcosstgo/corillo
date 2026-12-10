@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-10T22:15:33+00:00",
+ "actualizado": "2026-12-10T22:23:06+00:00",
  "noticias": [
   {
    "gid": "1851095567591900",
@@ -170,12 +170,19 @@
    "id": "UCkMIq70Im_rSUo8KXMVDlXQ",
    "pr": true,
    "url": "https://www.youtube.com/@CaptMatojo07",
-   "en_vivo": null,
+   "en_vivo": "0i1Ag-QvT60",
    "videos": [
+    {
+     "id": "0i1Ag-QvT60",
+     "titulo": "💀 BF6 | ¡HOY VAMOS CON TODO! ⚔️ LET'S GO! 🔥",
+     "detalle": "1 lo están viendo",
+     "vivo": true,
+     "directo": true
+    },
     {
      "id": "VPeg2h7N4Io",
      "titulo": "🚨 BF6 | ¡HOY NO SE REGALA NADA! 💀 GUERRA TOTAL EN LA FASE 3 🔥",
-     "detalle": "847 · Transmitido hace 17 h",
+     "detalle": "849 · Transmitido hace 17 h",
      "vivo": false,
      "directo": true
     },
@@ -218,13 +225,6 @@
      "id": "hm0Oe9c_6L0",
      "titulo": "BF6 | 💀 ¡HOY VAMOS A SAQUEAR LOS SERVIDORES! 🚁 TANQUES, AVIONES Y DESTRUCCIÓN TOTAL ⚔️ LET’S GO!",
      "detalle": "502 · Transmitido hace 2 sem.",
-     "vivo": false,
-     "directo": true
-    },
-    {
-     "id": "65kJ_StCY4M",
-     "titulo": "BF6 | 💎🎰 ¡QUE COMIENCE EL LUNES DE BATALLA, CHANCLETEROS! ⚔️ HOY VENIMOS A PASARLA BIEN 😎 ¡LET’S GO!",
-     "detalle": "581 · Transmitido hace 3 sem.",
      "vivo": false,
      "directo": true
     }
