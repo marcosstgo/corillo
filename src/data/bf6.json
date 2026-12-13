@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-12T22:15:35+00:00",
+ "actualizado": "2026-12-13T01:24:08+00:00",
  "noticias": [
   {
    "gid": "1851095567591900",
@@ -170,19 +170,26 @@
    "id": "UCkMIq70Im_rSUo8KXMVDlXQ",
    "pr": true,
    "url": "https://www.youtube.com/@CaptMatojo07",
-   "en_vivo": null,
+   "en_vivo": "3fyfHNaCUVc",
    "videos": [
+    {
+     "id": "3fyfHNaCUVc",
+     "titulo": "🎮 BF6 | 🔥 ¡HABLEMOS Y JUGUEMOS! HOY SE ACTIVA LA ZONA DE COMBATE ⚔️",
+     "detalle": "29 lo están viendo",
+     "vivo": true,
+     "directo": true
+    },
     {
      "id": "0i1Ag-QvT60",
      "titulo": "💀 BF6 | ¡HOY VAMOS CON TODO! ⚔️ LET'S GO! 🔥",
-     "detalle": "773 · Transmitido hace 1 día",
+     "detalle": "791 · Transmitido hace 1 día",
      "vivo": false,
      "directo": true
     },
     {
      "id": "VPeg2h7N4Io",
      "titulo": "🚨 BF6 | ¡HOY NO SE REGALA NADA! 💀 GUERRA TOTAL EN LA FASE 3 🔥",
-     "detalle": "890 · Transmitido hace 2 días",
+     "detalle": "898 · Transmitido hace 2 días",
      "vivo": false,
      "directo": true
     },
@@ -218,13 +225,6 @@
      "id": "1HMIZYeO5TE",
      "titulo": "🚨 ✅ BF6 | ¡SAQUEAMOS LOS SERVIDORES! 📈🔥 DESTRUCCIÓN TOTAL 🚁⚔️ LET’S GO!",
      "detalle": "1.2 K · Transmitido hace 2 sem.",
-     "vivo": false,
-     "directo": true
-    },
-    {
-     "id": "hm0Oe9c_6L0",
-     "titulo": "BF6 | 💀 ¡HOY VAMOS A SAQUEAR LOS SERVIDORES! 🚁 TANQUES, AVIONES Y DESTRUCCIÓN TOTAL ⚔️ LET’S GO!",
-     "detalle": "502 · Transmitido hace 3 sem.",
      "vivo": false,
      "directo": true
     }
