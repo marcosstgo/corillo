@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-13T18:11:25",
+ "actualizado": "2026-12-14T06:11:15",
  "pegao": [
   {
    "tmdb": 1003596,
@@ -32,7 +32,7 @@
    ],
    "trailer": "kZ2Nhqkx3-I",
    "dondeVer": [],
-   "popularidad": 379.3,
+   "popularidad": 410.7,
    "pr": false
   },
   {
@@ -64,7 +64,7 @@
    ],
    "trailer": "qdfXYN5kMBY",
    "dondeVer": [],
-   "popularidad": 146.7,
+   "popularidad": 147.1,
    "pr": false
   },
   {
@@ -102,7 +102,7 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 162.2,
+   "popularidad": 188.8,
    "pr": false
   },
   {
@@ -135,7 +135,7 @@
    ],
    "trailer": "WGOv9Pzh9cE",
    "dondeVer": [],
-   "popularidad": 228.1,
+   "popularidad": 224.7,
    "pr": false
   },
   {
@@ -148,11 +148,12 @@
    "resumen": "Después de que su hermano bebé es secuestrado por una parvada de cuervos, la decidida adolescente Prue McKeel y su compañero Curtis Mehlberg inician una desesperada misión de rescate hacia el Bosque Impasable, un bosque encantado oculto justo más allá de Portland, Oregón.",
    "generos": [
     "Animación",
+    "Fantasía",
     "Aventura",
-    "Fantasía"
+    "Acción"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/3AxfnEViGaVspgifEag5au5bVJc.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/sl5NJ1vtyhP9Vr88bB4blULsJYp.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/9nj4hBccBXBIrUpW7HHvrsownz2.jpg",
    "direccion": [
     "Travis Knight"
    ],
@@ -168,7 +169,7 @@
    ],
    "trailer": "qWX1ba0f-Qg",
    "dondeVer": [],
-   "popularidad": 114.3,
+   "popularidad": 119.9,
    "pr": false
   },
   {
@@ -201,7 +202,47 @@
    ],
    "trailer": "ORxw68y3lyw",
    "dondeVer": [],
-   "popularidad": 123.4,
+   "popularidad": 123.3,
+   "pr": false
+  },
+  {
+   "tmdb": 1623160,
+   "title": "En nombre de otro",
+   "original": "En nombre de otro",
+   "estreno": "2026-12-11",
+   "clasificacion": "R",
+   "duracion": 126,
+   "resumen": "En la mañana de Nochebuena, un hombre entra en una comisaría y confiesa haber matado a dos personas... o tres. Pero detrás de su confesión se esconde una pregunta más difícil de contestar: por qué ha decidido entregarse ahora y qué pretende con su confesión. A partir de ahí, su relato no tarda en vincularse a otro crimen que parecía cerrado, y cuya resolución escapa de toda lógica.",
+   "generos": [
+    "Misterio",
+    "Suspense",
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/90DQ2n1DbTsJSYowJAVynB0Kmtd.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/o8lwVSOsDpSrnxPi3C10lx1bPj3.jpg",
+   "direccion": [
+    "Oriol Paulo"
+   ],
+   "reparto": [
+    "Eduard Fernández",
+    "Mario Casas",
+    "Blanca Suárez",
+    "Nicolás Francella",
+    "Alexandra Jiménez",
+    "Blanca Parés",
+    "Javier Beltrán",
+    "Ana Wagener"
+   ],
+   "trailer": "drVqSxPSa6w",
+   "dondeVer": [
+    {
+     "name": "Netflix"
+    },
+    {
+     "name": "Netflix Standard with Ads"
+    }
+   ],
+   "popularidad": 99.0,
    "pr": false
   },
   {
@@ -234,47 +275,7 @@
    ],
    "trailer": "owfWVJoxXR4",
    "dondeVer": [],
-   "popularidad": 197.5,
-   "pr": false
-  },
-  {
-   "tmdb": 1623160,
-   "title": "En nombre de otro",
-   "original": "En nombre de otro",
-   "estreno": "2026-12-11",
-   "clasificacion": "R",
-   "duracion": 126,
-   "resumen": "En la mañana de Nochebuena, un hombre entra en una comisaría y confiesa haber matado a dos personas... o tres. Pero detrás de su confesión se esconde una pregunta más difícil de contestar: por qué ha decidido entregarse ahora y qué pretende con su confesión. A partir de ahí, su relato no tarda en vincularse a otro crimen que parecía cerrado, y cuya resolución escapa de toda lógica.",
-   "generos": [
-    "Misterio",
-    "Suspense",
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/weldO9h8Xob6GiDnWLufo2EixAn.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/o8lwVSOsDpSrnxPi3C10lx1bPj3.jpg",
-   "direccion": [
-    "Oriol Paulo"
-   ],
-   "reparto": [
-    "Eduard Fernández",
-    "Mario Casas",
-    "Blanca Suárez",
-    "Nicolás Francella",
-    "Alexandra Jiménez",
-    "Blanca Parés",
-    "Javier Beltrán",
-    "Ana Wagener"
-   ],
-   "trailer": "drVqSxPSa6w",
-   "dondeVer": [
-    {
-     "name": "Netflix"
-    },
-    {
-     "name": "Netflix Standard with Ads"
-    }
-   ],
-   "popularidad": 75.6,
+   "popularidad": 204.1,
    "pr": false
   },
   {
@@ -291,7 +292,7 @@
     "Fantasía"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/sRxbUe5FB25Gde0e2FnwwSckpXb.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/CB00q3rBf09v8OC0FVNPlBtwmN.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/n3D2Lmwomtbc4SZFO8hLtLL0b5q.jpg",
    "direccion": [
     "Christopher Nolan"
    ],
@@ -307,37 +308,7 @@
    ],
    "trailer": "X9nUrOnHlz0",
    "dondeVer": [],
-   "popularidad": 225.7,
-   "pr": false
-  },
-  {
-   "tmdb": 1389765,
-   "title": "Batman: Knightfall Part 2: Knightquest",
-   "original": "Batman: Knightfall Part 2: Knightquest",
-   "estreno": "2026-12-15",
-   "clasificacion": "R",
-   "duracion": 76,
-   "resumen": "La destrucción del Manicomio de Arkham libera a los criminales más peligrosos de Gotham a las calles. Batman debe capturarlos de nuevo mientras se ve llevado al límite, lo que le lleva a un enfrentamiento definitivo con el formidable Bane.",
-   "generos": [
-    "Animación",
-    "Acción",
-    "Aventura"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/nIc9dGVJAYtG3zMoHz8pWHmFC8B.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/3yyo3GsKNYKoQ0MHYZGjsLTZyur.jpg",
-   "direccion": [
-    "Jeff Wamester"
-   ],
-   "reparto": [
-    "Anson Mount",
-    "Michael Mando",
-    "Pablo Schreiber",
-    "Jack Griffo",
-    "Simon Templeman"
-   ],
-   "trailer": "9NApbwwm4aU",
-   "dondeVer": [],
-   "popularidad": 33.2,
+   "popularidad": 204.6,
    "pr": false
   },
   {
@@ -369,40 +340,37 @@
    ],
    "trailer": "v-Gy7zfOqAg",
    "dondeVer": [],
-   "popularidad": 59.4,
+   "popularidad": 55.4,
    "pr": false
   },
   {
-   "tmdb": 1300968,
-   "title": "Los juegos del hambre: Amanecer en la cosecha",
-   "original": "The Hunger Games: Sunrise on the Reaping",
-   "estreno": "2026-11-19",
-   "clasificacion": "PG-13",
-   "duracion": 159,
-   "resumen": "Ambientada décadas antes de los eventos liderados por Katniss y Peeta, la historia sigue a Haymitch Abernathy, el enigmático ganador del 50° Torneo de Los juegos del hambre, en una versión más brutal y decisiva de la competencia. La película también mostrará la primera aparición televisiva de Caesar Flickerman, cuya cobertura transformará para siempre la forma en que Panem vive los Juegos.",
+   "tmdb": 1389765,
+   "title": "Batman: Knightfall Part 2: Knightquest",
+   "original": "Batman: Knightfall Part 2: Knightquest",
+   "estreno": "2026-12-15",
+   "clasificacion": "R",
+   "duracion": 76,
+   "resumen": "La destrucción del Manicomio de Arkham libera a los criminales más peligrosos de Gotham a las calles. Batman debe capturarlos de nuevo mientras se ve llevado al límite, lo que le lleva a un enfrentamiento definitivo con el formidable Bane.",
    "generos": [
-    "Ciencia ficción",
+    "Animación",
     "Acción",
     "Aventura"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/8K4lZ5oepk3kArMWfQuqSegxSRe.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/rS1v2H1q78oW5Q4oyudbvFmTWxx.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/3yyo3GsKNYKoQ0MHYZGjsLTZyur.jpg",
    "direccion": [
-    "Francis Lawrence"
+    "Jeff Wamester"
    ],
    "reparto": [
-    "Joseph Zada",
-    "Jesse Plemons",
-    "Mckenna Grace",
-    "Ralph Fiennes",
-    "Glenn Close",
-    "Whitney Peak",
-    "Elle Fanning",
-    "Kieran Culkin"
+    "Anson Mount",
+    "Michael Mando",
+    "Pablo Schreiber",
+    "Jack Griffo",
+    "Simon Templeman"
    ],
-   "trailer": "bwZzXTUcaQo",
+   "trailer": "9NApbwwm4aU",
    "dondeVer": [],
-   "popularidad": 172.8,
+   "popularidad": 45.3,
    "pr": false
   },
   {
@@ -443,40 +411,7 @@
      "name": "Amazon Prime Video with Ads"
     }
    ],
-   "popularidad": 115.2,
-   "pr": false
-  },
-  {
-   "tmdb": 1423191,
-   "title": "Resident Evil: Noche cero",
-   "original": "Resident Evil",
-   "estreno": "2026-09-17",
-   "clasificacion": "R",
-   "duracion": 94,
-   "resumen": "Un desafortunado mensajero, encargado de entregar un paquete a un hospital remoto, se ve atrapado en medio de un brote y debe luchar contra hordas de criaturas mutantes para sobrevivir.",
-   "generos": [
-    "Terror",
-    "Ciencia ficción",
-    "Aventura"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/ntmaNFJ7O60n45E1E6HZlXeSV5e.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
-   "direccion": [
-    "Zach Cregger"
-   ],
-   "reparto": [
-    "Austin Abrams",
-    "Zach Cherry",
-    "Kali Reis",
-    "Paul Walter Hauser",
-    "Will Merrick",
-    "Andrea Miltner",
-    "Karel Dobrý",
-    "Zoé Bellas"
-   ],
-   "trailer": "d6oszs7f5aI",
-   "dondeVer": [],
-   "popularidad": 70.9,
+   "popularidad": 108.7,
    "pr": false
   },
   {
@@ -515,39 +450,138 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 52.8,
+   "popularidad": 53.2,
    "pr": false
   },
   {
-   "tmdb": 1379537,
-   "title": "La galerista",
-   "original": "The Gallerist",
-   "estreno": "2026-12-04",
-   "clasificacion": "R",
-   "duracion": 94,
-   "resumen": "Una marchante de arte guiada por la ambición se enfrentará a rivalidades y escándalos durante el Miami Art Basel.",
+   "tmdb": 1300968,
+   "title": "Los juegos del hambre: Amanecer en la cosecha",
+   "original": "The Hunger Games: Sunrise on the Reaping",
+   "estreno": "2026-11-19",
+   "clasificacion": "PG-13",
+   "duracion": 159,
+   "resumen": "Ambientada décadas antes de los eventos liderados por Katniss y Peeta, la historia sigue a Haymitch Abernathy, el enigmático ganador del 50° Torneo de Los juegos del hambre, en una versión más brutal y decisiva de la competencia. La película también mostrará la primera aparición televisiva de Caesar Flickerman, cuya cobertura transformará para siempre la forma en que Panem vive los Juegos.",
    "generos": [
-    "Comedia",
-    "Drama"
+    "Ciencia ficción",
+    "Acción",
+    "Aventura"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/lcN6FRm3AXaUEj4FDiZ9z1HTd7p.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/wGhCtIvzi9GSV6v2WymX7GQfxuT.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/8K4lZ5oepk3kArMWfQuqSegxSRe.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg",
    "direccion": [
-    "Cathy Yan"
+    "Francis Lawrence"
    ],
    "reparto": [
-    "Natalie Portman",
-    "Jenna Ortega",
-    "Catherine Zeta-Jones",
-    "Da'Vine Joy Randolph",
-    "Zach Galifianakis",
-    "Sterling K. Brown",
-    "Charli xcx",
-    "Daniel Brühl"
+    "Joseph Zada",
+    "Jesse Plemons",
+    "Mckenna Grace",
+    "Ralph Fiennes",
+    "Glenn Close",
+    "Whitney Peak",
+    "Elle Fanning",
+    "Kieran Culkin"
    ],
-   "trailer": "2ZW9QDB_PHA",
+   "trailer": "bwZzXTUcaQo",
    "dondeVer": [],
-   "popularidad": 51.0,
+   "popularidad": 173.9,
+   "pr": false
+  },
+  {
+   "tmdb": 1765072,
+   "title": "Puedes verlo todo",
+   "original": "You Can See Everything",
+   "estreno": "2026-10-16",
+   "clasificacion": "R",
+   "duracion": 175,
+   "resumen": "Treinta y cuatro días antes de ser enviada a prisión, la infame Elizabeth Holmes, fundadora de Silicon Valley, invita a un escéptico equipo de filmación a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo de una enigmática delincuente se convierte en un viaje alucinante de tres años hacia el abismo.",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/rIrr6Elak31uAw1UlxVC5iiY9jn.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+   "direccion": [
+    "Nathan Fielder",
+    "Lance Oppenheim"
+   ],
+   "reparto": [
+    "Elizabeth Holmes",
+    "Nathan Fielder",
+    "Billy Evans",
+    "Amanda Seyfried",
+    "Christopher Abbott",
+    "Lance Oppenheim",
+    "Christian Rasmus Holmes IV",
+    "Noel Anne Holmes"
+   ],
+   "trailer": "-B-gh1BlS4w",
+   "dondeVer": [],
+   "popularidad": 82.4,
+   "pr": false
+  },
+  {
+   "tmdb": 1423191,
+   "title": "Resident Evil: Noche cero",
+   "original": "Resident Evil",
+   "estreno": "2026-09-17",
+   "clasificacion": "R",
+   "duracion": 94,
+   "resumen": "Un desafortunado mensajero, encargado de entregar un paquete a un hospital remoto, se ve atrapado en medio de un brote y debe luchar contra hordas de criaturas mutantes para sobrevivir.",
+   "generos": [
+    "Terror",
+    "Ciencia ficción",
+    "Aventura"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/ntmaNFJ7O60n45E1E6HZlXeSV5e.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
+   "direccion": [
+    "Zach Cregger"
+   ],
+   "reparto": [
+    "Austin Abrams",
+    "Zach Cherry",
+    "Kali Reis",
+    "Paul Walter Hauser",
+    "Will Merrick",
+    "Andrea Miltner",
+    "Karel Dobrý",
+    "Zoé Bellas"
+   ],
+   "trailer": "d6oszs7f5aI",
+   "dondeVer": [],
+   "popularidad": 74.9,
+   "pr": false
+  },
+  {
+   "tmdb": 1248832,
+   "title": "Digger",
+   "original": "Digger",
+   "estreno": "2026-10-01",
+   "clasificacion": "R",
+   "duracion": 129,
+   "resumen": "El hombre más poderoso del mundo se embarca en una misión frenética para demostrar que es el salvador de la humanidad antes de que el desastre que ha desatado lo destruya todo.",
+   "generos": [
+    "Comedia",
+    "Drama",
+    "Ciencia ficción"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/oIrTl4UIlGvbMV1iicpgxjTMYPw.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/rrII8v7ExyX9KzyHopW6B9mfrOD.jpg",
+   "direccion": [
+    "Alejandro G. Iñárritu"
+   ],
+   "reparto": [
+    "Tom Cruise",
+    "Riz Ahmed",
+    "John Goodman",
+    "Sandra Hüller",
+    "Michael Stuhlbarg",
+    "Jesse Plemons",
+    "Robert John Burke",
+    "Emma D'Arcy"
+   ],
+   "trailer": "4jNrucYsh4A",
+   "dondeVer": [],
+   "popularidad": 38.5,
    "pr": false
   },
   {
@@ -581,103 +615,72 @@
    ],
    "trailer": "lbnbHkpQRPw",
    "dondeVer": [],
-   "popularidad": 49.8,
+   "popularidad": 46.7,
    "pr": false
   },
   {
-   "tmdb": 1765072,
-   "title": "Puedes verlo todo",
-   "original": "You Can See Everything",
-   "estreno": "2026-10-16",
+   "tmdb": 1379537,
+   "title": "La galerista",
+   "original": "The Gallerist",
+   "estreno": "2026-12-04",
    "clasificacion": "R",
-   "duracion": 175,
-   "resumen": "Treinta y cuatro días antes de ser enviada a prisión, la infame Elizabeth Holmes, fundadora de Silicon Valley, invita a un escéptico equipo de filmación a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo de una enigmática delincuente se convierte en un viaje alucinante de tres años hacia el abismo.",
-   "generos": [
-    "Documental"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/rIrr6Elak31uAw1UlxVC5iiY9jn.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
-   "direccion": [
-    "Nathan Fielder",
-    "Lance Oppenheim"
-   ],
-   "reparto": [
-    "Elizabeth Holmes",
-    "Nathan Fielder",
-    "Billy Evans",
-    "Amanda Seyfried",
-    "Christopher Abbott",
-    "Lance Oppenheim",
-    "Christian Rasmus Holmes IV",
-    "Noel Anne Holmes"
-   ],
-   "trailer": "-B-gh1BlS4w",
-   "dondeVer": [],
-   "popularidad": 80.1,
-   "pr": false
-  },
-  {
-   "tmdb": 1248832,
-   "title": "Digger",
-   "original": "Digger",
-   "estreno": "2026-10-01",
-   "clasificacion": "R",
-   "duracion": 129,
-   "resumen": "El hombre más poderoso del mundo se embarca en una misión frenética para demostrar que es el salvador de la humanidad antes de que el desastre que ha desatado lo destruya todo.",
+   "duracion": 94,
+   "resumen": "Una marchante de arte guiada por la ambición se enfrentará a rivalidades y escándalos durante el Miami Art Basel.",
    "generos": [
     "Comedia",
-    "Drama",
-    "Ciencia ficción"
+    "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/oIrTl4UIlGvbMV1iicpgxjTMYPw.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/rrII8v7ExyX9KzyHopW6B9mfrOD.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/lcN6FRm3AXaUEj4FDiZ9z1HTd7p.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/wGhCtIvzi9GSV6v2WymX7GQfxuT.jpg",
    "direccion": [
-    "Alejandro G. Iñárritu"
+    "Cathy Yan"
    ],
    "reparto": [
-    "Tom Cruise",
-    "Riz Ahmed",
-    "John Goodman",
-    "Sandra Hüller",
-    "Michael Stuhlbarg",
-    "Jesse Plemons",
-    "Robert John Burke",
-    "Emma D'Arcy"
+    "Natalie Portman",
+    "Jenna Ortega",
+    "Catherine Zeta-Jones",
+    "Da'Vine Joy Randolph",
+    "Zach Galifianakis",
+    "Sterling K. Brown",
+    "Charli xcx",
+    "Daniel Brühl"
    ],
-   "trailer": "4jNrucYsh4A",
+   "trailer": "2ZW9QDB_PHA",
    "dondeVer": [],
-   "popularidad": 37.2,
+   "popularidad": 43.1,
    "pr": false
   },
   {
-   "tmdb": 1255833,
-   "title": "La caída de la ballena",
-   "original": "Whalefall",
-   "estreno": "2026-10-15",
-   "clasificacion": "PG-13",
-   "duracion": 106,
-   "resumen": "Tras la muerte de su padre, Jay Gardiner se sumerge en la costa central de California en busca de sus restos, hasta que es tragado por una enorme ballena.",
+   "tmdb": 1381071,
+   "title": "Godzilla Minus Zero",
+   "original": "ゴジラ-0.0",
+   "estreno": "2026-11-03",
+   "clasificacion": "R",
+   "duracion": 135,
+   "resumen": "La guerra dejó a Japón en la ruina, y Godzilla lo sumió en una situación aún peor. Han pasado dos años desde entonces, y el país ha librado una lucha ardua por recuperarse y finalmente retomar su vida cotidiana. Justo cuando la humanidad lograba aferrarse a una paz duramente conquistada, una nueva amenaza irrumpe, aplastando la esperanza en un instante.",
    "generos": [
-    "Suspense"
+    "Ciencia ficción",
+    "Terror",
+    "Acción"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/5d8BZCZQaO3gCdP9JaA5B5qGFsH.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/uCA9Uz9Iq7PxCc21S5cRrjyEn2x.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/PqwtogA5wRRkboXSQQNuxtXwoy.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/rV6aarXKIRU5Nk5RfJdbrOLw05a.jpg",
    "direccion": [
-    "Brian Duffield"
+    "山崎貴"
    ],
    "reparto": [
-    "Austin Abrams",
-    "Josh Brolin",
-    "Elisabeth Shue",
-    "John Ortiz",
-    "Jane Levy",
-    "Emily Rudd",
-    "Kamy D. Bruder",
-    "Mark Meloro Jr."
+    "神木隆之介",
+    "浜辺美波",
+    "吉岡秀隆",
+    "田中泯",
+    "長澤まさみ",
+    "山田裕貴",
+    "佐々木蔵之介",
+    "安藤サクラ"
    ],
-   "trailer": "67ho3OxCmmM",
+   "trailer": "kw0YhiqOPFg",
    "dondeVer": [],
-   "popularidad": 66.5,
+   "popularidad": 52.8,
    "pr": false
   }
  ],
@@ -712,7 +715,7 @@
    ],
    "trailer": "owfWVJoxXR4",
    "dondeVer": [],
-   "popularidad": 197.5,
+   "popularidad": 204.1,
    "pr": false
   },
   {
@@ -745,7 +748,7 @@
    ],
    "trailer": "bwZzXTUcaQo",
    "dondeVer": [],
-   "popularidad": 172.8,
+   "popularidad": 173.9,
    "pr": false
   },
   {
@@ -778,7 +781,7 @@
    ],
    "trailer": "ORxw68y3lyw",
    "dondeVer": [],
-   "popularidad": 123.4,
+   "popularidad": 123.3,
    "pr": false
   },
   {
@@ -814,7 +817,7 @@
    ],
    "trailer": "wkr5TpxKOTw",
    "dondeVer": [],
-   "popularidad": 56.8,
+   "popularidad": 55.3,
    "pr": false
   },
   {
@@ -847,7 +850,7 @@
    ],
    "trailer": "kw0YhiqOPFg",
    "dondeVer": [],
-   "popularidad": 52.1,
+   "popularidad": 52.8,
    "pr": false
   },
   {
@@ -879,7 +882,7 @@
    ],
    "trailer": "A7lyvgnDuDE",
    "dondeVer": [],
-   "popularidad": 42.7,
+   "popularidad": 41.9,
    "pr": false
   },
   {
@@ -911,7 +914,7 @@
    ],
    "trailer": "j0MROuSV-pA",
    "dondeVer": [],
-   "popularidad": 38.6,
+   "popularidad": 39.5,
    "pr": false
   },
   {
@@ -927,7 +930,7 @@
     "Bélica"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/fbMdcemhmAed9jkKTzUKYoSpSnl.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/bDsmYvrzto7xrEwqDpLC3SPhn9A.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/wM4LLukeBIfhjn7LcVP6VIced4p.jpg",
    "direccion": [
     "Javier Ambrossi",
     "Javier Calvo"
@@ -948,7 +951,7 @@
      "name": "Netflix"
     }
    ],
-   "popularidad": 38.5,
+   "popularidad": 40.4,
    "pr": false
   },
   {
@@ -980,7 +983,7 @@
    ],
    "trailer": "guKEdb_iRXw",
    "dondeVer": [],
-   "popularidad": 29.1,
+   "popularidad": 26.8,
    "pr": false
   },
   {
@@ -1018,7 +1021,7 @@
      "name": "Angel Studios"
     }
    ],
-   "popularidad": 27.0,
+   "popularidad": 27.7,
    "pr": false
   },
   {
@@ -1054,7 +1057,7 @@
    ],
    "trailer": "bRMu8S6FQ9c",
    "dondeVer": [],
-   "popularidad": 25.3,
+   "popularidad": 23.3,
    "pr": false
   },
   {
@@ -1088,7 +1091,7 @@
    ],
    "trailer": "VL-xjzQFWsY",
    "dondeVer": [],
-   "popularidad": 25.3,
+   "popularidad": 22.7,
    "pr": false
   },
   {
@@ -1121,7 +1124,7 @@
    ],
    "trailer": "Haw_sznA5aQ",
    "dondeVer": [],
-   "popularidad": 21.4,
+   "popularidad": 20.5,
    "pr": false
   },
   {
@@ -1154,7 +1157,7 @@
    ],
    "trailer": "MLwTyQOhBkw",
    "dondeVer": [],
-   "popularidad": 14.7,
+   "popularidad": 13.5,
    "pr": false
   },
   {
@@ -1185,7 +1188,7 @@
    ],
    "trailer": "SzopCeFAWF0",
    "dondeVer": [],
-   "popularidad": 9.8,
+   "popularidad": 10.0,
    "pr": false
   },
   {
@@ -1215,7 +1218,7 @@
    ],
    "trailer": "uO4wsV7HEUY",
    "dondeVer": [],
-   "popularidad": 7.2,
+   "popularidad": 6.8,
    "pr": false
   },
   {
@@ -1248,7 +1251,7 @@
    ],
    "trailer": "iXA7BmrBBxs",
    "dondeVer": [],
-   "popularidad": 7.0,
+   "popularidad": 6.8,
    "pr": false
   },
   {
@@ -1280,7 +1283,7 @@
    ],
    "trailer": "SNbVMk-nLu4",
    "dondeVer": [],
-   "popularidad": 5.1,
+   "popularidad": 4.4,
    "pr": false
   },
   {
@@ -1313,7 +1316,7 @@
    ],
    "trailer": "Dihu6iM__rI",
    "dondeVer": [],
-   "popularidad": 4.4,
+   "popularidad": 4.1,
    "pr": false
   },
   {
@@ -1347,7 +1350,7 @@
    ],
    "trailer": "IXZMB2cSnls",
    "dondeVer": [],
-   "popularidad": 4.2,
+   "popularidad": 4.0,
    "pr": false
   },
   {
@@ -1378,7 +1381,7 @@
    ],
    "trailer": "AyYaNvtC2i0",
    "dondeVer": [],
-   "popularidad": 3.2,
+   "popularidad": 3.1,
    "pr": false
   },
   {
@@ -1408,7 +1411,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.3,
+   "popularidad": 1.5,
    "pr": true
   },
   {
@@ -1439,14 +1442,14 @@
    ],
    "trailer": "3vVLiARu62s",
    "dondeVer": [],
-   "popularidad": 1.2,
+   "popularidad": 1.4,
    "pr": false
   },
   {
    "tmdb": 1755954,
    "title": "Fight Back",
    "original": "Fight Back",
-   "estreno": "2026-11-19",
+   "estreno": "2026-10-16",
    "clasificacion": null,
    "duracion": null,
    "resumen": "",
@@ -1472,7 +1475,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.2,
+   "popularidad": 1.1,
    "pr": true
   },
   {
@@ -1501,7 +1504,7 @@
    ],
    "trailer": "ZyNMlP3THNo",
    "dondeVer": [],
-   "popularidad": 0.9,
+   "popularidad": 0.8,
    "pr": true
   },
   {
@@ -1533,7 +1536,7 @@
    ],
    "trailer": "3-AgW_RineQ",
    "dondeVer": [],
-   "popularidad": 0.7,
+   "popularidad": 1.0,
    "pr": false
   },
   {
@@ -1648,7 +1651,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.1,
+   "popularidad": 0.2,
    "pr": false
   }
  ],
@@ -1684,7 +1687,7 @@
    ],
    "trailer": "kZ2Nhqkx3-I",
    "dondeVer": [],
-   "popularidad": 379.3,
+   "popularidad": 410.7,
    "pr": false
   },
   {
@@ -1716,7 +1719,7 @@
    ],
    "trailer": "qdfXYN5kMBY",
    "dondeVer": [],
-   "popularidad": 146.7,
+   "popularidad": 147.1,
    "pr": false
   },
   {
@@ -1749,7 +1752,7 @@
    ],
    "trailer": "ynYeK7nVE3U",
    "dondeVer": [],
-   "popularidad": 26.5,
+   "popularidad": 27.4,
    "pr": false
   },
   {
@@ -1783,7 +1786,7 @@
    ],
    "trailer": "-EFxXA0mPII",
    "dondeVer": [],
-   "popularidad": 20.3,
+   "popularidad": 19.7,
    "pr": false
   },
   {
@@ -1814,7 +1817,7 @@
    ],
    "trailer": "m7oRH0jExvI",
    "dondeVer": [],
-   "popularidad": 16.9,
+   "popularidad": 16.1,
    "pr": false
   },
   {
@@ -1847,7 +1850,7 @@
    ],
    "trailer": "zELcqKfRKOI",
    "dondeVer": [],
-   "popularidad": 11.9,
+   "popularidad": 12.3,
    "pr": false
   },
   {
@@ -1880,7 +1883,7 @@
    ],
    "trailer": "rDZplZFnbOk",
    "dondeVer": [],
-   "popularidad": 11.5,
+   "popularidad": 10.5,
    "pr": false
   },
   {
@@ -1912,7 +1915,7 @@
    ],
    "trailer": "VAlNpeuoo4w",
    "dondeVer": [],
-   "popularidad": 9.8,
+   "popularidad": 11.0,
    "pr": false
   },
   {
@@ -1974,7 +1977,7 @@
    ],
    "trailer": "_JuFzykd75c",
    "dondeVer": [],
-   "popularidad": 5.7,
+   "popularidad": 5.8,
    "pr": false
   },
   {
@@ -2005,7 +2008,7 @@
    ],
    "trailer": "5yY6V9MbEoE",
    "dondeVer": [],
-   "popularidad": 5.4,
+   "popularidad": 5.2,
    "pr": false
   },
   {
@@ -2037,7 +2040,7 @@
    ],
    "trailer": "sJAqmdXaM8U",
    "dondeVer": [],
-   "popularidad": 4.8,
+   "popularidad": 3.9,
    "pr": false
   },
   {
@@ -2068,7 +2071,38 @@
    ],
    "trailer": "IS6kvDygiDE",
    "dondeVer": [],
-   "popularidad": 2.7,
+   "popularidad": 3.1,
+   "pr": false
+  },
+  {
+   "tmdb": 1726370,
+   "title": "The Greatest Showdown",
+   "original": "The Greatest Showdown",
+   "estreno": "2026-12-22",
+   "clasificacion": null,
+   "duracion": null,
+   "resumen": "",
+   "generos": [
+    "Comedia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/sPGkHD6mF3IFmNHfSw7EkjbGw2F.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/uQ5yuE1qJlRibKL4LVx7E0OqBYB.jpg",
+   "direccion": [
+    "Jun Robles Lana"
+   ],
+   "reparto": [
+    "Vice Ganda",
+    "Vic Sotto",
+    "Lucas Andalio",
+    "Jose Manalo",
+    "Ruby Ruiz",
+    "Ryzza Mae Dizon",
+    "JM Ibarra",
+    "Fyang Smith"
+   ],
+   "trailer": "uosbfIfX704",
+   "dondeVer": [],
+   "popularidad": 2.2,
    "pr": false
   },
   {
@@ -2099,37 +2133,6 @@
     "Rebekah Wiggins"
    ],
    "trailer": "0z9o6EP6wvw",
-   "dondeVer": [],
-   "popularidad": 2.6,
-   "pr": false
-  },
-  {
-   "tmdb": 1726370,
-   "title": "The Greatest Showdown",
-   "original": "The Greatest Showdown",
-   "estreno": "2026-12-22",
-   "clasificacion": null,
-   "duracion": null,
-   "resumen": "",
-   "generos": [
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/sPGkHD6mF3IFmNHfSw7EkjbGw2F.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/uQ5yuE1qJlRibKL4LVx7E0OqBYB.jpg",
-   "direccion": [
-    "Jun Robles Lana"
-   ],
-   "reparto": [
-    "Vice Ganda",
-    "Vic Sotto",
-    "Lucas Andalio",
-    "Jose Manalo",
-    "Ruby Ruiz",
-    "Ryzza Mae Dizon",
-    "JM Ibarra",
-    "Fyang Smith"
-   ],
-   "trailer": "uosbfIfX704",
    "dondeVer": [],
    "popularidad": 2.4,
    "pr": false
@@ -2163,7 +2166,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 2.3,
+   "popularidad": 2.5,
    "pr": false
   },
   {
@@ -2191,7 +2194,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.5,
+   "popularidad": 1.6,
    "pr": false
   },
   {
@@ -2217,7 +2220,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.4,
+   "popularidad": 1.3,
    "pr": false
   },
   {
@@ -2284,7 +2287,7 @@
    ],
    "trailer": "le6R3Okt1QI",
    "dondeVer": [],
-   "popularidad": 1.3,
+   "popularidad": 1.4,
    "pr": false
   },
   {
@@ -2340,7 +2343,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.1,
+   "popularidad": 1.4,
    "pr": false
   },
   {
@@ -2397,7 +2400,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.0,
+   "popularidad": 0.9,
    "pr": false
   },
   {
@@ -2431,7 +2434,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.8,
+   "popularidad": 0.7,
    "pr": false
   },
   {
@@ -2456,7 +2459,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.8,
+   "popularidad": 1.1,
    "pr": false
   },
   {
@@ -2485,7 +2488,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.7,
+   "popularidad": 0.8,
    "pr": false
   },
   {
@@ -2507,7 +2510,7 @@
    "reparto": [],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.7,
+   "popularidad": 0.9,
    "pr": false
   },
   {
@@ -2531,7 +2534,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.6,
+   "popularidad": 0.7,
    "pr": false
   }
  ]
