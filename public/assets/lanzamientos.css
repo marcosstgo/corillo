@@ -1,0 +1,81 @@
+/* /lanzamientos/ (15-dic-2026) — mismas variables del sitio (site2.css). */
+.lz{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) var(--h2-gutter) 90px}
+.lz-hd{margin:clamp(18px,4vw,40px) 0 22px}
+.lz-kicker{margin:0 0 8px;color:var(--h2-cyan);font:800 .85rem var(--h2-body);text-transform:uppercase;letter-spacing:.12em}
+.lz-hd h1{margin:0;font:800 clamp(2.6rem,8vw,5.6rem)/.9 var(--h2-display);letter-spacing:-.045em}
+.lz-hd p:last-child{margin:14px 0 0;max-width:60ch;color:var(--h2-mute);font:500 clamp(1rem,1.5vw,1.2rem)/1.5 var(--h2-body)}
+
+.lz-barra{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;
+  padding:12px 0;margin:0 0 6px;background:linear-gradient(var(--h2-ink) 75%,transparent)}
+.lz-plats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lz-plats::-webkit-scrollbar{display:none}
+.lz-f{flex:none;padding:9px 15px;border-radius:999px;border:1px solid var(--h2-line);background:var(--h2-panel);color:var(--h2-bone);
+  font:700 .92rem var(--h2-body);cursor:pointer;transition:background .12s,border-color .12s}
+.lz-f:hover{border-color:rgba(255,255,255,.3)}
+.lz-f.on{background:var(--h2-bone);color:var(--h2-ink);border-color:var(--h2-bone)}
+.lz-solo{display:flex;align-items:center;gap:8px;font:700 .92rem var(--h2-body);cursor:pointer;user-select:none}
+.lz-solo input{width:18px;height:18px;accent-color:var(--h2-cyan)}
+
+.lz-saltos{display:flex;gap:6px 14px;flex-wrap:wrap;margin:0 0 8px;font:600 .9rem var(--h2-body)}
+.lz-saltos a{color:var(--h2-mute);text-decoration:none}.lz-saltos a:hover{color:var(--h2-bone)}
+
+.lz-grupo{margin-top:clamp(30px,5vw,52px);scroll-margin-top:70px}
+.lz-grupo[hidden]{display:none}
+.lz-grupo h2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 16px;font:800 clamp(1.6rem,3.6vw,2.4rem)/1 var(--h2-display);letter-spacing:-.03em}
+.lz-grupo h2 small{color:var(--h2-mute);font:600 .95rem var(--h2-body);letter-spacing:0;text-transform:none}
+.lz-n{margin-left:auto;color:var(--h2-mute);font:700 .85rem var(--h2-body);letter-spacing:0}
+.lz-g-hoy h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--h2-live);box-shadow:0 0 0 5px rgba(255,45,85,.22);align-self:center;animation:lzLate 1.6s infinite}
+@keyframes lzLate{50%{box-shadow:0 0 0 9px rgba(255,45,85,0)}}
+.lz-g-ya{opacity:.72}
+
+.lz-cartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.lz-cartas-xl{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+.lz-c{display:flex;flex-direction:column;background:var(--h2-panel);border:1px solid var(--h2-line);border-radius:14px;overflow:hidden;
+  transition:transform .15s,border-color .15s}
+.lz-c:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.24)}
+.lz-c[hidden]{display:none}
+.lz-arte{position:relative;aspect-ratio:460/215;background:hsl(var(--tono) 55% 26%)}
+.lz-arte img{display:block;width:100%;height:100%;object-fit:cover}
+.lz-sin{position:absolute;inset:0;display:flex;align-items:center;padding:18px 18px 18px 84px;
+  background:radial-gradient(120% 140% at 100% 0,hsl(calc(var(--tono) + 40) 70% 45% / .55),transparent 60%),
+             linear-gradient(135deg,hsl(var(--tono) 60% 30%),hsl(calc(var(--tono) + 60) 55% 18%));
+  font:800 clamp(1.05rem,2vw,1.35rem)/1.08 var(--h2-display);letter-spacing:-.02em;color:#fff;text-wrap:balance;
+  overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4}
+.lz-sin{display:flex}
+.lz-dia{position:absolute;left:10px;top:10px;display:grid;justify-items:center;min-width:56px;padding:6px 8px 5px;border-radius:10px;
+  background:rgba(6,20,63,.88);backdrop-filter:blur(6px);line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.lz-dia b{font:800 1.45rem var(--h2-display)}
+.lz-dia span{font:800 .72rem var(--h2-body);text-transform:uppercase;letter-spacing:.08em;color:var(--h2-cyan);margin-top:2px}
+.lz-dia small{font:600 .68rem var(--h2-body);color:var(--h2-mute);margin-top:3px}
+.lz-cuenta{position:absolute;right:10px;bottom:10px;padding:6px 11px;border-radius:999px;background:var(--h2-live);color:#fff;
+  font:800 .82rem var(--h2-body);font-variant-numeric:tabular-nums;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.lz-cuenta:empty{display:none}
+.lz-info{display:flex;flex-direction:column;gap:8px;padding:13px 14px 15px;flex:1}
+.lz-info h3{margin:0;font:800 1.08rem/1.2 var(--h2-body);overflow-wrap:anywhere}
+.lz-cartas-xl .lz-info h3{font-size:1.3rem}
+.lz-info h3 a{color:inherit;text-decoration:none}.lz-info h3 a:hover{text-decoration:underline}
+.lz-meta{margin:0;color:var(--h2-mute);font:500 .88rem/1.4 var(--h2-body)}
+.lz-chips{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:4px 0 0;list-style:none}
+.lz-chips li{padding:3px 8px;border-radius:6px;font:800 .72rem var(--h2-body);letter-spacing:.02em;background:rgba(255,255,255,.08)}
+.lz-p-pc{color:#e8ecf8}
+.lz-p-ps{background:rgba(0,112,209,.28)!important;color:#9fd0ff}
+.lz-p-xbox{background:rgba(16,124,16,.3)!important;color:#9ff09f}
+.lz-p-switch{background:rgba(230,0,18,.26)!important;color:#ffb0b6}
+.lz-tipo{background:rgba(255,210,63,.16)!important;color:var(--h2-mag)}
+.lz-vacio{color:var(--h2-mute);font:600 .95rem var(--h2-body)}
+.lz-pie{margin-top:56px;color:var(--h2-mute);font:500 .9rem/1.6 var(--h2-body)}
+.lz-pie p{margin:0 0 6px}.lz-pie a{color:var(--h2-cyan)}
+
+@media (max-width:720px){
+  .lz-barra{gap:10px}
+  .lz-cartas{grid-template-columns:1fr;gap:12px}
+  .lz-cartas:not(.lz-cartas-xl) .lz-c{flex-direction:row}
+  .lz-cartas:not(.lz-cartas-xl) .lz-arte{flex:none;width:44%;aspect-ratio:auto;min-height:104px}
+  .lz-cartas:not(.lz-cartas-xl) .lz-sin{padding:62px 10px 10px;font-size:.92rem;align-items:flex-end}
+  .lz-cartas:not(.lz-cartas-xl) .lz-dia{left:6px;top:6px;min-width:44px;padding:4px 6px}
+  .lz-cartas:not(.lz-cartas-xl) .lz-dia b{font-size:1.1rem}
+  .lz-cartas:not(.lz-cartas-xl) .lz-info{padding:10px 12px;gap:5px}
+  .lz-cartas:not(.lz-cartas-xl) .lz-info h3{font-size:.98rem}
+  .lz-cartas-xl{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.lz-c,.lz-g-hoy h2::before{transition:none;animation:none}}

@@ -1,0 +1,95 @@
+---
+/* /lanzamientos/ (15-dic-2026): lo que sale en juegos, por fecha. Página estática para Google; la arma cada mañana
+   scripts/update-lanzamientos.py (Wikipedia + portadas de Steam). Filtros y cuenta regresiva en /assets/lanzamientos.js. */
+import SiteShell from '../../layouts/SiteShell.astro';
+import { agrupar, juegos, plataformas, PLATAFORMA, dia, fechaActualizado, tono, hoyPR } from '../../data/lanzamientos';
+
+const grupos = agrupar();
+const hoy = hoyPR();
+const canonical = 'https://corillo.live/lanzamientos/';
+const proximos = juegos.filter(j => j.fecha >= hoy);
+const grandes = proximos.filter(j => j.grande).slice(0, 3).map(j => j.titulo);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Lanzamientos de videojuegos', url: canonical,
+  description: 'Calendario de juegos que salen hoy, mañana, esta semana y los próximos meses en PC, PS5, Xbox y Switch.',
+  mainEntity: { '@type': 'ItemList', numberOfItems: proximos.length,
+    itemListElement: proximos.slice(0, 100).map((j, i) => ({ '@type': 'ListItem', position: i + 1,
+      item: { '@type': 'VideoGame', name: j.titulo, datePublished: j.fecha,
+              gamePlatform: plataformas(j).map(p => PLATAFORMA[p].nombre), genre: j.generos,
+              ...(j.estudio ? { author: { '@type': 'Organization', name: j.estudio } } : {}) } })) },
+};
+const grande = (clave: string) => clave === 'hoy' || clave === 'manana';
+---
+<SiteShell title="Lanzamientos de videojuegos: hoy, esta semana y los próximos meses | CORILLO"
+           description={`Calendario de lanzamientos en PC, PS5, Xbox y Switch: lo que sale hoy, mañana, esta semana y los próximos meses. Pronto: ${grandes.join(', ')}.`}
+           canonical={canonical}>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/assets/lanzamientos.css?v=1">
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <div class="lz" data-hoy={hoy}>
+    <header class="lz-hd">
+      <p class="lz-kicker"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Nunca te pierdas un juego</p>
+      <h1>Lanzamientos</h1>
+      <p>Lo que sale en PC, PlayStation, Xbox y Switch: hoy, esta semana y los próximos meses.</p>
+    </header>
+
+    <div class="lz-barra" role="group" aria-label="Filtrar">
+      <div class="lz-plats">
+        <button type="button" class="lz-f on" data-plat="">Todo</button>
+        <button type="button" class="lz-f" data-plat="pc"><i class="fa-brands fa-windows" aria-hidden="true"></i> PC</button>
+        <button type="button" class="lz-f" data-plat="ps"><i class="fa-brands fa-playstation" aria-hidden="true"></i> PlayStation</button>
+        <button type="button" class="lz-f" data-plat="xbox"><i class="fa-brands fa-xbox" aria-hidden="true"></i> Xbox</button>
+        <button type="button" class="lz-f" data-plat="switch"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> Switch</button>
+      </div>
+      <label class="lz-solo"><input type="checkbox" id="lzGrandes" checked> <span>Solo los grandes</span></label>
+    </div>
+
+    <nav class="lz-saltos" aria-label="Ir a">
+      {grupos.filter(g => g.clave !== 'ya').map(g => <a href={`#${g.clave}`}>{g.titulo}</a>)}
+    </nav>
+
+    {grupos.map(g => (
+      <section class:list={['lz-grupo', `lz-g-${g.clave}`]} id={g.clave} aria-labelledby={`t-${g.clave}`}>
+        <h2 id={`t-${g.clave}`}>{g.titulo}{g.sub && <small>{g.sub}</small>}<span class="lz-n" data-n></span></h2>
+        <div class:list={['lz-cartas', grande(g.clave) && 'lz-cartas-xl']}>
+          {g.juegos.map(j => {
+            const d = dia(j.fecha);
+            const filtros = [...new Set(j.plataformas.map(p => PLATAFORMA[p]?.filtro))].join(' ');
+            return (
+              <article class="lz-c" data-plat={filtros} data-grande={j.grande ? '1' : '0'} data-fecha={j.fecha}
+                       style={`--tono:${tono(j.slug)}`}>
+                <div class="lz-arte">
+                  {j.imagen
+                    ? <img src={j.imagen} alt="" width="460" height="215" loading={grande(g.clave) ? 'eager' : 'lazy'} decoding="async" referrerpolicy="no-referrer" />
+                    : <span class="lz-sin" aria-hidden="true">{j.titulo}</span>}
+                  <time class="lz-dia" datetime={j.fecha}><b>{d.num}</b><span>{d.mes}</span><small>{d.sem}</small></time>
+                  {grande(g.clave) && <span class="lz-cuenta" data-cuenta={j.fecha}></span>}
+                </div>
+                <div class="lz-info">
+                  <h3>{j.appid
+                    ? <a href={`https://store.steampowered.com/app/${j.appid}/`} target="_blank" rel="noopener nofollow">{j.titulo}</a>
+                    : j.titulo}</h3>
+                  <p class="lz-meta">{[j.generos.slice(0, 2).join(' · '), j.estudio].filter(Boolean).join(' — ')}</p>
+                  <ul class="lz-chips">
+                    {j.tipo && j.tipo !== 'Nuevo' && <li class="lz-tipo">{j.tipo}</li>}
+                    {j.region && <li class="lz-tipo">Solo {j.region === 'JP' ? 'Japón' : j.region}</li>}
+                    {plataformas(j).map(p => <li class={`lz-p lz-p-${PLATAFORMA[p].filtro}`}>{PLATAFORMA[p].nombre}</li>)}
+                  </ul>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <p class="lz-vacio" hidden>Nada con este filtro.</p>
+      </section>
+    ))}
+
+    <footer class="lz-pie">
+      <p>Fechas de <a href="https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027" rel="noopener nofollow" target="_blank">Wikipedia</a>
+         (cada juego cita su fuente allí) y portadas de Steam. Las fechas pueden cambiar: los estudios las mueven.</p>
+      <p>Actualizado el {fechaActualizado()} (hora de Puerto Rico).</p>
+    </footer>
+  </div>
+  <script is:inline src="/assets/lanzamientos.js?v=1" defer></script>
+</SiteShell>
