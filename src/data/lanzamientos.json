@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-15T00:33-04:00",
+ "actualizado": "2026-12-15T00:57-04:00",
  "fuente": "Wikipedia (List of video games released in …) y Steam",
  "juegos": [
   {
@@ -18,7 +18,9 @@
    "estudio": "Panache Digital Games",
    "editora": "Fictions",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 536270,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/536270/header.jpg"
   },
   {
    "titulo": "Drunken Goddess Reflux",
@@ -74,7 +76,9 @@
    "estudio": "Singularity 6",
    "editora": "",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 2707930,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2707930/06ec97ff53fe477519971f4d42fc4182e13d1547/header.jpg"
   },
   {
    "titulo": "Replaced",
@@ -91,7 +95,9 @@
    "estudio": "Sad Cat Studios",
    "editora": "Atari",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 1663850,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1663850/9079d7a26c8720ed0616f1bd7f912ccc22a535d4/header.jpg"
   },
   {
    "titulo": "Don't Fret",
@@ -202,7 +208,9 @@
    "estudio": "AdHoc Studio",
    "editora": "",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 2592160,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2592160/header.jpg"
   },
   {
    "titulo": "Riders Republic",
@@ -219,7 +227,9 @@
    "estudio": "Ubisoft Annecy",
    "editora": "Ubisoft",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 2290180,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2290180/5427bea5b9a92b69a446b70af45e52a0f6919826/header_alt_assets_6.jpg"
   },
   {
    "titulo": "There Are No Ghosts at the Grand",
@@ -366,7 +376,9 @@
    "estudio": "The Water Museum",
    "editora": "Critical Reflex",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 2763670,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2763670/header.jpg"
   },
   {
    "titulo": "Attack on Titan 3",
@@ -401,7 +413,9 @@
    "estudio": "RideonJapan",
    "editora": "",
    "grande": true,
-   "region": "JP"
+   "region": "JP",
+   "appid": 5150750,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5150750/fb405c38052bb7c115d503eac31a2dd75caf6f0d/header.jpg"
   },
   {
    "titulo": "Ninja Baseball League-Man: Bases Loaded",
@@ -628,7 +642,9 @@
    "estudio": "Team Cherry",
    "editora": "",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 1030300,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/825cc71ed73a41c2c172be2ed8c4d970838a4720/header.jpg"
   },
   {
    "titulo": "Path of Exile 2",
@@ -665,7 +681,9 @@
    "estudio": "Enhance, Monstars, Camouflaj",
    "editora": "Enhance",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 2370000,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2370000/b3416ea55318a28142922206c47eff907b457e59/header.jpg"
   },
   {
    "titulo": "Silver Palace",
@@ -734,7 +752,9 @@
    "estudio": "Claymore Game Studios, Engine Software",
    "editora": "Kalypso Media",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 1479730,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1479730/header.jpg"
   },
   {
    "titulo": "Hubert",
@@ -750,7 +770,9 @@
    "estudio": "Brocap Studio",
    "editora": "",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 764930,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/764930/55f135a3312f2eacb033d86c9527f574ca360a83/header.jpg"
   },
   {
    "titulo": "Sanitarium Enhanced",
@@ -788,7 +810,9 @@
    "estudio": "Broadsword Online Games",
    "editora": "Electronic Arts",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 1286830,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286830/header.jpg"
   },
   {
    "titulo": "Yooka-Laylee and the Impossible Lair: Definitive Edition",
@@ -824,9 +848,7 @@
    "estudio": "ShrooMoon UG",
    "editora": "Deck13 Spotlight",
    "grande": false,
-   "region": "",
-   "appid": 1635500,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1635500/bd1b5b72b15d39fa4c5c9b6b2eab1276a1b6f47e/header.jpg"
+   "region": ""
   },
   {
    "titulo": "The First Zombie",
@@ -1202,7 +1224,9 @@
    "estudio": "Gemdrops, Too Kyo Games",
    "editora": "Spike Chunsoft",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 3751230,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3751230/fc422cd5527bbb4a9386edabd75f5280593c164c/header.jpg"
   },
   {
    "titulo": "Terranigma",
@@ -1510,7 +1534,9 @@
    "estudio": "Daniel Benmergui",
    "editora": "Annapurna Interactive",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 1624540,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1624540/571e1a5768b7525d480fe57743fce42de0c826dd/header.jpg"
   },
   {
    "titulo": "Cats in the Shell",
@@ -1606,7 +1632,9 @@
    "estudio": "Fabraz",
    "editora": "PM Studios",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 2585890,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2585890/3a852b4d723bb9ef49f38a65dec253d89bf9d030/header.jpg"
   },
   {
    "titulo": "Dungeons & Dragons: Long Rest Tavern",
@@ -1698,7 +1726,9 @@
    "estudio": "Crema, GGTech Studios",
    "editora": "Crema",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 2510960,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2510960/9eed19ba2e454b3a0a00dde88966dcd2e5decc04/header.jpg"
   },
   {
    "titulo": "Crystals of Irm",
@@ -1875,7 +1905,9 @@
    "estudio": "Playground Games",
    "editora": "Xbox Game Studios",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 2483190,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/4b9a052f98890bffe6af6ae6b60eab8e382a49b5/header_alt_assets_7.jpg"
   },
   {
    "titulo": "Cleaner Company",
@@ -2048,7 +2080,9 @@
    "estudio": "Sandlot",
    "editora": "D3 Publisher",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 2291060,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2291060/header.jpg"
   },
   {
    "titulo": "Fate/Extra Record",
@@ -2087,7 +2121,9 @@
    "estudio": "Inti Creates",
    "editora": "",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 3253630,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3253630/header.jpg"
   },
   {
    "titulo": "Karous: The Blur of Re:venant – New Order",
@@ -2858,7 +2894,9 @@
    "estudio": "Nihon Falcom",
    "editora": "NIS America",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 579180,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/579180/header.jpg"
   },
   {
    "titulo": "Demon Kill Demon: Yomi 1984",
@@ -3017,7 +3055,9 @@
    "estudio": "Millennium Kitchen",
    "editora": "Neos",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 2699820,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2699820/header.jpg"
   },
   {
    "titulo": "Trine 6: Together in Time",
@@ -3378,7 +3418,9 @@
    "estudio": "IO Interactive",
    "editora": "",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 3768760,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/02b4d5a10e71ab41ed0258064800f9414852e90d/header_alt_assets_6.jpg"
   },
   {
    "titulo": "Earth Defense Force 6.2: Invaders from Another World",
@@ -3507,7 +3549,9 @@
    "estudio": "Capcom",
    "editora": "",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 3764200,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/ce5437442768e38eb575f205ab9397d0264017b0/header.jpg"
   },
   {
    "titulo": "Girls und Panzer: All-Star Tank Carnival",
@@ -3560,7 +3604,9 @@
    "estudio": "Brimstone",
    "editora": "Oro Interactive",
    "grande": true,
-   "region": ""
+   "region": "",
+   "appid": 4069520,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4069520/447743c3a9b7b178f7e71676d3a334766aee739c/header_alt_assets_3.jpg"
   },
   {
    "titulo": "Baptiste",

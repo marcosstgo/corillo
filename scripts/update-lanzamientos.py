@@ -200,13 +200,39 @@ def de_wikipedia(http: httpx.Client, anio: int) -> list[dict]:
     return juegos
 
 
-def portada_steam(http: httpx.Client, titulo: str, cache: dict) -> dict | None:
+EDICION = re.compile(r'\s*(?:[–:-]\s*)?(?:(?:Nintendo )?Switch 2 Edition|Deluxe Edition|Definitive Edition|Special Edition|'
+                     r'Complete Edition|Ultimate Edition|Enhanced Edition|Remastered|Remaster|HD|Plus)\s*$', re.I)
+
+
+def variantes(titulo: str, tipo: str = '') -> list[str]:
+    """El título y, si lleva coletilla de edición, el título sin ella. «2×2» se busca también como «2x2»."""
+    vs = [titulo]
+    base = EDICION.sub('', titulo).strip(' –:-')
+    if base and base != titulo:
+        vs.append(base)
+    if '×' in titulo:
+        vs.append(titulo.replace('×', 'x'))
+    if tipo == 'Expansión':   # una expansión usa la portada de su juego: «Silksong – Sea of Sorrow» → «Silksong»
+        for sep in (' – ', ': '):
+            if sep in titulo:
+                vs.append(titulo.rsplit(sep, 1)[0])
+    return vs
+
+
+def portada_steam(http: httpx.Client, titulo: str, cache: dict, tipo: str = '') -> dict | None:
     if titulo in cache:
         return cache[titulo]
     try:
         r = http.get('https://store.steampowered.com/api/storesearch/', params={'term': titulo, 'cc': 'us', 'l': 'english'})
         r.raise_for_status()
-        cerca = [i for i in (r.json().get('items') or []) if slug_de(i['name']) == slug_de(titulo)]
+        items = r.json().get('items') or []
+        cerca = [i for i in items if slug_de(i['name']) == slug_de(titulo)]
+        for v in variantes(titulo, tipo)[1:]:      # «… Deluxe Edition», «– Nintendo Switch 2 Edition»: la portada del juego base
+            if cerca:
+                break
+            r = http.get('https://store.steampowered.com/api/storesearch/', params={'term': v, 'cc': 'us', 'l': 'english'})
+            cerca = [i for i in (r.json().get('items') or []) if slug_de(i['name']) == slug_de(v)]
+            time.sleep(1.2)
     except (httpx.HTTPError, ValueError):
         return None   # no se guarda: se intenta otra vez mañana
     ficha = None
@@ -249,11 +275,9 @@ def main() -> int:
         cache = json.loads(PORTADAS.read_text()) if PORTADAS.exists() else {}
         if '--sin-portadas' not in sys.argv:
             for j in juegos:
-                if 'pc' in j['plataformas'] and (j['grande'] or j['fecha'] <= (hoy + timedelta(days=45)).isoformat()):
-                    if (p := portada_steam(http, j['titulo'], cache)):
+                if j['grande'] or ('pc' in j['plataformas'] and j['fecha'] <= (hoy + timedelta(days=45)).isoformat()):
+                    if (p := portada_steam(http, j['titulo'], cache, j['tipo'])):
                         j.update(p)
-                elif cache.get(j['titulo']):
-                    j.update(cache[j['titulo']])
             PORTADAS.parent.mkdir(parents=True, exist_ok=True)
             PORTADAS.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True))
     SALIDA.write_text(json.dumps({'actualizado': datetime.now(ZONA).isoformat(timespec='minutes'),
