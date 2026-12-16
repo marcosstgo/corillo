@@ -2218,3 +2218,6 @@ body.theme-twitch { background: radial-gradient(800px 400px at 50% 0%,rgba(145,7
   .crl-player-reel-card { width: auto; flex-shrink: unset; }
   .crl-player-reel-thumb { width: 100%; height: 0; padding-bottom: 177.78%; }
 }
+
+/* Logo nuevo (La Ronda, 16-dic-2026): la tinta del logo cambia con el tema. */
+[data-theme="light"] { --logo-tinta: #06143f; }
