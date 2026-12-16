@@ -34,10 +34,10 @@ const ld = pubDate ? {
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
   headline: heroTitle.slice(0, 110), description, inLanguage: 'es',
   datePublished: pubDate, dateModified: pubDate,
-  image: [image ? new URL(image, 'https://corillo.live/').href : 'https://corillo.live/assets/og-corillo.jpg'],
+  image: [image ? new URL(image, 'https://corillo.live/').href : 'https://corillo.live/assets/og-corillo-2.jpg'],
   articleSection: cat.label, keywords: tags.join(', ') || undefined,
   author: { '@type': 'Organization', name: 'CORILLO', url: 'https://corillo.live/' },
-  publisher: { '@type': 'Organization', name: 'CORILLO', url: 'https://corillo.live/', logo: { '@type': 'ImageObject', url: 'https://corillo.live/assets/og-corillo.jpg' } },
+  publisher: { '@type': 'Organization', name: 'CORILLO', url: 'https://corillo.live/', logo: { '@type': 'ImageObject', url: 'https://corillo.live/assets/og-corillo-2.jpg' } },
   isBasedOn: sources.length ? sources.map(s => ({ '@type': 'CreativeWork', name: s.name, url: s.url })) : undefined,
 } : null;
 ---
