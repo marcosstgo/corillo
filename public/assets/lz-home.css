@@ -1,0 +1,36 @@
+/* Portada: «Lo que viene» (16-dic-2026). Línea de tiempo horizontal con los próximos lanzamientos grandes.
+   Los datos salen de src/data/lanzamientos.json; la cuenta regresiva y «mañana / en 3 días» los pone /assets/lz-home.js. */
+.lzh .lzh-cuenta{color:#ff8a5c;font-weight:700}
+.lzh-via{list-style:none;margin:0;padding:8px 0 18px;display:flex;align-items:flex-start;gap:clamp(14px,1.6vw,22px);
+  overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;position:relative}
+.lzh-via::before{content:"";position:absolute;left:0;right:0;top:41px;height:2px;
+  background:linear-gradient(90deg,#ff6b35,rgba(255,107,53,.25) 40%,var(--h2-line,rgba(255,255,255,.12)))}
+.lzh-dia{flex:none;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:16px}
+.lzh-fecha{margin:0;height:30px;display:flex;align-items:baseline;gap:8px;white-space:nowrap;
+  font:500 .9rem var(--h2-body);color:var(--h2-mute)}
+.lzh-fecha b{font:700 1.15rem var(--h2-display);color:var(--h2-bone);text-transform:uppercase;letter-spacing:-.01em}
+.lzh-fecha [data-rel].is-pronto{color:#ff8a5c;font-weight:700}
+.lzh-dia::before{content:"";position:absolute;left:0;top:35px;width:14px;height:14px;border-radius:50%;
+  background:var(--h2-ink,#0b1030);box-shadow:inset 0 0 0 3px #ff6b35}
+.lzh-dia.is-primero::before{background:#ff6b35;box-shadow:0 0 0 5px rgba(255,107,53,.22),0 0 18px rgba(255,107,53,.6)}
+.lzh-juegos{display:flex;gap:12px}
+.lzh-c{width:clamp(220px,19vw,280px);display:flex;flex-direction:column;gap:6px;color:var(--h2-bone);text-decoration:none}
+.lzh-arte{position:relative;display:block;aspect-ratio:460/215;border-radius:14px;overflow:hidden;
+  background:hsl(var(--tono) 55% 26%);box-shadow:inset 0 0 0 1px var(--h2-line);transition:transform .2s ease}
+.lzh-arte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lzh-arte img[src*="t_cover_big"]{object-position:center 30%}
+.lzh-c:hover .lzh-arte,.lzh-c:focus-visible .lzh-arte{transform:translateY(-3px)}
+.lzh-sin{position:absolute;inset:0;display:flex;align-items:flex-end;padding:12px;
+  font:700 1.05rem/1.15 var(--h2-display);background:linear-gradient(135deg,hsl(var(--tono) 60% 32%),hsl(calc(var(--tono) + 40) 55% 18%))}
+.lzh-c strong{font:700 1rem/1.25 var(--h2-display);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lzh-c small{color:var(--h2-mute);font:500 .82rem var(--h2-body)}
+.lzh-hueco{flex:none;align-self:flex-start;margin-top:30px;padding:0 4px;position:relative;z-index:1}
+.lzh-hueco span{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--h2-ink,#0b1030);
+  box-shadow:inset 0 0 0 1px var(--h2-line);color:var(--h2-mute);font:600 .78rem var(--h2-body);white-space:nowrap}
+.lzh-hueco span::before{content:"··· "}.lzh-hueco span::after{content:" ···"}
+.lzh-fin{flex:none;align-self:center;padding:40px 8px 0}
+.lzh-fin a{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;white-space:nowrap;
+  background:rgba(255,107,53,.12);box-shadow:inset 0 0 0 1px rgba(255,107,53,.45);color:#ffb08f;font:700 .95rem var(--h2-body);text-decoration:none}
+.lzh-fin a:hover{background:rgba(255,107,53,.22)}
+@media (max-width:720px){.lzh-c{width:72vw;max-width:280px}}
+@media (prefers-reduced-motion:reduce){.lzh-arte{transition:none}}

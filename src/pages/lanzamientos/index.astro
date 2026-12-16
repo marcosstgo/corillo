@@ -24,7 +24,7 @@ const grande = (clave: string) => clave === 'hoy' || clave === 'manana';
            description={`Calendario de lanzamientos en PC, PS5, Xbox y Switch: lo que sale hoy, mañana, esta semana y los próximos meses. Pronto: ${grandes.join(', ')}.`}
            canonical={canonical}>
   <Fragment slot="head">
-    <link rel="stylesheet" href="/assets/lanzamientos.css?v=1">
+    <link rel="stylesheet" href="/assets/lanzamientos.css?v=2">
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </Fragment>
   <div class="lz" data-hoy={hoy}>
@@ -57,7 +57,7 @@ const grande = (clave: string) => clave === 'hoy' || clave === 'manana';
             const d = dia(j.fecha);
             const filtros = [...new Set(j.plataformas.map(p => PLATAFORMA[p]?.filtro))].join(' ');
             return (
-              <article class="lz-c" data-plat={filtros} data-grande={j.grande ? '1' : '0'} data-fecha={j.fecha}
+              <article class="lz-c" id={`${j.slug}-${j.fecha}`} data-plat={filtros} data-grande={j.grande ? '1' : '0'} data-fecha={j.fecha}
                        style={`--tono:${tono(j.slug)}`}>
                 <div class="lz-arte">
                   {j.imagen
@@ -91,5 +91,5 @@ const grande = (clave: string) => clave === 'hoy' || clave === 'manana';
       <p>Actualizado el {fechaActualizado()} (hora de Puerto Rico).</p>
     </footer>
   </div>
-  <script is:inline src="/assets/lanzamientos.js?v=1" defer></script>
+  <script is:inline src="/assets/lanzamientos.js?v=2" defer></script>
 </SiteShell>

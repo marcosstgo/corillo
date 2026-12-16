@@ -81,3 +81,19 @@ export function tono(slug: string) {
   for (const c of slug) h = (h * 31 + c.charCodeAt(0)) % 360;
   return h;
 }
+
+/** Para la portada (16-dic-2026): los próximos grandes, agrupados por día, hasta `max` juegos. */
+export function proximosGrandes(max = 10, hoyIso = hoyPR()) {
+  const dias = new Map<string, Lanzamiento[]>();
+  let n = 0;
+  for (const j of juegos) {
+    if (j.fecha < hoyIso || !j.grande) continue;
+    if (n >= max && !dias.has(j.fecha)) break;
+    if (!dias.has(j.fecha)) dias.set(j.fecha, []);
+    dias.get(j.fecha)!.push(j); n++;
+  }
+  return [...dias].map(([fecha, js]) => ({ fecha, ...dia(fecha), juegos: js.sort((a, b) => +!!b.imagen - +!!a.imagen) }));
+}
+
+/** Días enteros entre dos fechas ISO. */
+export const diasEntre = (a: string, b: string) => Math.round((aFecha(b).getTime() - aFecha(a).getTime()) / 86400000);

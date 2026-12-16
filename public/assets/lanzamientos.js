@@ -21,6 +21,13 @@
     localStorage.setItem('corillo-lz', JSON.stringify({ plat, grandes: grandes.checked }));
   }
   botones.forEach(b => b.addEventListener('click', () => { plat = b.dataset.plat; aplicar(); }));
+  // Si se llega desde la portada a un juego que el filtro guardado esconde, se enseña todo para que se vea.
+  const meta = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (meta && meta.classList.contains('lz-c')) {
+    const ve = (!plat || meta.dataset.plat.split(' ').includes(plat)) && (!grandes.checked || meta.dataset.grande === '1');
+    if (!ve) { plat = ''; grandes.checked = meta.dataset.grande === '1' ? grandes.checked : false; }
+    requestAnimationFrame(() => meta.scrollIntoView({ block: 'center' }));
+  }
   grandes.addEventListener('change', aplicar);
   aplicar();
   // Cuenta regresiva hasta la medianoche de Puerto Rico (UTC-4) del día de salida.

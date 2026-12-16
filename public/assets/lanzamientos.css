@@ -80,3 +80,4 @@
   .lz-cartas-xl{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.lz-c,.lz-g-hoy h2::before{transition:none;animation:none}}
+.lz-c:target{box-shadow:0 0 0 3px #ff6b35,0 0 32px rgba(255,107,53,.35)}

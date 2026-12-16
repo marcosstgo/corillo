@@ -14,6 +14,8 @@ import { catOf } from '../data/news';
 import PeliCard from '../components/cine/PeliCard.astro';
 import { hechoEnPR, pegao, cartelera, proximos } from '../data/cine';
 import { DISCORD_INVITE } from '../data/site';
+import { proximosGrandes, diasEntre, plataformas as platsDe, PLATAFORMA, tono } from '../data/lanzamientos';
+const LZ = proximosGrandes(10);                    // «Lo que viene»: los próximos lanzamientos grandes (16-dic-2026)
 type Slide = { kind: 'nota' | 'gratis' | 'equipo'; kicker: string; title: string; sub: string; href: string; cta: string; img: string; img2?: string; meta?: string; fecha?: number; hasta?: string };
 const NOTAS = (await getCollection('noticias')).filter(p => p.data.image).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const nota = (p: typeof NOTAS[number]): Slide => ({
@@ -83,6 +85,7 @@ const OFERTAS_HOME: Oferta[] = [
     <link rel="stylesheet" href="/assets/home2.css?v=8">
     <link rel="stylesheet" href="/assets/cine.css?v=2">
     <link rel="stylesheet" href="/assets/home3.css?v=1">
+    <link rel="stylesheet" href="/assets/lz-home.css?v=1">
     <script is:inline>document.documentElement.setAttribute('data-theme','dark');</script>
   </Fragment>
 
@@ -223,6 +226,42 @@ const OFERTAS_HOME: Oferta[] = [
         </a>
       ))}
     </div>
+  </section>
+  )}
+
+  <!-- LO QUE VIENE (16-dic-2026): los próximos lanzamientos grandes en una línea de tiempo; la página completa es /lanzamientos/ -->
+  {LZ.length > 0 && (
+  <section class="h2-sec lzh" aria-labelledby="secLz">
+    <div class="h2-sec-hd">
+      <h2 id="secLz">Lo que viene</h2>
+      <span class="h2-count lzh-cuenta" data-lzh-cuenta={LZ[0].fecha}>Próximos lanzamientos</span>
+      <a href="/lanzamientos/" class="h2-more-link">Ver el calendario</a>
+    </div>
+    <ol class="lzh-via">
+      {LZ.map((d, i) => {
+        const hueco = i > 0 ? diasEntre(LZ[i - 1].fecha, d.fecha) : 0;
+        return (<>
+          {hueco > 7 && <li class="lzh-hueco" aria-hidden="true"><span>{hueco} días</span></li>}
+          <li class="lzh-dia" data-fecha={d.fecha}>
+            <p class="lzh-fecha"><b>{d.num} {d.mes}</b> <span data-rel={d.fecha}>{d.sem}</span></p>
+            <div class="lzh-juegos">
+              {d.juegos.map(j => (
+                <a class="lzh-c" href={`/lanzamientos/#${j.slug}-${j.fecha}`} style={`--tono:${tono(j.slug)}`}>
+                  <span class="lzh-arte">
+                    {j.imagen
+                      ? <img src={j.imagen} alt="" width="460" height="215" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                      : <span class="lzh-sin">{j.titulo}</span>}
+                  </span>
+                  <strong>{j.titulo}</strong>
+                  <small>{platsDe(j).map(p => PLATAFORMA[p].nombre).filter((n, k, a) => a.indexOf(n) === k).join(' · ')}</small>
+                </a>
+              ))}
+            </div>
+          </li>
+        </>);
+      })}
+      <li class="lzh-fin"><a href="/lanzamientos/">Todo el calendario <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+    </ol>
   </section>
   )}
 
@@ -1072,6 +1111,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 </SiteShell>
 
 <script is:inline src="/assets/discord-live.js"></script>
+<script is:inline src="/assets/lz-home.js?v=1" defer></script>
 <script is:inline define:vars={{ invite: DISCORD_INVITE.split('/').pop() }}>
   (function () {
     var on = document.getElementById('h3DcOn'), avas = document.getElementById('h3DcAvas'), sub = document.getElementById('h3DcSub');
