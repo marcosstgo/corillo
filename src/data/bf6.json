@@ -1,6 +1,15 @@
 {
- "actualizado": "2026-12-16T13:26:16+00:00",
+ "actualizado": "2026-12-16T16:23:56+00:00",
  "noticias": [
+  {
+   "gid": "1852363463725192",
+   "fecha": "2026-12-16",
+   "titulo_original": "Battlefield 6 - Anticheat Metrics - October",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463725192",
+   "imagen": "https://clan.akamai.steamstatic.com/images/45712411/df6b912a3a068f2d7ada272d171491728c0dc96c.png",
+   "titulo": "Métricas de anticheat de octubre: tasa de partidas con tramposos en 3.24%",
+   "resumen": "En octubre la tasa de partidas afectadas por tramposos se mantuvo estable, entre 2.55% y 3.39%, cerrando en 3.24%. EA Javelin bloqueó 308,422 intentos de trampa y 109 de 114 programas rastreados reportan fallos o caídas."
+  },
   {
    "gid": "1851729137134217",
    "fecha": "2026-12-15",
@@ -99,15 +108,6 @@
    "imagen": null,
    "titulo": "Casino Heist: evento por tiempo limitado y nuevo mapa European Casino",
    "resumen": "El evento Casino Heist pide cumplir Contracts para ganar DOUGH y canjearlo por skins, calcomanías y un paquete de arma. Llega European Casino, un mapa de infantería en un resort cuya torre central puede derrumbarse."
-  },
-  {
-   "gid": "1847920302252588",
-   "fecha": "2026-11-03",
-   "titulo_original": "Battlefield 6 - Community Update - Server Browser Coming Soon",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302252588",
-   "imagen": "https://clan.akamai.steamstatic.com/images/45712411/d80ad4e21311fbe2465c140817088e12913b89dc.jpg",
-   "titulo": "El Server Browser llega antes: despliegue por etapas tras la Phase 2 de Season 5",
-   "resumen": "El navegador de servidores se adelanta y empezará a probarse con un grupo limitado poco después del 10 de noviembre, para luego abrirse a todos en unas semanas. Tendrá servidores oficiales con XP completa, filtros y lobbies persistentes."
   }
  ],
  "prensa": [
@@ -180,7 +180,7 @@
     {
      "id": "0i1Ag-QvT60",
      "titulo": "💀 BF6 | ¡HOY VAMOS CON TODO! ⚔️ LET'S GO! 🔥",
-     "detalle": "834 · Transmitido hace 5 días",
+     "detalle": "836 · Transmitido hace 5 días",
      "vivo": false,
      "directo": true
     },
