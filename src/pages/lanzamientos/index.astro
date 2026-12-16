@@ -1,6 +1,6 @@
 ---
 /* /lanzamientos/ (15-dic-2026): lo que sale en juegos, por fecha. Página estática para Google; la arma cada mañana
-   scripts/update-lanzamientos.py (Wikipedia + portadas de Steam). Filtros y cuenta regresiva en /assets/lanzamientos.js. */
+   scripts/update-lanzamientos.py (Wikipedia + portadas de Steam e IGDB). Filtros y cuenta regresiva en /assets/lanzamientos.js. */
 import SiteShell from '../../layouts/SiteShell.astro';
 import { agrupar, juegos, plataformas, PLATAFORMA, dia, fechaActualizado, tono, hoyPR } from '../../data/lanzamientos';
 
@@ -87,7 +87,7 @@ const grande = (clave: string) => clave === 'hoy' || clave === 'manana';
 
     <footer class="lz-pie">
       <p>Fechas de <a href="https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027" rel="noopener nofollow" target="_blank">Wikipedia</a>
-         (cada juego cita su fuente allí) y portadas de Steam. Las fechas pueden cambiar: los estudios las mueven.</p>
+         (cada juego cita su fuente allí) y portadas de Steam e <a href="https://www.igdb.com" rel="noopener nofollow" target="_blank">IGDB</a>. Las fechas pueden cambiar: los estudios las mueven.</p>
       <p>Actualizado el {fechaActualizado()} (hora de Puerto Rico).</p>
     </footer>
   </div>

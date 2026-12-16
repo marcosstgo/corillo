@@ -5,6 +5,9 @@ Fuentes (sin llaves):
   - Wikipedia en inglés, «List of video games released in AAAA»: fecha, plataformas, tipo, género, estudio y editora.
     Cada fila allí cita su fuente (Gematsu, tiendas). Las fechas son hechos; se guardan solo hechos, no textos.
   - Steam (storesearch + appdetails) para la portada de los que salen en PC, como /juegos/.
+  - IGDB (API de Twitch) para los que no están en Steam (exclusivos de consola, japoneses). Necesita
+    TWITCH_CLIENT_ID y TWITCH_CLIENT_SECRET (ambiente o ~/.config/corillo/igdb.env); sin ellas, se salta.
+    Ojo: IGDB es gratis solo para uso no comercial; antes de publicar con sus imágenes, ver el README.
 Un juego con artículo propio en Wikipedia ([[enlace]] en el título) cuenta como «grande» (filtro «Solo los grandes»).
 
 Escribe src/data/lanzamientos.json. Las portadas ya buscadas se guardan en data/lanzamientos-portadas.json
@@ -254,6 +257,60 @@ def portada_steam(http: httpx.Client, titulo: str, cache: dict, tipo: str = '') 
     return ficha
 
 
+def llaves_igdb() -> tuple[str, str] | None:
+    env = dict(os.environ)
+    f = Path.home() / '.config/corillo/igdb.env'
+    if f.exists():
+        for linea in f.read_text().splitlines():
+            if '=' in linea and not linea.lstrip().startswith('#'):
+                k, v = linea.split('=', 1)
+                env.setdefault(k.strip(), v.strip().strip('"'))
+    cid, sec = env.get('TWITCH_CLIENT_ID', ''), env.get('TWITCH_CLIENT_SECRET', '')
+    return (cid, sec) if cid and sec else None
+
+
+def token_igdb(http: httpx.Client) -> dict | None:
+    if not (ll := llaves_igdb()):
+        return None
+    try:
+        r = http.post('https://id.twitch.tv/oauth2/token',
+                      data={'client_id': ll[0], 'client_secret': ll[1], 'grant_type': 'client_credentials'})
+        r.raise_for_status()
+        return {'Client-ID': ll[0], 'Authorization': f'Bearer {r.json()["access_token"]}'}
+    except (httpx.HTTPError, ValueError, KeyError):
+        print('IGDB: no se pudo sacar el token; sigo sin IGDB')
+        return None
+
+
+def portada_igdb(http: httpx.Client, cabeceras: dict, titulo: str, cache: dict, tipo: str = '') -> dict | None:
+    """Arte horizontal (artwork) si hay, si no la carátula. Solo si el nombre cuadra exacto con alguna variante."""
+    clave = 'igdb:' + titulo
+    if clave in cache:
+        return cache[clave]
+    ficha = None
+    for v in variantes(titulo, tipo):
+        q = v.replace('\\', '').replace('"', '')
+        try:
+            r = http.post('https://api.igdb.com/v4/games', headers=cabeceras,
+                          content=f'search "{q}"; fields name,slug,cover.image_id,artworks.image_id; limit 10;')
+            r.raise_for_status()
+            items = r.json()
+        except (httpx.HTTPError, ValueError):
+            return None   # no se guarda: se intenta otra vez mañana
+        time.sleep(0.3)   # IGDB permite 4 por segundo
+        cerca = [i for i in items if slug_de(i.get('name', '')) == slug_de(v) and (i.get('artworks') or i.get('cover'))]
+        if cerca:
+            i = cerca[0]
+            if i.get('artworks'):
+                img = f"https://images.igdb.com/igdb/image/upload/t_screenshot_big/{i['artworks'][0]['image_id']}.jpg"
+            else:
+                img = f"https://images.igdb.com/igdb/image/upload/t_cover_big/{i['cover']['image_id']}.jpg"
+            ficha = {'imagen': img, 'igdb': i.get('slug', '')}
+            break
+    cache[clave] = ficha
+    return ficha
+
+
 def main() -> int:
     hoy = datetime.now(ZONA).date()
     desde, hasta = hoy - timedelta(days=DIAS_ATRAS), hoy + timedelta(days=DIAS_ADELANTE)
@@ -278,10 +335,16 @@ def main() -> int:
                 if j['grande'] or ('pc' in j['plataformas'] and j['fecha'] <= (hoy + timedelta(days=45)).isoformat()):
                     if (p := portada_steam(http, j['titulo'], cache, j['tipo'])):
                         j.update(p)
+            if (cab := token_igdb(http)):
+                antes = sum('imagen' in j for j in juegos)
+                for j in juegos:
+                    if j['grande'] and 'imagen' not in j and (p := portada_igdb(http, cab, j['titulo'], cache, j['tipo'])):
+                        j.update(p)
+                print(f'IGDB: {sum("imagen" in j for j in juegos) - antes} portadas más')
             PORTADAS.parent.mkdir(parents=True, exist_ok=True)
             PORTADAS.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True))
     SALIDA.write_text(json.dumps({'actualizado': datetime.now(ZONA).isoformat(timespec='minutes'),
-                                  'fuente': 'Wikipedia (List of video games released in …) y Steam',
+                                  'fuente': 'Wikipedia (List of video games released in …), Steam e IGDB',
                                   'juegos': juegos}, ensure_ascii=False, indent=1))
     print(f'{len(juegos)} lanzamientos entre {desde} y {hasta}; '
           f'{sum(j["grande"] for j in juegos)} grandes; {sum("imagen" in j for j in juegos)} con portada')

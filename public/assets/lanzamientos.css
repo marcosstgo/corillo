@@ -35,7 +35,8 @@
 .lz-c:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.24)}
 .lz-c[hidden]{display:none}
 .lz-arte{position:relative;aspect-ratio:460/215;background:hsl(var(--tono) 55% 26%)}
-.lz-arte img{display:block;width:100%;height:100%;object-fit:cover}
+.lz-arte img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.lz-arte img[src*="t_cover_big"]{object-position:center 30%}
 .lz-sin{position:absolute;inset:0;display:flex;align-items:center;padding:18px 18px 18px 84px;
   background:radial-gradient(120% 140% at 100% 0,hsl(calc(var(--tono) + 40) 70% 45% / .55),transparent 60%),
              linear-gradient(135deg,hsl(var(--tono) 60% 30%),hsl(calc(var(--tono) + 60) 55% 18%));
