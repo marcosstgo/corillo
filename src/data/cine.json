@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-16T06:13:25",
+ "actualizado": "2026-12-16T18:12:25",
  "pegao": [
   {
    "tmdb": 1003596,
@@ -79,7 +79,7 @@
     "Comedia"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/bzAtbMrSaZhCNzeAXAwJtUiOhhY.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/a1Vxv9ExM4LyyQukguWqlQrx8xe.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/rjZyftXMGmrMMxvbULQpacqhkSi.jpg",
    "direccion": [
     "Jake Szymanski"
    ],
@@ -106,35 +106,36 @@
    "pr": false
   },
   {
-   "tmdb": 1286656,
-   "title": "Yo soy Rocky",
-   "original": "I Play Rocky",
-   "estreno": "2026-11-06",
+   "tmdb": 969681,
+   "title": "Spider-Man: Un nuevo día",
+   "original": "Spider-Man: Brand New Day",
+   "estreno": "2026-07-30",
    "clasificacion": "PG-13",
-   "duracion": 128,
-   "resumen": "Un actor desconocido, sin dinero ni contactos, tenía una sola convicción: no solo escribiría Rocky, sino que él sería Rocky Balboa. Rechazado una y otra vez por los estudios, Sylvester Stallone lo apostó todo por sí mismo y se negó a ceder el papel, incluso cuando le ofrecieron una fortuna por hacerlo.",
+   "duracion": 145,
+   "resumen": "A medida qué Spider-Man está en la cima de su carrera protegiendo la ciudad de Nueva York, una serie de crímenes inusuales lo arrastran a una red de misterios más grande de lo que jamás haya enfrentado.",
    "generos": [
-    "Drama",
-    "Historia"
+    "Ciencia ficción",
+    "Acción",
+    "Aventura"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/qDexFLz8nuIE1Ap1nQn6LLrMQsH.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/1lnnjBCRLZzKRhQipK5zm61YkPe.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/fBFjaDWfNslvrs6bJjknmG27wOS.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/subj7knTn4DeS6KS7qI66EQKe9i.jpg",
    "direccion": [
-    "Peter Farrelly"
+    "Destin Daniel Cretton"
    ],
    "reparto": [
-    "Anthony Ippolito",
-    "AnnaSophia Robb",
-    "P.J. Byrne",
-    "Toby Kebbell",
-    "Jay Duplass",
-    "Tracy Letts",
-    "Matt Dillon",
-    "Stephan James"
+    "Tom Holland",
+    "Sadie Sink",
+    "Tramell Tillman",
+    "Zendaya",
+    "Jacob Batalon",
+    "Jon Bernthal",
+    "Mark Ruffalo",
+    "Florence Pugh"
    ],
-   "trailer": "JtkPJREm_9o",
+   "trailer": "owfWVJoxXR4",
    "dondeVer": [],
-   "popularidad": 72.8,
+   "popularidad": 203.7,
    "pr": false
   },
   {
@@ -178,36 +179,68 @@
    "pr": false
   },
   {
-   "tmdb": 969681,
-   "title": "Spider-Man: Un nuevo día",
-   "original": "Spider-Man: Brand New Day",
-   "estreno": "2026-07-30",
+   "tmdb": 1286656,
+   "title": "Yo soy Rocky",
+   "original": "I Play Rocky",
+   "estreno": "2026-11-06",
    "clasificacion": "PG-13",
-   "duracion": 145,
-   "resumen": "A medida qué Spider-Man está en la cima de su carrera protegiendo la ciudad de Nueva York, una serie de crímenes inusuales lo arrastran a una red de misterios más grande de lo que jamás haya enfrentado.",
+   "duracion": 128,
+   "resumen": "Un actor desconocido, sin dinero ni contactos, tenía una sola convicción: no solo escribiría Rocky, sino que él sería Rocky Balboa. Rechazado una y otra vez por los estudios, Sylvester Stallone lo apostó todo por sí mismo y se negó a ceder el papel, incluso cuando le ofrecieron una fortuna por hacerlo.",
    "generos": [
-    "Ciencia ficción",
-    "Acción",
-    "Aventura"
+    "Drama",
+    "Historia"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/fBFjaDWfNslvrs6bJjknmG27wOS.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/okZinlQ2KjZNGWeBtOgttI8s9P4.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/1lnnjBCRLZzKRhQipK5zm61YkPe.jpg",
    "direccion": [
-    "Destin Daniel Cretton"
+    "Peter Farrelly"
    ],
    "reparto": [
-    "Tom Holland",
-    "Sadie Sink",
-    "Tramell Tillman",
-    "Zendaya",
-    "Jacob Batalon",
-    "Jon Bernthal",
-    "Mark Ruffalo",
-    "Florence Pugh"
+    "Anthony Ippolito",
+    "AnnaSophia Robb",
+    "P.J. Byrne",
+    "Toby Kebbell",
+    "Jay Duplass",
+    "Tracy Letts",
+    "Matt Dillon",
+    "Stephan James"
    ],
-   "trailer": "owfWVJoxXR4",
+   "trailer": "JtkPJREm_9o",
    "dondeVer": [],
-   "popularidad": 203.7,
+   "popularidad": 72.8,
+   "pr": false
+  },
+  {
+   "tmdb": 1381273,
+   "title": "Tigre De Papel",
+   "original": "Paper Tiger",
+   "estreno": "2026-11-25",
+   "clasificacion": "R",
+   "duracion": 115,
+   "resumen": "Dos hermanos persiguen el sueño americano, pero se ven envueltos en una peligrosa trama de la mafia rusa que aterroriza a su familia, poniendo a prueba su vínculo a medida que la traición se hace posible.",
+   "generos": [
+    "Crimen",
+    "Drama",
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/z5R6J4a1OPuXcB0bIASyikJocNb.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
+   "direccion": [
+    "James Gray"
+   ],
+   "reparto": [
+    "Adam Driver",
+    "Miles Teller",
+    "Scarlett Johansson",
+    "Gavin Goudey",
+    "Roman Engel",
+    "Cindy Katz",
+    "Yavor Vesselinov",
+    "Victor Ptak"
+   ],
+   "trailer": "MLwTyQOhBkw",
+   "dondeVer": [],
+   "popularidad": 58.1,
    "pr": false
   },
   {
@@ -277,36 +310,36 @@
    "pr": false
   },
   {
-   "tmdb": 1381273,
-   "title": "Tigre De Papel",
-   "original": "Paper Tiger",
-   "estreno": "2026-11-25",
+   "tmdb": 1368337,
+   "title": "La Odisea",
+   "original": "The Odyssey",
+   "estreno": "2026-07-16",
    "clasificacion": "R",
-   "duracion": 115,
-   "resumen": "Dos hermanos persiguen el sueño americano, pero se ven envueltos en una peligrosa trama de la mafia rusa que aterroriza a su familia, poniendo a prueba su vínculo a medida que la traición se hace posible.",
+   "duracion": 173,
+   "resumen": "Odiseo, el legendario rey de Ítaca, emprende un largo y peligroso viaje de regreso a casa tras la guerra de Troya. A lo largo de su travesía, se ve obligado a enfrentarse a los caprichos de los dioses, a monstruos mitológicos y a pruebas que ponen a prueba su astucia y su humanidad hasta el límite.",
    "generos": [
-    "Crimen",
-    "Drama",
-    "Suspense"
+    "Aventura",
+    "Acción",
+    "Fantasía"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/z5R6J4a1OPuXcB0bIASyikJocNb.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/sRxbUe5FB25Gde0e2FnwwSckpXb.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/n3D2Lmwomtbc4SZFO8hLtLL0b5q.jpg",
    "direccion": [
-    "James Gray"
+    "Christopher Nolan"
    ],
    "reparto": [
-    "Adam Driver",
-    "Miles Teller",
-    "Scarlett Johansson",
-    "Gavin Goudey",
-    "Roman Engel",
-    "Cindy Katz",
-    "Yavor Vesselinov",
-    "Victor Ptak"
+    "Matt Damon",
+    "Tom Holland",
+    "Anne Hathaway",
+    "Robert Pattinson",
+    "Himesh Patel",
+    "Charlize Theron",
+    "John Leguizamo",
+    "Travis Scott"
    ],
-   "trailer": "MLwTyQOhBkw",
+   "trailer": "X9nUrOnHlz0",
    "dondeVer": [],
-   "popularidad": 58.1,
+   "popularidad": 154.7,
    "pr": false
   },
   {
@@ -343,39 +376,6 @@
    "pr": false
   },
   {
-   "tmdb": 1368337,
-   "title": "La Odisea",
-   "original": "The Odyssey",
-   "estreno": "2026-07-16",
-   "clasificacion": "R",
-   "duracion": 173,
-   "resumen": "Odiseo, el legendario rey de Ítaca, emprende un largo y peligroso viaje de regreso a casa tras la guerra de Troya. A lo largo de su travesía, se ve obligado a enfrentarse a los caprichos de los dioses, a monstruos mitológicos y a pruebas que ponen a prueba su astucia y su humanidad hasta el límite.",
-   "generos": [
-    "Aventura",
-    "Acción",
-    "Fantasía"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/sRxbUe5FB25Gde0e2FnwwSckpXb.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/n3D2Lmwomtbc4SZFO8hLtLL0b5q.jpg",
-   "direccion": [
-    "Christopher Nolan"
-   ],
-   "reparto": [
-    "Matt Damon",
-    "Tom Holland",
-    "Anne Hathaway",
-    "Robert Pattinson",
-    "Himesh Patel",
-    "Charlize Theron",
-    "John Leguizamo",
-    "Travis Scott"
-   ],
-   "trailer": "X9nUrOnHlz0",
-   "dondeVer": [],
-   "popularidad": 154.7,
-   "pr": false
-  },
-  {
    "tmdb": 1458099,
    "title": "The Only Living Pickpocket in New York",
    "original": "The Only Living Pickpocket in New York",
@@ -406,6 +406,35 @@
    "trailer": "iXA7BmrBBxs",
    "dondeVer": [],
    "popularidad": 34.0,
+   "pr": false
+  },
+  {
+   "tmdb": 1870711,
+   "title": "Avengers: Doomsday World Premiere",
+   "original": "Avengers: Doomsday World Premiere",
+   "estreno": "2026-12-14",
+   "clasificacion": "NR",
+   "duracion": 82,
+   "resumen": "Especial audiovisual que recoge la gran premiere mundial de Avengers: Doomsday, celebrada en Los Ángeles. El evento reúne a las principales estrellas del Universo Cinematográfico de Marvel, directores, productores e invitados especiales en una celebración dedicada a una de las producciones más esperadas de Marvel Studios. Incluye llegadas de los protagonistas, momentos exclusivos, entrevistas y encuentros con el elenco, ofreciendo una mirada especial a la celebración cinematográfica que precede al estreno de la película.",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/fayItKZbAVYe5hU0K3nza6RcKHO.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/yFTlywWh3qYy3HiFajlKfUUJUWw.jpg",
+   "direccion": [],
+   "reparto": [
+    "Reece Feldman",
+    "Tamara Krinsky",
+    "Anthony Carboni",
+    "Drew Afualo",
+    "James Arthur M.",
+    "Letitia Wright",
+    "Simu Liu",
+    "Anthony Russo"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 8.0,
    "pr": false
   },
   {
@@ -442,32 +471,67 @@
    "pr": false
   },
   {
-   "tmdb": 1870711,
-   "title": "Avengers: Doomsday World Premiere",
-   "original": "Avengers: Doomsday World Premiere",
-   "estreno": "2026-12-14",
-   "clasificacion": "NR",
-   "duracion": 82,
+   "tmdb": 1423191,
+   "title": "Resident Evil: Noche cero",
+   "original": "Resident Evil",
+   "estreno": "2026-09-17",
+   "clasificacion": "R",
+   "duracion": 94,
+   "resumen": "Un desafortunado mensajero, encargado de entregar un paquete a un hospital remoto, se ve atrapado en medio de un brote y debe luchar contra hordas de criaturas mutantes para sobrevivir.",
+   "generos": [
+    "Terror",
+    "Ciencia ficción",
+    "Aventura"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/hSfOgxhZu604ZGd2nMYp3EDh6nD.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
+   "direccion": [
+    "Zach Cregger"
+   ],
+   "reparto": [
+    "Austin Abrams",
+    "Zach Cherry",
+    "Kali Reis",
+    "Paul Walter Hauser",
+    "Will Merrick",
+    "Andrea Miltner",
+    "Karel Dobrý",
+    "Zoé Bellas"
+   ],
+   "trailer": "d6oszs7f5aI",
+   "dondeVer": [],
+   "popularidad": 71.8,
+   "pr": false
+  },
+  {
+   "tmdb": 1559982,
+   "title": "Give Me Some Sugah",
+   "original": "Give Me Some Sugah",
+   "estreno": "2026-12-16",
+   "clasificacion": "PG-13",
+   "duracion": null,
    "resumen": "",
    "generos": [
-    "Documental"
+    "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/fayItKZbAVYe5hU0K3nza6RcKHO.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/yFTlywWh3qYy3HiFajlKfUUJUWw.jpg",
-   "direccion": [],
+   "afiche": "https://image.tmdb.org/t/p/w342/aLAQ44kOXhO6wVDCLJQUR3YTkeI.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/5XVXXqwh4hTQuumWzALn3R3Yf89.jpg",
+   "direccion": [
+    "Tasha Smith"
+   ],
    "reparto": [
-    "Reece Feldman",
-    "Tamara Krinsky",
-    "Anthony Carboni",
-    "Drew Afualo",
-    "James Arthur M.",
-    "Letitia Wright",
-    "Simu Liu",
-    "Anthony Russo"
+    "Taraji P. Henson",
+    "Joey Bada$$",
+    "Aunjanue Ellis-Taylor",
+    "Russell Hornsby",
+    "Alexis Louder",
+    "Arischa Conner",
+    "Caroline Avery Granger",
+    "Tasha Smith"
    ],
-   "trailer": null,
+   "trailer": "tLdpJLVaVRQ",
    "dondeVer": [],
-   "popularidad": 8.0,
+   "popularidad": 2.9,
    "pr": false
   },
   {
@@ -510,102 +574,6 @@
    "pr": false
   },
   {
-   "tmdb": 1765072,
-   "title": "Puedes verlo todo",
-   "original": "You Can See Everything",
-   "estreno": "2026-10-16",
-   "clasificacion": "R",
-   "duracion": 175,
-   "resumen": "Treinta y cuatro días antes de ser enviada a prisión, la infame Elizabeth Holmes, fundadora de Silicon Valley, invita a un escéptico equipo de filmación a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo de una enigmática delincuente se convierte en un viaje alucinante de tres años hacia el abismo.",
-   "generos": [
-    "Documental"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/rIrr6Elak31uAw1UlxVC5iiY9jn.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
-   "direccion": [
-    "Nathan Fielder",
-    "Lance Oppenheim"
-   ],
-   "reparto": [
-    "Elizabeth Holmes",
-    "Nathan Fielder",
-    "Billy Evans",
-    "Amanda Seyfried",
-    "Christopher Abbott",
-    "Lance Oppenheim",
-    "Christian Rasmus Holmes IV",
-    "Noel Anne Holmes"
-   ],
-   "trailer": "-B-gh1BlS4w",
-   "dondeVer": [],
-   "popularidad": 73.2,
-   "pr": false
-  },
-  {
-   "tmdb": 858035,
-   "title": "Klara y el sol",
-   "original": "Klara and the Sun",
-   "estreno": "2026-10-23",
-   "clasificacion": "PG-13",
-   "duracion": 116,
-   "resumen": "Cuando Klara, una amiga artificial que solo desea encontrar el hogar perfecto, conoce a Josie, ambas sienten de inmediato una conexión especial. Josie tiene una relación tensa con su madre y han sufrido grandes pérdidas, pero la inocencia y la lealtad inquebrantable de Klara comienzan a sanar a la familia e iluminan el complejo mundo de Josie.",
-   "generos": [
-    "Ciencia ficción",
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/5bHjVU75RMNAbfYRZidFwuDjniD.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/wxggaclXGNdO0U8u8zd8Vn0A5lV.jpg",
-   "direccion": [
-    "Taika Waititi"
-   ],
-   "reparto": [
-    "Jenna Ortega",
-    "Amy Adams",
-    "Mia Tharia",
-    "Aran Murphy",
-    "Steve Buscemi",
-    "Natasha Lyonne",
-    "Rachel House",
-    "Jesse Griffin"
-   ],
-   "trailer": "v-Gy7zfOqAg",
-   "dondeVer": [],
-   "popularidad": 34.9,
-   "pr": false
-  },
-  {
-   "tmdb": 1379486,
-   "title": "La Psicópata",
-   "original": "Victorian Psycho",
-   "estreno": "2026-11-13",
-   "clasificacion": "R",
-   "duracion": 102,
-   "resumen": "Winifred Notty, una joven institutriz que llega a la remota Ensor House para hacerse cargo de la educación de los hijos de una familia adinerada. Sin embargo, detrás de su aparente compostura se esconde una personalidad profundamente perturbadora. A medida que se instala en la mansión y comienza a formar parte de la rutina familiar, sus impulsos más oscuros empiezan a salir a la superficie, convirtiendo ese hogar en el escenario de una historia inquietante.",
-   "generos": [
-    "Terror",
-    "Suspense"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/eknMIThHWZCxMzDAcUDk4rK2Wpc.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/84Sh7J9uvMjqEqEyRsKXaiSBcjP.jpg",
-   "direccion": [
-    "Zachary Wigon"
-   ],
-   "reparto": [
-    "Maika Monroe",
-    "Thomasin McKenzie",
-    "Ruth Wilson",
-    "Jason Isaacs",
-    "Evie Templeton",
-    "Jacobi Jupe",
-    "Amy De Bhrún",
-    "Katherine Moran"
-   ],
-   "trailer": "sDiFol_2j2I",
-   "dondeVer": [],
-   "popularidad": 30.5,
-   "pr": false
-  },
-  {
    "tmdb": 1300968,
    "title": "Los juegos del hambre: Amanecer en la cosecha",
    "original": "The Hunger Games: Sunrise on the Reaping",
@@ -639,37 +607,68 @@
    "pr": false
   },
   {
-   "tmdb": 1401586,
-   "title": "Sonic 4: La película",
-   "original": "Sonic the Hedgehog 4",
-   "estreno": "2027-03-19",
-   "clasificacion": null,
-   "duracion": null,
-   "resumen": "Sonic el Erizo, acompañado por una nueva heroína llamada Amy, se enfrenta a un nuevo némesis tecnológico conocido como Metal Sonic.",
+   "tmdb": 1765072,
+   "title": "Puedes verlo todo",
+   "original": "You Can See Everything",
+   "estreno": "2026-10-16",
+   "clasificacion": "R",
+   "duracion": 175,
+   "resumen": "Treinta y cuatro días antes de ser enviada a prisión, la infame Elizabeth Holmes, fundadora de Silicon Valley, invita a un escéptico equipo de filmación a documentar cada uno de sus movimientos. Lo que comienza como un retrato íntimo de una enigmática delincuente se convierte en un viaje alucinante de tres años hacia el abismo.",
    "generos": [
-    "Comedia",
-    "Acción",
-    "Familia",
-    "Ciencia ficción"
+    "Documental"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/aLoqASeEmDdx8XHXJeWpY5M2ou3.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/3BLIPBmB2sOozlFN5rBBgXSvZ3P.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/rIrr6Elak31uAw1UlxVC5iiY9jn.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
    "direccion": [
-    "Jeff Fowler"
+    "Nathan Fielder",
+    "Lance Oppenheim"
    ],
    "reparto": [
-    "Ben Schwartz",
-    "Jim Carrey",
-    "Colleen O'Shaughnessey",
-    "Kristen Bell",
-    "Idris Elba",
-    "Keanu Reeves",
-    "James Marsden",
-    "Tika Sumpter"
+    "Elizabeth Holmes",
+    "Nathan Fielder",
+    "Billy Evans",
+    "Amanda Seyfried",
+    "Christopher Abbott",
+    "Lance Oppenheim",
+    "Christian Rasmus Holmes IV",
+    "Noel Anne Holmes"
    ],
-   "trailer": "lbnbHkpQRPw",
+   "trailer": "-B-gh1BlS4w",
    "dondeVer": [],
-   "popularidad": 40.0,
+   "popularidad": 73.2,
+   "pr": false
+  },
+  {
+   "tmdb": 1248832,
+   "title": "Digger",
+   "original": "Digger",
+   "estreno": "2026-10-01",
+   "clasificacion": "R",
+   "duracion": 129,
+   "resumen": "El hombre más poderoso del mundo se embarca en una misión frenética para demostrar que es el salvador de la humanidad antes de que el desastre que ha desatado lo destruya todo.",
+   "generos": [
+    "Comedia",
+    "Drama",
+    "Ciencia ficción"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/oIrTl4UIlGvbMV1iicpgxjTMYPw.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/rrII8v7ExyX9KzyHopW6B9mfrOD.jpg",
+   "direccion": [
+    "Alejandro G. Iñárritu"
+   ],
+   "reparto": [
+    "Tom Cruise",
+    "Riz Ahmed",
+    "John Goodman",
+    "Sandra Hüller",
+    "Michael Stuhlbarg",
+    "Jesse Plemons",
+    "Robert John Burke",
+    "Emma D'Arcy"
+   ],
+   "trailer": "4jNrucYsh4A",
+   "dondeVer": [],
+   "popularidad": 37.1,
    "pr": false
   }
  ],
@@ -720,7 +719,7 @@
     "Aventura"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/fBFjaDWfNslvrs6bJjknmG27wOS.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/subj7knTn4DeS6KS7qI66EQKe9i.jpg",
    "direccion": [
     "Destin Daniel Cretton"
    ],
@@ -939,6 +938,39 @@
    "pr": false
   },
   {
+   "tmdb": 1458099,
+   "title": "The Only Living Pickpocket in New York",
+   "original": "The Only Living Pickpocket in New York",
+   "estreno": "2026-11-12",
+   "clasificacion": "R",
+   "duracion": 88,
+   "resumen": "Harry Lehman es un carterista entrado en años que ejerce su oficio con resultados cada vez más escasos en una Nueva York que ha cambiado drásticamente. Las carteras repletas de efectivo han sido sustituidas por tarjetas de crédito fáciles de anular, y Harry lucha por llegar a fin de mes mientras cuida de su esposa, Rosie, quien tiene una discapacidad. Cuando, sin saberlo, roba y vende una valiosa memoria USB, Harry se ve inmerso en una carrera contra el tiempo: debe devolver el botín o enfrentarse a la furia de una familia criminal sedienta de venganza.",
+   "generos": [
+    "Crimen",
+    "Drama",
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/8Ah853G7ofCoEnIj9qVwHzhWYzk.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/oahXjJ0UxnkJthITntGMrXVXQsJ.jpg",
+   "direccion": [
+    "Noah Segan"
+   ],
+   "reparto": [
+    "John Turturro",
+    "Will Price",
+    "Steve Buscemi",
+    "Giancarlo Esposito",
+    "Jamie Lee Curtis",
+    "Tatiana Maslany",
+    "Karina Arroyave",
+    "Victoria Moroles"
+   ],
+   "trailer": "iXA7BmrBBxs",
+   "dondeVer": [],
+   "popularidad": 34.0,
+   "pr": false
+  },
+  {
    "tmdb": 1585239,
    "title": "Club Kid",
    "original": "Club Kid",
@@ -1005,6 +1037,43 @@
    "pr": false
   },
   {
+   "tmdb": 1461490,
+   "title": "Hershey",
+   "original": "Hershey",
+   "estreno": "2026-11-25",
+   "clasificacion": "PG",
+   "duracion": 110,
+   "resumen": "La historia de la chocolatería Hershey, creada por Milton S. Hershey y su esposa Kitty.",
+   "generos": [
+    "Drama",
+    "Historia",
+    "Romance"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/ojd8Gu2bPsOzdMz6Ip5AYDu4Vki.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/mFAalGTR6PBJPPNbjVklMJ6OhSB.jpg",
+   "direccion": [
+    "Mark Waters"
+   ],
+   "reparto": [
+    "Finn Wittrock",
+    "Alexandra Daddario",
+    "Alan Ruck",
+    "Richard Kind",
+    "David Costabile",
+    "James Kelly",
+    "Michael Milligan",
+    "Daniel David Stewart"
+   ],
+   "trailer": "Dihu6iM__rI",
+   "dondeVer": [
+    {
+     "name": "Angel Studios"
+    }
+   ],
+   "popularidad": 15.3,
+   "pr": false
+  },
+  {
    "tmdb": 1599230,
    "title": "Elsinore",
    "original": "Elsinore",
@@ -1033,39 +1102,6 @@
    "trailer": "SzopCeFAWF0",
    "dondeVer": [],
    "popularidad": 10.4,
-   "pr": false
-  },
-  {
-   "tmdb": 1458099,
-   "title": "The Only Living Pickpocket in New York",
-   "original": "The Only Living Pickpocket in New York",
-   "estreno": "2026-11-12",
-   "clasificacion": "R",
-   "duracion": 88,
-   "resumen": "Harry Lehman es un carterista entrado en años que ejerce su oficio con resultados cada vez más escasos en una Nueva York que ha cambiado drásticamente. Las carteras repletas de efectivo han sido sustituidas por tarjetas de crédito fáciles de anular, y Harry lucha por llegar a fin de mes mientras cuida de su esposa, Rosie, quien tiene una discapacidad. Cuando, sin saberlo, roba y vende una valiosa memoria USB, Harry se ve inmerso en una carrera contra el tiempo: debe devolver el botín o enfrentarse a la furia de una familia criminal sedienta de venganza.",
-   "generos": [
-    "Crimen",
-    "Drama",
-    "Suspense"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/8Ah853G7ofCoEnIj9qVwHzhWYzk.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/oahXjJ0UxnkJthITntGMrXVXQsJ.jpg",
-   "direccion": [
-    "Noah Segan"
-   ],
-   "reparto": [
-    "John Turturro",
-    "Will Price",
-    "Steve Buscemi",
-    "Giancarlo Esposito",
-    "Jamie Lee Curtis",
-    "Tatiana Maslany",
-    "Karina Arroyave",
-    "Victoria Moroles"
-   ],
-   "trailer": "iXA7BmrBBxs",
-   "dondeVer": [],
-   "popularidad": 34.0,
    "pr": false
   },
   {
@@ -1162,39 +1198,6 @@
    "trailer": "IXZMB2cSnls",
    "dondeVer": [],
    "popularidad": 4.0,
-   "pr": false
-  },
-  {
-   "tmdb": 1461490,
-   "title": "Hershey",
-   "original": "Hershey",
-   "estreno": "2026-11-25",
-   "clasificacion": "PG",
-   "duracion": 110,
-   "resumen": "La historia de la chocolatería Hershey, creada por Milton S. Hershey y su esposa Kitty.",
-   "generos": [
-    "Drama",
-    "Historia",
-    "Romance"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/ojd8Gu2bPsOzdMz6Ip5AYDu4Vki.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/mFAalGTR6PBJPPNbjVklMJ6OhSB.jpg",
-   "direccion": [
-    "Mark Waters"
-   ],
-   "reparto": [
-    "Finn Wittrock",
-    "Alexandra Daddario",
-    "Alan Ruck",
-    "Richard Kind",
-    "David Costabile",
-    "James Kelly",
-    "Michael Milligan",
-    "Daniel David Stewart"
-   ],
-   "trailer": "Dihu6iM__rI",
-   "dondeVer": [],
-   "popularidad": 15.3,
    "pr": false
   },
   {
@@ -1505,37 +1508,6 @@
    "pr": false
   },
   {
-   "tmdb": 1421903,
-   "title": "Werwulf",
-   "original": "Werwulf",
-   "estreno": "2026-12-24",
-   "clasificacion": "R",
-   "duracion": 120,
-   "resumen": "Un relato estremecedor sobre la devoción, la condenación y el diablo que habita en nuestro interior.",
-   "generos": [
-    "Terror"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/7EzkEMmXhS0w6F4yxiQjnzKqPxK.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg",
-   "direccion": [
-    "Robert Eggers"
-   ],
-   "reparto": [
-    "Aaron Taylor-Johnson",
-    "Lily-Rose Depp",
-    "Willem Dafoe",
-    "Vidal Arzoni",
-    "Bodhi Rae Breathnach",
-    "Ralph Ineson",
-    "Ned Dennehy",
-    "Jack Morris"
-   ],
-   "trailer": "m7oRH0jExvI",
-   "dondeVer": [],
-   "popularidad": 22.5,
-   "pr": false
-  },
-  {
    "tmdb": 1300926,
    "title": "Angry Birds 3: La Película",
    "original": "The Angry Birds Movie 3",
@@ -1571,36 +1543,34 @@
    "pr": false
   },
   {
-   "tmdb": 1437981,
-   "title": "Cobarde",
-   "original": "Les Braves",
-   "estreno": "2026-12-25",
-   "clasificacion": "NR",
-   "duracion": 127,
-   "resumen": "En 1916, en pleno frente belga de la Primera Guerra Mundial, Pierre acaba de incorporarse al ejército con ganas de demostrar su valía. En la retaguardia conoce a Francis, que organiza espectáculos para levantar la moral de las tropas. Mientras la violencia arrecia, ambos buscan alguna forma de escapar —aunque sea por un instante— de la brutalidad de la guerra.",
+   "tmdb": 1421903,
+   "title": "Werwulf",
+   "original": "Werwulf",
+   "estreno": "2026-12-24",
+   "clasificacion": "R",
+   "duracion": 120,
+   "resumen": "Un relato estremecedor sobre la devoción, la condenación y el diablo que habita en nuestro interior.",
    "generos": [
-    "Drama",
-    "Romance",
-    "Bélica"
+    "Terror"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/uN8NTdWa6TfPCa9kJWwh8fKJn8Z.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/m8s442rSiRc6tXxmxeqs7UWTP2D.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/7EzkEMmXhS0w6F4yxiQjnzKqPxK.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg",
    "direccion": [
-    "Lukas Dhont"
+    "Robert Eggers"
    ],
    "reparto": [
-    "Emmanuel Macchia",
-    "Valentin Campagne",
-    "Jef Jacobs",
-    "Willem De Schryver",
-    "Liam Jacqmin",
-    "Mistral Guidotti",
-    "Jonas Wertz",
-    "Boris Bouchat"
+    "Aaron Taylor-Johnson",
+    "Lily-Rose Depp",
+    "Willem Dafoe",
+    "Vidal Arzoni",
+    "Bodhi Rae Breathnach",
+    "Ralph Ineson",
+    "Ned Dennehy",
+    "Jack Morris"
    ],
-   "trailer": "zELcqKfRKOI",
+   "trailer": "m7oRH0jExvI",
    "dondeVer": [],
-   "popularidad": 12.8,
+   "popularidad": 22.5,
    "pr": false
   },
   {
@@ -1616,7 +1586,7 @@
     "Suspense"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/74fHULlTBMGGLusfFBVAkMAZbce.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/tInyP783MTHruydmJMSo7mfag1U.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/v8azR1MSD7f7kzEasyhwXST5DkA.jpg",
    "direccion": [
     "Siddharth Anand"
    ],
@@ -1660,6 +1630,39 @@
    "trailer": null,
    "dondeVer": [],
    "popularidad": 13.0,
+   "pr": false
+  },
+  {
+   "tmdb": 1437981,
+   "title": "Cobarde",
+   "original": "Les Braves",
+   "estreno": "2026-12-25",
+   "clasificacion": "NR",
+   "duracion": 127,
+   "resumen": "En 1916, en pleno frente belga de la Primera Guerra Mundial, Pierre acaba de incorporarse al ejército con ganas de demostrar su valía. En la retaguardia conoce a Francis, que organiza espectáculos para levantar la moral de las tropas. Mientras la violencia arrecia, ambos buscan alguna forma de escapar —aunque sea por un instante— de la brutalidad de la guerra.",
+   "generos": [
+    "Drama",
+    "Romance",
+    "Bélica"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/uN8NTdWa6TfPCa9kJWwh8fKJn8Z.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/m8s442rSiRc6tXxmxeqs7UWTP2D.jpg",
+   "direccion": [
+    "Lukas Dhont"
+   ],
+   "reparto": [
+    "Emmanuel Macchia",
+    "Valentin Campagne",
+    "Jef Jacobs",
+    "Willem De Schryver",
+    "Liam Jacqmin",
+    "Mistral Guidotti",
+    "Jonas Wertz",
+    "Boris Bouchat"
+   ],
+   "trailer": "zELcqKfRKOI",
+   "dondeVer": [],
+   "popularidad": 12.8,
    "pr": false
   },
   {
@@ -1822,38 +1825,6 @@
    "pr": false
   },
   {
-   "tmdb": 1380163,
-   "title": "Péndulo",
-   "original": "Pendulum",
-   "estreno": "2027-01-01",
-   "clasificacion": "R",
-   "duracion": 109,
-   "resumen": "Una pareja viaja a un retiro en Nuevo México en busca de sanación. Patrick empieza a mostrarse escéptico respecto a la líder del retiro, mientras que Abigail cae bajo su influencia. Se preguntan si las prácticas del grupo ofrecen una sanación auténtica o si esconden una verdad aterradora.",
-   "generos": [
-    "Terror",
-    "Misterio"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/zspiaAnb9UPvmo3q1tPbqNSR0NI.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/zD8AaOuVE0YCXixuTztxsWnIGfM.jpg",
-   "direccion": [
-    "Mark Heyman"
-   ],
-   "reparto": [
-    "Joseph Gordon-Levitt",
-    "Phoebe Dynevor",
-    "Jena Malone",
-    "Norman Reedus",
-    "Jacki Weaver",
-    "Anna Deavere Smith",
-    "Kevin B. London",
-    "Rebekah Wiggins"
-   ],
-   "trailer": "0z9o6EP6wvw",
-   "dondeVer": [],
-   "popularidad": 2.6,
-   "pr": false
-  },
-  {
    "tmdb": 1494621,
    "title": "Dada",
    "original": "దాదా",
@@ -1886,6 +1857,38 @@
    "pr": false
   },
   {
+   "tmdb": 1380163,
+   "title": "Péndulo",
+   "original": "Pendulum",
+   "estreno": "2027-01-01",
+   "clasificacion": "R",
+   "duracion": 109,
+   "resumen": "Una pareja viaja a un retiro en Nuevo México en busca de sanación. Patrick empieza a mostrarse escéptico respecto a la líder del retiro, mientras que Abigail cae bajo su influencia. Se preguntan si las prácticas del grupo ofrecen una sanación auténtica o si esconden una verdad aterradora.",
+   "generos": [
+    "Terror",
+    "Misterio"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/zspiaAnb9UPvmo3q1tPbqNSR0NI.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/zD8AaOuVE0YCXixuTztxsWnIGfM.jpg",
+   "direccion": [
+    "Mark Heyman"
+   ],
+   "reparto": [
+    "Joseph Gordon-Levitt",
+    "Phoebe Dynevor",
+    "Jena Malone",
+    "Norman Reedus",
+    "Jacki Weaver",
+    "Anna Deavere Smith",
+    "Kevin B. London",
+    "Rebekah Wiggins"
+   ],
+   "trailer": "0z9o6EP6wvw",
+   "dondeVer": [],
+   "popularidad": 2.6,
+   "pr": false
+  },
+  {
    "tmdb": 1666864,
    "title": "Rehearsals for a Revolution",
    "original": "تمرین‌هایی برای یک انقلاب",
@@ -1907,6 +1910,37 @@
     "Manijeh Hekmat"
    ],
    "trailer": "kSVJUYeyvnA",
+   "dondeVer": [],
+   "popularidad": 1.7,
+   "pr": false
+  },
+  {
+   "tmdb": 1632665,
+   "title": "January 12 Vidudala",
+   "original": "జనవరి 12 విడుదల",
+   "estreno": "2027-01-12",
+   "clasificacion": "NR",
+   "duracion": 150,
+   "resumen": "",
+   "generos": [
+    "Acción",
+    "Comedia",
+    "Familia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/m6QQ7RcgG0Hw8jyvBDFfVmIx5Qd.jpg",
+   "fondo": null,
+   "direccion": [
+    "Anil Ravipudi"
+   ],
+   "reparto": [
+    "Venkatesh",
+    "Kalyan Ram",
+    "Abbas",
+    "கீர்த்தி சுரேஷ்",
+    "కృతి శెట్టి",
+    "சிறீமன்"
+   ],
+   "trailer": null,
    "dondeVer": [],
    "popularidad": 1.7,
    "pr": false
@@ -2005,34 +2039,34 @@
    "pr": false
   },
   {
-   "tmdb": 1632665,
-   "title": "January 12 Vidudala",
-   "original": "జనవరి 12 విడుదల",
-   "estreno": "2027-01-12",
-   "clasificacion": "NR",
-   "duracion": 150,
+   "tmdb": 1802863,
+   "title": "Sisters",
+   "original": "Sisters",
+   "estreno": "2026-12-30",
+   "clasificacion": "PG-13",
+   "duracion": 10,
    "resumen": "",
    "generos": [
-    "Acción",
-    "Comedia",
-    "Familia"
+    "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/m6QQ7RcgG0Hw8jyvBDFfVmIx5Qd.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/jKgvSin3HWX0Y33k02SmYOYmHgi.jpg",
    "fondo": null,
    "direccion": [
-    "Anil Ravipudi"
+    "Enrique Parra"
    ],
    "reparto": [
-    "Venkatesh",
-    "Kalyan Ram",
-    "Abbas",
-    "கீர்த்தி சுரேஷ்",
-    "కృతి శెట్టి",
-    "சிறீமன்"
+    "Kylee Nord",
+    "Kady Stoker",
+    "Lucy Hawkins",
+    "Keira Augustus",
+    "Van Marley",
+    "Brendon Edwards",
+    "Eric Steadman",
+    "Enrique Parra"
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.7,
+   "popularidad": 1.3,
    "pr": false
   },
   {
@@ -2126,37 +2160,6 @@
    "pr": false
   },
   {
-   "tmdb": 1802863,
-   "title": "Sisters",
-   "original": "Sisters",
-   "estreno": "2026-12-30",
-   "clasificacion": "PG-13",
-   "duracion": 10,
-   "resumen": "",
-   "generos": [
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/jKgvSin3HWX0Y33k02SmYOYmHgi.jpg",
-   "fondo": null,
-   "direccion": [
-    "Enrique Parra"
-   ],
-   "reparto": [
-    "Kylee Nord",
-    "Kady Stoker",
-    "Lucy Hawkins",
-    "Keira Augustus",
-    "Van Marley",
-    "Brendon Edwards",
-    "Eric Steadman",
-    "Enrique Parra"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 1.3,
-   "pr": false
-  },
-  {
    "tmdb": 1601885,
    "title": "Light Pillar",
    "original": "寒夜灯柱",
@@ -2181,6 +2184,37 @@
    "trailer": "vtJ1mgsXNZI",
    "dondeVer": [],
    "popularidad": 0.9,
+   "pr": false
+  },
+  {
+   "tmdb": 1560850,
+   "title": "Full Moon Rising: The Charles Band Story",
+   "original": "Full Moon Rising: The Charles Band Story",
+   "estreno": "2027-01-05",
+   "clasificacion": null,
+   "duracion": 97,
+   "resumen": "",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/dVsbuaSjtUMzSrq8qz0g5Gvg5ns.jpg",
+   "fondo": null,
+   "direccion": [
+    "Sarah Appleton"
+   ],
+   "reparto": [
+    "John Carpenter",
+    "Charles Band",
+    "Richard Band",
+    "Alex Band",
+    "Zalman Band",
+    "William Butler",
+    "Brooks Davis",
+    "Ciarra Carter"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 0.8,
    "pr": false
   },
   {
@@ -2217,71 +2251,6 @@
    "pr": false
   },
   {
-   "tmdb": 1560850,
-   "title": "Full Moon Rising: The Charles Band Story",
-   "original": "Full Moon Rising: The Charles Band Story",
-   "estreno": "2027-01-05",
-   "clasificacion": null,
-   "duracion": 97,
-   "resumen": "",
-   "generos": [
-    "Documental"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/dVsbuaSjtUMzSrq8qz0g5Gvg5ns.jpg",
-   "fondo": null,
-   "direccion": [
-    "Sarah Appleton"
-   ],
-   "reparto": [
-    "John Carpenter",
-    "Charles Band",
-    "Richard Band",
-    "Alex Band",
-    "Zalman Band",
-    "William Butler",
-    "Brooks Davis",
-    "Ciarra Carter"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 0.8,
-   "pr": false
-  },
-  {
-   "tmdb": 1846064,
-   "title": "Clementine Rodeo",
-   "original": "Clementine Rodeo",
-   "estreno": "2027-01-01",
-   "clasificacion": null,
-   "duracion": 72,
-   "resumen": "",
-   "generos": [
-    "Comedia",
-    "Drama",
-    "Fantasía",
-    "Aventura"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/h8KiBDqIPQm40ZiefUAGmONztHY.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/orvVoAMHF9J4GLj6TbzSktsywJE.jpg",
-   "direccion": [
-    "Jacob Joyner"
-   ],
-   "reparto": [
-    "Arianna Tysinger",
-    "Anthony J. Police",
-    "Quentin Michael Proulx",
-    "Christopher Marino",
-    "Linsey Mathias",
-    "Mirla Criste",
-    "Wes Suggs",
-    "Owen Flaherty"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 0.6,
-   "pr": false
-  },
-  {
    "tmdb": 1711282,
    "title": "wyrdo",
    "original": "wyrdo",
@@ -2313,23 +2282,62 @@
    "pr": false
   },
   {
-   "tmdb": 1803661,
-   "title": "Jean",
-   "original": "Jean",
-   "estreno": "2027-01-01",
+   "tmdb": 1288248,
+   "title": "Trüebadour",
+   "original": "Trüebadour",
+   "estreno": "2027-01-07",
    "clasificacion": null,
-   "duracion": null,
+   "duracion": 94,
    "resumen": "",
-   "generos": [
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/aFn4dgBUY2awUTiO4FE2Z2lg3s0.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/9pfxvQs1HOqNCJTdVRwM1aoxp7p.jpg",
+   "generos": [],
+   "afiche": "https://image.tmdb.org/t/p/w342/qdkwDGKYZOAkss8TT0hbjEXX8nS.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/8wIIKq3JeuWjJvVO6Z37WqWBROp.jpg",
    "direccion": [
-    "Kid Cudi"
+    "Jennifer Zhang"
    ],
    "reparto": [
-    "Kid Cudi"
+    "Ryan Bergara",
+    "Kevin Kreider",
+    "Matt Gottlieb",
+    "Jennifer Zhang",
+    "Gina Su",
+    "Tom Herrick",
+    "William Magno Alejandrino",
+    "Eugene Hsiang"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 0.7,
+   "pr": false
+  },
+  {
+   "tmdb": 1846064,
+   "title": "Clementine Rodeo",
+   "original": "Clementine Rodeo",
+   "estreno": "2027-01-01",
+   "clasificacion": null,
+   "duracion": 72,
+   "resumen": "",
+   "generos": [
+    "Comedia",
+    "Drama",
+    "Fantasía",
+    "Aventura"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/h8KiBDqIPQm40ZiefUAGmONztHY.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/orvVoAMHF9J4GLj6TbzSktsywJE.jpg",
+   "direccion": [
+    "Jacob Joyner"
+   ],
+   "reparto": [
+    "Arianna Tysinger",
+    "Anthony J. Police",
+    "Quentin Michael Proulx",
+    "Christopher Marino",
+    "Linsey Mathias",
+    "Mirla Criste",
+    "Wes Suggs",
+    "Owen Flaherty"
    ],
    "trailer": null,
    "dondeVer": [],
