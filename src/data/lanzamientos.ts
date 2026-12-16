@@ -3,7 +3,7 @@ import datos from './lanzamientos.json';
 
 export interface Lanzamiento {
   titulo: string; slug: string; fecha: string; plataformas: string[]; tipo: string; generos: string[];
-  estudio: string; editora: string; grande: boolean; region: string; appid?: number; imagen?: string;
+  estudio: string; editora: string; grande: boolean; region: string; appid?: number; imagen?: string; igdb?: string;
 }
 export interface Grupo { clave: string; titulo: string; sub?: string; juegos: Lanzamiento[]; }
 

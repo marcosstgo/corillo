@@ -7,7 +7,8 @@ Fuentes (sin llaves):
   - Steam (storesearch + appdetails) para la portada de los que salen en PC, como /juegos/.
   - IGDB (API de Twitch) para los que no están en Steam (exclusivos de consola, japoneses). Necesita
     TWITCH_CLIENT_ID y TWITCH_CLIENT_SECRET (ambiente o ~/.config/corillo/igdb.env); sin ellas, se salta.
-    Ojo: IGDB es gratis solo para uso no comercial; antes de publicar con sus imágenes, ver el README.
+    APAGADO por defecto (16-dic-2026): IGDB es gratis solo para uso no comercial y se le preguntó a partner@igdb.com.
+    Se prende con LANZAMIENTOS_IGDB=1 solo cuando IGDB diga que sí (ver «▶ Lanzamientos» en el README de corillo-server).
 Un juego con artículo propio en Wikipedia ([[enlace]] en el título) cuenta como «grande» (filtro «Solo los grandes»).
 
 Escribe src/data/lanzamientos.json. Las portadas ya buscadas se guardan en data/lanzamientos-portadas.json
@@ -270,7 +271,7 @@ def llaves_igdb() -> tuple[str, str] | None:
 
 
 def token_igdb(http: httpx.Client) -> dict | None:
-    if not (ll := llaves_igdb()):
+    if os.environ.get('LANZAMIENTOS_IGDB') != '1' or not (ll := llaves_igdb()):
         return None
     try:
         r = http.post('https://id.twitch.tv/oauth2/token',
@@ -344,7 +345,7 @@ def main() -> int:
             PORTADAS.parent.mkdir(parents=True, exist_ok=True)
             PORTADAS.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True))
     SALIDA.write_text(json.dumps({'actualizado': datetime.now(ZONA).isoformat(timespec='minutes'),
-                                  'fuente': 'Wikipedia (List of video games released in …), Steam e IGDB',
+                                  'fuente': 'Wikipedia (List of video games released in …), Steam' + (' e IGDB' if any(j.get('igdb') for j in juegos) else ''),
                                   'juegos': juegos}, ensure_ascii=False, indent=1))
     print(f'{len(juegos)} lanzamientos entre {desde} y {hasta}; '
           f'{sum(j["grande"] for j in juegos)} grandes; {sum("imagen" in j for j in juegos)} con portada')
