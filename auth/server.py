@@ -28,6 +28,11 @@ KEY_CACHE_TTL = 60     # segundos
 
 CANAL_RE   = re.compile(r"^[a-z0-9][a-z0-9_-]{0,39}$")   # nombre de canal válido (y seguro para el filtro de PocketBase)
 INTERNA_RE = re.compile(r"^live/[a-z0-9_-]+_(low|rtc)$")  # variantes que genera el propio server (720p y WebRTC)
+# Canal de pruebas (17-dic-2026, pedido de Marcos): Streamer Pro transmite desde el CI de GitHub a pruebas/<nombre>
+# para probar contra la plataforma real. Fuera de live/: no sale en el sitio, no graba VOD y no avisa en Discord.
+# Clave aparte (PRUEBAS_STREAM_KEY en el .env); sin ella, nadie puede publicar ahí.
+PRUEBAS_RE  = re.compile(r"^pruebas/[a-z0-9_-]{1,40}$")
+PRUEBAS_KEY = os.environ.get("PRUEBAS_STREAM_KEY", "")
 LOCAL      = ("127.0.0.1", "::1")
 
 
@@ -108,6 +113,12 @@ async def mtx_auth(request: Request):
     # el 720p o el WebRTC de un canal (overridePublisher: yes).
     if action == "publish" and INTERNA_RE.match(path):
         return Response(status_code=200 if ip in LOCAL else 401)
+
+    if action == "publish" and PRUEBAS_RE.match(path):
+        params = parse_qs(query.lstrip("?"))
+        secret = (params.get("secret") or params.get("pass") or [None])[0]
+        ok = bool(PRUEBAS_KEY) and bool(secret) and hmac.compare_digest(PRUEBAS_KEY, secret)
+        return Response(status_code=200 if ok else 401)
 
     # Publish — validar stream key
     if action == "publish":
