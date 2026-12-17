@@ -12,6 +12,8 @@ Fuentes (sin llaves):
     Se apaga con LANZAMIENTOS_IGDB=0.
 Un juego con artículo propio en Wikipedia ([[enlace]] en el título) cuenta como «grande» (filtro «Solo los grandes»).
 
+Uso: python3 scripts/update-lanzamientos.py [--publicar]  (--publicar = commit + publicar_corillo.sh main; lo usa el
+timer corillo-lanzamientos, todos los días a las 5:20 AM).
 Escribe src/data/lanzamientos.json. Las portadas ya buscadas se guardan en data/lanzamientos-portadas.json
 para no preguntarle a Steam cada día por lo mismo.
 
@@ -350,6 +352,15 @@ def main() -> int:
                                   'juegos': juegos}, ensure_ascii=False, indent=1))
     print(f'{len(juegos)} lanzamientos entre {desde} y {hasta}; '
           f'{sum(j["grande"] for j in juegos)} grandes; {sum("imagen" in j for j in juegos)} con portada')
+    if '--publicar' in sys.argv:                       # timer diario (corillo-lanzamientos, 17-dic-2026)
+        import subprocess
+        servidor = Path.home() / 'Corillo/server/scripts/server'
+        subprocess.run(['git', '-C', str(REPO), 'add', str(SALIDA), str(PORTADAS)], check=True)
+        if subprocess.run(['git', '-C', str(REPO), 'diff', '--cached', '--quiet']).returncode == 0:
+            print('Sin cambios: no se publica')
+            return 0
+        subprocess.run(['git', '-C', str(REPO), 'commit', '-qm', 'Lanzamientos: calendario al día'], check=True)
+        subprocess.run(['bash', str(servidor / 'publicar_corillo.sh'), 'main'], check=True, timeout=1800)
     return 0
 
 
