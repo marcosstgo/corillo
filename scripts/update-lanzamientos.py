@@ -7,8 +7,9 @@ Fuentes (sin llaves):
   - Steam (storesearch + appdetails) para la portada de los que salen en PC, como /juegos/.
   - IGDB (API de Twitch) para los que no están en Steam (exclusivos de consola, japoneses). Necesita
     TWITCH_CLIENT_ID y TWITCH_CLIENT_SECRET (ambiente o ~/.config/corillo/igdb.env); sin ellas, se salta.
-    APAGADO por defecto (16-dic-2026): IGDB es gratis solo para uso no comercial y se le preguntó a partner@igdb.com.
-    Se prende con LANZAMIENTOS_IGDB=1 solo cuando IGDB diga que sí (ver «▶ Lanzamientos» en el README de corillo-server).
+    PRENDIDO desde el 17-dic-2026: IGDB (Christian Frithiof) dijo que el acuerdo de socio comercial es gratis y que
+    podemos usarlo mientras procesan la solicitud (lista de espera). Exigen el crédito «IGDB.com» con enlace en la página.
+    Se apaga con LANZAMIENTOS_IGDB=0.
 Un juego con artículo propio en Wikipedia ([[enlace]] en el título) cuenta como «grande» (filtro «Solo los grandes»).
 
 Escribe src/data/lanzamientos.json. Las portadas ya buscadas se guardan en data/lanzamientos-portadas.json
@@ -271,7 +272,7 @@ def llaves_igdb() -> tuple[str, str] | None:
 
 
 def token_igdb(http: httpx.Client) -> dict | None:
-    if os.environ.get('LANZAMIENTOS_IGDB') != '1' or not (ll := llaves_igdb()):
+    if os.environ.get('LANZAMIENTOS_IGDB') == '0' or not (ll := llaves_igdb()):
         return None
     try:
         r = http.post('https://id.twitch.tv/oauth2/token',

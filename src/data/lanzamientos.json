@@ -1,192 +1,7 @@
 {
- "actualizado": "2026-12-16T00:21-04:00",
- "fuente": "Wikipedia (List of video games released in …), Steam",
+ "actualizado": "2026-12-17T07:28-04:00",
+ "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
-  {
-   "titulo": "A-Train 9 Prime Line",
-   "slug": "a-train-9-prime-line",
-   "fecha": "2026-12-09",
-   "plataformas": [
-    "pc"
-   ],
-   "tipo": "",
-   "generos": [
-    "Simulación"
-   ],
-   "estudio": "Artdink",
-   "editora": "Artdink, Komodo",
-   "grande": true,
-   "region": "",
-   "appid": 5006320,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5006320/a887ad56fb795e412b92a0ae443a05a810b4b8f7/header.jpg"
-  },
-  {
-   "titulo": "Dispatch",
-   "slug": "dispatch",
-   "fecha": "2026-12-09",
-   "plataformas": [
-    "movil"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Aventura"
-   ],
-   "estudio": "AdHoc Studio",
-   "editora": "",
-   "grande": true,
-   "region": "",
-   "appid": 2592160,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2592160/header.jpg"
-  },
-  {
-   "titulo": "Riders Republic",
-   "slug": "riders-republic",
-   "fecha": "2026-12-09",
-   "plataformas": [
-    "switch2"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Carreras",
-    "Deportes"
-   ],
-   "estudio": "Ubisoft Annecy",
-   "editora": "Ubisoft",
-   "grande": true,
-   "region": "",
-   "appid": 2290180,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2290180/5427bea5b9a92b69a446b70af45e52a0f6919826/header_alt_assets_6.jpg"
-  },
-  {
-   "titulo": "There Are No Ghosts at the Grand",
-   "slug": "there-are-no-ghosts-at-the-grand",
-   "fecha": "2026-12-09",
-   "plataformas": [
-    "pc"
-   ],
-   "tipo": "Acceso anticipado",
-   "generos": [
-    "Simulación",
-    "Aventura"
-   ],
-   "estudio": "Friday Sundae",
-   "editora": "",
-   "grande": true,
-   "region": "",
-   "appid": 3725190,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3725190/7466ffd579b926eb739c16a60bfbdb3758e5719e/header.jpg"
-  },
-  {
-   "titulo": "A Wasteland Full of Cats",
-   "slug": "a-wasteland-full-of-cats",
-   "fecha": "2026-12-09",
-   "plataformas": [
-    "pc"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "Rompecabezas"
-   ],
-   "estudio": "Devcats",
-   "editora": "",
-   "grande": false,
-   "region": "",
-   "appid": 5401810,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5401810/c4f4202eafe6c07aec58c440a013115b991ace27/header.jpg"
-  },
-  {
-   "titulo": "Lost & Found: A This Bed We Made Story",
-   "slug": "lost-found-a-this-bed-we-made-story",
-   "fecha": "2026-12-09",
-   "plataformas": [
-    "ps5"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Aventura"
-   ],
-   "estudio": "Lowbirth Games",
-   "editora": "",
-   "grande": false,
-   "region": ""
-  },
-  {
-   "titulo": "Quest Quest",
-   "slug": "quest-quest",
-   "fecha": "2026-12-09",
-   "plataformas": [
-    "pc"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "Aventura"
-   ],
-   "estudio": "nap club, WINGS",
-   "editora": "nap club",
-   "grande": false,
-   "region": "",
-   "appid": 4651960,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4651960/26a1be62327b66611022bb69d7f8a7c8f794c8f2/header.jpg"
-  },
-  {
-   "titulo": "Winter Whiskers",
-   "slug": "winter-whiskers",
-   "fecha": "2026-12-09",
-   "plataformas": [
-    "pc"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "Simulación"
-   ],
-   "estudio": "Mango Leaf Games",
-   "editora": "",
-   "grande": false,
-   "region": "",
-   "appid": 4484810,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4484810/18355a2a61395448d71121f406256e99a142d805/header.jpg"
-  },
-  {
-   "titulo": "Wish Upon a Llama",
-   "slug": "wish-upon-a-llama",
-   "fecha": "2026-12-09",
-   "plataformas": [
-    "pc",
-    "ps4",
-    "ps5",
-    "switch",
-    "xbox"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "Tranquilo",
-    "Simulación de vida"
-   ],
-   "estudio": "Millionhare Studios",
-   "editora": "Whitethorn Games",
-   "grande": false,
-   "region": "",
-   "appid": 2262630,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2262630/b5c24badf75380c16ae29ff8e5181dfcf256f6b4/header.jpg"
-  },
-  {
-   "titulo": "Wonderfall",
-   "slug": "wonderfall",
-   "fecha": "2026-12-09",
-   "plataformas": [
-    "pc"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "Acción y aventura"
-   ],
-   "estudio": "Attaboy Interactive",
-   "editora": "",
-   "grande": false,
-   "region": "",
-   "appid": 3444810,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3444810/368dfbdb66cc8fd18168fe1b8b84ea739bdbae12/header.jpg"
-  },
   {
    "titulo": "Arctic Eggs",
    "slug": "arctic-eggs",
@@ -223,7 +38,9 @@
    "estudio": "Omega Force",
    "editora": "Koei Tecmo",
    "grande": true,
-   "region": ""
+   "region": "",
+   "igdb": "attack-on-titan-3",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar60b9.jpg"
   },
   {
    "titulo": "Mercenaries Grace",
@@ -279,7 +96,9 @@
    "estudio": "Jupiter Corporation",
    "editora": "",
    "grande": true,
-   "region": "JP"
+   "region": "JP",
+   "igdb": "picross-s-climax",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar767p.jpg"
   },
   {
    "titulo": "Professor Layton and the New World of Steam",
@@ -527,7 +346,27 @@
    "estudio": "Silver Studio",
    "editora": "Elementa",
    "grande": true,
-   "region": ""
+   "region": "",
+   "igdb": "silver-palace",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar77di.jpg"
+  },
+  {
+   "titulo": "The Invincible",
+   "slug": "the-invincible",
+   "fecha": "2026-12-14",
+   "plataformas": [
+    "switch"
+   ],
+   "tipo": "Llega a otra consola",
+   "generos": [
+    "Acción y aventura"
+   ],
+   "estudio": "Starward Industries",
+   "editora": "11 bit studios",
+   "grande": true,
+   "region": "",
+   "appid": 731040,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/731040/header.jpg"
   },
   {
    "titulo": "Dome Keeper",
@@ -661,6 +500,25 @@
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/846870/header.jpg"
   },
   {
+   "titulo": "Crushed Nuts",
+   "slug": "crushed-nuts",
+   "fecha": "2026-12-15",
+   "plataformas": [
+    "pc"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Beat 'em up",
+    "Fiesta"
+   ],
+   "estudio": "Clever Beans",
+   "editora": "poncle presents",
+   "grande": false,
+   "region": "",
+   "appid": 3431310,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3431310/dfdb4da568b07a7ebad7554ac4b937deee69fcfd/header.jpg"
+  },
+  {
    "titulo": "Elements Destiny",
    "slug": "elements-destiny",
    "fecha": "2026-12-15",
@@ -673,6 +531,24 @@
    ],
    "estudio": "ShrooMoon UG",
    "editora": "Deck13 Spotlight",
+   "grande": false,
+   "region": ""
+  },
+  {
+   "titulo": "Bokura",
+   "slug": "bokura",
+   "fecha": "2026-12-16",
+   "plataformas": [
+    "ps4",
+    "ps5"
+   ],
+   "tipo": "Llega a otra consola",
+   "generos": [
+    "Rompecabezas",
+    "Acción y aventura"
+   ],
+   "estudio": "Tokoronyori",
+   "editora": "Kodansha",
    "grande": false,
    "region": ""
   },
@@ -710,7 +586,9 @@
    "estudio": "Game Studio",
    "editora": "Game Studio, LiTMUS",
    "grande": true,
-   "region": ""
+   "region": "",
+   "igdb": "ao-oni-2",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3242.jpg"
   },
   {
    "titulo": "Ao Oni: The Horror of Blueberry Onsen Plus",
@@ -742,7 +620,9 @@
    "estudio": "Broccoli",
    "editora": "",
    "grande": true,
-   "region": "JP"
+   "region": "JP",
+   "igdb": "uta-no-prince-sama-shining-live",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_cover_big/co27um.jpg"
   },
   {
    "titulo": "Ame no Chi Hare Onna",
@@ -1250,6 +1130,28 @@
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2359660/fd5c435f612c1feec1c89a00732236ba727befda/header.jpg"
   },
   {
+   "titulo": "Curse of the Crimson Stag",
+   "slug": "curse-of-the-crimson-stag",
+   "fecha": "2027-01-18",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "switch",
+    "switch2",
+    "xbox"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Aventura narrativa"
+   ],
+   "estudio": "One-O-One Games",
+   "editora": "Daedalic Entertainment",
+   "grande": false,
+   "region": "",
+   "appid": 4669670,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4669670/6e0d80da309960cd837eaa5c3a516c0d1ba74feb/header_alt_assets_0.jpg"
+  },
+  {
    "titulo": "Construction Simulator: Evolution",
    "slug": "construction-simulator-evolution",
    "fecha": "2027-01-19",
@@ -1440,7 +1342,9 @@
    "estudio": "Revolution Software",
    "editora": "",
    "grande": true,
-   "region": ""
+   "region": "",
+   "igdb": "broken-sword-the-smoking-mirror-reforged",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar75lm.jpg"
   },
   {
    "titulo": "Demon Tides",
@@ -1736,6 +1640,25 @@
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2483190/4b9a052f98890bffe6af6ae6b60eab8e382a49b5/header_alt_assets_7.jpg"
   },
   {
+   "titulo": "Bless You Again",
+   "slug": "bless-you-again",
+   "fecha": "2027-01-26",
+   "plataformas": [
+    "pc"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Acción",
+    "Roguelite"
+   ],
+   "estudio": "Gino Inc.",
+   "editora": "",
+   "grande": false,
+   "region": "",
+   "appid": 3530630,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3530630/header.jpg"
+  },
+  {
    "titulo": "Cleaner Company",
    "slug": "cleaner-company",
    "fecha": "2027-01-26",
@@ -1983,7 +1906,9 @@
    "estudio": "MercurySteam, Nintendo EPD",
    "editora": "Nintendo",
    "grande": true,
-   "region": ""
+   "region": "",
+   "igdb": "metroid-ravenous",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar6kg9.jpg"
   },
   {
    "titulo": "Taito Milestones 5",
@@ -1999,7 +1924,9 @@
    "estudio": "Hamster Corporation",
    "editora": "Taito",
    "grande": true,
-   "region": "JP"
+   "region": "JP",
+   "igdb": "taito-milestones-5",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_cover_big/coda6k.jpg"
   },
   {
    "titulo": "Tropico 7",
@@ -2037,7 +1964,9 @@
    "estudio": "Firesprite",
    "editora": "Sony Interactive Entertainment",
    "grande": true,
-   "region": ""
+   "region": "",
+   "igdb": "until-dawn-2",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar6kob.jpg"
   },
   {
    "titulo": "Warhammer 40,000: Dark Heresy",
@@ -2375,6 +2304,24 @@
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849490/8c4c2ce64e17967617a5a155920561d54b5fe351/header.jpg"
   },
   {
+   "titulo": "Rideshare \"Stimulator\"",
+   "slug": "rideshare-stimulator",
+   "fecha": "2027-02-09",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "xbox"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Simulación"
+   ],
+   "estudio": "Unigine Company",
+   "editora": "Saber Interactive",
+   "grande": false,
+   "region": ""
+  },
+  {
    "titulo": "Rizz Dungeon: Skeleton Key to My Heart",
    "slug": "rizz-dungeon-skeleton-key-to-my-heart",
    "fecha": "2027-02-09",
@@ -2604,6 +2551,28 @@
    "region": ""
   },
   {
+   "titulo": "Monster Jam Mania",
+   "slug": "monster-jam-mania",
+   "fecha": "2027-02-18",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "switch",
+    "switch2",
+    "xbox"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Carreras"
+   ],
+   "estudio": "Milestone S.r.l.",
+   "editora": "",
+   "grande": true,
+   "region": "",
+   "appid": 3873070,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3873070/2b25bf5c10065b7cd524503bcba2eeb7ffb33f56/header.jpg"
+  },
+  {
    "titulo": "Persona 4 Revival",
    "slug": "persona-4-revival",
    "fecha": "2027-02-18",
@@ -2800,7 +2769,9 @@
    "estudio": "Omega Force",
    "editora": "Nintendo",
    "grande": true,
-   "region": ""
+   "region": "",
+   "igdb": "hyrule-warriors-age-of-calamity-definitive-edition",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar6kj5.jpg"
   },
   {
    "titulo": "Ys VIII: Lacrimosa of Dana",
@@ -2927,7 +2898,9 @@
    "estudio": "HAL Laboratory",
    "editora": "Nintendo",
    "grande": true,
-   "region": ""
+   "region": "",
+   "igdb": "kirby-and-the-world-beyond",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar6kw3.jpg"
   },
   {
    "titulo": "Next: The Portopia Serial Murder Case",
@@ -2945,7 +2918,9 @@
    "estudio": "G-Mode, room6",
    "editora": "G-Mode",
    "grande": true,
-   "region": "JP"
+   "region": "JP",
+   "igdb": "next-the-portopia-serial-murder-case",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar6viv.jpg"
   },
   {
    "titulo": "Shin-chan: Me and the Professor on Summer Vacation",
@@ -3180,6 +3155,27 @@
    "region": ""
   },
   {
+   "titulo": "Into the Dead: Our Darkest Days",
+   "slug": "into-the-dead-our-darkest-days",
+   "fecha": "2027-03-10",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "switch2",
+    "xbox"
+   ],
+   "tipo": "Versión final",
+   "generos": [
+    "Supervivencia"
+   ],
+   "estudio": "PikPok",
+   "editora": "",
+   "grande": true,
+   "region": "",
+   "appid": 2239710,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2239710/fb7c16387e98b120d5bec82b8f70aa15771c8b8e/header.jpg"
+  },
+  {
    "titulo": "Ghost Haunting",
    "slug": "ghost-haunting",
    "fecha": "2027-03-10",
@@ -3376,7 +3372,9 @@
    "estudio": "Sandlot",
    "editora": "D3 Publisher",
    "grande": true,
-   "region": "JP"
+   "region": "JP",
+   "igdb": "earth-defense-force-6-dot-2-invaders-from-another-world",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar6mch.jpg"
   },
   {
    "titulo": "The Apothecary Diaries: The False Imperial Brother",
@@ -3413,7 +3411,9 @@
    "estudio": "FromSoftware",
    "editora": "",
    "grande": true,
-   "region": ""
+   "region": "",
+   "igdb": "the-duskbloods",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar5gan.jpg"
   },
   {
    "titulo": "Senxin Aleste",
@@ -3509,7 +3509,29 @@
    "estudio": "D3 Publisher",
    "editora": "",
    "grande": true,
-   "region": "JP"
+   "region": "JP",
+   "igdb": "girls-und-panzer-all-star-tank-carnival",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_cover_big/code25.jpg"
+  },
+  {
+   "titulo": "Gungrave G.O.R.E: Blood Heat",
+   "slug": "gungrave-g-o-r-e-blood-heat",
+   "fecha": "2027-03-25",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "xbox"
+   ],
+   "tipo": "Remake",
+   "generos": [
+    "Disparos en tercera persona"
+   ],
+   "estudio": "Studio IGGYMOB",
+   "editora": "",
+   "grande": true,
+   "region": "",
+   "appid": 4039300,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4039300/717c933e636daac44c3994d5b99ff327637ba7d0/header.jpg"
   },
   {
    "titulo": "Sentimental Graffiti Re",
@@ -3526,7 +3548,9 @@
    "estudio": "Entergram",
    "editora": "GungHo Online Entertainment",
    "grande": true,
-   "region": "JP"
+   "region": "JP",
+   "igdb": "sentimental-graffiti-re",
+   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar73l1.jpg"
   },
   {
    "titulo": "Super Battle Golf",
