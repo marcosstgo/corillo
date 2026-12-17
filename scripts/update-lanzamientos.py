@@ -289,8 +289,11 @@ def token_igdb(http: httpx.Client) -> dict | None:
 def portada_igdb(http: httpx.Client, cabeceras: dict, titulo: str, cache: dict, tipo: str = '') -> dict | None:
     """Arte horizontal (artwork) si hay, si no la carátula. Solo si el nombre cuadra exacto con alguna variante."""
     clave = 'igdb:' + titulo
-    if clave in cache:
-        return cache[clave]
+    guardado = cache.get(clave)
+    if guardado and 'imagen' in guardado:
+        return guardado
+    if guardado and guardado.get('falta', '') > (date.today() - timedelta(days=7)).isoformat():
+        return None   # no tenía portada hace menos de una semana: no se vuelve a preguntar todavía
     ficha = None
     for v in variantes(titulo, tipo):
         q = v.replace('\\', '').replace('"', '')
@@ -311,7 +314,7 @@ def portada_igdb(http: httpx.Client, cabeceras: dict, titulo: str, cache: dict, 
                 img = f"https://images.igdb.com/igdb/image/upload/t_cover_big/{i['cover']['image_id']}.jpg"
             ficha = {'imagen': img, 'igdb': i.get('slug', '')}
             break
-    cache[clave] = ficha
+    cache[clave] = ficha or {'falta': date.today().isoformat()}   # sin portada: se vuelve a buscar en 7 días
     return ficha
 
 
