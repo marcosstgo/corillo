@@ -3,7 +3,7 @@ import SiteShell from '../../layouts/SiteShell.astro';
 // Streamer Pro — página nueva (17-dic-2026, pedido de Marcos: «una paginita bien bonita»). Reemplaza la vieja en
 // public/streamer-pro/index.html (inglés, logo y estilo viejos). Es el único software que queda en el sitio.
 // La versión se lee de GitHub en cada build (los builds son diarios); si GitHub no contesta, queda la de respaldo.
-// Capturas: de la v2.2.7 con la dirección de Corillo y la versión corregidas; cambiarlas por capturas nuevas de Marcos.
+// Capturas: de la v3.1.0 sacadas en el CI de GitHub (captura.yml, 17-dic). Cambiarlas por capturas de la PC de Marcos transmitiendo.
 const REPO = 'https://github.com/marcosstgo/Streamer';
 const DESCARGA = `${REPO}/releases/latest/download/Streamer.Pro.exe`;
 let version = '3.0.2';
@@ -76,7 +76,7 @@ const ld = {
       softwareVersion: version,
       downloadUrl: DESCARGA,
       url: 'https://corillo.live/streamer-pro/',
-      image: 'https://corillo.live/streamer-pro/pro-mode.jpg',
+      image: 'https://corillo.live/streamer-pro/corillo-mode.jpg',
       description: 'App gratis para Windows que transmite por RTMP a Corillo, Twitch, YouTube y Kick desde una carpeta de videos, un archivo, una fuente en línea o la pantalla.',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       author: { '@type': 'Person', name: 'Marcos Santiago' },
@@ -93,7 +93,7 @@ const ld = {
   title="Streamer Pro — app gratis para transmitir por RTMP | CORILLO"
   description="Streamer Pro: app gratis para Windows que transmite a Corillo, Twitch, YouTube y Kick desde una carpeta de videos, un archivo, una fuente en línea o tu pantalla. Sin OBS, sin escenas."
   canonical="https://corillo.live/streamer-pro/"
-  ogImage="/streamer-pro/pro-mode.jpg"
+  ogImage="/streamer-pro/corillo-mode.jpg"
 >
 <Fragment slot="head">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
@@ -129,6 +129,7 @@ const ld = {
       background:transparent;color:var(--crl-muted);cursor:pointer}
     .sp-tab[aria-pressed="true"]{color:#06143f;background:var(--crl-accent2);border-color:transparent}
     .sp-tab[data-m="arc"][aria-pressed="true"]{background:#3be9f4}
+    .sp-tab[data-m="corillo"][aria-pressed="true"]{background:#ff6a3d;color:#06143f}
     .sp-frame{border-radius:14px;overflow:hidden;border:1px solid var(--sp-line);
       box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 6px rgba(245,248,255,.03);transform:perspective(1400px) rotateY(-6deg) rotateX(2deg);transition:transform .4s}
     .sp-frame:hover{transform:none}
@@ -242,14 +243,16 @@ const ld = {
       </div>
       <div class="sp-shot">
         <div class="sp-tabs" role="group" aria-label="Tema de la app">
-          <button class="sp-tab" type="button" data-m="pro" aria-pressed="true">PRO</button>
+          <button class="sp-tab" type="button" data-m="corillo" aria-pressed="true">CORILLO</button>
+          <button class="sp-tab" type="button" data-m="pro" aria-pressed="false">PRO</button>
           <button class="sp-tab" type="button" data-m="arc" aria-pressed="false">ARC</button>
         </div>
         <div class="sp-frame">
-          <picture data-m="pro"><source srcset="/streamer-pro/pro-mode.webp" type="image/webp"><img src="/streamer-pro/pro-mode.jpg" width="1186" height="983" alt="Streamer Pro con el tema PRO: destino Corillo.live, fuentes, perfiles de calidad y botón de Start" fetchpriority="high"></picture>
-          <picture data-m="arc" hidden><source srcset="/streamer-pro/arc-mode.webp" type="image/webp"><img src="/streamer-pro/arc-mode.jpg" width="1186" height="983" alt="Streamer Pro con el tema ARC" loading="lazy"></picture>
+          <picture data-m="corillo"><source srcset="/streamer-pro/corillo-mode.webp" type="image/webp"><img src="/streamer-pro/corillo-mode.jpg" width="1100" height="788" alt="Streamer Pro 3.1 con el tema Corillo: destino Corillo.live en línea, FFmpeg detectado, fuentes y botón de Start" fetchpriority="high"></picture>
+          <picture data-m="pro" hidden><source srcset="/streamer-pro/pro-mode.webp" type="image/webp"><img src="/streamer-pro/pro-mode.jpg" width="1100" height="788" alt="Streamer Pro 3.1 con el tema PRO" loading="lazy"></picture>
+          <picture data-m="arc" hidden><source srcset="/streamer-pro/arc-mode.webp" type="image/webp"><img src="/streamer-pro/arc-mode.jpg" width="1100" height="788" alt="Streamer Pro 3.1 con el tema ARC" loading="lazy"></picture>
         </div>
-        <p class="sp-note">La app trae dos temas: PRO y ARC.</p>
+        <p class="sp-note">La app trae tres temas: Corillo, PRO y ARC.</p>
       </div>
     </div>
   </section>
