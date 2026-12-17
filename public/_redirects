@@ -1,0 +1,9 @@
+# 17-dic-2026: Marcos dejó solo Streamer Pro. Lo demás (software, Anti-BufferBloat, NATCheck, Dev) va a Streamer Pro.
+/software /streamer-pro/ 301
+/software/ /streamer-pro/ 301
+/antibufferbloat-pro /streamer-pro/ 301
+/antibufferbloat-pro/* /streamer-pro/ 301
+/natcheck /streamer-pro/ 301
+/natcheck/* /streamer-pro/ 301
+/dev /streamer-pro/ 301
+/dev/* /streamer-pro/ 301
