@@ -34,3 +34,6 @@
 .lzh-fin a:hover{background:rgba(255,107,53,.22)}
 @media (max-width:720px){.lzh-c{width:72vw;max-width:280px}}
 @media (prefers-reduced-motion:reduce){.lzh-arte{transition:none}}
+.lzh-fuente{margin:6px 0 0;font-size:.8rem;color:var(--h2-mute,#a4b6e6)}
+.lzh-fuente a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.lzh-fuente a:hover{color:#ff6a3d}
