@@ -14,6 +14,23 @@ try {
   });
   if (r.ok) { const j = await r.json(); if (j.tag_name) version = String(j.tag_name).replace(/^v/, ''); }
 } catch {}
+// Beta (17-dic-2026, pedido de Marcos): si en GitHub hay una prerelease más nueva que la oficial, se enlaza aparte.
+// Las betas no llegan por actualización automática (la app solo mira releases/latest).
+let beta: { tag: string; url: string } | null = null;
+try {
+  const r = await fetch('https://api.github.com/repos/marcosstgo/Streamer/releases?per_page=10', {
+    headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'corillo-build' },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (r.ok) {
+    const lista = await r.json();
+    const num = (t: string) => t.replace(/^v/, '').split(/[.-]/).slice(0, 3).map(n => parseInt(n, 10) || 0);
+    const mayor = (a: number[], b: number[]) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+    const b = (lista || []).find((x: any) => x.prerelease && !x.draft && (x.assets || []).some((a: any) => a.name === 'Streamer.Pro.exe'));
+    if (b && mayor(num(b.tag_name), num(version)) > 0)
+      beta = { tag: String(b.tag_name).replace(/^v/, ''), url: `${REPO}/releases/download/${b.tag_name}/Streamer.Pro.exe` };
+  }
+} catch {}
 const SERVIDOR = 'rtmp://media.corillo.live/live/';
 
 const modos = [
@@ -197,7 +214,10 @@ const ld = {
     [data-theme="light"] .sp-copy{background:#fff}
     [data-theme="light"] .sp-copy code{color:#06143f}
     [data-theme="light"] .sp-copy button{background:#06143f;color:#fff}
-  </style>
+  .sp-prueba-beta { margin: 14px 0 0; font-size: .92rem; color: var(--crl-bone-dim, #b9c3dd); }
+  .sp-prueba-beta i { color: #ff6a3d; margin-right: 6px; }
+  .sp-prueba-beta a { color: #ff6a3d; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+</style>
 </Fragment>
 
 <div class="sp">
@@ -211,6 +231,9 @@ const ld = {
           <a class="sp-btn sp-btn-main" href={DESCARGA}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar <small>v{version} · Windows</small></a>
           <a class="sp-btn" href={REPO} target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
         </div>
+        {beta && (
+          <p class="sp-prueba-beta"><i class="fa-solid fa-flask" aria-hidden="true"></i> ¿Quieres probar lo nuevo? <a href={beta.url}>Bajar la beta {beta.tag.replace('-beta.', ' beta ')}</a> — tema Corillo y logo nuevo. Es de prueba: no se instala sola.</p>
+        )}
         <ul class="sp-facts">
           <li><i class="fa-solid fa-check" aria-hidden="true"></i> Un solo .exe</li>
           <li><i class="fa-solid fa-check" aria-hidden="true"></i> Se actualiza sola</li>
