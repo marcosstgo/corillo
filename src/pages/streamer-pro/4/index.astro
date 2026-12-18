@@ -116,6 +116,7 @@ const ld = {
     .sp-btn small{font-weight:500;opacity:.75;font-size:.8em}
     .sp-dl{margin:16px 0 0;font-size:.84rem;color:var(--crl-muted);line-height:1.6}
     .sp-dl code{font-family:var(--crl-mono);font-size:.78rem;overflow-wrap:anywhere;background:rgba(245,248,255,.07);padding:1px 6px;border-radius:5px}
+    .sp-dl .sp-sha{font-size:.68rem;word-break:break-all}
     .sp-aviso{margin:18px 0 0;padding:12px 14px;border-radius:12px;border:1px solid rgba(var(--crl-accent2-rgb),.3);background:rgba(var(--crl-accent2-rgb),.07);
       font-size:.9rem;color:var(--crl-muted);line-height:1.55}
     .sp-aviso i{color:var(--crl-accent2);margin-right:6px}
@@ -199,7 +200,7 @@ const ld = {
         {rel ? (
           <p class="sp-dl">
             Archivo: <code>{rel.nombre}</code> · {rel.mb} MB · Windows de 64 bits
-            {rel.sha && <><br>SHA-256: <code>{rel.sha}</code></>}
+            {rel.sha && <><br>SHA-256: <code class="sp-sha">{rel.sha}</code></>}
           </p>
         ) : (
           <p class="sp-dl">Te lleva a la página de la versión en GitHub: baja el archivo que termina en <code>-win-x64.zip</code>.</p>
