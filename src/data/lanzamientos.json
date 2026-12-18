@@ -1,273 +1,7 @@
 {
- "actualizado": "2026-12-17T08:18-04:00",
+ "actualizado": "2026-12-18T05:23-04:00",
  "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
-  {
-   "titulo": "Arctic Eggs",
-   "slug": "arctic-eggs",
-   "fecha": "2026-12-10",
-   "plataformas": [
-    "ps5",
-    "switch"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Simulación"
-   ],
-   "estudio": "The Water Museum",
-   "editora": "Critical Reflex",
-   "grande": true,
-   "region": "",
-   "appid": 2763670,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2763670/header.jpg"
-  },
-  {
-   "titulo": "Attack on Titan 3",
-   "slug": "attack-on-titan-3",
-   "fecha": "2026-12-10",
-   "plataformas": [
-    "pc",
-    "ps5",
-    "switch2",
-    "xbox"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "Hack and slash"
-   ],
-   "estudio": "Omega Force",
-   "editora": "Koei Tecmo",
-   "grande": true,
-   "region": "",
-   "igdb": "attack-on-titan-3",
-   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar60b9.jpg"
-  },
-  {
-   "titulo": "Mercenaries Grace",
-   "slug": "mercenaries-grace",
-   "fecha": "2026-12-10",
-   "plataformas": [
-    "switch"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "RPG táctico"
-   ],
-   "estudio": "RideonJapan",
-   "editora": "",
-   "grande": true,
-   "region": "JP",
-   "appid": 5150750,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5150750/fb405c38052bb7c115d503eac31a2dd75caf6f0d/header.jpg"
-  },
-  {
-   "titulo": "Ninja Baseball League-Man: Bases Loaded",
-   "slug": "ninja-baseball-league-man-bases-loaded",
-   "fecha": "2026-12-10",
-   "plataformas": [
-    "pc",
-    "ps5",
-    "switch2",
-    "xbox"
-   ],
-   "tipo": "Remaster",
-   "generos": [
-    "Beat 'em up"
-   ],
-   "estudio": "City Connection, Irem",
-   "editora": "City Connection",
-   "grande": true,
-   "region": "",
-   "appid": 3418870,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3418870/0c47fc31c6c0b3e1c85fb99776844779c452e9c3/header.jpg"
-  },
-  {
-   "titulo": "Picross S Climax",
-   "slug": "picross-s-climax",
-   "fecha": "2026-12-10",
-   "plataformas": [
-    "switch",
-    "switch2"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "Rompecabezas"
-   ],
-   "estudio": "Jupiter Corporation",
-   "editora": "",
-   "grande": true,
-   "region": "JP",
-   "igdb": "picross-s-climax",
-   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar767p.jpg"
-  },
-  {
-   "titulo": "Professor Layton and the New World of Steam",
-   "slug": "professor-layton-and-the-new-world-of-steam",
-   "fecha": "2026-12-10",
-   "plataformas": [
-    "pc",
-    "ps5",
-    "switch",
-    "switch2"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "Rompecabezas",
-    "Aventura"
-   ],
-   "estudio": "Level-5 Osaka Office",
-   "editora": "Level-5",
-   "grande": true,
-   "region": "",
-   "appid": 3384600,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3384600/7ca8815e48a947c0b2890a56fb115f03d1cf02c9/header.jpg"
-  },
-  {
-   "titulo": "Stage Tour",
-   "slug": "stage-tour",
-   "fecha": "2026-12-10",
-   "plataformas": [
-    "pc",
-    "ps5",
-    "switch2",
-    "xbox"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "Ritmo"
-   ],
-   "estudio": "RedOctane Games",
-   "editora": "",
-   "grande": true,
-   "region": "",
-   "appid": 4452700,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4452700/7074777401ca32c928e7702567ee08c282ff7393/header.jpg"
-  },
-  {
-   "titulo": "Aeruta",
-   "slug": "aeruta",
-   "fecha": "2026-12-10",
-   "plataformas": [
-    "ps4",
-    "ps5",
-    "switch"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "RPG de acción",
-    "Simulación de vida"
-   ],
-   "estudio": "FromDawn Games",
-   "editora": "Gravity Game Arise",
-   "grande": false,
-   "region": ""
-  },
-  {
-   "titulo": "Angelian Trigger",
-   "slug": "angelian-trigger",
-   "fecha": "2026-12-10",
-   "plataformas": [
-    "pc"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Shoot 'em up"
-   ],
-   "estudio": "PiXEL",
-   "editora": "",
-   "grande": false,
-   "region": "JP"
-  },
-  {
-   "titulo": "Ravenswatch - Nintendo Switch 2 Edition",
-   "slug": "ravenswatch-nintendo-switch-2-edition",
-   "fecha": "2026-12-10",
-   "plataformas": [
-    "switch2"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Acción",
-    "Roguelike"
-   ],
-   "estudio": "Passtech Games",
-   "editora": "Nacon",
-   "grande": false,
-   "region": ""
-  },
-  {
-   "titulo": "Shikhondo: Blue Pieta",
-   "slug": "shikhondo-blue-pieta",
-   "fecha": "2026-12-10",
-   "plataformas": [
-    "ps5",
-    "switch",
-    "switch2"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Bullet hell",
-    "Shoot 'em up"
-   ],
-   "estudio": "DeerFarm",
-   "editora": "CFK",
-   "grande": false,
-   "region": ""
-  },
-  {
-   "titulo": "Sugar Lies",
-   "slug": "sugar-lies",
-   "fecha": "2026-12-10",
-   "plataformas": [
-    "pc"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "Novela visual"
-   ],
-   "estudio": "Kogado Studio",
-   "editora": "",
-   "grande": false,
-   "region": "",
-   "appid": 4839490,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4839490/2a666c7001e1ffaffb89e924f5ba9e09c9d31dc4/header.jpg"
-  },
-  {
-   "titulo": "Super Yanoman Collection",
-   "slug": "super-yanoman-collection",
-   "fecha": "2026-12-10",
-   "plataformas": [
-    "pc",
-    "ps5",
-    "switch",
-    "switch2"
-   ],
-   "tipo": "",
-   "generos": [],
-   "estudio": "Edia",
-   "editora": "",
-   "grande": false,
-   "region": "JP"
-  },
-  {
-   "titulo": "Tinker Islands",
-   "slug": "tinker-islands",
-   "fecha": "2026-12-10",
-   "plataformas": [
-    "pc"
-   ],
-   "tipo": "Acceso anticipado",
-   "generos": [
-    "Aventura",
-    "Sandbox"
-   ],
-   "estudio": "Goon Squad",
-   "editora": "Headup",
-   "grande": false,
-   "region": "",
-   "appid": 4230380,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4230380/f02fa5c440023a985de7bf36b0203d7f7f18c70c/header_alt_assets_0.jpg"
-  },
   {
    "titulo": "Hollow Knight: Silksong – Sea of Sorrow",
    "slug": "hollow-knight-silksong-sea-of-sorrow",
@@ -2251,6 +1985,23 @@
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4214960/ed8b297631e87b3983714a901cef852f3f8c84b5/header.jpg"
   },
   {
+   "titulo": "Curse Warrior",
+   "slug": "curse-warrior",
+   "fecha": "2027-02-04",
+   "plataformas": [
+    "pc"
+   ],
+   "tipo": "Llega a otra consola",
+   "generos": [
+    "Mazmorras",
+    "RPG"
+   ],
+   "estudio": "GuruGuru",
+   "editora": "Nippon Ichi Software",
+   "grande": false,
+   "region": ""
+  },
+  {
    "titulo": "They Are Here: Alien Abduction Horror",
    "slug": "they-are-here-alien-abduction-horror",
    "fecha": "2027-02-04",
@@ -2373,6 +2124,24 @@
    "region": "",
    "appid": 5097820,
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5097820/e06932bef79489fc871ef040c4f1c4fb965d2f73/header.jpg"
+  },
+  {
+   "titulo": "Company of Heroes: Definitive Edition",
+   "slug": "company-of-heroes-definitive-edition",
+   "fecha": "2027-02-11",
+   "plataformas": [
+    "pc"
+   ],
+   "tipo": "Remaster",
+   "generos": [
+    "Estrategia en tiempo real"
+   ],
+   "estudio": "Blackbird Interactive, Relic Entertainment",
+   "editora": "Relic Entertainment",
+   "grande": true,
+   "region": "",
+   "appid": 4691270,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4691270/dfd016c3d497bd55a3f501ac38b013cb2e4c0461/header.jpg"
   },
   {
    "titulo": "Demi and the Fractured Dream",
@@ -2774,6 +2543,24 @@
    "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar6kj5.jpg"
   },
   {
+   "titulo": "Storybook Series: The Liar Princess / The Cruel King",
+   "slug": "storybook-series-the-liar-princess-the-cruel-king",
+   "fecha": "2027-02-25",
+   "plataformas": [
+    "ps5",
+    "switch",
+    "switch2"
+   ],
+   "tipo": "",
+   "generos": [
+    "Adventure / RPG"
+   ],
+   "estudio": "Nippon Ichi Software",
+   "editora": "",
+   "grande": true,
+   "region": "JP"
+  },
+  {
    "titulo": "Ys VIII: Lacrimosa of Dana",
    "slug": "ys-viii-lacrimosa-of-dana",
    "fecha": "2027-02-25",
@@ -2827,6 +2614,25 @@
    "editora": "",
    "grande": false,
    "region": "JP"
+  },
+  {
+   "titulo": "The Detectorist Guild",
+   "slug": "the-detectorist-guild",
+   "fecha": "2027-02-25",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "switch",
+    "xbox"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "RPG"
+   ],
+   "estudio": "Full Stop Studios",
+   "editora": "PQube",
+   "grande": false,
+   "region": ""
   },
   {
    "titulo": "Meg’s Monster",
@@ -3359,6 +3165,23 @@
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3768760/02b4d5a10e71ab41ed0258064800f9414852e90d/header_alt_assets_6.jpg"
   },
   {
+   "titulo": "Anime Rilakkuma Goyururi Chara Cross",
+   "slug": "anime-rilakkuma-goyururi-chara-cross",
+   "fecha": "2027-03-18",
+   "plataformas": [
+    "switch",
+    "switch2"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Rompecabezas"
+   ],
+   "estudio": "Imagineer",
+   "editora": "",
+   "grande": true,
+   "region": "JP"
+  },
+  {
    "titulo": "Earth Defense Force 6.2: Invaders from Another World",
    "slug": "earth-defense-force-6-2-invaders-from-another-world",
    "fecha": "2027-03-18",
@@ -3660,6 +3483,42 @@
    ],
    "estudio": "viv",
    "editora": "Playism",
+   "grande": false,
+   "region": ""
+  },
+  {
+   "titulo": "Sunsoft is Back! Retro Game Selection 3",
+   "slug": "sunsoft-is-back-retro-game-selection-3",
+   "fecha": "2027-03-25",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "switch"
+   ],
+   "tipo": "",
+   "generos": [],
+   "estudio": "Sunsoft",
+   "editora": "",
+   "grande": false,
+   "region": ""
+  },
+  {
+   "titulo": "Toxic Crusaders",
+   "slug": "toxic-crusaders",
+   "fecha": "2027-04-01",
+   "plataformas": [
+    "pc",
+    "ps4",
+    "ps5",
+    "switch",
+    "xbox"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Beat 'em up"
+   ],
+   "estudio": "Retroware",
+   "editora": "",
    "grande": false,
    "region": ""
   },
