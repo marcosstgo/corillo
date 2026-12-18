@@ -44,20 +44,26 @@ const DESCARGA = rel ? rel.url : RESPALDO;
 
 const trae = [
   { i: 'fa-eye', t: 'Vista previa en vivo', d: 'Ves exactamente lo que sale al aire mientras transmites.' },
-  { i: 'fa-layer-group', t: 'Escenas y fuentes', d: 'Pantalla, ventana, juego, video en loop, audio y música de una carpeta.' },
-  { i: 'fa-sliders', t: 'Mezclador con medidores', d: 'Cada fuente de audio con su volumen y su medidor.' },
+  { i: 'fa-layer-group', t: 'Escenas y fuentes', d: 'Pantalla, ventana, juego, video en loop y audio. Cambias de escena con un clic.' },
+  { i: 'fa-gamepad', t: 'Captura de juego de OBS', d: 'La misma captura que usa OBS, compatible con anticheat. Probada una hora en Battlefield 6.' },
+  { i: 'fa-music', t: 'Música de una carpeta', d: 'Toca tus canciones en orden o aleatorio, con anterior, pausa y siguiente.' },
+  { i: 'fa-sliders', t: 'Mezclador con medidores', d: 'Cada audio con su volumen, su medidor y botón para silenciar.' },
   { i: 'fa-microchip', t: 'NVENC o x264', d: 'Usa la tarjeta NVIDIA si la tienes; si no, el procesador. 1080p a 6000 kbps de entrada.' },
-  { i: 'fa-lock', t: 'Clave cifrada', d: 'Tu clave de transmisión se guarda cifrada en tu PC.' },
-  { i: 'fa-palette', t: 'Tema Corillo', d: 'Oscuro y con los colores de Corillo.' },
+  { i: 'fa-tower-broadcast', t: 'Corillo o cualquier plataforma', d: 'Corillo viene listo; también Twitch, YouTube, Kick o cualquier servidor RTMP.' },
+  { i: 'fa-lock', t: 'Clave cifrada', d: 'Tu clave de transmisión se guarda cifrada en tu PC y nunca sale en los registros.' },
+  { i: 'fa-palette', t: 'Tema Corillo', d: 'Oscuro, limpio y con los colores de Corillo.' },
 ];
 
 const falta = [
-  'Fuentes de navegador (overlays)',
-  'Cámara',
-  'Filtros',
-  'Mover y recortar fuentes en la vista previa',
-  'Grabar a disco',
-  'Actualizaciones automáticas',
+  { i: 'fa-globe', t: 'Overlays de navegador', d: 'Alertas, estadísticas y tus overlays de Corillo dentro del stream.' },
+  { i: 'fa-video', t: 'Cámara', d: 'Cámara web y capturadoras, con tamaño y posición a tu gusto.' },
+  { i: 'fa-wand-magic-sparkles', t: 'Filtros', d: 'Supresión de ruido del micrófono, corrección de color y croma (pantalla verde).' },
+  { i: 'fa-up-down-left-right', t: 'Mover y recortar', d: 'Acomodar cada fuente en la vista previa con el ratón.' },
+  { i: 'fa-circle-dot', t: 'Grabar a disco', d: 'Guardar el stream en tu PC mientras transmites.' },
+  { i: 'fa-folder-open', t: 'Lo mejor de Streamer Pro 3', d: 'Modo Carpeta, comerciales y transmisiones programadas.' },
+  { i: 'fa-arrows-rotate', t: 'Actualizaciones automáticas', d: 'Que se ponga al día sola, como Streamer Pro 3.' },
+  { i: 'fa-share-nodes', t: 'Varias plataformas a la vez', d: 'Salir en Corillo y en Twitch (u otra) con una sola transmisión.' },
+  { i: 'fa-box', t: 'Instalador más liviano', d: 'Un instalador sencillo y un paquete más pequeño que el zip de hoy.' },
 ];
 
 const ld = {
@@ -256,15 +262,16 @@ const ld = {
   <section class="sp-sec">
     <div class="sp-wrap">
       <p class="sp-label">Honestamente</p>
-      <h2 class="sp-h2">Lo que falta</h2>
-      <p class="sp-sub">Esto todavía no está en la beta. Va llegando en las próximas versiones.</p>
-      <div class="sp-vs">
-        <div>
-          <h3>Todavía no trae</h3>
-          <ul>{falta.map(f => <li>{f}</li>)}</ul>
-        </div>
+      <h2 class="sp-h2">Lo que viene</h2>
+      <p class="sp-sub">La beta ya transmite estable. Esto es lo próximo, en el orden en que lo vamos a ir añadiendo.</p>
+      <div class="sp-feats">
+        {falta.map(f => (
+          <div class="sp-feat"><i class={`fa-solid ${f.i}`} aria-hidden="true"></i><div><h3>{f.t}</h3><p>{f.d}</p></div></div>
+        ))}
+      </div>
+      <div class="sp-vs" style="margin-top:24px">
         <div class="sp-yo">
-          <h3>¿Lo necesitas hoy?</h3>
+          <h3>¿Necesitas algo de esto hoy?</h3>
           <p>Streamer Pro 3 es la versión estable: un solo .exe, se actualiza sola y transmite carpetas, archivos, fuentes en línea y pantalla.</p>
           <a class="sp-btn" href="/streamer-pro/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Ir a Streamer Pro 3</a>
         </div>
