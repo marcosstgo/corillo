@@ -1,0 +1,385 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+// Historial de versiones de Streamer Pro (19-dic-2026, pedido de Marcos: «un historial de todo»).
+// Las versiones se leen de GitHub en cada build (releases de marcosstgo/Streamer, sin borradores). Si GitHub no contesta,
+// la página sale igual con un aviso y el enlace a las releases. Las notas son markdown: se pasan por un convertidor
+// mínimo que escapa todo (nada de HTML crudo) y solo entiende títulos, listas, negritas, código y enlaces http(s).
+// Notas viejas raras (vistas el 19-dic):
+//  - 2.2.4 a 3.0.2 traen el CHANGELOG completo acumulado: de cada una se toma solo su sección «## [x.y.z]».
+//    La 2.2.4 vino vacía: su sección se recupera del changelog de la 2.2.5.
+//  - 2.2.0 tiene «\n» escritos como texto y un emoji perdido («??»).
+//  - 2.2.1 perdió el texto entre comillas invertidas al publicarse: sus sub-puntos quedaron cortados y se quitan.
+const REPO = 'https://github.com/marcosstgo/Streamer';
+const RELEASES = `${REPO}/releases`;
+const CANON = 'https://corillo.live/streamer-pro/historial/';
+
+type Version = {
+  tag: string; nombre: string; sub: string; fecha: string; fechaIso: string; beta: boolean;
+  url: string; descarga: string; archivo: string; mb: string; html: string; ingles: boolean; recuperada: boolean;
+};
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+const reEsc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function enLinea(t: string) {
+  return t.split(/(`[^`]+`)/).map(p => {
+    if (/^`[^`]+`$/.test(p)) return `<code>${esc(p.slice(1, -1))}</code>`;
+    return esc(p)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener nofollow">$1</a>');
+  }).join('');
+}
+
+function markdown(md: string) {
+  const out: string[] = [];
+  let parrafo: string[] = [];
+  let lista: { nivel: number; html: string }[] = [];
+  const cierraParrafo = () => { if (parrafo.length) { out.push(`<p>${parrafo.map(enLinea).join(' ')}</p>`); parrafo = []; } };
+  const cierraLista = () => {
+    if (!lista.length) return;
+    let html = '<ul>';
+    let dentro = false;
+    lista.forEach((it, i) => {
+      if (it.nivel === 0) {
+        if (dentro) { html += '</ul>'; dentro = false; }
+        if (i) html += '</li>';
+        html += `<li>${it.html}`;
+      } else {
+        if (!dentro) { html += '<ul>'; dentro = true; }
+        html += `<li>${it.html}</li>`;
+      }
+    });
+    if (dentro) html += '</ul>';
+    out.push(html + '</li></ul>');
+    lista = [];
+  };
+  for (const linea of md.split('\n')) {
+    const h = linea.match(/^\s*#{1,6}\s+(.*)$/);
+    const li = linea.match(/^(\s*)[-*]\s+(.*)$/);
+    if (h) { cierraParrafo(); cierraLista(); out.push(`<h4>${enLinea(h[1].trim())}</h4>`); }
+    else if (li) { cierraParrafo(); lista.push({ nivel: li[1].length >= 2 && lista.length ? 1 : 0, html: enLinea(li[2].trim()) }); }
+    else if (!linea.trim()) { cierraParrafo(); cierraLista(); }
+    else { cierraLista(); parrafo.push(linea.trim()); }
+  }
+  cierraParrafo(); cierraLista();
+  return out.join('\n');
+}
+
+// Sección «## [x.y.z] - fecha» de un changelog acumulado, o null si no está.
+function seccion(cuerpo: string, v: string) {
+  const m = cuerpo.match(new RegExp(`^##\\s*\\[v?${reEsc(v)}\\][^\\n]*\\n`, 'm'));
+  if (!m || m.index === undefined) return null;
+  const resto = cuerpo.slice(m.index + m[0].length);
+  const fin = resto.search(/^##\s*\[/m);
+  return fin < 0 ? resto : resto.slice(0, fin);
+}
+
+const ARREGLOS: Record<string, (b: string) => string> = {
+  'v2.2.1': (b) => b.split('\n').filter(l => !/^\s{2,}-\s/.test(l)).join('\n'),
+};
+
+const fechaFmt = new Intl.DateTimeFormat('es-PR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Puerto_Rico' });
+
+let crudas: any[] = [];
+let fallo = false;
+try {
+  const gh: Record<string, string> = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'corillo-build' };
+  if (process.env.GITHUB_TOKEN) gh['Authorization'] = `Bearer ${process.env.GITHUB_TOKEN}`;
+  for (let pag = 1; pag <= 5; pag++) {
+    const r = await fetch(`https://api.github.com/repos/marcosstgo/Streamer/releases?per_page=100&page=${pag}`, { headers: gh, signal: AbortSignal.timeout(10000) });
+    if (!r.ok) { if (pag === 1) fallo = true; break; }
+    const lista = await r.json();
+    if (!Array.isArray(lista)) { if (pag === 1) fallo = true; break; }
+    crudas.push(...lista);
+    if (lista.length < 100) break;
+  }
+} catch { fallo = true; crudas = []; }
+
+const limpiaCuerpo = (b: string) => {
+  let t = String(b || '').replace(/\r\n/g, '\n');
+  if (!t.includes('\n') && t.includes('\\n')) t = t.replace(/\\n/g, '\n');
+  return t;
+};
+
+let versiones: Version[] = [];
+try {
+  const publicadas = crudas.filter(x => x && !x.draft && x.tag_name);
+  versiones = publicadas.map((x: any): Version => {
+    const tag = String(x.tag_name);
+    const v = tag.replace(/^v/, '');
+    let cuerpo = limpiaCuerpo(x.body);
+    let recuperada = false;
+    const propia = seccion(cuerpo, v);
+    if (propia !== null) cuerpo = propia;
+    else if (!cuerpo.trim()) {
+      for (const o of publicadas) {
+        const s = seccion(limpiaCuerpo(o.body), v);
+        if (s !== null && s.trim()) { cuerpo = s; recuperada = true; break; }
+      }
+    }
+    if (ARREGLOS[tag]) cuerpo = ARREGLOS[tag](cuerpo);
+    cuerpo = cuerpo.split('\n')
+      .filter(l => !/^\s*#{1,6}\s*(changelog|\[v?\d[^\]]*\].*|streamer pro v?\d.*|what'?s new in v?\d.*)\s*$/i.test(l))
+      .map(l => l.replace(/^(\s*#{1,6}\s*)\?\?\s*/, '$1'))
+      .join('\n').trim();
+    const en = (cuerpo.match(/\b(the|and|now|with|when|instead|fixed|added|changed|so)\b/gi) || []).length;
+    const es = (cuerpo.match(/\b(el|la|los|las|ahora|con|que|del|para|ya|sin)\b/gi) || []).length;
+    const asset = (x.assets || []).find((a: any) => /\.(exe|zip)$/i.test(a.name));
+    const nombreRel = String(x.name || '');
+    const partes = nombreRel.split(/\s+[—–-]\s+/);
+    const sub = partes.length > 1 && !/beta|v\d/i.test(partes.slice(1).join(' - ')) ? partes.slice(1).join(' — ') : '';
+    const fechaIso = x.published_at || x.created_at || '';
+    return {
+      tag,
+      nombre: v.replace(/-beta\.(\d+)/, ' beta $1'),
+      sub,
+      fecha: fechaIso ? fechaFmt.format(new Date(fechaIso)) : '',
+      fechaIso,
+      beta: !!x.prerelease,
+      url: x.html_url || `${RELEASES}/tag/${tag}`,
+      descarga: asset ? asset.browser_download_url : '',
+      archivo: asset ? asset.name : '',
+      mb: asset ? (asset.size / 1048576).toFixed(0) : '',
+      html: cuerpo ? markdown(cuerpo) : '',
+      ingles: en > 3 && en > es,
+      recuperada,
+    };
+  }).sort((a, b) => (b.fechaIso > a.fechaIso ? 1 : b.fechaIso < a.fechaIso ? -1 : 0));
+} catch { versiones = []; fallo = true; }
+
+const mayor = (t: string) => parseInt(t.replace(/^v/, ''), 10) || 0;
+const sp4 = versiones.filter(v => mayor(v.tag) >= 4);
+const sp3 = versiones.filter(v => mayor(v.tag) < 4);
+const actualSp4 = sp4[0]?.tag;
+const actualEstable = sp3.find(v => !v.beta)?.tag;
+const abiertas = new Set(versiones.slice(0, 4).map(v => v.tag));
+const ancla = (t: string) => t.replace(/\./g, '-');
+const series = [...new Set(versiones.map(v => mayor(v.tag)))].sort((a, b) => b - a);
+const hayIngles = sp3.some(v => v.ingles);
+const primera = versiones[versiones.length - 1];
+
+const descripcion = versiones.length
+  ? `Todas las versiones de Streamer Pro (${versiones.length}), de la ${primera.nombre} a la ${versiones[0].nombre}: qué cambió en cada una, cuándo salió y dónde bajarla.`
+  : 'Todas las versiones de Streamer Pro: qué cambió en cada una, cuándo salió y dónde bajarla.';
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: 'Historial de versiones de Streamer Pro',
+      url: CANON,
+      description: descripcion,
+      inLanguage: 'es-PR',
+      isPartOf: { '@type': 'WebSite', name: 'Corillo', url: 'https://corillo.live/' },
+      about: {
+        '@type': 'SoftwareApplication',
+        name: 'Streamer Pro',
+        url: 'https://corillo.live/streamer-pro/',
+        operatingSystem: 'Windows 10, Windows 11',
+        applicationCategory: 'MultimediaApplication',
+        ...(actualEstable ? { softwareVersion: actualEstable.replace(/^v/, '') } : {}),
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        author: { '@type': 'Person', name: 'Marcos Santiago' },
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Corillo', item: 'https://corillo.live/' },
+        { '@type': 'ListItem', position: 2, name: 'Streamer Pro', item: 'https://corillo.live/streamer-pro/' },
+        { '@type': 'ListItem', position: 3, name: 'Historial de versiones', item: CANON },
+      ],
+    },
+  ],
+};
+
+const grupos = [
+  { id: 'sp4', titulo: 'Streamer Pro 4 (beta)', sub: 'La interfaz nueva sobre el motor de OBS Studio. Todavía en beta.', lista: sp4 },
+  { id: 'sp3', titulo: 'Streamer Pro 3 y anteriores', sub: 'La versión estable, que se actualiza sola, y todo lo que vino antes.', lista: sp3 },
+].filter(g => g.lista.length);
+---
+<SiteShell
+  title="Historial de versiones de Streamer Pro — todos los cambios | CORILLO"
+  description={descripcion}
+  canonical={CANON}
+  ogImage="/streamer-pro/corillo-mode.jpg"
+>
+<Fragment slot="head">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <style is:global>
+    @font-face{font-family:'Outfit';src:url('/assets/fonts/outfit-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+    .sp{--sp-line:rgba(245,248,255,.08);--sp-card:rgba(245,248,255,.035);color:var(--crl-white)}
+    .sp-wrap{max-width:900px;margin:0 auto;padding:0 20px}
+    .sp-hero{position:relative;padding:52px 0 30px;overflow:hidden}
+    .sp-hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:560px;height:560px;border-radius:50%;
+      background:radial-gradient(circle,rgba(var(--crl-accent-rgb),.18),transparent 65%);pointer-events:none}
+    .sp-hero .sp-wrap{position:relative}
+    .sp-crumb{font-size:.85rem;color:var(--crl-muted);margin:0 0 18px}
+    .sp-crumb a{color:var(--crl-muted)}
+    .sp-crumb a:hover{color:var(--crl-accent)}
+    .sp-eyebrow{font-family:var(--crl-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--crl-muted);margin:0 0 12px}
+    .sp-eyebrow b{color:var(--crl-accent);font-weight:700}
+    .sp-title{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(2.2rem,5.4vw,3.6rem);line-height:1;letter-spacing:-.02em;margin:0 0 14px}
+    .sp-title span{color:var(--crl-accent)}
+    .sp-lead{font-size:1.08rem;line-height:1.6;color:var(--crl-muted);margin:0 0 22px;max-width:38em}
+    .sp-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .sp-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;
+      border:1px solid var(--sp-line);color:var(--crl-white);background:var(--sp-card);transition:transform .15s,background .15s,border-color .15s}
+    .sp-btn:hover{transform:translateY(-1px);border-color:rgba(var(--crl-accent-rgb),.5)}
+
+    .sp-idx{margin:28px 0 0;padding:16px 18px;border:1px solid var(--sp-line);border-radius:16px;background:var(--sp-card)}
+    .sp-idx-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 0}
+    .sp-idx-row + .sp-idx-row{border-top:1px solid var(--sp-line)}
+    .sp-idx-row > b{flex:0 0 100%;font-family:var(--crl-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--crl-muted);font-weight:600}
+    .sp-chip{display:inline-block;padding:5px 10px;border-radius:999px;border:1px solid var(--sp-line);font:600 .82rem var(--crl-mono);
+      color:var(--crl-white);text-decoration:none;white-space:nowrap}
+    .sp-chip:hover{border-color:rgba(var(--crl-accent-rgb),.6);color:var(--crl-accent)}
+    .sp-chip.es-actual{border-color:rgba(var(--crl-accent-rgb),.55);color:var(--crl-accent)}
+
+    .sp-sec{padding:44px 0;border-top:1px solid var(--sp-line)}
+    .sp-label{font-family:var(--crl-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--crl-accent);margin:0 0 8px}
+    .sp-h2{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+    .sp-sub{color:var(--crl-muted);margin:0 0 24px;max-width:44em;line-height:1.6}
+    .sp-serie{font-family:var(--crl-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--crl-muted);margin:30px 0 12px;
+      display:flex;align-items:center;gap:12px;scroll-margin-top:90px}
+    .sp-serie::after{content:"";flex:1;height:1px;background:var(--sp-line)}
+    .sp-nota{margin:0 0 20px;padding:10px 14px;border-radius:12px;border:1px solid var(--sp-line);background:var(--sp-card);font-size:.88rem;color:var(--crl-muted)}
+    .sp-nota i{margin-right:6px;color:var(--crl-accent2)}
+
+    .sp-rel{border:1px solid var(--sp-line);border-radius:14px;background:var(--sp-card);margin:0 0 12px;scroll-margin-top:90px}
+    .sp-rel[open]{background:rgba(245,248,255,.05)}
+    .sp-rel > summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+    .sp-rel > summary::-webkit-details-marker{display:none}
+    .sp-rel > summary::before{content:"\203A";display:inline-block;width:12px;color:var(--crl-muted);transition:transform .15s;font-weight:700}
+    .sp-rel[open] > summary::before{transform:rotate(90deg)}
+    .sp-rel h3{margin:0;font-family:'Outfit',var(--crl-body);font-size:1.15rem;font-weight:700}
+    .sp-rel .sp-rsub{color:var(--crl-muted);font-weight:500;font-size:.95rem}
+    .sp-rel time{color:var(--crl-muted);font-size:.86rem;margin-left:auto}
+    .sp-badge{font:700 .66rem var(--crl-mono);letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:6px;align-self:center}
+    .sp-badge.beta{background:rgba(var(--crl-accent2-rgb),.15);color:var(--crl-accent2)}
+    .sp-badge.actual{background:var(--crl-accent);color:#06143f}
+    .sp-badge.en{background:rgba(245,248,255,.08);color:var(--crl-muted)}
+    .sp-body{padding:0 18px 16px 40px;color:var(--crl-muted);font-size:.93rem;line-height:1.6;overflow-wrap:anywhere}
+    .sp-body h4{color:var(--crl-white);font-size:.92rem;margin:14px 0 6px}
+    .sp-body p{margin:0 0 10px}
+    .sp-body ul{margin:0 0 10px;padding-left:18px}
+    .sp-body li{margin:2px 0}
+    .sp-body strong{color:var(--crl-white)}
+    .sp-body code{font-family:var(--crl-mono);font-size:.86em;background:rgba(245,248,255,.07);padding:1px 5px;border-radius:5px}
+    .sp-body a{color:var(--crl-accent)}
+    .sp-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--sp-line);font-size:.88rem}
+    .sp-links a{color:var(--crl-accent);text-decoration:none}
+    .sp-links a:hover{text-decoration:underline}
+    .sp-links small{color:var(--crl-muted)}
+    .sp-vacio{font-style:italic}
+
+    .sp-end{text-align:center;padding:48px 0 64px;border-top:1px solid var(--sp-line)}
+    .sp-end .sp-cta{justify-content:center}
+    @media (max-width:560px){
+      .sp-hero{padding-top:30px}
+      .sp-rel > summary{padding:12px 14px}
+      .sp-rel time{margin-left:22px;flex-basis:100%}
+      .sp-body{padding:0 14px 14px 14px}
+      .sp-btn{width:100%;justify-content:center}
+    }
+    [data-theme="light"] .sp{--sp-line:rgba(6,20,63,.1);--sp-card:rgba(6,20,63,.03);color:#06143f}
+    [data-theme="light"] .sp-rel[open]{background:rgba(6,20,63,.05)}
+  </style>
+</Fragment>
+
+<div class="sp">
+  <section class="sp-hero">
+    <div class="sp-wrap">
+      <nav class="sp-crumb" aria-label="Ruta"><a href="/">Corillo</a> › <a href="/streamer-pro/">Streamer Pro</a> › Historial</nav>
+      <p class="sp-eyebrow"><b>Historial</b>{versiones.length > 0 && <> · {versiones.length} versiones</>}</p>
+      <h1 class="sp-title">Historial de versiones de <span>Streamer Pro</span></h1>
+      <p class="sp-lead">Todo lo que ha cambiado en Streamer Pro, de la más nueva a la más vieja. Cada versión con su fecha, sus notas y su descarga.</p>
+      <div class="sp-cta">
+        <a class="sp-btn" href="/streamer-pro/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Streamer Pro 3</a>
+        <a class="sp-btn" href="/streamer-pro/4/"><i class="fa-solid fa-flask" aria-hidden="true"></i> Streamer Pro 4 beta</a>
+      </div>
+
+      {versiones.length > 0 && (
+        <nav class="sp-idx" aria-label="Ir a una versión">
+          {series.map(s => (
+            <div class="sp-idx-row">
+              <b>{s >= 4 ? `Streamer Pro ${s} (beta)` : `Versión ${s}`}</b>
+              {versiones.filter(v => mayor(v.tag) === s).map(v => (
+                <a class:list={['sp-chip', { 'es-actual': v.tag === actualSp4 || v.tag === actualEstable }]} href={`#${ancla(v.tag)}`}>{v.nombre}</a>
+              ))}
+            </div>
+          ))}
+        </nav>
+      )}
+    </div>
+  </section>
+
+  {versiones.length === 0 ? (
+    <section class="sp-sec">
+      <div class="sp-wrap">
+        <h2 class="sp-h2">No pudimos cargar el historial</h2>
+        <p class="sp-sub">GitHub no contestó cuando se armó esta página. Todas las versiones y sus notas están en GitHub.</p>
+        <a class="sp-btn" href={RELEASES} target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Ver las versiones en GitHub</a>
+      </div>
+    </section>
+  ) : grupos.map(g => (
+    <section class="sp-sec" id={g.id}>
+      <div class="sp-wrap">
+        <p class="sp-label">{g.lista.length} {g.lista.length === 1 ? 'versión' : 'versiones'}</p>
+        <h2 class="sp-h2">{g.titulo}</h2>
+        <p class="sp-sub">{g.sub}</p>
+        {g.id === 'sp3' && hayIngles && <p class="sp-nota"><i class="fa-solid fa-language" aria-hidden="true"></i>Las notas de versiones viejas están en inglés, tal como se publicaron.</p>}
+        {g.lista.map((v, i) => (
+          <>
+            {g.id === 'sp3' && (i === 0 || mayor(g.lista[i - 1].tag) !== mayor(v.tag)) && (
+              <p class="sp-serie" id={`serie-${mayor(v.tag)}`}>Versión {mayor(v.tag)}</p>
+            )}
+            <details class="sp-rel" id={ancla(v.tag)} open={abiertas.has(v.tag)}>
+              <summary>
+                <h3>{v.nombre}</h3>
+                {v.sub && <span class="sp-rsub">{v.sub}</span>}
+                {(v.tag === actualSp4 || v.tag === actualEstable) && <span class="sp-badge actual">Actual</span>}
+                {v.beta && <span class="sp-badge beta">Beta</span>}
+                {v.ingles && <span class="sp-badge en" title="Notas en inglés">EN</span>}
+                {v.fecha && <time datetime={v.fechaIso}>{v.fecha}</time>}
+              </summary>
+              <div class="sp-body" lang={v.ingles ? 'en' : undefined}>
+                {v.html ? <Fragment set:html={v.html} /> : <p class="sp-vacio">Esta versión no tiene notas en GitHub.</p>}
+                <p class="sp-links" lang="es">
+                  {v.descarga && <a href={v.descarga} rel="nofollow"><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar {v.archivo} <small>· {v.mb} MB</small></a>}
+                  <a href={v.url} target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Ver en GitHub</a>
+                </p>
+              </div>
+            </details>
+          </>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="sp-end">
+    <div class="sp-wrap">
+      <h2 class="sp-h2">¿Buscas la más nueva?</h2>
+      <p class="sp-sub" style="margin:0 auto 22px">La versión estable se actualiza sola al abrirla. La beta de Streamer Pro 4 también, desde la beta 2.</p>
+      <div class="sp-cta">
+        <a class="sp-btn" href="/streamer-pro/"><i class="fa-solid fa-download" aria-hidden="true"></i> Streamer Pro 3</a>
+        <a class="sp-btn" href="/streamer-pro/4/"><i class="fa-solid fa-flask" aria-hidden="true"></i> Streamer Pro 4 beta</a>
+        <a class="sp-btn" href={RELEASES} target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Releases en GitHub</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Si se llega (o se salta) a una versión cerrada, abrirla.
+  const abre = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id ? document.getElementById(id) : null;
+    if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView(); }
+  };
+  addEventListener('hashchange', abre);
+  abre();
+</script>
+</SiteShell>
