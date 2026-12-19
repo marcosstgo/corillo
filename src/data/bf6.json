@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T22:26:02+00:00",
+ "actualizado": "2026-12-19T01:22:56+00:00",
  "noticias": [
   {
    "gid": "1852363463737811",
@@ -175,8 +175,15 @@
    "id": "UCkMIq70Im_rSUo8KXMVDlXQ",
    "pr": true,
    "url": "https://www.youtube.com/@CaptMatojo07",
-   "en_vivo": null,
+   "en_vivo": "B4-dPQI69wk",
    "videos": [
+    {
+     "id": "B4-dPQI69wk",
+     "titulo": "🎮 BF6 | 🚨 ¡OPERACIÓN DIVERSIÓN ACTIVADA! HOY NOS VEMOS EN ZONA DE COMBATE ⚔️",
+     "detalle": "18 lo están viendo",
+     "vivo": true,
+     "directo": true
+    },
     {
      "id": "3fyfHNaCUVc",
      "titulo": "🎮 BF6 | 🔥 ¡HABLEMOS Y JUGUEMOS! HOY SE ACTIVA LA ZONA DE COMBATE ⚔️",
@@ -223,13 +230,6 @@
      "id": "QuclFr_zafc",
      "titulo": "🚨 ✅ BF6 | ¡SAQUEAMOS LOS SERVIDORES! 📈🔥 DESTRUCCIÓN TOTAL 🚁⚔️ LET’S GO!",
      "detalle": "620 · Transmitido hace 3 sem.",
-     "vivo": false,
-     "directo": true
-    },
-    {
-     "id": "1HMIZYeO5TE",
-     "titulo": "🚨 ✅ BF6 | ¡SAQUEAMOS LOS SERVIDORES! 📈🔥 DESTRUCCIÓN TOTAL 🚁⚔️ LET’S GO!",
-     "detalle": "1.2 K · Transmitido hace 3 sem.",
      "vivo": false,
      "directo": true
     }
