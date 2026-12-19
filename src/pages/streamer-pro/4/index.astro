@@ -6,7 +6,7 @@ import SiteShell from '../../../layouts/SiteShell.astro';
 // «Qué trae» y los números: solo lo probado en la PC de Marcos. No prometer lo que falta.
 const REPO = 'https://github.com/marcosstgo/Streamer';
 const FUENTE = `${REPO}/tree/streamer-pro-4`;
-const RESPALDO = `${REPO}/releases/tag/v4.0.0-beta.1`;
+const RESPALDO = `${REPO}/releases/tag/v4.0.0-beta.2`;
 const gh = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'corillo-build' };
 let rel: { tag: string; version: string; url: string; nombre: string; mb: string; sha: string; pagina: string; fecha: string } | null = null;
 try {
@@ -47,11 +47,11 @@ const trae = [
   { i: 'fa-layer-group', t: 'Escenas y fuentes', d: 'Pantalla, ventana, juego, video en loop y audio. Cambias de escena con un clic.' },
   { i: 'fa-gamepad', t: 'Captura de juego de OBS', d: 'La misma captura que usa OBS, compatible con anticheat. Probada una hora en Battlefield 6.' },
   { i: 'fa-music', t: 'Música de una carpeta', d: 'Toca tus canciones en orden o aleatorio, con anterior, pausa y siguiente.' },
-  { i: 'fa-sliders', t: 'Mezclador con medidores', d: 'Cada audio con su volumen, su medidor y botón para silenciar.' },
+  { i: 'fa-sliders', t: 'Mezclador con medidores', d: 'Cada audio con su volumen y su medidor. Opcional: bajar el juego cuando hablas y quitar el ruido del micrófono.' },
   { i: 'fa-microchip', t: 'NVENC o x264', d: 'Usa la tarjeta NVIDIA si la tienes; si no, el procesador. 1080p a 6000 kbps de entrada.' },
   { i: 'fa-tower-broadcast', t: 'Corillo o cualquier plataforma', d: 'Corillo viene listo; también Twitch, YouTube, Kick o cualquier servidor RTMP.' },
   { i: 'fa-lock', t: 'Clave cifrada', d: 'Tu clave de transmisión se guarda cifrada en tu PC y nunca sale en los registros.' },
-  { i: 'fa-palette', t: 'Tema Corillo', d: 'Oscuro, limpio y con los colores de Corillo.' },
+  { i: 'fa-arrows-rotate', t: 'Se pone al día', d: 'Al abrir te avisa si hay una versión nueva y se actualiza con un clic, sin tocar tus escenas.' },
 ];
 
 const falta = [
@@ -61,9 +61,23 @@ const falta = [
   { i: 'fa-up-down-left-right', t: 'Mover y recortar', d: 'Acomodar cada fuente en la vista previa con el ratón.' },
   { i: 'fa-circle-dot', t: 'Grabar a disco', d: 'Guardar el stream en tu PC mientras transmites.' },
   { i: 'fa-folder-open', t: 'Lo mejor de Streamer Pro 3', d: 'Modo Carpeta, comerciales y transmisiones programadas.' },
-  { i: 'fa-arrows-rotate', t: 'Actualizaciones automáticas', d: 'Que se ponga al día sola, como Streamer Pro 3.' },
   { i: 'fa-share-nodes', t: 'Varias plataformas a la vez', d: 'Salir en Corillo y en Twitch (u otra) con una sola transmisión.' },
   { i: 'fa-box', t: 'Instalador más liviano', d: 'Un instalador sencillo y un paquete más pequeño que el zip de hoy.' },
+];
+
+const novedades = [
+  { v: 'Beta 2', f: '18 de diciembre de 2026', p: [
+    'Música de una carpeta: en orden o aleatorio, con anterior, pausa y siguiente; sigue donde se quedó al reabrir',
+    'Opcional: bajar el juego cuando hablas, con cuánto baja y qué tan rápido vuelve',
+    'Opcional: quitar el ruido del micrófono',
+    'Se actualiza sola: te avisa al abrir y se pone al día con un clic (nunca mientras estás en vivo)',
+    'Niveles de audio de fábrica para fuentes nuevas y nombres de dispositivos completos',
+  ]},
+  { v: 'Beta 1', f: '18 de diciembre de 2026', p: [
+    'Primera versión pública: pantalla, ventana, juego, video en loop y audio',
+    'Motor de OBS Studio 33, NVENC y 1080p a 6000 kbps de fábrica',
+    'Probada 63 minutos en Battlefield 6 en partida sin perder un cuadro',
+  ]},
 ];
 
 const ld = {
@@ -256,6 +270,22 @@ const ld = {
         <li><h3>Pon tu canal y tu clave</h3><p>En Ajustes escoge el canal y pega tu clave de transmisión. La de Corillo está en <a href="/perfil/">tu perfil</a>.</p></li>
         <li><h3>Dale a SALIR EN VIVO</h3><p>Arma tu escena con las fuentes que quieras y sal al aire.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="novedades">
+    <div class="sp-wrap">
+      <p class="sp-label">Novedades</p>
+      <h2 class="sp-h2">Qué trae cada beta</h2>
+      <div class="sp-vs">
+        {novedades.map(n => (
+          <div>
+            <h3>{n.v} <small style="color:var(--crl-muted);font-weight:500">· {n.f}</small></h3>
+            <ul>{n.p.map(x => <li>{x}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <p style="margin-top:18px"><a class="sp-btn" href={`${REPO}/releases`} target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Todos los cambios en GitHub</a></p>
     </div>
   </section>
 
