@@ -1,0 +1,378 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+// Streamer Pro 4: compatibilidad y preguntas frecuentes (19-dic-2026, pedido de Marcos: «ser sincero: no soportamos tal
+// cosa por el momento, porque usa tal tecnología; pero sí está esto y lo otro»).
+// Reglas de esta página:
+// - «Probado» solo lo que se probó de verdad en la PC de Marcos (RØDE Streamer X + Sony ZV-E10 por HDMI, SteelSeries Sonar,
+//   RTX 4090 con NVENC, captura de juego en BF6 y Bodycam). Lo demás entra por el mismo camino que OBS: «Debería funcionar».
+// - «Próxima beta» = está hecho en la rama streamer-pro-4 (beta 5), no publicado. Al publicar la beta 5, pasarlo a ✅.
+// - «Todavía no» dice por qué (qué tecnología falta) y, si está en el plan, que viene; si no está en el plan, no se promete.
+// Fuente de la verdad: StreamerPro4/README.md (repo marcosstgo/Streamer, rama streamer-pro-4) y el plan en mis-proyectos.
+const CANON = 'https://corillo.live/streamer-pro/compatibilidad/';
+const REPO = 'https://github.com/marcosstgo/Streamer';
+
+type Estado = 'probado' | 'debe' | 'proxima' | 'no' | 'duda';
+const ESTADOS: Record<Estado, { e: string; t: string }> = {
+  probado: { e: 'fa-circle-check', t: 'Probado' },
+  debe: { e: 'fa-check', t: 'Debería funcionar' },
+  proxima: { e: 'fa-clock', t: 'Próxima beta' },
+  no: { e: 'fa-xmark', t: 'Todavía no' },
+  duda: { e: 'fa-question', t: 'Sin confirmar' },
+};
+
+type Fila = { n: string; s: Estado; c: string };
+const grupos: { id: string; label: string; t: string; sub: string; filas: Fila[] }[] = [
+  {
+    id: 'audio', label: 'Audio', t: 'Micrófonos, mezcladores e interfaces',
+    sub: 'Streamer Pro 4 lee el audio con WASAPI, igual que OBS: todo lo que Windows muestra como micrófono o como salida de sonido se puede agregar. Los mezcladores (Sonar, Wave Link, GoXLR, UNIFY) crean aparatos virtuales con la mezcla del stream: esa es la que se agrega.',
+    filas: [
+      { n: 'SteelSeries Sonar', s: 'probado', c: 'Prende el modo streamer de Sonar. En Streamer Pro quita «Audio del sistema» y el micrófono de fábrica y agrega <b>Micrófono → «SteelSeries Sonar - Stream»</b>. Los aparatos de Sonar entran a 0 dB porque Sonar ya pone sus niveles.' },
+      { n: 'Elgato Wave Link (Wave:3, Wave XLR, Wave Neo)', s: 'debe', c: 'Arma en Wave Link la mezcla del stream. En Streamer Pro quita el audio del sistema y el micrófono de fábrica y agrega esa mezcla con <b>Agregar micrófono</b>. Los niveles se manejan en Wave Link.' },
+      { n: 'GoXLR / GoXLR Mini', s: 'debe', c: 'Agrega <b>Micrófono → «Broadcast Stream Mix»</b> y quita el audio del sistema y el micrófono de fábrica. Si el medidor no se mueve, revisa en Windows que el nivel de ese aparato esté en 100.' },
+      { n: 'RØDE Streamer X (audio) y RØDE UNIFY', s: 'debe', c: 'UNIFY crea un aparato por mezcla. Agrega la mezcla del stream como micrófono y quita los de fábrica. El video del Streamer X está probado (abajo); su audio por UNIFY todavía no.' },
+      { n: 'RØDECaster Duo / Pro II, RØDE Connect', s: 'debe', c: 'Escoge en <b>Agregar micrófono</b> la salida principal (la mezcla) que Windows muestra para la consola y quita los de fábrica.' },
+      { n: 'Micrófonos USB: Shure MV7+, HyperX QuadCast, Razer Seiren, Blue Yeti…', s: 'debe', c: '<b>Agregar micrófono</b> y escoges el tuyo. Si el programa del micrófono ya quita ruido, deja «Quitar ruido» apagado.' },
+      { n: 'Interfaces USB: Focusrite Scarlett y parecidas', s: 'debe', c: 'Por WASAPI, como cualquier micrófono: escoge la entrada que muestra Windows. Pon la interfaz a 48 kHz.' },
+      { n: 'ASIO (drivers de estudio)', s: 'no', c: 'OBS tampoco trae ASIO: se usa con un plugin aparte, y Streamer Pro no carga plugins. Usa la entrada WASAPI de la misma interfaz.' },
+      { n: 'Voicemeeter', s: 'debe', c: 'Agrega como micrófono la salida virtual que usas para el stream (B1 o B2) y quita los de fábrica.' },
+      { n: 'NVIDIA Broadcast (micrófono)', s: 'debe', c: 'Abre NVIDIA Broadcast primero y agrega <b>Micrófono → «Microphone (NVIDIA Broadcast)»</b>. Deja «Quitar ruido» apagado para no limpiar dos veces.' },
+      { n: 'Audífonos USB: HyperX, Razer, SteelSeries', s: 'debe', c: 'Su micrófono sale en <b>Agregar micrófono</b> y su salida en <b>Agregar audio del sistema</b>.' },
+      { n: 'Discord', s: 'debe', c: 'Entra con el «Audio del sistema» (todo lo que suena en la PC) o por el canal de chat de tu mezclador (Sonar, Wave Link, GoXLR).' },
+      { n: 'Captura de audio de una sola aplicación', s: 'no', c: 'Por ahora el audio del sistema es todo lo que suena en un aparato. Para separar Discord del juego usa un mezclador (Sonar, Wave Link, GoXLR, Voicemeeter).' },
+      { n: 'Escuchar 🎧 en tus audífonos (monitoreo)', s: 'proxima', c: 'Un 🎧 en cada fuente del mezclador para oír un video o la música sin que cambie lo que sale al stream. Apagado de fábrica para que no haga eco.' },
+    ],
+  },
+  {
+    id: 'capturadoras', label: 'Video', t: 'Capturadoras (cámara por HDMI o consola)',
+    sub: 'Las capturadoras entran por DirectShow, igual que en OBS: se agregan con <b>+ Agregar fuente → Cámara</b>. Funciona solo un programa a la vez: cierra Camera Hub, 4K Capture Utility, RECentral u OBS antes de abrir Streamer Pro.',
+    filas: [
+      { n: 'RØDE Streamer X', s: 'probado', c: 'Probado con una Sony ZV-E10 por HDMI, en vivo. <b>Agregar fuente → Cámara</b> y escoge el Streamer X.' },
+      { n: 'Elgato Cam Link 4K', s: 'debe', c: 'Es UVC (no necesita driver). Usa un puerto USB 3 directo en la PC, no un hub.' },
+      { n: 'Elgato HD60 X', s: 'debe', c: 'Es UVC. Con PS5, apaga HDCP en la consola (ver preguntas). Si la imagen se ve lavada, apaga el HDR en la consola.' },
+      { n: 'Elgato 4K X', s: 'debe', c: 'Para 4K a 60 o más necesita USB 3.2 Gen 2; en Gen 1 baja la resolución. Para el stream basta 1080p.' },
+      { n: 'Elgato 4K Pro / 4K60 Pro MK.2 (PCIe)', s: 'debe', c: 'Instala el driver de Elgato. Si un formato falla, prueba NV12 o YUY2 (en «Avanzado», próxima beta).' },
+      { n: 'AVerMedia Live Gamer (USB y PCIe)', s: 'debe', c: 'Los modelos USB nuevos son UVC; los PCIe usan el driver de AVerMedia. Cierra RECentral antes.' },
+      { n: 'Ajustes de captura: modos reales, rango de color, búfer, «Mantener activa», audio HDMI', s: 'proxima', c: 'Resolución y fps de la lista real del aparato; rango Parcial/Completo para colores lavados; «Mantener activa» para que no tarde al volver a la escena; usar el audio del HDMI.' },
+      { n: 'Modo «Consola / capturadora» a pantalla completa', s: 'proxima', c: 'La capturadora a pantalla completa con «Mantener activa» y el audio del HDMI ya puestos. Para PS5, Xbox, Switch o una segunda PC.' },
+      { n: 'Retraso del audio por fuente', s: 'proxima', c: 'Para cuadrar labios y voz cuando la capturadora atrasa la imagen (−2000 a +2000 ms).' },
+      { n: 'Señal HDR (convertir HDR a SDR)', s: 'no', c: 'El stream es SDR y por ahora la app no convierte HDR. La próxima beta avisa si el aparato manda HDR. Apaga el HDR en la consola o deja que la capturadora lo convierta.' },
+    ],
+  },
+  {
+    id: 'camaras', label: 'Cámaras', t: 'Webcams, cámaras y el teléfono',
+    sub: 'Todo lo que Windows muestra como cámara por DirectShow sale en la lista: webcams USB y las cámaras virtuales que crean los programas de Canon, Sony, Camo o NVIDIA. Es el mismo camino que «Dispositivo de captura de video» en OBS.',
+    filas: [
+      { n: 'Elgato Facecam MK.2 / Facecam Pro', s: 'debe', c: 'Es UVC. La exposición y el enfoque se ajustan en Camera Hub (ciérralo después: la cámara es de un programa a la vez).' },
+      { n: 'Logitech C920, C922, Brio, StreamCam', s: 'debe', c: '<b>Agregar fuente → Cámara</b>. Para 1080p a 60 o 4K suelen necesitar MJPEG (en «Avanzado», próxima beta).' },
+      { n: 'Razer Kiyo / Kiyo Pro', s: 'debe', c: 'Es UVC. Ajustes de imagen en Razer Synapse.' },
+      { n: 'OBSBOT Tiny 2 / Tiny 3', s: 'debe', c: 'Es UVC. El seguimiento y el zoom se manejan en OBSBOT Center.' },
+      { n: 'Cámaras por HDMI (Sony, Canon, Panasonic, Fujifilm…)', s: 'debe', c: 'Con una capturadora (arriba). Es lo que mejor se ve: sin cuadros perdidos y a 1080p real.' },
+      { n: 'Canon EOS Webcam Utility', s: 'debe', c: 'Crea una cámara virtual: abre la utilidad y escoge «EOS Webcam Utility» en la lista.' },
+      { n: 'Sony por USB (streaming USB o Imaging Edge Webcam)', s: 'debe', c: 'Sale como cámara. La calidad por USB suele ser menor que por HDMI.' },
+      { n: 'Teléfono: Camo, Iriun, DroidCam', s: 'debe', c: 'Crean una cámara virtual de DirectShow: abre la app en el teléfono y en la PC, y escógela en la lista.' },
+      { n: 'Teléfono con Enlace Móvil (Phone Link) de Windows 11', s: 'duda', c: 'No sabemos si su cámara aparece por DirectShow. Si no sale en la lista, usa Camo, Iriun o DroidCam.' },
+      { n: 'NVIDIA Broadcast (cámara)', s: 'debe', c: 'Abre NVIDIA Broadcast y escoge «Camera (NVIDIA Broadcast)». La resolución se cambia en NVIDIA Broadcast.' },
+      { n: 'Cámaras en Log (S-Log3, V-Log, C-Log3, F-Log, N-Log, D-Log)', s: 'proxima', c: 'Botón <b>Color</b> con LUT incluidos para pasar cada Log a normal (Rec.709), tu carpeta de LUTs, intensidad y antes/después.' },
+      { n: 'Acercar y encuadrar dentro de la forma', s: 'proxima', c: 'Acercar 100–300 % con la rueda del ratón y escoger qué parte se ve con Alt + arrastrar.' },
+      { n: 'Cámaras por la red (NDI)', s: 'no', c: 'NDI no es DirectShow: necesita su propio runtime y una fuente aparte. Está en el plan, más adelante.' },
+      { n: 'Recibir un stream (SRT o RTMP desde el teléfono u otra PC)', s: 'no', c: 'Falta una fuente que reciba por la red. Está en el plan, más adelante.' },
+    ],
+  },
+  {
+    id: 'funciones', label: 'Programa', t: 'Control, salida y sistema',
+    sub: 'Aquí está lo que más preguntan los que vienen de OBS. Lo que depende de plugins o de un navegador dentro del programa todavía no está.',
+    filas: [
+      { n: 'Captura de juego (anticheat)', s: 'probado', c: 'La misma captura de juego de OBS. Probada 63 minutos en Battlefield 6 y 25 en Bodycam, sin perder cuadros.' },
+      { n: 'Captura de pantalla y de ventana', s: 'probado', c: '<b>Agregar fuente → Pantalla</b> o <b>Ventana</b>.' },
+      { n: 'NVENC (NVIDIA)', s: 'probado', c: 'Probado con una RTX 4090: ~7 % de CPU en 1080p. Se usa sola si hay una NVIDIA.' },
+      { n: 'x264 (el procesador)', s: 'debe', c: 'Si no hay NVIDIA, codifica con el procesador. Es lo que usan las pruebas automáticas de cada versión.' },
+      { n: 'AMD (AMF) e Intel (Quick Sync)', s: 'no', c: 'Por ahora solo NVENC o x264. Con AMD o Intel transmite con x264 (el procesador).' },
+      { n: 'Stream Deck (Elgato)', s: 'no', c: 'El Stream Deck controla OBS por un canal de control remoto (obs-websocket) que Streamer Pro no tiene. Los atajos de teclado globales están en el plan.' },
+      { n: 'Fuentes de navegador: alertas, chat, overlays web', s: 'no', c: 'Necesitan un navegador dentro del programa (CEF, el obs-browser de OBS). Está en el plan. Mientras tanto: imágenes PNG, videos y la cámara.' },
+      { n: 'Plugins de OBS (StreamFX, Move, obs-websocket…)', s: 'no', c: 'Streamer Pro carga solo los módulos de OBS que necesita, no los plugins de terceros.' },
+      { n: 'Grabar a disco', s: 'no', c: 'Todavía no graba. Está en el plan: MKV a prueba de cortes que pasa a MP4.' },
+      { n: 'Varias plataformas a la vez', s: 'no', c: 'El horizontal sale a una plataforma. Con la próxima beta, el vertical puede salir a otra.' },
+      { n: 'Vertical 9:16 a la vez que el horizontal', s: 'proxima', c: 'Formato Horizontal, Horizontal + Vertical o Vertical, con plantillas. Destinos: Corillo, TikTok, YouTube, Instagram/Facebook o el tuyo.' },
+      { n: 'Lista de videos (una carpeta)', s: 'proxima', c: 'Toca los videos de una carpeta uno tras otro, en orden o al azar.' },
+      { n: 'Cámara virtual (usar Streamer Pro como webcam)', s: 'no', c: 'No hay salida de cámara virtual por ahora.' },
+      { n: 'Windows 10 y 11 (64 bits)', s: 'probado', c: 'Un .zip: se descomprime y se abre. No instala nada ni necesita OBS.' },
+      { n: 'macOS y Linux', s: 'no', c: 'La interfaz está hecha en WPF, que es solo de Windows.' },
+    ],
+  },
+];
+
+const cuenta = (s: Estado) => grupos.reduce((n, g) => n + g.filas.filter(f => f.s === s).length, 0);
+
+// Preguntas frecuentes. La respuesta va en HTML sencillo; el JSON-LD usa el mismo texto sin etiquetas.
+const faq: { q: string; a: string }[] = [
+  { q: '¿Streamer Pro 4 funciona con lo mismo que OBS?',
+    a: 'Con casi todo lo que entra por las vías normales de Windows, sí: por dentro usa el motor de OBS Studio 33 (libobs). Las cámaras y capturadoras entran por DirectShow, el audio por WASAPI, y la captura de juego, pantalla y ventana es la misma de OBS. Lo que en OBS depende de un plugin o de un navegador (alertas web, Stream Deck, NDI) todavía no está.' },
+  { q: '¿Qué está probado de verdad?',
+    a: 'Una PC con Windows, una RTX 4090 (NVENC), audio con SteelSeries Sonar y una Sony ZV-E10 por HDMI a un RØDE Streamer X, transmitiendo en vivo. Además, Battlefield 6 por 63 minutos y Bodycam por 25, sin perder cuadros. Cada versión pasa por pruebas automáticas que transmiten de verdad. Lo demás de esta página dice «Debería funcionar» porque usa el mismo camino que OBS, pero no lo hemos probado con ese aparato. Si lo pruebas, cuéntanos en Discord y lo marcamos.' },
+  { q: '¿Necesito una tarjeta NVIDIA?',
+    a: 'No. Con una NVIDIA, Streamer Pro usa NVENC (la tarjeta codifica y el procesador casi no trabaja). Sin NVIDIA usa x264, que codifica con el procesador: funciona, pero gasta más CPU. Las tarjetas AMD e Intel todavía no se usan para codificar (AMF y Quick Sync); con ellas transmite con x264.' },
+  { q: '¿Funciona con Wave Link, Sonar o GoXLR?',
+    a: 'Sí, debería: estos programas crean un micrófono virtual con la mezcla del stream. Sonar está probado. La forma correcta: quita el «Audio del sistema» y el micrófono que Streamer Pro pone de fábrica, y con <b>Agregar micrófono</b> escoge la mezcla del stream: «SteelSeries Sonar - Stream», la mezcla de stream de Wave Link o «Broadcast Stream Mix» del GoXLR. Así los niveles los manejas en tu mezclador.' },
+  { q: '¿Por qué mi audio se oye doble o con eco?',
+    a: 'Casi siempre es porque el mismo sonido entra dos veces: una por la mezcla de tu mezclador (Sonar, Wave Link, GoXLR) y otra por el «Audio del sistema» o el micrófono de fábrica. Deja solo la mezcla del stream y quita los otros. También pasa si prendes 🎧 Escuchar en el audio del sistema: ese ya lo estás oyendo.' },
+  { q: '¿Cómo meto el audio de Discord?',
+    a: 'Discord suena por el «Audio del sistema», así que entra con todo lo demás. Para controlarlo aparte usa el canal de chat de tu mezclador (Sonar, Wave Link, GoXLR, Voicemeeter). Streamer Pro todavía no captura el audio de una sola aplicación.' },
+  { q: '¿Funciona mi interfaz Focusrite (o cualquier otra) con ASIO?',
+    a: 'Por ASIO no: OBS tampoco lo trae (se usa con un plugin) y Streamer Pro no carga plugins. Pero la misma interfaz sale en Windows por WASAPI: escoge su entrada en <b>Agregar micrófono</b> y pon la interfaz a 48 kHz.' },
+  { q: '¿Por qué mi capturadora se ve lavada o muy oscura?',
+    a: 'Suele ser el rango de color: la consola o la cámara manda rango Parcial (limitado) y se lee como Completo, o al revés. Lavado = se está leyendo mal el rango, o llega HDR. La próxima beta trae en «Avanzado» el rango de color (Automático, Parcial, Completo) y avisa si llega HDR. Mientras tanto, apaga el HDR en la consola y pon su salida de rango en Automático o Limitado.' },
+  { q: 'Mi PS5 sale en negro por la capturadora, ¿qué hago?',
+    a: 'Es el HDCP, la protección contra copias de la PS5. Conecta la PS5 directo a la tele, ve a Ajustes → Sistema → HDMI y apaga «Habilitar HDCP». Después pásala por la capturadora. Con HDCP apagado, las apps de películas de la PS5 (Netflix y otras) no funcionan; para verlas, préndelo otra vez.' },
+  { q: '¿Puedo transmitir en HDR?',
+    a: 'No por ahora: la transmisión es SDR (como en la mayoría de las plataformas) y Streamer Pro no convierte HDR a SDR. Si tu consola o capturadora manda HDR, se verá lavado: apaga el HDR en la consola o deja que la capturadora lo convierta. La próxima beta te avisa cuando llega HDR.' },
+  { q: 'La imagen de la capturadora va atrasada con mi voz, ¿se puede cuadrar?',
+    a: 'En la próxima beta: cada fuente del mezclador tendrá un <b>Retraso del audio</b> de −2000 a +2000 ms para cuadrar labios y voz. También podrás apagar el búfer de la capturadora en «Avanzado» para que atrase menos.' },
+  { q: 'Mi cámara sale en negro o no aparece',
+    a: 'Una cámara o capturadora casi siempre funciona en un programa a la vez: cierra OBS, Camera Hub, 4K Capture Utility, RECentral, Zoom o Teams. Usa un puerto USB 3 directo en la PC (no un hub). En las cámaras virtuales (Canon, Camo, NVIDIA Broadcast) abre primero su programa. La cámara se suelta cuando no está en la escena y tarda un poco en volver; la próxima beta trae «Mantener activa» para que salga al instante.' },
+  { q: '¿Puedo usar mi teléfono como cámara?',
+    a: 'Sí, con Camo, Iriun o DroidCam: crean una cámara virtual que sale en la lista como cualquier webcam. La cámara del teléfono por Enlace Móvil (Phone Link) de Windows 11 no la hemos confirmado. Mandar el teléfono por la red con SRT o RTMP (por ejemplo con Larix) todavía no se puede: está en el plan.' },
+  { q: '¿Funciona con Stream Deck?',
+    a: 'Todavía no. El Stream Deck controla OBS por un canal de control remoto (obs-websocket) que Streamer Pro no tiene. Lo siguiente en el plan son atajos de teclado globales (cambiar de escena, silenciar el micrófono) que funcionen dentro del juego; con esos, un Stream Deck podrá mandar la tecla.' },
+  { q: '¿Puedo poner alertas, el chat u overlays de navegador?',
+    a: 'Todavía no. Las alertas de StreamElements o Streamlabs y los overlays web necesitan un navegador dentro del programa (CEF, lo que usa la fuente de navegador de OBS). Está en el plan. Mientras tanto puedes poner imágenes PNG con transparencia, videos y tu cámara con estilo.' },
+  { q: '¿Funcionan los plugins de OBS?',
+    a: 'No. Streamer Pro usa el motor de OBS, pero no es OBS: carga solo los módulos que necesita y su interfaz es otra. Los plugins de terceros (StreamFX, Move, obs-websocket, NDI y otros) no se cargan.' },
+  { q: '¿Puedo grabar mientras transmito?',
+    a: 'Todavía no graba a disco. Está en el plan: grabar en MKV (que no se daña si se va la luz) y pasarlo a MP4, con pistas de audio separadas y aviso de espacio.' },
+  { q: '¿Puedo salir en varias plataformas a la vez?',
+    a: 'El horizontal sale a una plataforma a la vez (Corillo, Twitch, YouTube, Kick, Facebook o la tuya), cada una con su clave. Con la próxima beta puedes sacar además un vertical 9:16 a otro destino: por ejemplo, horizontal a Twitch y vertical a TikTok. Salir en varias plataformas con el mismo horizontal está en el plan.' },
+  { q: '¿Sirve para TikTok en vertical?',
+    a: 'La próxima beta trae el vertical 9:16 a la vez que el horizontal, con plantillas (cámara arriba y juego abajo, y otras) y destino TikTok: pegas el servidor y la clave de cada transmisión. Ojo: TikTok no le da clave de transmisión a todas las cuentas, y todavía no lo hemos probado con TikTok de verdad (las pruebas salen a Corillo).' },
+  { q: '¿Hay versión para Mac o Linux?',
+    a: 'No. La interfaz está hecha en WPF, que solo existe en Windows. Funciona en Windows 10 y 11 de 64 bits.' },
+  { q: '¿Por qué Windows dice que no es seguro?',
+    a: 'Porque el programa todavía no está firmado con un certificado, y Windows avisa con todo lo que no está firmado. Dale a «Más información» y «Ejecutar de todas formas». Para saber que el archivo es el nuestro y no lo cambiaron, compara su SHA-256 (sale en la página de descarga) con el que da PowerShell: <code>Get-FileHash .\\archivo.zip</code>. El código es abierto y el programa se arma en GitHub, a la vista. Las actualizaciones también comprueban el SHA-256 antes de instalarse.' },
+  { q: '¿Me pueden banear por el anticheat?',
+    a: 'Streamer Pro usa la misma captura de juego de OBS, con el modo compatible con anticheat, la que los anticheat conocen. La probamos una hora en Battlefield 6. No podemos garantizar cada juego: si alguno no deja capturar, usa la captura de pantalla, que no toca el juego.' },
+  { q: '¿Dónde guarda mis datos y mi clave?',
+    a: 'Todo se queda en tu PC, en <code>%APPDATA%\\StreamerPro4\\</code>: escenas, ajustes y el registro (<code>sp4.log</code>). La clave de transmisión va cifrada con DPAPI (solo tu usuario de Windows la puede leer), una por plataforma, y nunca sale en el registro. No hay cuenta ni telemetría: lo único que consulta por su cuenta es GitHub, para ver si hay versión nueva.' },
+  { q: '¿Es gratis?',
+    a: 'Sí: gratis, sin cuenta, sin anuncios y sin marca de agua. Es software libre (GPL-3.0) y el código está en GitHub. Usa OBS Studio (GPL-2.0 o posterior), pero no está afiliado al OBS Project.' },
+];
+
+const texto = (h: string) => h.replace(/<[^>]+>/g, '').replace(/\\\\/g, '\\').replace(/\s+/g, ' ').trim();
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: CANON,
+    inLanguage: 'es',
+    mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: texto(f.a) } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Corillo', item: 'https://corillo.live/' },
+      { '@type': 'ListItem', position: 2, name: 'Streamer Pro', item: 'https://corillo.live/streamer-pro/' },
+      { '@type': 'ListItem', position: 3, name: 'Streamer Pro 4', item: 'https://corillo.live/streamer-pro/4/' },
+      { '@type': 'ListItem', position: 4, name: 'Compatibilidad y preguntas frecuentes', item: CANON },
+    ],
+  },
+];
+---
+<SiteShell
+  title="Streamer Pro 4: compatibilidad y preguntas frecuentes | CORILLO"
+  description="¿Funciona con Wave Link, Sonar, GoXLR, Elgato o el RØDE Streamer X? Qué está probado, qué debería funcionar y qué todavía no en Streamer Pro 4."
+  canonical={CANON}
+  ogImage="/streamer-pro/sp4-en-vivo.jpg"
+>
+<Fragment slot="head">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <style is:global>
+    @font-face{font-family:'Outfit';src:url('/assets/fonts/outfit-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+    .sp{--sp-line:rgba(245,248,255,.08);--sp-card:rgba(245,248,255,.035);color:var(--crl-white)}
+    .sp-wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+    .sp-hero{position:relative;padding:52px 0 36px;overflow:hidden}
+    .sp-hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:600px;height:600px;border-radius:50%;
+      background:radial-gradient(circle,rgba(var(--crl-accent-rgb),.2),transparent 65%);pointer-events:none}
+    .sp-hero .sp-wrap{position:relative}
+    .sp-crumb{font-size:.85rem;color:var(--crl-muted);margin:0 0 18px}
+    .sp-crumb a{color:var(--crl-muted)}
+    .sp-crumb a:hover{color:var(--crl-accent)}
+    .sp-eyebrow{font-family:var(--crl-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--crl-muted);margin:0 0 12px}
+    .sp-eyebrow b{color:var(--crl-accent);font-weight:700}
+    .sp-title{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(2.1rem,5.2vw,3.5rem);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px}
+    .sp-title span{color:var(--crl-accent)}
+    .sp-lead{font-size:1.1rem;line-height:1.6;color:var(--crl-muted);margin:0 0 22px;max-width:42em}
+    .sp-lead strong{color:var(--crl-white);font-weight:600}
+    .sp-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .sp-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none;
+      border:1px solid var(--sp-line);color:var(--crl-white);background:var(--sp-card);transition:transform .15s,background .15s,border-color .15s}
+    .sp-btn:hover{transform:translateY(-1px);border-color:rgba(var(--crl-accent-rgb),.5)}
+    .sp-btn-main{background:var(--crl-accent);border-color:transparent;color:#06143f;box-shadow:0 10px 30px -10px rgba(var(--crl-accent-rgb),.7)}
+    .sp-btn-main:hover{background:#ff7d55}
+
+    .sp-leyenda{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+    .sp-tag{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:4px 10px;border-radius:999px;font:600 .78rem var(--crl-body);
+      border:1px solid var(--sp-line);background:var(--sp-card)}
+    .sp-tag.probado{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.1);color:#6ee7b7}
+    .sp-tag.debe{border-color:rgba(52,211,153,.22);color:#a7f3d0}
+    .sp-tag.proxima{border-color:rgba(var(--crl-accent2-rgb),.4);background:rgba(var(--crl-accent2-rgb),.1);color:var(--crl-accent2)}
+    .sp-tag.no{border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.08);color:#fca5a5}
+    .sp-tag.duda{color:var(--crl-muted)}
+    .sp-tag small{font:700 .72rem var(--crl-mono);opacity:.75}
+
+    .sp-sec{padding:48px 0;border-top:1px solid var(--sp-line);scroll-margin-top:80px}
+    .sp-label{font-family:var(--crl-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--crl-accent);margin:0 0 8px}
+    .sp-h2{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
+    .sp-sub{color:var(--crl-muted);margin:0 0 24px;max-width:50em;line-height:1.6}
+    .sp-sub b{color:var(--crl-white)}
+    .sp-sec code,.sp-faq code{font-family:var(--crl-mono);font-size:.86em;background:rgba(245,248,255,.07);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+
+    .sp-vias{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .sp-via{padding:20px;border-radius:16px;border:1px solid var(--sp-line);background:var(--sp-card)}
+    .sp-via i{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:rgba(var(--crl-accent-rgb),.12);color:var(--crl-accent);margin-bottom:10px}
+    .sp-via h3{margin:0 0 6px;font-size:1rem}
+    .sp-via p{margin:0;color:var(--crl-muted);font-size:.9rem;line-height:1.55}
+    .sp-via.no i{background:rgba(248,113,113,.1);color:#fca5a5}
+    .sp-probado{margin:18px 0 0;padding:16px 18px;border-radius:14px;border:1px solid rgba(52,211,153,.3);background:rgba(52,211,153,.06);
+      color:var(--crl-muted);font-size:.93rem;line-height:1.6}
+    .sp-probado b{color:var(--crl-white)}
+
+    .sp-idx{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+    .sp-chip{display:inline-block;padding:6px 12px;border-radius:999px;border:1px solid var(--sp-line);font:600 .84rem var(--crl-body);
+      color:var(--crl-white);text-decoration:none}
+    .sp-chip:hover{border-color:rgba(var(--crl-accent-rgb),.6);color:var(--crl-accent)}
+
+    .sp-tabla{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--sp-line);border-radius:16px;overflow:hidden;font-size:.92rem}
+    .sp-tabla th,.sp-tabla td{text-align:left;vertical-align:top;padding:13px 16px;border-bottom:1px solid var(--sp-line)}
+    .sp-tabla tr:last-child td{border-bottom:0}
+    .sp-tabla thead th{font:700 .7rem var(--crl-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--crl-muted);background:var(--sp-card)}
+    .sp-tabla td:first-child{font-weight:600;width:30%}
+    .sp-tabla td:nth-child(2){width:1%;white-space:nowrap}
+    .sp-tabla td:last-child{color:var(--crl-muted);line-height:1.55}
+    .sp-tabla td:last-child b{color:var(--crl-white);font-weight:600}
+    .sp-tabla tbody tr:hover td{background:rgba(245,248,255,.02)}
+
+    .sp-faq{max-width:820px}
+    .sp-faq details{border:1px solid var(--sp-line);border-radius:14px;background:var(--sp-card);margin:0 0 10px}
+    .sp-faq details[open]{background:rgba(245,248,255,.05)}
+    .sp-faq summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+    .sp-faq summary::-webkit-details-marker{display:none}
+    .sp-faq summary::before{content:"\203A";flex:0 0 12px;color:var(--crl-accent);font-weight:800;transition:transform .15s;line-height:1.35}
+    .sp-faq details[open] summary::before{transform:rotate(90deg)}
+    .sp-faq h3{margin:0;font-size:1.02rem;line-height:1.35;font-weight:700}
+    .sp-faq .sp-a{padding:0 18px 16px 42px;color:var(--crl-muted);line-height:1.65;font-size:.95rem}
+    .sp-faq .sp-a b{color:var(--crl-white)}
+
+    .sp-end{text-align:center;padding:56px 0 68px;border-top:1px solid var(--sp-line)}
+    .sp-end .sp-cta{justify-content:center}
+    .sp-end a:not(.sp-btn),.sp-sub a,.sp-faq a{color:var(--crl-accent)}
+    .sp-credit{margin:22px auto 0;font-size:.82rem;color:var(--crl-muted);max-width:46em;line-height:1.6}
+    .sp-credit a{color:inherit}
+
+    @media (max-width:900px){ .sp-vias{grid-template-columns:1fr} }
+    @media (max-width:680px){
+      .sp-hero{padding-top:30px}
+      .sp-btn{width:100%;justify-content:center}
+      .sp-tabla,.sp-tabla tbody,.sp-tabla tr,.sp-tabla td{display:block;width:auto!important}
+      .sp-tabla thead{display:none}
+      .sp-tabla tr{padding:12px 14px;border-bottom:1px solid var(--sp-line)}
+      .sp-tabla tr:last-child{border-bottom:0}
+      .sp-tabla td{border:0;padding:0}
+      .sp-tabla td:nth-child(2){margin:6px 0 6px;white-space:normal}
+      .sp-faq .sp-a{padding:0 16px 14px 16px}
+    }
+    [data-theme="light"] .sp{--sp-line:rgba(6,20,63,.1);--sp-card:rgba(6,20,63,.03);color:#06143f}
+    [data-theme="light"] .sp-tag.probado{color:#047857}
+    [data-theme="light"] .sp-tag.debe{color:#065f46}
+    [data-theme="light"] .sp-tag.no{color:#b91c1c}
+  </style>
+</Fragment>
+
+<div class="sp">
+  <section class="sp-hero">
+    <div class="sp-wrap">
+      <nav class="sp-crumb" aria-label="Ruta"><a href="/">Corillo</a> › <a href="/streamer-pro/">Streamer Pro</a> › <a href="/streamer-pro/4/">Streamer Pro 4</a> › Compatibilidad</nav>
+      <p class="sp-eyebrow"><b>Streamer Pro 4 beta</b> · Compatibilidad · Preguntas frecuentes</p>
+      <h1 class="sp-title">¿Funciona con <span>tu equipo</span>? Compatibilidad y preguntas frecuentes</h1>
+      <p class="sp-lead">Streamer Pro 4 usa el <strong>motor de OBS Studio</strong> por dentro. Así que lo que funciona en OBS por estas mismas vías (cámaras, capturadoras, micrófonos y mezcladores de Windows) funciona aquí. Te decimos con sinceridad qué <strong>probamos</strong>, qué <strong>debería funcionar</strong> y qué <strong>todavía no</strong>, y por qué.</p>
+      <div class="sp-cta">
+        <a class="sp-btn sp-btn-main" href="/streamer-pro/4/"><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar la beta</a>
+        <a class="sp-btn" href="#preguntas"><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Ir a las preguntas</a>
+      </div>
+      <div class="sp-leyenda" aria-label="Qué quiere decir cada estado">
+        {(Object.keys(ESTADOS) as Estado[]).map(s => (
+          <span class={`sp-tag ${s}`}><i class={`fa-solid ${ESTADOS[s].e}`} aria-hidden="true"></i> {ESTADOS[s].t} <small>{cuenta(s)}</small></span>
+        ))}
+      </div>
+      <nav class="sp-idx" aria-label="Secciones">
+        {grupos.map(g => <a class="sp-chip" href={`#${g.id}`}>{g.t}</a>)}
+        <a class="sp-chip" href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="regla">
+    <div class="sp-wrap">
+      <p class="sp-label">La regla corta</p>
+      <h2 class="sp-h2">Mismo motor que OBS, otra interfaz</h2>
+      <p class="sp-sub">Si tu aparato funciona en OBS sin plugins, lo más seguro es que funcione en Streamer Pro 4. Si en OBS necesitas un plugin o una fuente de navegador, aquí todavía no.</p>
+      <div class="sp-vias">
+        <div class="sp-via"><i class="fa-solid fa-video" aria-hidden="true"></i><h3>Cámaras y capturadoras</h3><p>Por DirectShow, igual que «Dispositivo de captura de video» en OBS: webcams USB, capturadoras y cámaras virtuales (Canon, Camo, NVIDIA Broadcast).</p></div>
+        <div class="sp-via"><i class="fa-solid fa-microphone" aria-hidden="true"></i><h3>Audio</h3><p>Por WASAPI: cualquier micrófono, interfaz o salida de sonido de Windows, incluidas las mezclas virtuales de Sonar, Wave Link, GoXLR o UNIFY.</p></div>
+        <div class="sp-via no"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i><h3>Lo que todavía no</h3><p>Plugins de OBS, fuentes de navegador (alertas, chat), Stream Deck, NDI, ASIO, grabar a disco y Mac o Linux.</p></div>
+      </div>
+      <p class="sp-probado"><b>Probado de verdad:</b> una PC con Windows y una RTX 4090 (NVENC), audio con SteelSeries Sonar, y una Sony ZV-E10 por HDMI a un RØDE Streamer X, transmitiendo en vivo; además, captura de juego en Battlefield 6 y Bodycam. Lo demás dice «Debería funcionar» porque va por el mismo camino que OBS, pero no lo hemos tenido en la mano. ¿Lo probaste? Cuéntanos en el <a href="/discord/">Discord de Corillo</a>.</p>
+    </div>
+  </section>
+
+  {grupos.map(g => (
+    <section class="sp-sec" id={g.id}>
+      <div class="sp-wrap">
+        <p class="sp-label">{g.label}</p>
+        <h2 class="sp-h2">{g.t}</h2>
+        <p class="sp-sub" set:html={g.sub} />
+        <table class="sp-tabla">
+          <thead><tr><th scope="col">Aparato o función</th><th scope="col">Estado</th><th scope="col">Cómo configurarlo</th></tr></thead>
+          <tbody>
+            {g.filas.map(f => (
+              <tr>
+                <td>{f.n}</td>
+                <td><span class={`sp-tag ${f.s}`}><i class={`fa-solid ${ESTADOS[f.s].e}`} aria-hidden="true"></i> {ESTADOS[f.s].t}</span></td>
+                <td set:html={f.c} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+
+  <section class="sp-sec" id="preguntas">
+    <div class="sp-wrap">
+      <p class="sp-label">Preguntas frecuentes</p>
+      <h2 class="sp-h2">Lo que más nos preguntan</h2>
+      <p class="sp-sub">«Próxima beta» quiere decir que ya está hecho y probado en nuestras pruebas automáticas, y sale en la próxima versión.</p>
+      <div class="sp-faq">
+        {faq.map((f, i) => (
+          <details id={`p${i + 1}`} open={i < 2}>
+            <summary><h3>{f.q}</h3></summary>
+            <div class="sp-a" set:html={f.a} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-end">
+    <div class="sp-wrap">
+      <h2 class="sp-h2">¿No ves tu equipo?</h2>
+      <p class="sp-sub" style="margin:0 auto 24px">Pregúntanos en el <a href="/discord/">Discord de Corillo</a> y lo añadimos a esta lista. Si lo pruebas, cuéntanos cómo te fue.</p>
+      <div class="sp-cta">
+        <a class="sp-btn sp-btn-main" href="/streamer-pro/4/"><i class="fa-solid fa-download" aria-hidden="true"></i> Streamer Pro 4 beta</a>
+        <a class="sp-btn" href="/streamer-pro/historial/"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Historial de versiones</a>
+        <a class="sp-btn" href={`${REPO}/tree/streamer-pro-4`} target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+      </div>
+      <p class="sp-credit">Elgato, Wave Link, Stream Deck, SteelSeries, Sonar, GoXLR, RØDE, Shure, Focusrite, Logitech, Razer, OBSBOT, NVIDIA, Canon, Sony, AVerMedia, PlayStation y las demás marcas son de sus dueños; las mencionamos solo para decir si funcionan. Streamer Pro usa <a href="https://obsproject.com" target="_blank" rel="noopener">OBS Studio</a> (libobs) y no está afiliado al OBS Project.</p>
+    </div>
+  </section>
+</div>
+</SiteShell>
