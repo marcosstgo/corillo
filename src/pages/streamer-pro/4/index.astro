@@ -6,7 +6,7 @@ import SiteShell from '../../../layouts/SiteShell.astro';
 // «Qué trae» y los números: solo lo probado en la PC de Marcos. No prometer lo que falta.
 const REPO = 'https://github.com/marcosstgo/Streamer';
 const FUENTE = `${REPO}/tree/streamer-pro-4`;
-const RESPALDO = `${REPO}/releases/tag/v4.0.0-beta.2`;
+const RESPALDO = `${REPO}/releases/tag/v4.0.0-beta.3`;
 const gh = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'corillo-build' };
 let rel: { tag: string; version: string; url: string; nombre: string; mb: string; sha: string; pagina: string; fecha: string } | null = null;
 try {
@@ -44,12 +44,12 @@ const DESCARGA = rel ? rel.url : RESPALDO;
 
 const trae = [
   { i: 'fa-eye', t: 'Vista previa en vivo', d: 'Ves exactamente lo que sale al aire mientras transmites.' },
-  { i: 'fa-layer-group', t: 'Escenas y fuentes', d: 'Pantalla, ventana, juego, video en loop y audio. Cambias de escena con un clic.' },
+  { i: 'fa-layer-group', t: 'Escenas y fuentes', d: 'Pantalla, ventana, juego, video en loop, imagen y audio. Cambias de escena con un clic, en vivo.' },
   { i: 'fa-gamepad', t: 'Captura de juego de OBS', d: 'La misma captura que usa OBS, compatible con anticheat. Probada una hora en Battlefield 6.' },
   { i: 'fa-music', t: 'Música de una carpeta', d: 'Toca tus canciones en orden o aleatorio, con anterior, pausa y siguiente.' },
   { i: 'fa-sliders', t: 'Mezclador con medidores', d: 'Cada audio con su volumen y su medidor. Opcional: bajar el juego cuando hablas y quitar el ruido del micrófono.' },
   { i: 'fa-microchip', t: 'NVENC o x264', d: 'Usa la tarjeta NVIDIA si la tienes; si no, el procesador. 1080p a 6000 kbps de entrada.' },
-  { i: 'fa-tower-broadcast', t: 'Corillo o cualquier plataforma', d: 'Corillo viene listo; también Twitch, YouTube, Kick o cualquier servidor RTMP.' },
+  { i: 'fa-tower-broadcast', t: 'Corillo o cualquier plataforma', d: 'Escoges Corillo, Twitch, YouTube, Kick o Facebook y pone la dirección solo; o tu propio servidor.' },
   { i: 'fa-lock', t: 'Clave cifrada', d: 'Tu clave de transmisión se guarda cifrada en tu PC y nunca sale en los registros.' },
   { i: 'fa-arrows-rotate', t: 'Se pone al día', d: 'Al abrir te avisa si hay una versión nueva y se actualiza con un clic, sin tocar tus escenas.' },
 ];
@@ -66,6 +66,13 @@ const falta = [
 ];
 
 const novedades = [
+  { v: 'Beta 3', f: '19 de diciembre de 2026', p: [
+    'Escoges qué baja cuando hablas (juego, música, cada video) y un botón Calibrar que mide tu voz',
+    'Imagen como fuente, con transparencia (sirve de overlay)',
+    'Plataformas en Ajustes: Corillo, Twitch, YouTube, Kick, Facebook o la tuya',
+    'Videos grandes (4K) leídos con la tarjeta de video',
+    'Apagar la vista previa para ahorrar recursos; el mezclador ahora cabe completo',
+  ]},
   { v: 'Beta 2', f: '19 de diciembre de 2026', p: [
     'Música de una carpeta: en orden o aleatorio, con anterior, pausa y siguiente; sigue donde se quedó al reabrir',
     'Opcional: bajar el juego cuando hablas, con cuánto baja y qué tan rápido vuelve',
