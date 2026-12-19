@@ -6,7 +6,7 @@ import SiteShell from '../../../layouts/SiteShell.astro';
 // «Qué trae» y los números: solo lo probado en la PC de Marcos. No prometer lo que falta.
 const REPO = 'https://github.com/marcosstgo/Streamer';
 const FUENTE = `${REPO}/tree/streamer-pro-4`;
-const RESPALDO = `${REPO}/releases/tag/v4.0.0-beta.3`;
+const RESPALDO = `${REPO}/releases/tag/v4.0.0-beta.4`;
 const gh = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'corillo-build' };
 let rel: { tag: string; version: string; url: string; nombre: string; mb: string; sha: string; pagina: string; fecha: string } | null = null;
 try {
@@ -45,6 +45,7 @@ const DESCARGA = rel ? rel.url : RESPALDO;
 const trae = [
   { i: 'fa-eye', t: 'Vista previa en vivo', d: 'Ves exactamente lo que sale al aire mientras transmites.' },
   { i: 'fa-layer-group', t: 'Escenas y fuentes', d: 'Pantalla, ventana, juego, video en loop, imagen y audio. Cambias de escena con un clic, en vivo.' },
+  { i: 'fa-video', t: 'Cámara con estilo', d: 'Redondeada, círculo o con borde, con sombra suave. La mueves y la agrandas con el ratón, o la pones en una esquina con un clic.' },
   { i: 'fa-gamepad', t: 'Captura de juego de OBS', d: 'La misma captura que usa OBS, compatible con anticheat. Probada una hora en Battlefield 6.' },
   { i: 'fa-music', t: 'Música de una carpeta', d: 'Toca tus canciones en orden o aleatorio, con anterior, pausa y siguiente.' },
   { i: 'fa-sliders', t: 'Mezclador con medidores', d: 'Cada audio con su volumen y su medidor. Opcional: bajar el juego cuando hablas y quitar el ruido del micrófono.' },
@@ -56,9 +57,8 @@ const trae = [
 
 const falta = [
   { i: 'fa-globe', t: 'Overlays de navegador', d: 'Alertas, estadísticas y tus overlays de Corillo dentro del stream.' },
-  { i: 'fa-video', t: 'Cámara', d: 'Cámara web y capturadoras, con tamaño y posición a tu gusto.' },
   { i: 'fa-wand-magic-sparkles', t: 'Filtros', d: 'Supresión de ruido del micrófono, corrección de color y croma (pantalla verde).' },
-  { i: 'fa-up-down-left-right', t: 'Mover y recortar', d: 'Acomodar cada fuente en la vista previa con el ratón.' },
+  { i: 'fa-crop-simple', t: 'Recortar fuentes', d: 'Recortar los bordes de una fuente en la vista previa.' },
   { i: 'fa-circle-dot', t: 'Grabar a disco', d: 'Guardar el stream en tu PC mientras transmites.' },
   { i: 'fa-folder-open', t: 'Lo mejor de Streamer Pro 3', d: 'Modo Carpeta, comerciales y transmisiones programadas.' },
   { i: 'fa-share-nodes', t: 'Varias plataformas a la vez', d: 'Salir en Corillo y en Twitch (u otra) con una sola transmisión.' },
@@ -66,6 +66,12 @@ const falta = [
 ];
 
 const novedades = [
+  { v: 'Beta 4', f: '19 de diciembre de 2026', p: [
+    'Cámara con estilo: limpia, redondeada, círculo o con borde de color, con sombra suave; la tarjeta la dibuja de una pasada',
+    'Plantillas de posición con un clic y mover o agrandar cualquier fuente con el ratón en la vista previa',
+    'Una clave por plataforma: la de Corillo nunca se manda a Twitch ni a otra',
+    'La música ya no toca sola al abrir; opción para que empiece al salir en vivo',
+  ]},
   { v: 'Beta 3', f: '19 de diciembre de 2026', p: [
     'Escoges qué baja cuando hablas (juego, música, cada video) y un botón Calibrar que mide tu voz',
     'Imagen como fuente, con transparencia (sirve de overlay)',
