@@ -26,7 +26,8 @@
         fetch('https://media.corillo.live/mediamtx-api/v3/paths/list', { signal: AbortSignal.timeout(6000) }).then(r => r.json()),
         fetch('https://api.corillo.live/api/streamers', { signal: AbortSignal.timeout(6000) }).then(r => r.json()),
       ]);
-      const en = new Set((paths.items || []).filter(p => p.ready).map(p => p.name.replace('live/', '')));
+      // Una vez por canal (horizontal y/o vertical _v): espectadores.js
+      const en = new Set(Object.keys(window.corilloEnVivo ? window.corilloEnVivo(paths.items || []) : {}));
       const lista = (streamers || []).filter(s => en.has(s.key) && ES_BF6.test(s.stream_title || ''));
       caja.hidden = !lista.length;
       caja.innerHTML = lista.map(s => `<a class="b6-vivo" href="/${encodeURIComponent(s.key)}/">${/^https:\/\//.test(s.avatar_url || '') ? `<img src="${esc(s.avatar_url)}" alt="">` : `<span class="b6-ava">${esc((s.name || '?')[0])}</span>`}

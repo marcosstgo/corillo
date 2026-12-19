@@ -221,6 +221,8 @@ import SiteShell from '../../layouts/SiteShell.astro';
     }
     .thumb { aspect-ratio: 16/9; position: relative; overflow: hidden; background: #000; }
     .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb video.es-vertical { object-fit: contain; background: #000; }
+    .thumb .crl-vertical-badge.is-abs { top: 10px; bottom: auto; left: auto; right: 10px; }   /* abajo van el sonido y los espectadores */
     .tag-live {
       position: absolute; top: 10px; left: 10px; z-index: 3;
       display: flex; align-items: center; gap: 5px;
@@ -412,8 +414,9 @@ function destroyHls(key: string) {
   if (pcMap[key])  { try { pcMap[key].close();    } catch {} delete pcMap[key];  }
 }
 
-function playVideoHLS(video: HTMLVideoElement, key: string) {
-  const url = `https://media.corillo.live/live/${encodeURIComponent(key)}/index.m3u8`;
+// src: el path que se ve — el canal, o <canal>_v si el canal solo transmite en vertical (19-dic-2026).
+function playVideoHLS(video: HTMLVideoElement, key: string, src: string = key) {
+  const url = `https://media.corillo.live/live/${encodeURIComponent(src)}/index.m3u8`;
   if (video.canPlayType('application/vnd.apple.mpegurl')) {
     video.src = url; video.play().catch(() => {}); return;
   }
@@ -433,8 +436,8 @@ function playVideoHLS(video: HTMLVideoElement, key: string) {
   }
 }
 
-async function playVideoWebRTC(video: HTMLVideoElement, key: string) {
-  const whepUrl = `https://media.corillo.live/webrtc/live/${encodeURIComponent(key)}_rtc/whep`;
+async function playVideoWebRTC(video: HTMLVideoElement, key: string, src: string = key) {
+  const whepUrl = `https://media.corillo.live/webrtc/live/${encodeURIComponent(src)}_rtc/whep`;
   const pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
   pcMap[key] = pc;
   pc.addTransceiver('video', { direction: 'recvonly' });
@@ -448,7 +451,7 @@ async function playVideoWebRTC(video: HTMLVideoElement, key: string) {
     if (s === 'failed' || s === 'disconnected') {
       try { pc.close(); } catch {}
       delete pcMap[key];
-      playVideoHLS(video, key);
+      playVideoHLS(video, key, src);
     }
   };
   try {
@@ -470,13 +473,13 @@ async function playVideoWebRTC(video: HTMLVideoElement, key: string) {
   } catch {
     try { pc.close(); } catch {}
     delete pcMap[key];
-    playVideoHLS(video, key);
+    playVideoHLS(video, key, src);
   }
 }
 
-function playVideo(video: HTMLVideoElement, key: string) {
-  if (useWebRTC) playVideoWebRTC(video, key);
-  else           playVideoHLS(video, key);
+function playVideo(video: HTMLVideoElement, key: string, src: string = key) {
+  if (useWebRTC) playVideoWebRTC(video, key, src);
+  else           playVideoHLS(video, key, src);
 }
 
 function setAudioState(key: string, unmute: boolean) {
@@ -537,7 +540,8 @@ function buildCard(streamer: any, viewers: number) {
   a.dataset.key = streamer.key;
   a.innerHTML = `
     <div class="thumb">
-      <video playsinline muted autoplay loop></video>
+      <video playsinline muted autoplay loop${streamer._soloVertical ? ' class="es-vertical"' : ''}></video>
+      ${streamer._vertical ? '<span class="crl-vertical-badge is-abs" title="También en vertical (9:16)"><i class="fa-solid fa-mobile-screen-button"></i> Vertical</span>' : ''}
       <div class="tag-live"><span class="dot on" style="width:5px;height:5px"></span>&nbsp;LIVE</div>
       ${streamer.host ? '<div class="tag-host">HOST</div>' : ''}
       <div class="tag-viewers"><i class="fa-solid fa-eye"></i>&nbsp;${viewers}</div>
@@ -556,7 +560,7 @@ function buildCard(streamer: any, viewers: number) {
     </div>`;
 
   const video = a.querySelector('video') as HTMLVideoElement;
-  playVideo(video, streamer.key);
+  playVideo(video, streamer.key, streamer._soloVertical ? streamer.key + '_v' : streamer.key);
   if (isAudioActive) video.muted = false;
 
   a.querySelector('.vol-btn')!.addEventListener('click', (e: Event) => {
@@ -747,15 +751,12 @@ async function refresh() {
   try {
     const data      = await fetchPaths();
     const livePaths = getLive(data);
-    // O(1) lookup map en vez de .find() por cada streamer
-    const livePathMap: Record<string, any> = {};
-    for (const p of livePaths) {
-      const m = p.name.match(/^live\/(.+)$/);
-      if (m) livePathMap[m[1]] = p;
-    }
+    // Una vez por canal: horizontal y/o vertical (_v); las copias _low y _rtc no cuentan (espectadores.js).
+    // En el mosaico se ve el horizontal; el vertical solo si el canal no tiene horizontal.
+    const enVivo = (window as any).corilloEnVivo(livePaths);
     const apiStreamers = streamerList
-      .filter((s: any) => s.key && livePathMap[s.key])
-      .map((s: any) => ({ ...s, viewers: (window as any).corilloEspectadores(Object.values(livePathMap), s.key) }));
+      .filter((s: any) => s.key && enVivo[s.key])
+      .map((s: any) => ({ ...s, viewers: enVivo[s.key].viewers, _vertical: enVivo[s.key].vertical, _soloVertical: enVivo[s.key].soloVertical }));
     updateLiveState(apiStreamers);
   } catch {}
   animatePollBar();

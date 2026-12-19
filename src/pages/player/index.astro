@@ -6,7 +6,7 @@ import { version } from '../../../version.json';
 <!doctype html>
 <html lang="es">
 <head>
-  <script is:inline src="/assets/espectadores.js"></script>
+  <script is:inline src={`/assets/espectadores.js?v=${version}`}></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
@@ -72,10 +72,10 @@ import { version } from '../../../version.json';
 <div class="drop-backdrop crl-player-drop-backdrop" id="dropBackdrop"></div>
 <div class="drop-panel crl-player-drop-panel" id="dropPanel">
   <div class="drop-sep crl-dropdown-sep"></div>
-  <div class="drop-section-lbl crl-dropdown-label">Modo</div>
+  <div class="drop-section-lbl crl-dropdown-label">Orientación</div>
   <div class="drop-row crl-player-drop-row">
-    <button class="drop-btn crl-player-drop-btn" id="btnH"><i class="fa-solid fa-rectangle-wide"></i> 16:9</button>
-    <button class="drop-btn crl-player-drop-btn" id="btnV"><i class="fa-solid fa-mobile-screen"></i> 9:16</button>
+    <button class="drop-btn crl-player-drop-btn" id="btnH"><i class="fa-solid fa-display"></i> Horizontal</button>
+    <button class="drop-btn crl-player-drop-btn" id="btnV"><i class="fa-solid fa-mobile-screen"></i> Vertical</button>
   </div>
   <div class="drop-sep crl-dropdown-sep"></div>
   <div class="drop-section-lbl crl-dropdown-label">Tema player</div>

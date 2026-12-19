@@ -85,6 +85,7 @@ import { ultimoDeCada, tarjetaVideo } from '../../data/videos-canal.js';
   let streamers  = [];
   let liveSet    = new Set();
   let viewersMap = {};
+  let verticalSet = new Set();   // canales que también (o solo) transmiten en vertical 9:16 (live/<canal>_v)
   let lastVods   = {};
   let videos     = [];
   let searchQ    = '';
@@ -119,8 +120,10 @@ import { ultimoDeCada, tarjetaVideo } from '../../data/videos-canal.js';
       s.instagram ? social(`https://instagram.com/${s.instagram}`, 'instagram', 'Instagram de ' + s.name) : '',
       s.tiktok    ? social(`https://tiktok.com/@${s.tiktok}`, 'tiktok', 'TikTok de ' + s.name) : '',
     ].join('');
+    const vert = live && verticalSet.has(s.key)
+      ? ' <span class="crl-vertical-badge" title="También en vertical (9:16)"><i class="fa-solid fa-mobile-screen-button"></i> Vertical</span>' : '';
     const meta = live
-      ? `En vivo · ${viewers} viendo${s.stream_title ? ` <span>— ${s.stream_title}</span>` : ''}`
+      ? `En vivo · ${viewers} viendo${vert}${s.stream_title ? ` <span>— ${s.stream_title}</span>` : ''}`
       : (last ? `Último video: ${last.toLowerCase()}` : '');
     return `<article class="sr${live ? ' is-live' : ''}" data-href="/${s.key}/" data-key="${s.key}" role="link" tabindex="0" aria-label="${s.name}${live ? ', en vivo' : ''}">
       <div class="sr-face" style="background:${s.color || '#1e3a4a'}">${face}</div>
@@ -212,6 +215,7 @@ import { ultimoDeCada, tarjetaVideo } from '../../data/videos-canal.js';
           <img src="https://media.corillo.live/assets/thumbs/${s.key}.jpg?t=${thumbTick}" onerror="this.style.display='none'" alt="">
           <span class="sr-chip live">En vivo</span>
           <span class="sr-chip n">${viewers} viendo</span>
+          ${verticalSet.has(s.key) ? '<span class="crl-vertical-badge is-abs" title="También en vertical (9:16)"><i class="fa-solid fa-mobile-screen-button"></i> Vertical</span>' : ''}
         </div>
         <strong>${s.name}</strong>
       </a>`;
@@ -223,15 +227,12 @@ import { ultimoDeCada, tarjetaVideo } from '../../data/videos-canal.js';
   async function poll() {
     try {
       const res   = await fetch('https://media.corillo.live/mediamtx-api/v3/paths/list', { signal: AbortSignal.timeout(5000) });
-      // Variantes derivadas (_low 720p ABR, _rtc WebRTC) no son streamers.
-      const todos = (await res.json()).items || [];
-      const items = todos.filter(p => !/_(low|rtc)$/.test(p.name));
-      liveSet     = new Set(items.filter(p => p.ready).map(p => p.name.replace('live/', '')));
-      viewersMap  = {};
-      for (const p of items) {
-        const m = p.name.match(/^live\/(.+)$/);
-        if (m) viewersMap[m[1]] = window.corilloEspectadores(todos, m[1]);
-      }
+      // Una vez por canal: horizontal y vertical (_v) son el mismo; _low y _rtc son copias internas (espectadores.js).
+      const todos  = (await res.json()).items || [];
+      const enVivo = Object.values(window.corilloEnVivo(todos));
+      liveSet      = new Set(enVivo.map(c => c.key));
+      verticalSet  = new Set(enVivo.filter(c => c.vertical).map(c => c.key));
+      viewersMap   = Object.fromEntries(enVivo.map(c => [c.key, c.viewers]));
       thumbTick = Math.floor(Date.now() / 60000);
       updateStats();
       renderLiveRail();

@@ -15,6 +15,8 @@ Por cada canal en vivo, cada INTERVAL segundos:
 Si ningún cuadro sirve se deja la miniatura anterior. Un canal nuevo tiene miniatura a los ~15 s de salir en vivo.
 
 Sale en https://media.corillo.live/assets/thumbs/<canal>.jpg (portada, /streamers, /reels, og:image del canal).
+Vertical (live/<canal>_v, 19-dic-2026): <canal>_v.jpg en 720x1280 (póster del reproductor vertical). Si el canal SOLO
+tiene vertical, también <canal>.jpg (1280x720, el centro del cuadro) para que las tarjetas de siempre tengan imagen.
 
 Variables: MEDIAMTX_API (http://127.0.0.1:9997), SRC_BASE (rtsp://127.0.0.1:8554),
            THUMB_DIR (/var/www/stream/assets/thumbs), THUMB_INTERVAL (60).
@@ -49,6 +51,7 @@ def en_vivo() -> list[str]:
     return [i["name"].removeprefix("live/") for i in items
             if i.get("ready") and i["name"].startswith("live/")
             and not i["name"].endswith(("_rtc", "_low"))]   # _rtc es solo audio; _low es la copia 720p del mismo canal
+                                                            # (_v, el vertical, sí: tiene su propia imagen)
 
 
 def medir(gris: bytes) -> dict:
@@ -77,7 +80,8 @@ def medir(gris: bytes) -> dict:
     return {"brillo": brillo, "contraste": contraste, "nitidez": nitidez / n, "arriba": arriba, "abajo": abajo}
 
 
-def capturar(key: str) -> bool:
+def capturar(key: str, tambien_canal: bool = False) -> bool:
+    """key: canal o <canal>_v. tambien_canal: el canal solo tiene vertical → guardar también <canal>.jpg (16:9)."""
     tmp = Path(tempfile.mkdtemp(prefix=f"thumb-{key}-"))
     try:
         r = subprocess.run(
@@ -108,17 +112,20 @@ def capturar(key: str) -> bool:
         if arriba + abajo >= 0.03 * GH and GH - arriba - abajo >= 0.55 * GH:
             # +1 fila de margen para no dejar el borde gris de la barra
             recorte = (f"crop=iw:ih*{(GH - arriba - abajo - 2) / GH:.5f}:0:ih*{(arriba + 1) / GH:.5f},")
-        W, H = SALIDA
-        tmp_jpg = THUMB_DIR / f".{key}.tmp.jpg"
-        r = subprocess.run(
-            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(mejor), "-vf",
-             f"{recorte}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}",
-             "-q:v", "2", "-map_metadata", "-1", str(tmp_jpg)],
-            capture_output=True, timeout=30)
-        if r.returncode != 0 or not tmp_jpg.exists():
-            log.warning(f"{key}: no se pudo guardar el JPEG ({r.stderr.decode(errors='replace').strip()[-200:]})")
-            return False
-        tmp_jpg.replace(THUMB_DIR / f"{key}.jpg")
+        salidas = [(key, *SALIDA)]
+        if key.endswith("_v"):
+            salidas = [(key, SALIDA[1], SALIDA[0])] + ([(key[:-2], *SALIDA)] if tambien_canal else [])
+        for nombre, W, H in salidas:
+            tmp_jpg = THUMB_DIR / f".{nombre}.tmp.jpg"
+            r = subprocess.run(
+                ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(mejor), "-vf",
+                 f"{recorte}scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}",
+                 "-q:v", "2", "-map_metadata", "-1", str(tmp_jpg)],
+                capture_output=True, timeout=30)
+            if r.returncode != 0 or not tmp_jpg.exists():
+                log.warning(f"{nombre}: no se pudo guardar el JPEG ({r.stderr.decode(errors='replace').strip()[-200:]})")
+                return False
+            tmp_jpg.replace(THUMB_DIR / f"{nombre}.jpg")
         barras = f", barras {arriba * 100 // GH}%+{abajo * 100 // GH}% recortadas" if recorte else ""
         log.info(f"{key}: miniatura lista (cuadro {mejor.stem[1:]} de {len(medidas)}, {len(buenos)} claros, "
                  f"brillo {m['brillo']:.0f}, contraste {m['contraste']:.0f}, nitidez {m['nitidez']:.1f}{barras})")
@@ -143,7 +150,8 @@ def run():
             toca = [k for k in vivos if ahora - ultima.get(k, 0) >= INTERVAL]
             for k in toca:
                 ultima[k] = ahora
-            list(pool.map(capturar, toca))
+            # Canal solo vertical: su <canal>_v.jpg también hace de <canal>.jpg
+            list(pool.map(lambda k: capturar(k, k.endswith("_v") and k[:-2] not in vivos), toca))
             for k in list(ultima):
                 if k not in vivos:
                     del ultima[k]          # si vuelve a salir en vivo, miniatura nueva enseguida

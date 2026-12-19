@@ -367,23 +367,22 @@ let cardBitrates = {}; // key → stable bitrate for card display
 let _gridState      = null;
 
 /* ── Utils ────────────────────────────────────────────── */
+// Una vez por canal: horizontal (live/<canal>) y vertical (live/<canal>_v) son el mismo (espectadores.js).
 function getLiveSet(paths) {
-  const s = new Set();
-  for (const p of paths) {
-    if (!p.ready) continue;
-    const m = p.name.match(/^live\/([^/]+)$/);
-    if (m && !/(_(low|rtc))$/.test(m[1])) s.add(m[1]);
-  }
-  return s;
+  return new Set(Object.keys(window.corilloEnVivo(paths)));
 }
+function getEnVivo(paths, key) {
+  return window.corilloEnVivo(paths)[key] || null;
+}
+const VERTICAL_BADGE = '<span class="crl-vertical-badge is-abs" title="También en vertical (9:16)"><i class="fa-solid fa-mobile-screen-button"></i> Vertical</span>';
 
 function getViewers(paths, key) {
   return window.corilloEspectadores(paths, key);
 }
 
 function getReadyTime(paths, key) {
-  const p = paths.find(p => p.name === 'live/' + key);
-  return p?.readyTime ? new Date(p.readyTime).getTime() : null;
+  const c = getEnVivo(paths, key);
+  return c?.readyTime ? new Date(c.readyTime).getTime() : null;
 }
 
 function jitter(base, variance) {
@@ -559,6 +558,7 @@ function setFeaturedLive(key, paths) {
     <span class="live-badge" id="liveBadge">En vivo</span>
     <span class="featured-meta"><i class="fa-solid fa-eye"></i> <span id="featuredViewersMeta">${viewers}</span></span>
     <span class="featured-meta"><i class="fa-regular fa-clock"></i> <span id="featuredUptime">00:00:00</span></span>
+    ${getEnVivo(paths, key)?.vertical ? VERTICAL_BADGE.replace(' is-abs', '') : ''}
   `;
 
   // Bottom overlay
@@ -583,8 +583,8 @@ function setFeaturedLive(key, paths) {
     if (vid?.requestFullscreen) vid.requestFullscreen().catch(() => {});
   });
 
-  // HLS setup
-  setupHls(key);
+  // HLS setup: el horizontal si lo hay; si el canal solo transmite en vertical, el vertical (centrado, con fondo).
+  setupHls(key, !!getEnVivo(paths, key)?.soloVertical);
 
   // Stats
   startStatsAnimation(viewers, paths);
@@ -780,6 +780,7 @@ async function setFeaturedOffline() {
 }
 
 function showFeaturedVod(vod) {
+  document.getElementById('featuredVideoWrap')?.classList.remove('es-vertical');
   const s = STREAMERS.find(x => x.key === vod.channel) || {
     key: vod.channel, name: vod.channel.toUpperCase(),
     color: 'linear-gradient(135deg,#1a2a3a,#0a1c52)',
@@ -815,6 +816,7 @@ function showFeaturedVod(vod) {
 }
 
 function showFeaturedOfflineStatic() {
+  document.getElementById('featuredVideoWrap')?.classList.remove('es-vertical');
   const sim = document.getElementById('simStream');
   sim.className = 'sim-stream offline';
   sim.style.backgroundImage = '';
@@ -889,18 +891,20 @@ function iniciarRecorte(vid) {
   }, 3000);
 }
 
-function setupHls(key) {
+function setupHls(key, soloVertical = false) {
   const vid  = document.getElementById('featuredVideo');
   const wrap = document.getElementById('featuredVideoWrap');
   vid.crossOrigin = 'anonymous';   // para poder medir las barras negras (media.corillo.live manda CORS)
-  iniciarRecorte(vid);
+  wrap.classList.toggle('es-vertical', soloVertical);
+  if (soloVertical) { clearInterval(recorte.timer); vid.style.transform = ''; }   // 9:16 entero, sin recortar barras
+  else iniciarRecorte(vid);
 
   vid.pause();
   vid.src = '';
   if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
   wrap.classList.remove('playing');
 
-  const url = `https://media.corillo.live/live/${encodeURIComponent(key)}/index.m3u8`;
+  const url = `https://media.corillo.live/live/${encodeURIComponent(soloVertical ? key + '_v' : key)}/index.m3u8`;
 
   if (vid.canPlayType('application/vnd.apple.mpegurl')) {
     vid.src = url;
@@ -1016,6 +1020,7 @@ function renderLiveSection(live, paths) {
         <img src="https://media.corillo.live/assets/thumbs/${s.key}.jpg?t=${t}" alt="" onerror="this.style.display='none'">
         <span class="h2-chip live">En vivo</span>
         <span class="h2-chip viewers"><i class="fa-solid fa-eye"></i> ${viewers}</span>
+        ${getEnVivo(paths, s.key)?.vertical ? VERTICAL_BADGE : ''}
       </div>
       <div class="h2-live-meta">
         <span class="h2-mini-face" style="background:${s.color || '#1e3a4a'}">${faceInner(s)}</span>

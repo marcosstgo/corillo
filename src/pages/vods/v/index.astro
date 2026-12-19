@@ -395,6 +395,7 @@ function liveCard(s: any, viewers: number) {
     <div class="rel-card-thumb">
       <img src="https://media.corillo.live/assets/thumbs/${s.key}.jpg?t=${t}" alt="" loading="lazy" onerror="this.style.display='none'">
       <span class="rel-live-pill">EN VIVO</span>
+      ${s._vertical ? '<span class="crl-vertical-badge is-abs" title="También en vertical (9:16)"><i class="fa-solid fa-mobile-screen-button"></i> Vertical</span>' : ''}
       ${viewers > 0 ? `<span class="rel-viewers"><i class="fa-solid fa-eye"></i> ${viewers}</span>` : ''}
     </div>
     <div class="rel-card-body">
@@ -424,12 +425,11 @@ async function loadRelated(channel: string, currentId: string) {
     const r = await fetch('https://media.corillo.live/mediamtx-api/v3/paths/list', { signal: AbortSignal.timeout(4000) });
     const j = await r.json();
     const items = (j.items || []) as any[];
-    const livePathMap: Record<string, any> = {};
-    // Ignorar variantes derivadas del canal (_low = 720p ABR, _rtc = WebRTC): no son streamers.
-    for (const p of items) { const m = p.name?.match(/^live\/(.+)$/); if (m && p.ready && !/_(low|rtc)$/.test(m[1])) livePathMap[m[1]] = p; }
-    const liveStreamers = Object.entries(livePathMap).map(([key, p]: [string, any]) => ({
-      ...(_streamerMap[key] || { key, name: key.toUpperCase(), color: 'var(--crl-accent)', ava: key[0]?.toUpperCase() }),
-      _viewers: (window as any).corilloEspectadores(items, key),
+    // Una vez por canal (horizontal y/o vertical _v); las copias internas _low y _rtc no cuentan (espectadores.js).
+    const enVivo = (window as any).corilloEnVivo(items);
+    const liveStreamers = Object.values(enVivo).map((c: any) => ({
+      ...(_streamerMap[c.key] || { key: c.key, name: c.key.toUpperCase(), color: 'var(--crl-accent)', ava: c.key[0]?.toUpperCase() }),
+      _viewers: c.viewers, _vertical: c.vertical,
     }));
     if (liveStreamers.length) {
       const cards = liveStreamers.map((s: any) => liveCard(s, s._viewers)).join('');

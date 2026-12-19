@@ -2221,3 +2221,17 @@ body.theme-twitch { background: radial-gradient(800px 400px at 50% 0%,rgba(145,7
 
 /* Logo nuevo (La Ronda, 16-dic-2026): la tinta del logo cambia con el tema. */
 [data-theme="light"] { --logo-tinta: #06143f; }
+
+/* ── Marca «Vertical»: el canal también transmite en 9:16 (live/<canal>_v), 19-dic-2026 ── */
+.crl-vertical-badge {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px 4px 8px; border-radius: 999px;
+  background: rgba(6,20,63,.84); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,210,63,.55);
+  font: 700 .7rem/1 'DM Sans', system-ui, sans-serif; letter-spacing: .01em; white-space: nowrap;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.crl-vertical-badge i { color: #ffd23f; font-size: .78rem; }
+.crl-vertical-badge.is-abs { position: absolute; left: 8px; bottom: 8px; z-index: 3; }
+/* Portada: canal que solo transmite en vertical → el 9:16 entero al centro, con su propia imagen difuminada de fondo */
+.featured-video.es-vertical video { object-fit: contain !important; transform: none !important; }
+.featured-video.es-vertical.playing .sim-stream { opacity: 1; filter: blur(26px) brightness(.5) saturate(1.2); transform: scale(1.2); background-size: cover; background-position: center; }
+.featured-video.es-vertical.playing .sim-stream > * { visibility: hidden; }

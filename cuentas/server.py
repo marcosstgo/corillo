@@ -122,6 +122,9 @@ async def register(req: RegisterRequest, request: Request):
         raise HTTPException(status_code=400, detail="Evita guiones bajos dobles en el handle")
     if handle in RESERVED_HANDLES:
         raise HTTPException(status_code=400, detail="Este handle está reservado")
+    # live/<canal>_v (vertical), _low (720p) y _rtc (WebRTC) son variantes de un canal: un handle así chocaría con ellas.
+    if re.search(r"_(v|low|rtc)$", handle):
+        raise HTTPException(status_code=400, detail="El handle no puede terminar en _v, _low ni _rtc")
     if not req.nombre.strip() or not req.contenido.strip() or not req.email.strip():
         raise HTTPException(status_code=400, detail="Faltan campos requeridos")
     # El correo va dentro de un filtro de PocketBase: sin comillas ni nada raro

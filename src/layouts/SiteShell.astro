@@ -41,7 +41,7 @@ const OG_IMAGE = ogImage ? new URL(ogImage, 'https://corillo.live/').href : 'htt
 <!doctype html>
 <html lang={lang === 'es' ? 'es-PR' : lang} data-theme="dark">
 <head>
-  <script is:inline src="/assets/espectadores.js"></script>
+  <script is:inline src={`/assets/espectadores.js?v=${version}`}></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
@@ -340,12 +340,8 @@ async function poll() {
     const r = await fetch('https://media.corillo.live/mediamtx-api/v3/paths/list', { signal: AbortSignal.timeout(4000) });
     paths = (await r.json()).items || [];
   } catch { /* sin datos de mediamtx: no se muestra contador */ }
-  const liveKeys = new Set<string>();
-  for (const p of paths) {
-    if (!p.ready) continue;
-    const m = String(p.name).match(/^live\/([^/]+)$/);
-    if (m && !/_(low|rtc)$/.test(m[1])) liveKeys.add(m[1]);
-  }
+  // Un canal cuenta una vez aunque esté en horizontal y vertical (_v) a la vez (corilloEnVivo, espectadores.js).
+  const liveKeys = new Set<string>(Object.keys((window as any).corilloEnVivo(paths)));
   renderLive(STREAMERS.filter(s => liveKeys.has(s.key)).length);
 }
 

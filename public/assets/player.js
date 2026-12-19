@@ -98,7 +98,15 @@ window.channel = __validFormat ? __rawChannel : '';
   const App = {
     channel:  '',
     twitchUser: '',
+    // Orientación (19-dic-2026). live/<canal> es el horizontal y live/<canal>_v el vertical 9:16 del mismo canal.
+    //   mode:      la que se está viendo ('horizontal' | 'vertical')
+    //   modeUser:  la que escogió la persona (botón o ?mode=); null = automático:
+    //              celular en vertical (de pie) → vertical si existe; computadora → horizontal si existe.
+    //   hasH/hasV: qué hay en vivo ahora (se mira en cada arranque del player)
     mode:     'horizontal',
+    modeUser: null,
+    hasH:     false,
+    hasV:     false,
     // Estado de reproducción (una sola fuente de verdad; ver setState):
     //   idle → checking → loading → playing → recovering → (loading | offline)
     state:    'idle',
@@ -176,7 +184,7 @@ window.channel = __validFormat ? __rawChannel : '';
     log: STATE_LOG,
     snapshot() {
       const v = DOM.video;
-      return { state: App.state, quality: App.quality, rtc: App.useWebRTC, retries: App.retries, lowReady: !!App.lowReady,
+      return { state: App.state, quality: App.quality, mode: App.mode, modeUser: App.modeUser, hasH: App.hasH, hasV: App.hasV, rtc: App.useWebRTC, retries: App.retries, lowReady: !!App.lowReady,
         engine: App.hls ? 'hlsjs' : App.rtcPc ? 'webrtc' : v?.src ? 'native' : '-',
         level: App.hls ? App.hls.currentLevel : null, res: v ? v.videoWidth + 'x' + v.videoHeight : null, t: v ? +v.currentTime.toFixed(1) : null };
     },
@@ -281,16 +289,88 @@ window.channel = __validFormat ? __rawChannel : '';
     if (App.vodBadge) App.vodBadge.style.display = 'none';
   }
 
-  function setMode(m) {
+  // ── Orientación ──
+  // ¿La pantalla pide vertical? Celular o tableta de pie. Una computadora (o el celular acostado) prefiere horizontal.
+  function prefiereVertical() {
+    return window.matchMedia('(orientation: portrait) and (max-width: 960px)').matches;
+  }
+
+  // Qué orientación toca según lo que hay en vivo y lo que escogió la persona.
+  function elegirOrient() {
+    if (App.hasH && App.hasV) return App.modeUser || (prefiereVertical() ? 'vertical' : 'horizontal');
+    if (App.hasV) return 'vertical';
+    return 'horizontal';
+  }
+
+  // Pinta la orientación: clase del <video>, clase del body (el CSS acomoda video y chat) y el botón.
+  function aplicarOrient(m) {
     App.mode = m;
     DOM.video.className = m;
-    DOM.btnH.classList.toggle('active', m === 'horizontal');
-    DOM.btnV.classList.toggle('active', m === 'vertical');
+    document.body.classList.toggle('es-vertical', m === 'vertical');
+    document.body.classList.toggle('solo-vertical', App.hasV && !App.hasH);
+    syncOrientUI();
+  }
+
+  function syncOrientUI() {
+    const ambos = App.hasH && App.hasV;
+    DOM.btnH.classList.toggle('active', App.mode === 'horizontal');
+    DOM.btnV.classList.toggle('active', App.mode === 'vertical');
+    // En el menú (⋯) solo se ofrece lo que está en vivo
+    DOM.btnH.disabled = App.hasV && !App.hasH;
+    DOM.btnV.disabled = !App.hasV;
+    if (DOM.orient) {
+      DOM.orient.hidden = !ambos;
+      DOM.orient.querySelectorAll('button[data-orient]').forEach(b => {
+        const on = b.dataset.orient === App.mode;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+  }
+
+  // Botón «Horizontal / Vertical» sobre el video, arriba a la derecha. Solo se ve cuando el canal está en los dos.
+  function construirOrientUI() {
+    if (DOM.orient || !DOM.playerWrap) return;
+    const ico = {
+      horizontal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.2"/></svg>',
+      vertical:   '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/></svg>',
+    };
+    const g = document.createElement('div');
+    g.className = 'orient-switch';
+    g.setAttribute('role', 'group');
+    g.setAttribute('aria-label', 'Orientación del video');
+    g.hidden = true;
+    g.innerHTML = ['horizontal', 'vertical'].map(o =>
+      `<button type="button" data-orient="${o}" aria-pressed="false" aria-label="${o === 'vertical' ? 'Vertical' : 'Horizontal'}" title="${o === 'vertical' ? 'Ver en vertical (9:16)' : 'Ver en horizontal (16:9)'}">`
+      + `${ico[o]}<span>${o === 'vertical' ? 'Vertical' : 'Horizontal'}</span></button>`).join('');
+    g.addEventListener('click', e => {
+      const b = e.target.closest('button[data-orient]');
+      if (b) { e.stopPropagation(); setMode(b.dataset.orient); }
+    });
+    DOM.playerWrap.appendChild(g);
+    DOM.orient = g;
+  }
+
+  // Botón «Horizontal / Vertical» (o el menú ⋯): la escoge la persona y se guarda en el enlace (?mode=).
+  function setMode(m) {
+    if (m === App.mode && App.modeUser === m) return;
+    if (m === 'vertical' && !App.hasV) return;
+    if (m === 'horizontal' && App.hasV && !App.hasH) return;
+    App.modeUser = m;
     const url = new URL(location.href);
-    if (m === 'vertical') url.searchParams.set('mode', 'vertical');
-    else url.searchParams.delete('mode');
+    url.searchParams.set('mode', m);
     history.replaceState(null, '', url.toString());
+    aplicarOrient(m);
+    App.retries = 0;
     startPlayer();
+  }
+
+  // Lee de la lista de mediamtx qué orientaciones están en vivo (corilloEnVivo, espectadores.js).
+  function leerEnVivo(items) {
+    const c = window.corilloEnVivo ? window.corilloEnVivo(items)[App.channel] : null;
+    App.hasH = !!(c && c.horizontal);
+    App.hasV = !!(c && c.vertical);
+    return !!c;
   }
 
   function setTheme(name) {
@@ -460,6 +540,9 @@ window.channel = __validFormat ? __rawChannel : '';
     cleanup();   // limpia timers, hls, retryTimer — garantiza estado limpio
     setState('offline');
     document.body.classList.add('canal-offline');
+    // Sin estar en vivo se muestra el último video (horizontal) y el botón de orientación se esconde.
+    App.hasH = App.hasV = false;
+    aplicarOrient('horizontal');
 
     // Try to show the latest VOD while the channel is offline
     try {
@@ -506,7 +589,9 @@ window.channel = __validFormat ? __rawChannel : '';
       try {
         const r    = await fetch('https://media.corillo.live/mediamtx-api/v3/paths/list', { cache: 'no-store', signal: AbortSignal.timeout(5000) });
         const data = await r.json();
-        const live = (data.items || []).find(p => p.name === 'live/' + App.channel && p.ready);
+        // En vivo en horizontal, en vertical (_v) o en los dos
+        const live = window.corilloEnVivo ? window.corilloEnVivo(data.items || [])[App.channel]
+          : (data.items || []).find(p => p.name === 'live/' + App.channel && p.ready);
         if (live) { stopWatch(); App.retries = 0; startPlayer(); }
       } catch {}
     }, WATCH_INTERVAL);
@@ -723,7 +808,8 @@ window.channel = __validFormat ? __rawChannel : '';
         new Promise(resolve => setTimeout(resolve, 4000)),
       ]);
 
-      const whepUrl = 'https://media.corillo.live/webrtc/live/' + encodeURIComponent(App.channel) + '_rtc/whep';
+      const rtcBase = App.mode === 'vertical' ? App.channel + '_v' : App.channel;   // vertical: live/<canal>_v_rtc
+      const whepUrl = 'https://media.corillo.live/webrtc/live/' + encodeURIComponent(rtcBase) + '_rtc/whep';
       const resp = await fetch(whepUrl, { method: 'POST', headers: { 'Content-Type': 'application/sdp' }, body: pc.localDescription.sdp, signal: AbortSignal.timeout(10000) });
       if (!resp.ok) throw new Error('WHEP response not OK');
       await pc.setRemoteDescription({ type: 'answer', sdp: await resp.text() });
@@ -809,26 +895,28 @@ window.channel = __validFormat ? __rawChannel : '';
     showOverlay('Cargando', 'Verificando…');
     DOM.video.muted = true;
 
-    // First load only: check MediaMTX before attempting HLS.
-    // Skips 4 retry cycles (~8s) when channel is known offline.
-    if (App.retries === 0) {
-      try {
-        const r     = await fetch('https://media.corillo.live/mediamtx-api/v3/paths/list', { cache: 'no-store', signal: AbortSignal.timeout(3000) });
-        const data  = await r.json();
-        if (seq !== App.startSeq) return;
-        const items = data.items || [];
-        const live  = items.find(p => p.name === 'live/' + App.channel && p.ready);
-        if (!live) { startWatch(); return; }
-        // La variante _low la genera corillo-stream-up.sh unos segundos después de que
-        // arranca el canal; si todavía no está, no ofrecerla (ni en auto ni forzada).
-        App.lowReady = !!items.find(p => p.name === 'live/' + App.channel + '_low' && p.ready);
-        if (App.quality === 'low' && !App.lowReady) { App.quality = 'auto'; syncQualityButtons(); }
-      } catch {} // network error → fall through and attempt HLS normally
+    // Se mira MediaMTX antes de pedir el HLS: qué orientaciones hay (horizontal live/<canal>, vertical live/<canal>_v)
+    // y, en la primera carga, si el canal está apagado (se ahorra 4 reintentos, ~8 s).
+    // En los reintentos un canal que no aparece sigue el camino de siempre (reintentar el HLS y luego esperar),
+    // para que un OBS que se reconecta no caiga en el último video al instante.
+    try {
+      const r     = await fetch('https://media.corillo.live/mediamtx-api/v3/paths/list', { cache: 'no-store', signal: AbortSignal.timeout(3000) });
+      const data  = await r.json();
       if (seq !== App.startSeq) return;
-    }
+      const items = data.items || [];
+      const live  = leerEnVivo(items);
+      if (!live && App.retries === 0) { startWatch(); return; }
+      if (live) aplicarOrient(elegirOrient());
+      // La variante _low la genera corillo-stream-up.sh unos segundos después de que
+      // arranca el canal; si todavía no está, no ofrecerla (ni en auto ni forzada).
+      App.lowReady = !!items.find(p => p.name === 'live/' + App.channel + '_low' && p.ready);
+      if (App.quality === 'low' && !App.lowReady) { App.quality = 'auto'; syncQualityButtons(); }
+    } catch {} // network error → fall through and attempt HLS normally
+    if (seq !== App.startSeq) return;
     setState('loading');
 
-    const basePath = App.mode === 'vertical' ? App.channel + '-vertical' : App.channel;
+    // El vertical no tiene variante _low (v1): siempre live/<canal>_v tal cual.
+    const basePath = App.mode === 'vertical' ? App.channel + '_v' : App.channel;
 
     // hls.js siempre que se pueda (Chrome, Firefox, Edge, Android, Safari macOS). Nativo SOLO en
     // iOS/iPadOS. El HLS nativo de Chrome 152+ existe pero se traba al cambiar de nivel, y las
@@ -848,7 +936,7 @@ window.channel = __validFormat ? __rawChannel : '';
     } else {
       // Auto: 720p en pantallas pequeñas, 1080p en el resto (una sola variante, sin cambios).
       const smallScreen = window.matchMedia('(max-width: 768px)').matches;
-      const wantLow = App.quality === 'low' || (App.quality === 'auto' && App.lowReady && smallScreen);
+      const wantLow = App.mode !== 'vertical' && (App.quality === 'low' || (App.quality === 'auto' && App.lowReady && smallScreen));
       url = 'https://media.corillo.live/live/' + encodeURIComponent(wantLow ? basePath + '_low' : basePath) + '/index.m3u8';
     }
     DOM.hlsTxt.textContent = qualityBadge(0);
@@ -1024,6 +1112,8 @@ window.channel = __validFormat ? __rawChannel : '';
       if (DOM.overlay.classList.contains('show')) App.offlineThumb.classList.add('visible');
     };
     App.offlineThumb.src = 'https://media.corillo.live/assets/thumbs/' + App.channel + '.jpg';
+    // Fondo difuminado del vertical en la computadora: su miniatura 9:16 (la hace corillo-thumbs cada minuto)
+    DOM.playerWrap.style.setProperty('--fondo-vertical', "url('https://media.corillo.live/assets/thumbs/" + App.channel + "_v.jpg')");
     DOM.playerWrap.insertBefore(App.offlineThumb, DOM.playerWrap.firstChild);
 
     // Kick banner
@@ -1038,11 +1128,11 @@ window.channel = __validFormat ? __rawChannel : '';
     kickBanner.addEventListener('click', () => { kickBanner.style.display = 'none'; });
     DOM.playerWrap.appendChild(kickBanner);
 
-    // Mode
-    App.mode = (new URLSearchParams(location.search).get('mode') || 'horizontal').trim();
-    DOM.video.className = App.mode;
-    DOM.btnH.classList.toggle('active', App.mode === 'horizontal');
-    DOM.btnV.classList.toggle('active', App.mode === 'vertical');
+    // Orientación: ?mode=vertical|horizontal es la que se escogió (enlace compartido o botón); si no, automática.
+    const modeParam = (new URLSearchParams(location.search).get('mode') || '').trim();
+    App.modeUser = (modeParam === 'vertical' || modeParam === 'horizontal') ? modeParam : null;
+    construirOrientUI();
+    aplicarOrient('horizontal');   // hasta saber qué hay en vivo (startPlayer)
 
     // Theme
     setTheme(localStorage.getItem('corillo_theme') || 'original');
@@ -1085,6 +1175,10 @@ window.channel = __validFormat ? __rawChannel : '';
     // Mode / theme
     DOM.btnH.addEventListener('click', () => setMode('horizontal'));
     DOM.btnV.addEventListener('click', () => setMode('vertical'));
+    // El celular que se acuesta o se para: si la orientación es automática, se ajusta sola.
+    window.matchMedia('(orientation: portrait) and (max-width: 960px)').addEventListener?.('change', () => {
+      if (!App.modeUser && App.hasH && App.hasV && elegirOrient() !== App.mode) { aplicarOrient(elegirOrient()); App.retries = 0; startPlayer(); }
+    });
     DOM.btnThemeOg.addEventListener('click', () => setTheme('original'));
     DOM.btnThemeTm.addEventListener('click', () => setTheme('terminal'));
     DOM.btnThemeTw.addEventListener('click', () => setTheme('twitch'));

@@ -32,6 +32,9 @@ INTERNA_RE = re.compile(r"^live/[a-z0-9_-]+_(low|rtc)$")  # variantes que genera
 # para probar contra la plataforma real. Fuera de live/: no sale en el sitio, no graba VOD y no avisa en Discord.
 # Clave aparte (PRUEBAS_STREAM_KEY en el .env); sin ella, nadie puede publicar ahí.
 PRUEBAS_RE  = re.compile(r"^pruebas/[a-z0-9_-]{1,40}$")
+# Vertical 9:16 (19-dic-2026): live/<canal>_v es el MISMO canal en vertical y se publica con la clave de <canal>.
+# Así solo el dueño del canal puede publicar su vertical. Ningún canal puede llamarse *_v (corillo-cuentas lo impide).
+VERTICAL_RE = re.compile(r"^live/([a-z0-9][a-z0-9_-]{0,39})_v$")
 PRUEBAS_KEY = os.environ.get("PRUEBAS_STREAM_KEY", "")
 LOCAL      = ("127.0.0.1", "::1")
 
@@ -127,6 +130,9 @@ async def mtx_auth(request: Request):
         if not secret:
             return Response(status_code=401)
         channel = path.removeprefix("live/").split("?")[0]
+        vertical = VERTICAL_RE.match(path)
+        if vertical:
+            channel = vertical.group(1)   # la clave que vale es la del canal, no la de "<canal>_v"
         if not CANAL_RE.match(channel):
             return Response(status_code=401)
         valid   = await _validate(channel, secret)

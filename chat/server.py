@@ -165,8 +165,15 @@ async def get_live():
         r = await _http.get(f"{MEDIAMTX_HOST}/v3/paths/list")
         # Sin las variantes internas (_low 720p, _rtc WebRTC): no son streams aparte (antes el bot las
         # contaba como canales y saludaba a "katatonia_low").
-        result = [p for p in r.json().get("items", [])
-                  if p.get("ready") and not p["name"].endswith(("_low", "_rtc"))]
+        items = [p for p in r.json().get("items", []) if p.get("ready")]
+        result = [p for p in items if not p["name"].endswith(("_low", "_rtc", "_v"))]
+        # Vertical (live/<canal>_v, 19-dic-2026): es el mismo canal. Si el canal SOLO tiene vertical, cuenta como
+        # live/<canal> (para saludar en su sala y no en una sala "<canal>_v").
+        nombres = {p["name"] for p in result}
+        for p in items:
+            if p["name"].endswith("_v") and not p["name"].endswith(("_low", "_rtc")) and p["name"][:-2] not in nombres:
+                result.append({**p, "name": p["name"][:-2], "vertical": True})
+                nombres.add(p["name"][:-2])
         _live_cache.update({"data": result, "ts": now})
         return result
     except:

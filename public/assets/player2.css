@@ -295,3 +295,66 @@
 .canal-sin-video #ovRetry { display: none; }
 .player-side .ch-links.crl-player-links:empty { display: none !important; }
 body:not(.canal-offline) .canal-avisame { display: none; }
+
+/* ══ Vertical 9:16 (live/<canal>_v), 19-dic-2026 ══
+   body.es-vertical: se está viendo el vertical. body.solo-vertical: el canal solo transmite en vertical.
+   Computadora: el 9:16 entero al centro, a la altura de la pantalla, con su propia imagen difuminada a los lados.
+   Celular: el video a lo ancho (sin recortar), y el chat como capa transparente encima, estilo TikTok. */
+
+/* Botón Horizontal / Vertical (solo cuando el canal está en los dos) */
+.orient-switch {
+  position: absolute; top: 12px; right: 12px; z-index: 16; display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
+  background: rgba(6,20,63,.74); box-shadow: inset 0 0 0 1px rgba(245,248,255,.16), 0 10px 26px -12px rgba(0,0,0,.7);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.orient-switch[hidden], .canal-offline .orient-switch { display: none; }
+.orient-switch button {
+  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px 0 11px; border: 0; border-radius: 999px;
+  background: transparent; color: #c9d6f5; cursor: pointer; font: 700 .82rem/1 'DM Sans', system-ui, sans-serif;
+  transition: background .15s, color .15s; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.orient-switch button svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; }
+.orient-switch button:hover { color: #fff; }
+.orient-switch button.active { background: #f5f8ff; color: #06143f; }
+.orient-switch button:focus-visible { outline: 2px solid #ff6a3d; outline-offset: 2px; }
+.drop-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+/* Computadora */
+body.es-vertical .playerWrap {
+  display: flex; justify-content: center; isolation: isolate; background: #03091e;
+  height: calc(100dvh - 48px - 92px); min-height: 440px;
+}
+body.es-vertical .playerWrap::before {
+  content: ''; position: absolute; inset: -60px; z-index: 0; pointer-events: none;
+  background: var(--fondo-vertical, none) center / cover no-repeat; filter: blur(48px) brightness(.42) saturate(1.3);
+}
+body.es-vertical #video.vertical {
+  position: relative; z-index: 1; height: 100%; width: auto; max-width: 100%; max-height: none;
+  aspect-ratio: 9 / 16; margin: 0 auto; object-fit: contain; box-shadow: 0 0 80px rgba(0,0,0,.55);
+}
+body.es-vertical .crl-player-stats { display: none; }   /* bitrate/latencia: ruido junto a un video angosto */
+
+/* Celular y tableta */
+@media (max-width: 960px) {
+  body.es-vertical .playerWrap { height: auto; min-height: 0; }
+  body.es-vertical #video.vertical { width: 100%; height: auto; max-height: calc(100dvh - 48px); box-shadow: none; }
+  .orient-switch { top: 10px; right: 10px; }
+  .orient-switch button { height: 36px; padding: 0 12px 0 10px; font-size: .78rem; }
+  /* con el video horizontal (bajito) en el celular, solo los íconos para no tapar el juego */
+  body:not(.es-vertical) .orient-switch button { padding: 0 10px; }
+  body:not(.es-vertical) .orient-switch button span { display: none; }
+
+  /* Chat encima del video, transparente, sin oscurecer la pantalla */
+  body.es-vertical .crl-chat-panel:not(.preview .crl-chat-panel) {
+    height: 46dvh !important; max-height: 46dvh !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    background: linear-gradient(to top, rgba(3,9,30,.94) 0%, rgba(3,9,30,.78) 45%, rgba(3,9,30,.25) 85%, rgba(3,9,30,0) 100%) !important;
+  }
+  body.es-vertical .crl-chat-backdrop { display: none !important; }
+  body.es-vertical .crl-chat-panel .chat-header { background: transparent !important; border-bottom: 0 !important; }
+  body.es-vertical .crl-chat-panel .chat-header::before { display: none; }
+  body.es-vertical .crl-chat-panel .chat-msgs { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%); }
+  body.es-vertical .crl-chat-panel .chat-msg { background: none; text-shadow: 0 1px 3px rgba(0,0,0,.9); color: #fff; }
+  body.es-vertical .crl-chat-panel .chat-input-wrap { background: transparent !important; border-top: 0 !important; }
+  body.es-vertical .crl-chat-panel .chat-input { background: rgba(6,20,63,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+}
+@media (prefers-reduced-motion: reduce) { .orient-switch button { transition: none; } }
