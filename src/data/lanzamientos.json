@@ -1,50 +1,7 @@
 {
- "actualizado": "2026-12-18T05:23-04:00",
+ "actualizado": "2026-12-19T05:21-04:00",
  "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
-  {
-   "titulo": "Hollow Knight: Silksong – Sea of Sorrow",
-   "slug": "hollow-knight-silksong-sea-of-sorrow",
-   "fecha": "2026-12-11",
-   "plataformas": [
-    "pc",
-    "ps4",
-    "ps5",
-    "switch",
-    "switch2",
-    "xbox"
-   ],
-   "tipo": "Expansión",
-   "generos": [
-    "Metroidvania"
-   ],
-   "estudio": "Team Cherry",
-   "editora": "",
-   "grande": true,
-   "region": "",
-   "appid": 1030300,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/825cc71ed73a41c2c172be2ed8c4d970838a4720/header.jpg"
-  },
-  {
-   "titulo": "Path of Exile 2",
-   "slug": "path-of-exile-2",
-   "fecha": "2026-12-11",
-   "plataformas": [
-    "pc",
-    "ps5",
-    "xbox"
-   ],
-   "tipo": "Versión final",
-   "generos": [
-    "RPG de acción"
-   ],
-   "estudio": "Grinding Gear Games",
-   "editora": "",
-   "grande": true,
-   "region": "",
-   "appid": 2694490,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2694490/4de5b38ea6defe96eb537cc99c001075aefd94a3/header.jpg"
-  },
   {
    "titulo": "Lumines Arise",
    "slug": "lumines-arise",
@@ -1568,6 +1525,27 @@
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2291060/header.jpg"
   },
   {
+   "titulo": "Ever After Again: A Stories Adventure",
+   "slug": "ever-after-again-a-stories-adventure",
+   "fecha": "2027-01-28",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "switch2",
+    "xbox"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "RPG de acción"
+   ],
+   "estudio": "Spearhead Games",
+   "editora": "",
+   "grande": true,
+   "region": "",
+   "appid": 4185200,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4185200/1e102b2a3efcd76ffc5a1a5a495e105a3c9127ab/header.jpg"
+  },
+  {
    "titulo": "Fate/Extra Record",
    "slug": "fate-extra-record",
    "fecha": "2027-01-28",
@@ -1763,6 +1741,25 @@
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3003760/2699476b6003ad634578f99478d62d3423a97599/header.jpg"
   },
   {
+   "titulo": "Everholm",
+   "slug": "everholm",
+   "fecha": "2027-01-28",
+   "plataformas": [
+    "ps5",
+    "switch",
+    "xbox"
+   ],
+   "tipo": "Llega a otra consola",
+   "generos": [
+    "Tranquilo",
+    "Simulación de vida"
+   ],
+   "estudio": "Chonky Loaf",
+   "editora": "indie.io",
+   "grande": false,
+   "region": ""
+  },
+  {
    "titulo": "Kimiiro Patra IF",
    "slug": "kimiiro-patra-if",
    "fecha": "2027-01-28",
@@ -1897,7 +1894,9 @@
    "estudio": "Afterburner Studios",
    "editora": "Focus Entertainment",
    "grande": false,
-   "region": ""
+   "region": "",
+   "appid": 2659410,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2659410/b6b5c2d1f413b7b1d300d652ca9ff5679d47249f/header_alt_assets_0.jpg"
   },
   {
    "titulo": "He-Man and the Masters of the Universe: Dragon Pearl of Destruction",
@@ -2633,6 +2632,23 @@
    "editora": "PQube",
    "grande": false,
    "region": ""
+  },
+  {
+   "titulo": "Konosuba: Prosperity to This Beloved Town!",
+   "slug": "konosuba-prosperity-to-this-beloved-town",
+   "fecha": "2027-02-28",
+   "plataformas": [
+    "movil",
+    "pc"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "RPG"
+   ],
+   "estudio": "Kadokawa Corporation",
+   "editora": "",
+   "grande": true,
+   "region": "JP"
   },
   {
    "titulo": "Meg’s Monster",

@@ -156,7 +156,15 @@
 "appid": 1635500,
 "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1635500/bd1b5b72b15d39fa4c5c9b6b2eab1276a1b6f47e/header.jpg"
 },
+"Elta: Defy All Gods": {
+"appid": 2659410,
+"imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2659410/b6b5c2d1f413b7b1d300d652ca9ff5679d47249f/header_alt_assets_0.jpg"
+},
 "Ember & Blade": null,
+"Ever After Again: A Stories Adventure": {
+"appid": 4185200,
+"imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4185200/1e102b2a3efcd76ffc5a1a5a495e105a3c9127ab/header.jpg"
+},
 "Exodus": {
 "appid": 3230960,
 "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3230960/c7daff445142b7d24677b2e962bd84314da0b813/header.jpg"
@@ -239,6 +247,7 @@
 "Karous: The Blur of Re:venant – New Order": null,
 "Kimiiro Patra IF": null,
 "Kirby and the World Beyond": null,
+"Konosuba: Prosperity to This Beloved Town!": null,
 "Lelu": {
 "appid": 3131340,
 "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3131340/410cb27b311a21b4a613e4f26aa44fc3171b58e8/header.jpg"
@@ -595,6 +604,9 @@
 "igdb:Kirby and the World Beyond": {
 "igdb": "kirby-and-the-world-beyond",
 "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar6kw3.jpg"
+},
+"igdb:Konosuba: Prosperity to This Beloved Town!": {
+"falta": "2026-12-19"
 },
 "igdb:Metroid Ravenous": {
 "igdb": "metroid-ravenous",
