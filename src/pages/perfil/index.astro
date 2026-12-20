@@ -269,7 +269,8 @@ import { version } from '../../../version.json';
       border: 1px solid rgba(var(--crl-accent-rgb),.15); border-radius: 12px;
       padding: 20px; margin-bottom: 14px;
     }
-    .key-split { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin-top: 14px; }
+    .key-split { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }
+    .key-split .key-label { font-size: .58rem; opacity: .8; }
     @media (max-width: 640px) { .key-split { grid-template-columns: 1fr; } }
     .key-label { font-family: var(--mono); font-size: .65rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
     .key-value-wrap {
@@ -944,9 +945,10 @@ import { version } from '../../../version.json';
           </div>
         </div>
         <!-- Streamer Pro pide el canal y la clave por separado (ver obs-hint). -->
+        <div class="key-label" style="margin-top:14px">Streamer Pro · canal y clave por separado</div>
         <div class="key-split">
           <div>
-            <div class="key-label">Streamer Pro · Canal</div>
+            <div class="key-label">Canal</div>
             <div class="key-value-wrap">
               <span class="key-value" id="spCanalVal">…</span>
               <div class="key-actions">
@@ -955,7 +957,7 @@ import { version } from '../../../version.json';
             </div>
           </div>
           <div>
-            <div class="key-label">Streamer Pro · Clave</div>
+            <div class="key-label">Clave</div>
             <div class="key-value-wrap">
               <span class="key-value hidden-key" id="spClaveVal">…</span>
               <div class="key-actions">
