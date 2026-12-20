@@ -269,6 +269,8 @@ import { version } from '../../../version.json';
       border: 1px solid rgba(var(--crl-accent-rgb),.15); border-radius: 12px;
       padding: 20px; margin-bottom: 14px;
     }
+    .key-split { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin-top: 14px; }
+    @media (max-width: 640px) { .key-split { grid-template-columns: 1fr; } }
     .key-label { font-family: var(--mono); font-size: .65rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
     .key-value-wrap {
       display: flex; align-items: center; gap: 8px;
@@ -933,12 +935,33 @@ import { version } from '../../../version.json';
             <button class="icon-btn" id="copyServer" title="Copiar"><i class="fa-regular fa-copy"></i></button>
           </div>
         </div>
-        <div class="key-label">Stream Key</div>
+        <div class="key-label">Stream Key · OBS y Meld (todo junto)</div>
         <div class="key-value-wrap">
           <span class="key-value hidden-key" id="streamKeyVal">cargando...</span>
           <div class="key-actions">
             <button class="icon-btn" id="toggleKey" title="Mostrar / ocultar"><i class="fa-regular fa-eye"></i></button>
             <button class="icon-btn" id="copyKey" title="Copiar"><i class="fa-regular fa-copy"></i></button>
+          </div>
+        </div>
+        <!-- Streamer Pro pide el canal y la clave por separado (ver obs-hint). -->
+        <div class="key-split">
+          <div>
+            <div class="key-label">Streamer Pro · Canal</div>
+            <div class="key-value-wrap">
+              <span class="key-value" id="spCanalVal">…</span>
+              <div class="key-actions">
+                <button class="icon-btn" id="copySpCanal" title="Copiar canal"><i class="fa-regular fa-copy"></i></button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="key-label">Streamer Pro · Clave</div>
+            <div class="key-value-wrap">
+              <span class="key-value hidden-key" id="spClaveVal">…</span>
+              <div class="key-actions">
+                <button class="icon-btn" id="copySpClave" title="Copiar clave"><i class="fa-regular fa-copy"></i></button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -955,6 +978,11 @@ import { version } from '../../../version.json';
         Servidor: <code>rtmp://media.corillo.live/live</code><br>
         Clave: <code id="obsKeyHint">••••••••</code><br>
         <span style="color:rgba(245,248,255,.35);font-size:.72rem">Formato: <code id="obsKeyFormat" style="color:rgba(245,248,255,.35)">&#123;canal&#125;?secret=••••••••</code></span>
+        <br><br>
+        <strong>En Streamer Pro</strong><br>
+        Ajustes → Plataforma: <code>Corillo</code> (el servidor ya viene puesto)<br>
+        Canal: <code id="spCanalHint">tu canal</code> · Clave: solo la clave, sin <code>?secret=</code><br>
+        <span style="color:rgba(245,248,255,.35);font-size:.72rem">Si pegas la de OBS completa, Streamer Pro 4 la separa solo.</span>
       </div>
 
       <!-- Portada del canal -->
@@ -1283,6 +1311,15 @@ const obsKeyHint   = document.getElementById('obsKeyHint');
 const toggleKey    = document.getElementById('toggleKey');
 const copyKey      = document.getElementById('copyKey');
 const copyServer   = document.getElementById('copyServer');
+const spCanalVal   = document.getElementById('spCanalVal');
+const spClaveVal   = document.getElementById('spClaveVal');
+// Canal y clave por separado (Streamer Pro); la clave se oculta y se muestra con el mismo ojo.
+function pintarClaveSP() {
+  spCanalVal.textContent = currentRecord?.key || '—';
+  document.getElementById('spCanalHint').textContent = currentRecord?.key || 'tu canal';
+  spClaveVal.textContent = currentRecord?.stream_key || '(sin stream key — contacta al admin)';
+  spClaveVal.classList.toggle('hidden-key', !keyVisible);
+}
 const avatarPreview= document.getElementById('avatarPreview');
 const avatarInitial= document.getElementById('avatarInitial');
 const avatarBtn    = document.getElementById('avatarBtn');
@@ -1394,6 +1431,7 @@ function populateDashboard(rec) {
   keyVisible = false;
   toggleKey.innerHTML = '<i class="fa-regular fa-eye"></i>';
   obsKeyHint.textContent = `${rec.key}?secret=••••••••`;
+  pintarClaveSP();
   document.getElementById('obsKeyFormat').textContent = `${rec.key}?secret=••••••••`;
 
   // Perfil fields
@@ -2369,8 +2407,11 @@ toggleKey.addEventListener('click', () => {
   const full = `${currentRecord?.key}?secret=${currentRecord?.stream_key}`;
   obsKeyHint.textContent = keyVisible ? full : `${currentRecord?.key}?secret=••••••••`;
   document.getElementById('obsKeyFormat').textContent = keyVisible ? full : `${currentRecord?.key}?secret=••••••••`;
+  pintarClaveSP();
 });
 copyKey.addEventListener('click',    () => copyText(`${currentRecord?.key}?secret=${currentRecord?.stream_key}`, copyKey));
+document.getElementById('copySpCanal').addEventListener('click', e => copyText(currentRecord?.key, e.currentTarget));
+document.getElementById('copySpClave').addEventListener('click', e => copyText(currentRecord?.stream_key, e.currentTarget));
 copyServer.addEventListener('click', () => copyText('rtmp://media.corillo.live/live', copyServer));
 
 async function copyText(text, btn) {
@@ -2641,6 +2682,7 @@ document.getElementById('regenKeyBtn').addEventListener('click', async () => {
     const data = await res.json();
     currentRecord.stream_key = data.stream_key;
     streamKeyVal.textContent = `${currentRecord.key}?secret=${data.stream_key}`;
+    pintarClaveSP();
     if (keyVisible) {
       const full = `${currentRecord.key}?secret=${data.stream_key}`;
       obsKeyHint.textContent = full;
