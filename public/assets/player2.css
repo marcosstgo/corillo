@@ -351,6 +351,8 @@ body.es-vertical .crl-player-stats { display: none; }   /* bitrate/latencia: rui
     background: linear-gradient(to top, rgba(3,9,30,.94) 0%, rgba(3,9,30,.78) 45%, rgba(3,9,30,.25) 85%, rgba(3,9,30,0) 100%) !important;
   }
   body.es-vertical .crl-chat-backdrop { display: none !important; }
+  /* «Activar sonido» arriba a la izquierda (frente al botón de orientación): abajo lo taparía el chat */
+  body.es-vertical .unmute-btn { top: 10px; bottom: auto; left: 10px; }
   body.es-vertical .crl-chat-panel .chat-header { background: transparent !important; border-bottom: 0 !important; }
   body.es-vertical .crl-chat-panel .chat-header::before { display: none; }
   body.es-vertical .crl-chat-panel .chat-msgs { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%); }
