@@ -214,6 +214,14 @@ window.channel = __validFormat ? __rawChannel : '';
       if (!r.ok) return;
       const j = await r.json();
       const count = window.corilloEspectadores(j.items || [], App.channel);
+      // Si el streamer prende o apaga el vertical a mitad del stream, el botón Horizontal/Vertical aparece o se
+      // va solo. No se cambia lo que se está viendo: si esa señal se cae, la recuperación del player escoge la otra.
+      const c = window.corilloEnVivo ? window.corilloEnVivo(j.items || [])[App.channel] : null;
+      if (c && (c.horizontal !== App.hasH || c.vertical !== App.hasV)) {
+        App.hasH = c.horizontal; App.hasV = c.vertical;
+        document.body.classList.toggle('solo-vertical', App.hasV && !App.hasH);
+        syncOrientUI();
+      }
       if (DOM.liveViewers) {
         DOM.liveViewers.textContent = ` · ${count}`;
         DOM.liveViewers.style.display = '';
@@ -1064,10 +1072,9 @@ window.channel = __validFormat ? __rawChannel : '';
       .then(j => {
         if (!j) return;
         const paths   = j.items || [];
+        // Una vez por canal, aunque transmita solo en vertical (live/<canal>_v): espectadores.js
         const liveMap = {};
-        paths.filter(p => p.ready).forEach(p => {
-          liveMap[p.name.replace('live/', '')] = window.corilloEspectadores(paths, p.name.replace('live/', ''));
-        });
+        Object.values(window.corilloEnVivo(paths)).forEach(c => { liveMap[c.key] = c.viewers; });
         const others = (window.STREAMERS || [])
           .filter(s => !s.soon && s.key !== App.channel && liveMap[s.key] !== undefined);
         if (!others.length) { sec.style.display = 'none'; return; }
