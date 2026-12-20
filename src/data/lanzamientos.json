@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T05:21-04:00",
+ "actualizado": "2026-12-20T05:23-04:00",
  "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
   {
@@ -111,6 +111,24 @@
    "region": "",
    "appid": 1479730,
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1479730/header.jpg"
+  },
+  {
+   "titulo": "FlatOut 4: Total Insanity VR",
+   "slug": "flatout-4-total-insanity-vr",
+   "fecha": "2026-12-15",
+   "plataformas": [
+    "vr"
+   ],
+   "tipo": "Llega a otra consola",
+   "generos": [
+    "Carreras"
+   ],
+   "estudio": "Strategy First, Flat2VR Studios",
+   "editora": "Strategy First",
+   "grande": true,
+   "region": "",
+   "appid": 3844750,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3844750/6fb522dd9b6cb94dbd9312abc74070aacb305974/header.jpg"
   },
   {
    "titulo": "Hubert",
@@ -368,6 +386,40 @@
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5129770/e544b3763659959ca034b1e35fa60cc2b636b50c/header.jpg"
   },
   {
+   "titulo": "Vampire Party",
+   "slug": "vampire-party",
+   "fecha": "2026-12-18",
+   "plataformas": [
+    "pc"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Fiesta"
+   ],
+   "estudio": "poncle",
+   "editora": "",
+   "grande": true,
+   "region": "",
+   "appid": 5711280,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5711280/621a051d00730c1833ef5745e105aeb2fa2803b2/header.jpg"
+  },
+  {
+   "titulo": "Iron Saga VS",
+   "slug": "iron-saga-vs",
+   "fecha": "2026-12-18",
+   "plataformas": [
+    "ps5"
+   ],
+   "tipo": "Llega a otra consola",
+   "generos": [
+    "Peleas"
+   ],
+   "estudio": "Gameduchy",
+   "editora": "",
+   "grande": false,
+   "region": ""
+  },
+  {
    "titulo": "Ravenswatch - Nintendo Switch 2 Edition",
    "slug": "ravenswatch-nintendo-switch-2-edition",
    "fecha": "2026-12-18",
@@ -401,6 +453,42 @@
    "editora": "Entergram, ExertionGame",
    "grande": false,
    "region": "JP"
+  },
+  {
+   "titulo": "Vivid World",
+   "slug": "vivid-world",
+   "fecha": "2026-12-24",
+   "plataformas": [
+    "switch",
+    "switch2"
+   ],
+   "tipo": "Llega a otra consola",
+   "generos": [
+    "Cartas",
+    "Roguelike"
+   ],
+   "estudio": "Asobism",
+   "editora": "",
+   "grande": false,
+   "region": "JP"
+  },
+  {
+   "titulo": "Vivid World",
+   "slug": "vivid-world",
+   "fecha": "2026-12-28",
+   "plataformas": [
+    "switch",
+    "switch2"
+   ],
+   "tipo": "Llega a otra consola",
+   "generos": [
+    "Cartas",
+    "Roguelike"
+   ],
+   "estudio": "Asobism",
+   "editora": "",
+   "grande": false,
+   "region": ""
   },
   {
    "titulo": "Armatus",
@@ -1232,6 +1320,25 @@
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3058660/header.jpg"
   },
   {
+   "titulo": "Janet DeMornay Is A Slumlord (and a witch)",
+   "slug": "janet-demornay-is-a-slumlord-and-a-witch",
+   "fecha": "2027-01-21",
+   "plataformas": [
+    "pc",
+    "ps5"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Terror"
+   ],
+   "estudio": "Fuzzy Ghost",
+   "editora": "",
+   "grande": false,
+   "region": "",
+   "appid": 2168480,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2168480/542a23c09beda39ec33cb575f2d59446dcb2815a/header.jpg"
+  },
+  {
    "titulo": "Lelu",
    "slug": "lelu",
    "fecha": "2027-01-21",
@@ -2032,6 +2139,22 @@
    ],
    "estudio": "Elos Games And Arts",
    "editora": "GameDev.ist",
+   "grande": false,
+   "region": ""
+  },
+  {
+   "titulo": "Sopa: Tale of the Stolen Potato",
+   "slug": "sopa-tale-of-the-stolen-potato",
+   "fecha": "2027-02-05",
+   "plataformas": [
+    "switch"
+   ],
+   "tipo": "Llega a otra consola",
+   "generos": [
+    "Aventura narrativa"
+   ],
+   "estudio": "Studio Bando",
+   "editora": "PM Studios",
    "grande": false,
    "region": ""
   },
