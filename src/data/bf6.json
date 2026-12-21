@@ -1,6 +1,15 @@
 {
- "actualizado": "2026-12-21T10:11:28+00:00",
+ "actualizado": "2026-12-21T16:26:30+00:00",
  "noticias": [
+  {
+   "gid": "1852363463748298",
+   "fecha": "2026-12-21",
+   "titulo_original": "Battlefield 6 - Anticheat Metrics - November",
+   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463748298",
+   "imagen": "https://clan.akamai.steamstatic.com/images/45712411/1e46c5f6c161da2baa556f00ca736058a7d3caac.png",
+   "titulo": "Battlefield 6: métricas antitrampas de noviembre",
+   "resumen": "En noviembre la tasa de partidas con tramposos se mantuvo estable, entre 2,92% y 3,46%, y cerró en 3,16%. Javelin bloqueó 200.188 intentos de trampa y 110 de 115 programas rastreados reportan fallos o están fuera de línea."
+  },
   {
    "gid": "1852363463737811",
    "fecha": "2026-12-18",
@@ -99,15 +108,6 @@
    "imagen": "https://clan.akamai.steamstatic.com/images/45712411/acc479998c8f752542509d7f0d91bed5c7d6ee30.jpg",
    "titulo": "Battlefield 6 2.1.2.0: Casino Heist, mapa European Casino y Leaderboards",
    "resumen": "Disponible el 10 de noviembre a las 09:00 UTC con el mapa European Casino, la NSW4 Carbine, el M142 MRAS, leaderboards por temporada y ajustes de armas. Prueba gratis del 13 al 16 de noviembre."
-  },
-  {
-   "gid": "1848664643356039",
-   "fecha": "2026-11-09",
-   "titulo_original": "Battlefield 6 | REDSEC Season 5 Casino Heist Trailer",
-   "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643356039",
-   "imagen": null,
-   "titulo": "REDSEC Temporada 5: llega el evento Casino Heist con nuevo mapa en Las Vegas",
-   "resumen": "Desde el 10 de noviembre, Casino Heist trae el mapa European Casino con fachadas destructibles, contratos en Multiplayer y REDSEC para ganar la moneda DOUGH, y suma la NSW4 Carbine, el ADS-17 6GHz Signal Jammer y el vehículo M142 MRAS."
   }
  ],
  "prensa": [
@@ -148,14 +148,15 @@
    "fecha": "2026-12-08"
   },
   {
-   "titulo": "¿Battlefield 3 y Battlefield 4 Remastered? Una inesperada actualización dispara los rumores",
-   "medio": "Generacion Xbox",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOTkhsTFZ1eTdjN1F4UFNzaEFpRVFLRjJEamVNWHdFS09EWWQ4NDZuUmNLbkZmMzJQaVdPejItZk9uZFA0cHFZbFdfTFVFR193RmU5cWZua2lXUFNfSUFFbzNVZFIzN19QdkFTQ25IZkRFVTYtLXhyUG1YX1dDVmxORUFSR0k4eExhQzB1dkpNZ1lweWhTSFhMZ2U5THR1MEtkWFNLTzJFa0NGRXBXc1BsdlJTWXc3MFJ5?oc=5",
-   "fecha": "2026-12-12"
+   "titulo": "Battlefield 3, 4 y Hardline reciben una actualización y podrían tener una remasterización",
+   "medio": "GamersRD.com",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTXdzUFdqZFZkX2xPa0JER29mNmpFTklSSzZ4WUFIUTN4RFI3UUJ1T2xrRHU5WlFVRU1qbzE0d3VTcFFqOXpIWV9uc01waXNobEVQblpyQ2NEQlRtaGpLd0hIMDdEclNVLU5ncFkweVJGZThvSk55WldLbG03M1hBVG1vUdIBiAFBVV95cUxObzdUelJoWmxtdVByRk5tMGNRbl9ubjBLT0hGa3VoQnAyNXNwOEgyQUZqSTFURGxicU1PM2FKRTJUMmlaSWdvd2FmQlFUOEg5SnZkWGxNakhSSzlBRFdFMTFFX0FnbVcxUVhod2lZRnZFMzI0YnNzWlhyVlJXdU9KNEdRR2tjWDJC?oc=5",
+   "fecha": "2026-12-14"
   }
  ],
  "prensa_firma": [
   "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOaDIzazZRNnMtWEY3SC01RmY1eC1PTkItY1hva09mb3M5UHJsTkk5YkdQaFBCUVUxTkhsc1VjU0VsdU9uNWhlNW1MWHZYSGJjZFNoSzYxVEJEYXF5dktKakJsX0JPSnpCTlRKSFpkdXFvaDNaMmx4MGw2b2V3ZDNnaHQ5dWs5MnhWUGpOWDRzaHR4aFZDRkxfUEZDcG10UjNLVXVLSjZNOFh1MnE2STVyXzZncmt4aDFZYmdnS1hLOFlXMWJQb09sTW0xeFMzWlFSSEE?oc=5",
+  "https://news.google.com/rss/articles/CBMid0FVX3lxTE1DNndIWHZVWmRWcHlSdnhCTTdzclNEdGhNMjE2dm10Sk1tUlJRYThsWEhzcEViR2hCNzRMTXF6XzI0bTJEV0lMRmZvSk5mN0p5Q0NFZERIRnZobC1Dd0x1MVhoX1lVcFNXYlFtS0tpUVAtZzBzN0Rj0gF8QVVfeXFMTU1SM0tMc3YtMEpoQVZQYU1SUHYtUFo4Wlh6dWlvTGc2aXlRS0sxcXRiY0tlQzRFUGItQ1hRZ1I4cTB4UkZlWUJoREJ4Z0VhUlJ1UVFpSzhWWlhIVXlYYkRWNlRVV3cwTW1LUlBpNXQ5elBUem1IM3VDQWpHMw?oc=5",
   "https://news.google.com/rss/articles/CBMif0FVX3lxTE5KQUlEZTd5cDBYQlJZY1ZublNYaHdzV2JITGF2ZUdMOVU3VFRoazRsRl9VSGpxbm5rWnV5cm03ZVJabUdGVS1YaXczcXc2bXRuRENCcUJYY3l5MjhTUHUza1hfWWMxazdmUlFFckY4bTVxZzQ3M2RrQnJyTGdTU2c?oc=5",
   "https://news.google.com/rss/articles/CBMigwFBVV95cUxNbVlZWl9tU0ViLW12R3RGOG0ta05fUDVxd2lKYVE2THRiSGEyOTVuTzNhNXBPS3VrZ2pOTTdxdG1sZ3MyMEpvWEVYcUFSUzJWRjE0SExSb2RzNWhqZS1GdnlTcTZabnF0NnFwd2cwbFJaOC14bFQzUU9ZSkxMUE1zYzVBQQ?oc=5",
   "https://news.google.com/rss/articles/CBMigwFBVV95cUxOTXdzUFdqZFZkX2xPa0JER29mNmpFTklSSzZ4WUFIUTN4RFI3UUJ1T2xrRHU5WlFVRU1qbzE0d3VTcFFqOXpIWV9uc01waXNobEVQblpyQ2NEQlRtaGpLd0hIMDdEclNVLU5ncFkweVJGZThvSk55WldLbG03M1hBVG1vUdIBiAFBVV95cUxObzdUelJoWmxtdVByRk5tMGNRbl9ubjBLT0hGa3VoQnAyNXNwOEgyQUZqSTFURGxicU1PM2FKRTJUMmlaSWdvd2FmQlFUOEg5SnZkWGxNakhSSzlBRFdFMTFFX0FnbVcxUVhod2lZRnZFMzI0YnNzWlhyVlJXdU9KNEdRR2tjWDJC?oc=5",
@@ -169,7 +170,7 @@
   "https://news.google.com/rss/articles/CBMiwAFBVV95cUxON1Fha0o0YTZqY1lVYXA0M28wcl9OZEw5NzI0eTlERWh4SkFTYW9tS0ZJb0NLY0taSWV4cGk0Zmd0ZC1CUEY3Z0ZTbTNtd0V4Vm56aDlieHF4THBXc2RLWGRmQmJ5UGVENzhoQnhMOUl6X0pJdmIyakNlTmIwb2tfYnhaV05KbWU1VkNBc3lwYXFVOGxKS3h2NWlsX01tTy1lbjgta0Jic00tT01rdjk1bGFfdm5kV1EzbnV2SHhFNEvSAcYBQVVfeXFMTkhhQmJVQ2JaSzdHUk9QVDRRM3ROdXd4eUFpd2xnTUNjTU5iLXZhZWloOW1vM21VSVRNS0VqM2Vuakc5VzI4U0ctVmFHaEJXal9MNF9scVFYOFVFdzhhNnN6QnRTWnRza1dzUE15eWRCRV9MV2p5T0dNSHRfeFhqZUZ2RTk0SV93ei1IdThLT1BHQnFlbE5kVVdFTnZFcFlFSEhTLUxpeWRKNEF1ajViSzdPc2xCaE1uYjJmeGREaTc5QnllM2Jn?oc=5",
   "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZUIyOVR3M0E0RVR3TWE5N2xFT09FLXZ5c1J6cno4NXJqUXNJSHczcXM0MVhOVUFobm1NWS1YUGF2UnptTTRFRGFpeUExREVLVnMxNkxidWtuWlNJaVNNejg4ZGxxOFBnNndJUmtULVgtaHdVRExiSlp3ZHpYd2tGcGtqVVNnXy1wMGJkVFZveGtCR09KdTRrdE5sVTFqRzVUREctRjAtVUNZYnEtbmQteG1iY1c4Q25HWWk4RnNweldDRk5zanfSAcsBQVVfeXFMTkRXMHRnb09lWVlmZTMtbndic1UxcjkzX3VkeEx1SWVNN25wWEVGQWRwa2RCZDhaQnU5bWlRUGxfNjRKZ3hvT19sa2FaOTBCXzVwYWkxbDFURHh0bHUtS19xdnBpQkgxOG1RR0tZQ2ZvSC1JRWwwNWpvbU8zNTF3ZUJELURRZXgzOWZlOXlaNXpzNzBBQ0ltQS1UV2tRVE1iaVFNUkljcUQtWHZpOXlqZkVvTWpHbVZKeHl6Nkl0Ykh0UURTWTZOYVRxTTA?oc=5"
  ],
- "prensa_hora": "2026-12-20T15:29:39+00:00",
+ "prensa_hora": "2026-12-21T16:26:29+00:00",
  "canales": [
   {
    "handle": "CaptMatojo07",
@@ -182,7 +183,7 @@
     {
      "id": "Tal8TOalLK8",
      "titulo": "🎮 BF6 | 🚨 ¡LA BATALLA NOS ESPERA! HOY TOCA DISFRUTAR EN ZONA DE COMBATE ⚔️",
-     "detalle": "713 · Transmitido hace 1 día",
+     "detalle": "714 · Transmitido hace 1 día",
      "vivo": false,
      "directo": true
     },
