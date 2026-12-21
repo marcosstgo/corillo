@@ -174,7 +174,7 @@ def tachar_todo(x, prof: int = 0):
     if isinstance(x, list):
         return [tachar_todo(v, prof + 1) for v in x[:500]]
     if isinstance(x, dict):
-        return {str(k)[:64]: tachar_todo(v, prof + 1) for k, v in list(x.items())[:300]}
+        return {tachar(str(k)[:64]): tachar_todo(v, prof + 1) for k, v in list(x.items())[:300]}
     if isinstance(x, (int, float, bool)) or x is None:
         return x
     raise ValueError("tipo raro")
