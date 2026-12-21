@@ -178,7 +178,7 @@ const ld = {
         url: 'https://corillo.live/streamer-pro/',
         operatingSystem: 'Windows 10, Windows 11',
         applicationCategory: 'MultimediaApplication',
-        ...(actualEstable ? { softwareVersion: actualEstable.replace(/^v/, '') } : {}),
+        ...(actualSp4 ? { softwareVersion: actualSp4.replace(/^v/, '') } : {}),
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
         author: { '@type': 'Person', name: 'Marcos Santiago' },
       },
@@ -195,8 +195,8 @@ const ld = {
 };
 
 const grupos = [
-  { id: 'sp4', titulo: 'Streamer Pro 4 (beta)', sub: 'La interfaz nueva sobre el motor de OBS Studio. Todavía en beta.', lista: sp4 },
-  { id: 'sp3', titulo: 'Streamer Pro 3 y anteriores', sub: 'La versión estable, que se actualiza sola, y todo lo que vino antes.', lista: sp3 },
+  { id: 'sp4', titulo: 'Streamer Pro 4', sub: 'La versión que recomendamos y la única que recibe mejoras, sobre el motor de OBS Studio. Es beta: estable y probada, y mejora cada semana.', lista: sp4 },
+  { id: 'sp3', titulo: 'Streamer Pro 3 y anteriores', sub: 'Ya no se desarrolla: quedan aquí como historial. La recomendada es Streamer Pro 4.', lista: sp3 },
 ].filter(g => g.lista.length);
 ---
 <SiteShell
@@ -296,9 +296,10 @@ const grupos = [
       <p class="sp-eyebrow"><b>Historial</b>{versiones.length > 0 && <> · {versiones.length} versiones</>}</p>
       <h1 class="sp-title">Historial de versiones de <span>Streamer Pro</span></h1>
       <p class="sp-lead">Todo lo que ha cambiado en Streamer Pro, de la más nueva a la más vieja. Cada versión con su fecha, sus notas y su descarga.</p>
+      <p class="sp-lead" style="font-size:.95rem"><strong>Streamer Pro 3 y anteriores ya no se desarrollan.</strong> La recomendada es <a href="/streamer-pro/" style="color:#ff6a3d">Streamer Pro 4</a>.</p>
       <div class="sp-cta">
-        <a class="sp-btn" href="/streamer-pro/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Streamer Pro 3</a>
-        <a class="sp-btn" href="/streamer-pro/4/"><i class="fa-solid fa-flask" aria-hidden="true"></i> Streamer Pro 4 beta</a>
+        <a class="sp-btn" href="/streamer-pro/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Streamer Pro 4</a>
+        <a class="sp-btn" href="/streamer-pro/4/"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Novedades de cada beta</a>
       </div>
 
       {versiones.length > 0 && (
@@ -307,7 +308,7 @@ const grupos = [
             <div class="sp-idx-row">
               <b>{s >= 4 ? `Streamer Pro ${s} (beta)` : `Versión ${s}`}</b>
               {versiones.filter(v => mayor(v.tag) === s).map(v => (
-                <a class:list={['sp-chip', { 'es-actual': v.tag === actualSp4 || v.tag === actualEstable }]} href={`#${ancla(v.tag)}`}>{v.nombre}</a>
+                <a class:list={['sp-chip', { 'es-actual': v.tag === actualSp4 }]} href={`#${ancla(v.tag)}`}>{v.nombre}</a>
               ))}
             </div>
           ))}
@@ -340,7 +341,7 @@ const grupos = [
               <summary>
                 <h3>{v.nombre}</h3>
                 {v.sub && <span class="sp-rsub">{v.sub}</span>}
-                {(v.tag === actualSp4 || v.tag === actualEstable) && <span class="sp-badge actual">Actual</span>}
+                {v.tag === actualSp4 && <span class="sp-badge actual">Actual</span>}
                 {v.beta && <span class="sp-badge beta">Beta</span>}
                 {v.ingles && <span class="sp-badge en" title="Notas en inglés">EN</span>}
                 {v.fecha && <time datetime={v.fechaIso}>{v.fecha}</time>}
@@ -362,10 +363,9 @@ const grupos = [
   <section class="sp-end">
     <div class="sp-wrap">
       <h2 class="sp-h2">¿Buscas la más nueva?</h2>
-      <p class="sp-sub" style="margin:0 auto 22px">La versión estable se actualiza sola al abrirla. La beta de Streamer Pro 4 también, desde la beta 2.</p>
+      <p class="sp-sub" style="margin:0 auto 22px">Streamer Pro 4 es la versión recomendada: al abrirlo te avisa si hay una nueva y se pone al día con un clic.</p>
       <div class="sp-cta">
-        <a class="sp-btn" href="/streamer-pro/"><i class="fa-solid fa-download" aria-hidden="true"></i> Streamer Pro 3</a>
-        <a class="sp-btn" href="/streamer-pro/4/"><i class="fa-solid fa-flask" aria-hidden="true"></i> Streamer Pro 4 beta</a>
+        <a class="sp-btn" href="/streamer-pro/"><i class="fa-solid fa-download" aria-hidden="true"></i> Streamer Pro 4</a>
         <a class="sp-btn" href={RELEASES} target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Releases en GitHub</a>
       </div>
     </div>

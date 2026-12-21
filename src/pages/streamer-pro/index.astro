@@ -1,356 +1,701 @@
 ---
 import SiteShell from '../../layouts/SiteShell.astro';
-// Streamer Pro — página nueva (17-dic-2026, pedido de Marcos: «una paginita bien bonita»). Reemplaza la vieja en
-// public/streamer-pro/index.html (inglés, logo y estilo viejos). Es el único software que queda en el sitio.
-// La versión se lee de GitHub en cada build (los builds son diarios); si GitHub no contesta, queda la de respaldo.
-// Capturas: de la v3.1.0 sacadas en el CI de GitHub (captura.yml, 17-dic). Cambiarlas por capturas de la PC de Marcos transmitiendo.
+// Streamer Pro — rediseño (20-dic-2026, propuesta aprobada por Marcos para vista previa; NO publicado).
+// 20-dic-2026, decisión de Marcos: Streamer Pro 4 es la versión única. Streamer Pro 3 ya no se ofrece aquí (solo queda en /historial/).
+// Meta de Marcos: «un programa confiable, estable, seguro y nítido». Sirve también para la solicitud a SignPath Foundation:
+// código abierto, cómo se construye y publica, política de firma (borrador) y privacidad.
+// REGLA: todo lo que dice esta página está comprobado en el código de la etiqueta v4.0.0-beta.6 del repo marcosstgo/Streamer
+// (rama streamer-pro-4) o en las pruebas medidas. Lo que no está hecho va solo como «en camino».
+// Video: promo de 76 s (interfaz real grabada en el CI de GitHub + partidas de Battlefield 6 de Marcos en la vista previa;
+// música «Orbit 404» de PØW, Epidemic Sound, con el plan de Marcos). Las fotos de la interfaz salen del mismo material.
 const REPO = 'https://github.com/marcosstgo/Streamer';
-const DESCARGA = `${REPO}/releases/latest/download/Streamer.Pro.exe`;
-let version = '3.0.2';
+const RAMA4 = `${REPO}/tree/streamer-pro-4`;
+const WORKFLOW = `${REPO}/blob/streamer-pro-4/.github/workflows/streamer-pro-4.yml`;
+const ACCIONES = `${REPO}/actions/workflows/streamer-pro-4.yml`;
+const LICENCIA = `${REPO}/blob/streamer-pro-4/LICENSE`;
+const TERCEROS = `${REPO}/blob/streamer-pro-4/THIRD-PARTY-NOTICES.md`;
+const RESPALDO4 = `${REPO}/releases/tag/v4.0.0-beta.6`;
+const SERVIDOR = 'rtmp://media.corillo.live/live/';
+const V = '/streamer-pro/v4';
+const gh = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'corillo-build' };
+
+// Streamer Pro 4: la prerelease más nueva con tag v4* que tenga el .zip -win-x64 (la misma regla que usa el actualizador).
+let rel: { tag: string; version: string; url: string; nombre: string; mb: string; sha: string; pagina: string } | null = null;
 try {
-  const r = await fetch('https://api.github.com/repos/marcosstgo/Streamer/releases/latest', {
-    headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'corillo-build' },
-    signal: AbortSignal.timeout(8000),
-  });
-  if (r.ok) { const j = await r.json(); if (j.tag_name) version = String(j.tag_name).replace(/^v/, ''); }
-} catch {}
-// Beta (17-dic-2026, pedido de Marcos): si en GitHub hay una prerelease más nueva que la oficial, se enlaza aparte.
-// Las betas no llegan por actualización automática (la app solo mira releases/latest).
-let beta: { tag: string; url: string } | null = null;
-try {
-  const r = await fetch('https://api.github.com/repos/marcosstgo/Streamer/releases?per_page=10', {
-    headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'corillo-build' },
-    signal: AbortSignal.timeout(8000),
-  });
+  const r = await fetch('https://api.github.com/repos/marcosstgo/Streamer/releases?per_page=20', { headers: gh, signal: AbortSignal.timeout(8000) });
   if (r.ok) {
     const lista = await r.json();
-    const num = (t: string) => t.replace(/^v/, '').split(/[.-]/).slice(0, 3).map(n => parseInt(n, 10) || 0);
-    const mayor = (a: number[], b: number[]) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
-    const b = (lista || []).find((x: any) => x.prerelease && !x.draft && (x.assets || []).some((a: any) => a.name === 'Streamer.Pro.exe'));
-    if (b && mayor(num(b.tag_name), num(version)) > 0)
-      beta = { tag: String(b.tag_name).replace(/^v/, ''), url: `${REPO}/releases/download/${b.tag_name}/Streamer.Pro.exe` };
+    const zipDe = (x: any) => (x.assets || []).find((a: any) => String(a.name).endsWith('-win-x64.zip'));
+    const b = (lista || []).find((x: any) => !x.draft && String(x.tag_name).startsWith('v4') && zipDe(x));
+    if (b) {
+      const z = zipDe(b);
+      let sha = '';
+      const s = (b.assets || []).find((a: any) => a.name === `${z.name}.sha256`);
+      if (s) {
+        try {
+          const t = await fetch(s.browser_download_url, { headers: { 'User-Agent': 'corillo-build' }, signal: AbortSignal.timeout(8000) });
+          if (t.ok) { const m = (await t.text()).match(/\b[0-9a-fA-F]{64}\b/); if (m) sha = m[0].toLowerCase(); }
+        } catch {}
+      }
+      rel = { tag: b.tag_name, version: String(b.tag_name).replace(/^v/, ''), url: z.browser_download_url, nombre: z.name,
+        mb: (z.size / 1048576).toFixed(0), sha, pagina: b.html_url };
+    }
   }
 } catch {}
-const SERVIDOR = 'rtmp://media.corillo.live/live/';
+const DESCARGA4 = rel ? rel.url : RESPALDO4;
+const version4 = rel ? rel.version : '4.0.0-beta.6';
+const version4Txt = version4.replace('-beta.', ' beta ');
 
-const modos = [
-  { i: 'fa-folder-open', t: 'Carpeta', d: 'Escoge una carpeta de videos y se transmiten uno detrás del otro, en orden o al azar, una vez o en repetición. Para canales 24/7.' },
-  { i: 'fa-file-video', t: 'Un archivo', d: 'Un video y ya. Lo cargas, le das Start y sale al aire. Para eventos, estrenos o una sola transmisión.' },
-  { i: 'fa-globe', t: 'En línea', d: 'Retransmite una fuente que ya está en internet (un enlace de video o de stream) hacia tu canal.' },
-  { i: 'fa-display', t: 'Pantalla', d: 'Transmite tu pantalla directo, sin OBS, con la tarjeta de video haciendo el trabajo.', beta: true },
+// La meta (títulos de Marcos) con lo que significa para el usuario. Verificado en v4.0.0-beta.6:
+// reconexión de rtmp_output (ObsStream), NVENC si hay NVIDIA, clave con DPAPI y una por plataforma, 1080p de fábrica y vertical 1080×1920.
+const meta = [
+  { i: 'fa-shield-heart', t: 'Confiable', d: 'No te deja a mitad del stream: si se cae tu internet, vuelve a conectar solo.' },
+  { i: 'fa-gauge-high', t: 'Estable', d: 'Tu juego sigue fluido: con tarjeta NVIDIA, la tarjeta hace el trabajo del stream y el procesador queda para jugar.' },
+  { i: 'fa-lock', t: 'Seguro', d: 'Tus claves se guardan cifradas en tu PC y nunca se mandan a otra plataforma. Sin anuncios ni rastreo.' },
+  { i: 'fa-gem', t: 'Nítido', d: 'La calidad del motor de OBS, en horizontal y vertical, a 1080p de fábrica.' },
+];
+// Beneficios de la portada (pedido de Marcos, 20-dic: lo que le importa a un gamer, sin números de pruebas).
+const beneficios = [
+  { i: 'fa-clone', t: 'Horizontal y vertical a la vez', d: 'Twitch o YouTube y TikTok desde un solo programa y una sola escena. O transmites el horizontal y el vertical se graba para tus reels.' },
+  { i: 'fa-scissors', t: 'Clips con una tecla', d: 'Pasó la jugada: Ctrl+Alt+C y se guardan los últimos segundos, aunque estés dentro del juego.' },
+  { i: 'fa-wifi', t: 'El bitrate ideal para tu internet', d: 'Antes de salir, mide tu internet y te dice qué calidad aguanta sin que se trabe.' },
+  { i: 'fa-language', t: 'En español, gratis y sin anuncios', d: 'Hecho en Puerto Rico. Sin cuenta, sin anuncios y sin rastreo. También en inglés.' },
+  { i: 'fa-arrows-rotate', t: 'Se actualiza con un clic', d: 'Te avisa cuando hay versión nueva y se pone al día sin tocar tus escenas. Nunca mientras estás en vivo.' },
+  { i: 'fa-cube', t: 'El motor de OBS por dentro', d: 'La misma calidad de OBS Studio, pero más sencillo. No tienes que instalar OBS.' },
 ];
 
-const trae = [
-  { i: 'fa-tower-broadcast', t: 'Corillo, Twitch, YouTube y Kick', d: 'Escoges la plataforma y la dirección se llena sola. También acepta cualquier servidor RTMP.' },
-  { i: 'fa-download', t: 'FFmpeg se baja solo', d: 'Si no lo tienes, la app lo descarga al abrirla. Nada que instalar ni configurar aparte.' },
-  { i: 'fa-sliders', t: 'Perfiles de calidad', d: '480p, 720p, 1080p, 1080p a 60 fps o a tu medida: bitrate, resolución y fps.' },
-  { i: 'fa-microchip', t: 'Usa tu tarjeta de video', d: 'Codifica con NVIDIA, AMD o Intel para que el procesador quede libre.' },
-  { i: 'fa-clock', t: 'Comienzo programado', d: 'Pon fecha y hora, déjala minimizada y empieza sola.' },
-  { i: 'fa-bolt', t: 'Modo Highlights', d: 'Vigila la carpeta donde se guardan tus jugadas (NVIDIA, SteelSeries) y las manda al stream al momento.' },
-  { i: 'fa-stamp', t: 'Tu logo encima', d: 'Una marca de agua en la esquina que escojas, en todos los modos.' },
-  { i: 'fa-rotate', t: 'Se recupera sola', d: 'Si el video se congela o se cae la conexión, la app lo nota y vuelve a conectar.' },
-  { i: 'fa-arrows-rotate', t: 'Se actualiza sola', d: 'Al abrirla te avisa si hay versión nueva y se actualiza con un clic.' },
-  { i: 'fa-chart-line', t: 'Todo a la vista', d: 'Bitrate, fps, CPU, GPU y memoria en vivo mientras transmites.' },
-  { i: 'fa-language', t: 'Español e inglés', d: 'Cambias el idioma de toda la app con un botón.' },
-  { i: 'fa-star', t: 'Favoritos y bandeja', d: 'Guarda tus ajustes preferidos y minimízala junto al reloj sin cortar el stream.' },
+// Lo que trae la beta 6 (confirmado en el README y el código de v4.0.0-beta.6).
+const funciones = [
+  { id: 'grabar', i: 'fa-circle-dot', t: 'Graba sin transmitir', d: 'Juega sin salir en vivo y guarda la partida para editarla después: horizontal, vertical o las dos. No necesitas clave ni internet.', img: 'grabar', w: 295, h: 590, alt: 'Streamer Pro grabando, con los botones Parar grabación y Guardar clip' },
+  { id: 'camara', i: 'fa-video', t: 'Cámara con estilo y color', d: 'Tu cámara con esquinas redondas, en círculo o con borde y sombra. Y looks de color listos para darle otro ambiente.', img: 'color', w: 382, h: 328, alt: 'Panel de color de la cámara con el look Noche gamer y el botón Antes / después' },
+  { id: 'audio', i: 'fa-sliders', t: 'Audio claro', d: 'Si quieres, el juego baja solo cuando hablas y el ruido del micrófono se va. Tú decides: todo viene apagado.' },
+];
+
+// Destinos: servidores y bitrate sugerido tal cual están en StreamTarget.cs y Vertical.cs (v4.0.0-beta.6).
+const destinos = [
+  { id: 'corillo', n: 'Corillo', i: 'fa-solid fa-tower-broadcast', formatos: 'Horizontal y vertical', servidor: 'rtmp://media.corillo.live/live', kbps: '6000',
+    pasos: ['Escoge Corillo en Ajustes → Destino.', 'Escribe tu canal y pega tu clave. Están en <a href="/perfil/">tu perfil</a>; si pegas la clave larga de OBS, la app separa el canal y la clave sola.', 'El vertical va solo a tu canal vertical de Corillo, con la misma clave.'] },
+  { id: 'twitch', n: 'Twitch', i: 'fa-brands fa-twitch', formatos: 'Horizontal', servidor: 'rtmp://live.twitch.tv/app', kbps: '6000',
+    pasos: ['Escoge Twitch: el servidor se llena solo y Twitch te conecta al más cercano.', 'Pega tu clave principal de transmisión del panel de creador de Twitch.', 'La prueba de conexión manda una transmisión de prueba que Twitch recibe pero no pone en vivo.'] },
+  { id: 'youtube', n: 'YouTube', i: 'fa-brands fa-youtube', formatos: 'Horizontal y vertical (Shorts)', servidor: 'rtmp://a.rtmp.youtube.com/live2', kbps: '9000',
+    pasos: ['Escoge YouTube: el servidor se llena solo.', 'Pega la clave de transmisión de YouTube Studio → Emitir en directo.', 'Para el vertical usa la clave de una transmisión vertical aparte.'] },
+  { id: 'kick', n: 'Kick', i: 'fa-solid fa-k', formatos: 'Horizontal', servidor: 'rtmps://fa723fc1b171.global-contribute.live-video.net:443/app', kbps: '8000',
+    pasos: ['Escoge Kick: el servidor ya viene puesto.', 'Si el panel de Kick te da otro servidor (Stream URL), pégalo: el campo queda a la vista.', 'Pega tu clave (Stream Key).'] },
+  { id: 'facebook', n: 'Facebook', i: 'fa-brands fa-facebook', formatos: 'Horizontal y vertical (Instagram / Facebook)', servidor: 'rtmps://live-api-s.facebook.com:443/rtmp', kbps: '6000',
+    pasos: ['Escoge Facebook: el servidor (con conexión segura) ya viene puesto.', 'Pega la clave de transmisión de Live Producer de Meta.', 'Para el vertical, el destino «Instagram / Facebook» usa el mismo servidor.'] },
+  { id: 'tiktok', n: 'TikTok', i: 'fa-brands fa-tiktok', formatos: 'Vertical', servidor: 'El que te dé TikTok', kbps: '—',
+    pasos: ['TikTok es un destino del vertical: escoge el formato «Horizontal + Vertical» o «Vertical».', 'Pega el servidor y la clave que te da TikTok. Cambian en cada LIVE.', 'TikTok no le da servidor y clave a todas las cuentas: si la tuya no los tiene, todavía no se puede.'] },
+  { id: 'custom', n: 'Personalizado', i: 'fa-solid fa-server', formatos: 'Horizontal y vertical', servidor: 'El que escribas (RTMP o RTMPS)', kbps: '—',
+    pasos: ['Escoge Personalizado.', 'Escribe el servidor y la clave de cualquier plataforma o servidor propio que acepte RTMP o RTMPS.', 'O escoge «No transmitir (solo grabar)» para el vertical y guárdalo en tu PC.'] },
+];
+
+const formatos = {
+  h: { t: 'Horizontal', d: 'El de siempre, para Twitch, YouTube, Kick o Corillo.' },
+  hv: { t: 'Horizontal + Vertical', d: 'Sales en los dos a la vez con la misma escena: horizontal para Twitch y vertical para TikTok, Reels o Shorts. O transmites uno y el otro se graba.' },
+  v: { t: 'Vertical', d: 'Solo vertical, con acomodos listos: cámara arriba y juego abajo, cámara flotante, solo el juego o pantalla partida.' },
+};
+
+const pipeline = [
+  { t: 'Pruebas de la lógica', d: 'dotnet test: ajustes, clave cifrada, direcciones de cada plataforma, actualizaciones.' },
+  { t: 'Motor de OBS oficial', d: 'Baja el paquete oficial de OBS Studio 33.0.3 desde el GitHub de OBS y deja solo lo que usa la app, sin modificarlo.' },
+  { t: 'Compila la app', d: 'dotnet publish para Windows de 64 bits, autocontenida: no hace falta instalar .NET ni OBS.' },
+  { t: 'La app transmite de verdad', d: 'Abre StreamerPro4.exe, sale en vivo al canal de pruebas de Corillo 150 s y exige bytes enviados, vista previa, medidores moviéndose y 0 cuadros perdidos. Guarda capturas de cada pantalla.' },
+  { t: 'Prueba el actualizador', d: 'Simula una versión nueva: con un hash malo no cambia nada; si la nueva falla, vuelve atrás; si está bien, actualiza.' },
+  { t: 'Publica la versión', d: 'Solo con una etiqueta v4…: comprime el paquete, calcula su SHA-256 y crea la versión en GitHub con el .zip y su .sha256.' },
+];
+
+const privacidad = [
+  { i: 'fa-tower-broadcast', t: 'Tu transmisión', d: 'El video y el audio van solo al destino que tú escoges (Corillo, Twitch, YouTube, Kick, Facebook, TikTok o el tuyo).' },
+  { i: 'fa-key', t: 'Tu clave', d: 'Se guarda cifrada en tu PC con DPAPI: solo tu usuario de Windows la puede leer. Nunca se escribe en el registro y la de una plataforma nunca se manda a otra.' },
+  { i: 'fa-hard-drive', t: 'Tus grabaciones y ajustes', d: 'Se quedan en tu PC: grabaciones en Videos\\Streamer Pro; escenas, ajustes y registro en %APPDATA%\\StreamerPro4.' },
+  { i: 'fa-code-branch', t: 'Al abrir', d: 'Consulta la lista de versiones en GitHub para avisarte si hay una nueva. El motor de OBS, igual que en OBS Studio, baja de obsproject.com la lista de servicios y los datos de compatibilidad de la captura de juego. No se manda nada tuyo.' },
+  { i: 'fa-wifi', t: 'Solo si tú lo pides', d: 'La prueba de conexión sube datos de relleno al punto de medición de Cloudflare (speed.cloudflare.com) y mide la latencia a tu servidor; con Twitch hace una transmisión de prueba que no sale en vivo.' },
+  { i: 'fa-user-slash', t: 'Lo que no hace', d: 'No tiene cuenta, ni anuncios, ni analítica, ni rastreo. No manda informes de errores.' },
 ];
 
 const preguntas = [
-  { q: '¿Cuánto cuesta?', a: 'Nada. Es gratis y de código abierto. El código está en GitHub para quien quiera verlo.' },
-  { q: '¿Necesito OBS?', a: 'No. Streamer Pro no es para montar escenas: es para mandar video a una plataforma de forma estable. Si quieres cámara, escenas y alertas, OBS sigue siendo lo tuyo; si quieres un canal de clips, una repetición o transmitir un archivo sin complicarte, usa Streamer Pro.' },
-  { q: '¿Qué necesito para usarlo?', a: 'Una computadora con Windows 10 u 11 y tu clave de transmisión. La tarjeta de video es opcional: si tienes NVIDIA, AMD o Intel, la app la usa para codificar; para el modo Pantalla hace falta.' },
-  { q: '¿Dónde consigo mi clave de Corillo?', a: 'En tu perfil: <a href="/perfil/">corillo.live/perfil/</a>. Si todavía no tienes canal, <a href="/join/">créalo aquí</a>. Cópiala completa, tal como aparece.' },
-  { q: 'Tengo una versión vieja y Corillo no conecta. ¿Qué hago?', a: `Corillo cambió su servidor de transmisión a <code>${SERVIDOR}</code>. Desde la versión 3.0.3 la app usa la dirección nueva y corrige sola la que tengas guardada. Ábrela, acepta la actualización y listo. Si no se actualiza, bájala otra vez desde esta página.` },
-  { q: 'Windows dice que es una app desconocida', a: 'Es normal en programas pequeños que no pagan un certificado de firma. Dale a «Más información» y «Ejecutar de todas formas». Bájala solo desde esta página o desde GitHub.' },
-  { q: '¿Dónde la pongo?', a: 'En una carpeta suya, por ejemplo <code>C:\\streamerpro</code>. Ahí mismo guarda FFmpeg cuando lo baja.' },
+  { q: '¿Cuánto cuesta?', a: 'Nada. Streamer Pro es gratis y de código abierto (GPL-3.0 o posterior). El código está en GitHub para quien lo quiera revisar o compilar.' },
+  { q: '¿Necesito OBS?', a: 'No. Streamer Pro 4 trae el motor de OBS Studio por dentro, ya listo. No hace falta tener OBS y no toca el OBS que ya tengas.' },
+  { q: '¿Qué necesito para usarlo?', a: 'Windows 10 u 11 de 64 bits. La tarjeta NVIDIA es opcional: si la tienes, ella hace el trabajo del stream (NVENC); si no, lo hace el procesador.' },
+  { q: 'Windows dice que es una app desconocida. ¿Es seguro?', a: 'Sale ese aviso porque el programa todavía no está firmado con un certificado. Bájalo solo de esta página o de GitHub; si quieres, compara su SHA-256 (está en la sección Código abierto). Estamos solicitando la firma de código gratuita para proyectos de código abierto.' },
+  { q: '¿Funciona con juegos con anticheat?', a: 'Usa la misma captura de juego de OBS Studio, en su modo compatible con anticheat. Lo hemos usado en partidas de Battlefield 6 y Bodycam sin problemas.' },
+  { q: '¿Puedo transmitir a TikTok?', a: 'Sí, como destino del vertical, si TikTok te da servidor y clave. TikTok no se los da a todas las cuentas; si la tuya no los tiene, todavía no se puede desde Streamer Pro.' },
+  { q: '¿Dónde quedan mis grabaciones y clips?', a: 'En tu PC, en la carpeta Videos\\Streamer Pro (la puedes cambiar en Ajustes → Grabar en esta PC). Nunca se sube nada.' },
+  { q: '¿Qué datos envía el programa?', a: 'Tu transmisión va solo a la plataforma que escojas. Además, al abrir consulta en GitHub si hay versión nueva y el motor de OBS baja su lista de servicios de obsproject.com. No tiene cuenta, analítica ni rastreo. El detalle está en la sección Privacidad de esta página.' },
+  { q: 'Dice beta. ¿Es estable?', a: 'Sí. Es beta porque sigue creciendo, no porque falle. Cada cambio se prueba transmitiendo de verdad antes de salir, y mejora cada semana: te avisa para ponerte al día con un clic.' },
+  { q: '¿Y Streamer Pro 3?', a: 'Ya no se desarrolla. Streamer Pro 4 es la versión que recomendamos y la única que recibe mejoras. Las versiones viejas siguen en el historial.' },
 ];
 
+const softwareLd = {
+  '@type': 'SoftwareApplication',
+  name: 'Streamer Pro 4',
+  alternateName: 'Streamer Pro',
+  operatingSystem: 'Windows 10, Windows 11 (64 bits)',
+  applicationCategory: 'MultimediaApplication',
+  applicationSubCategory: 'Streaming',
+  softwareVersion: version4,
+  releaseNotes: rel ? rel.pagina : RESPALDO4,
+  downloadUrl: DESCARGA4,
+  installUrl: 'https://corillo.live/streamer-pro/',
+  url: 'https://corillo.live/streamer-pro/',
+  image: 'https://corillo.live/streamer-pro/v4/og-streamer-pro-4.jpg',
+  screenshot: 'https://corillo.live/streamer-pro/v4/ui-en-vivo.webp',
+  description: 'App gratis y de código abierto para Windows que transmite y graba con el motor de OBS Studio: horizontal y vertical a la vez, clips con una tecla, prueba de conexión y destinos Corillo, Twitch, YouTube, Kick, Facebook y TikTok.',
+  featureList: ['Horizontal y vertical a la vez', 'Grabar sin transmitir', 'Clips con Ctrl+Alt+C', 'Prueba de conexión con bitrate recomendado', 'En español e inglés', 'Corillo, Twitch, YouTube, Kick, Facebook, TikTok y personalizado', 'Se actualiza con un clic'],
+  license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  author: { '@type': 'Person', name: 'Marcos Santiago' },
+  publisher: { '@type': 'Organization', name: 'Corillo', url: 'https://corillo.live/' },
+  countryOfOrigin: 'PR',
+  inLanguage: ['es', 'en'],
+};
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'SoftwareApplication',
-      name: 'Streamer Pro',
-      operatingSystem: 'Windows 10, Windows 11',
-      applicationCategory: 'MultimediaApplication',
-      softwareVersion: version,
-      downloadUrl: DESCARGA,
-      url: 'https://corillo.live/streamer-pro/',
-      image: 'https://corillo.live/streamer-pro/corillo-mode.jpg',
-      description: 'App gratis para Windows que transmite por RTMP a Corillo, Twitch, YouTube y Kick desde una carpeta de videos, un archivo, una fuente en línea o la pantalla.',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      author: { '@type': 'Person', name: 'Marcos Santiago' },
-      publisher: { '@type': 'Organization', name: 'Corillo', url: 'https://corillo.live/' },
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: preguntas.map(p => ({ '@type': 'Question', name: p.q, acceptedAnswer: { '@type': 'Answer', text: p.a.replace(/<[^>]+>/g, '') } })),
-    },
+    softwareLd,
+    { '@type': 'SoftwareSourceCode', name: 'Streamer Pro', codeRepository: REPO, programmingLanguage: 'C#', license: 'https://www.gnu.org/licenses/gpl-3.0.html', author: { '@type': 'Person', name: 'Marcos Santiago' } },
+    { '@type': 'VideoObject', name: 'Streamer Pro 4 en 76 segundos', description: 'La interfaz real de Streamer Pro 4: plataformas, prueba de conexión, cámara con estilo, horizontal y vertical a la vez, grabar, clips y salir en vivo.',
+      thumbnailUrl: 'https://corillo.live/streamer-pro/v4/og-streamer-pro-4.jpg', contentUrl: 'https://corillo.live/streamer-pro/v4/sp4-promo-16x9.mp4', uploadDate: '2026-12-20', duration: 'PT1M16S' },
+    { '@type': 'FAQPage', mainEntity: preguntas.map(p => ({ '@type': 'Question', name: p.q, acceptedAnswer: { '@type': 'Answer', text: p.a } })) },
   ],
 };
 ---
 <SiteShell
-  title="Streamer Pro — app gratis para transmitir por RTMP | CORILLO"
-  description="Streamer Pro: app gratis para Windows que transmite a Corillo, Twitch, YouTube y Kick desde una carpeta de videos, un archivo, una fuente en línea o tu pantalla. Sin OBS, sin escenas."
+  title="Streamer Pro 4 — transmite y graba gratis, horizontal y vertical | CORILLO"
+  description="Streamer Pro 4: app gratis y de código abierto para Windows con el motor de OBS. Transmite a Corillo, Twitch, YouTube, Kick, Facebook o TikTok, horizontal y vertical a la vez, graba y guarda clips con Ctrl+Alt+C. Hecho en Puerto Rico."
   canonical="https://corillo.live/streamer-pro/"
-  ogImage="/streamer-pro/corillo-mode.jpg"
+  ogImage="/streamer-pro/v4/og-streamer-pro-4.jpg"
 >
 <Fragment slot="head">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
   <style is:global>
     @font-face{font-family:'Outfit';src:url('/assets/fonts/outfit-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-    .sp{--sp-line:rgba(245,248,255,.08);--sp-card:rgba(245,248,255,.035);color:var(--crl-white)}
-    .sp-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-    .sp-hero{position:relative;padding:56px 0 40px;overflow:hidden}
-    .sp-hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:620px;height:620px;border-radius:50%;
-      background:radial-gradient(circle,rgba(var(--crl-accent-rgb),.22),transparent 65%);pointer-events:none}
-    .sp-hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
-    .sp-eyebrow{display:inline-flex;gap:8px;align-items:center;font-family:var(--crl-mono);font-size:.74rem;letter-spacing:.14em;
-      text-transform:uppercase;color:var(--crl-muted);margin:0 0 14px}
-    .sp-eyebrow b{color:var(--crl-accent);font-weight:700}
-    .sp-title{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(2.6rem,6vw,4.4rem);line-height:.95;letter-spacing:-.02em;margin:0 0 16px}
-    .sp-title span{color:var(--crl-accent)}
-    .sp-lead{font-size:1.12rem;line-height:1.6;color:var(--crl-muted);margin:0 0 26px;max-width:34em}
+    .sp{--sp-line:rgba(245,248,255,.09);--sp-card:rgba(245,248,255,.035);--sp-or:#ff6a3d;--sp-navy:#06143f;color:var(--crl-white)}
+    .sp a:not(.sp-btn){color:var(--sp-or)}
+    .sp-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+    .sp-hero{position:relative;padding:48px 0 44px;overflow:hidden}
+    .sp-hero::before{content:"";position:absolute;inset:-30% -15% auto auto;width:760px;height:760px;border-radius:50%;
+      background:radial-gradient(circle,rgba(255,106,61,.24),transparent 64%);pointer-events:none}
+    .sp-hero::after{content:"";position:absolute;inset:auto auto -40% -20%;width:620px;height:620px;border-radius:50%;
+      background:radial-gradient(circle,rgba(70,110,255,.18),transparent 65%);pointer-events:none}
+    .sp-hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:44px;align-items:center;z-index:1}
+    .sp-eyebrow{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-family:var(--crl-mono);font-size:.72rem;letter-spacing:.14em;
+      text-transform:uppercase;color:var(--crl-muted);margin:0 0 16px}
+    .sp-eyebrow b{color:var(--sp-or);font-weight:700}
+    .sp-brand{display:flex;align-items:center;gap:16px;margin:0 0 16px}
+    .sp-brand svg{flex:0 0 64px;width:64px;height:64px;border-radius:16px;box-shadow:0 12px 30px -12px rgba(255,106,61,.6)}
+    .sp-title{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(2.5rem,5.6vw,4.3rem);line-height:.95;letter-spacing:-.025em;margin:0}
+    .sp-title span{color:var(--sp-or)}
+    .sp-title em{font-style:normal;display:inline-block;vertical-align:middle;font:700 .8rem var(--crl-mono);letter-spacing:.12em;padding:5px 9px;border-radius:8px;
+      background:rgba(255,210,63,.14);color:#ffd23f;margin-left:8px;position:relative;top:-.5em}
+    .sp-lead{font-size:1.14rem;line-height:1.6;color:var(--crl-muted);margin:0 0 24px;max-width:33em}
     .sp-lead strong{color:var(--crl-white);font-weight:600}
+    .sp-que{font-size:1.28rem;line-height:1.45;margin-bottom:12px}
+    .sp-que strong{font-weight:700}
     .sp-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
     .sp-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;
       border:1px solid var(--sp-line);color:var(--crl-white);background:var(--sp-card);transition:transform .15s,background .15s,border-color .15s}
-    .sp-btn:hover{transform:translateY(-1px);border-color:rgba(var(--crl-accent-rgb),.5)}
-    .sp-btn-main{background:var(--crl-accent);border-color:transparent;color:#06143f;box-shadow:0 10px 30px -10px rgba(var(--crl-accent-rgb),.7)}
+    .sp-btn:hover{transform:translateY(-1px);border-color:rgba(255,106,61,.55)}
+    .sp-btn-main{background:var(--sp-or);border-color:transparent;color:var(--sp-navy);box-shadow:0 12px 32px -10px rgba(255,106,61,.75)}
     .sp-btn-main:hover{background:#ff7d55}
-    .sp-btn small{font-weight:500;opacity:.75;font-size:.8em}
-    .sp-facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 0;padding:0;list-style:none;font-size:.86rem;color:var(--crl-muted)}
-    .sp-facts li{display:flex;gap:7px;align-items:center}
-    .sp-facts i{color:var(--crl-confirm)}
-    .sp-shot{position:relative}
-    .sp-tabs{display:flex;gap:6px;justify-content:flex-end;margin-bottom:10px}
-    .sp-tab{font:600 .76rem var(--crl-mono);letter-spacing:.08em;padding:6px 12px;border-radius:999px;border:1px solid var(--sp-line);
-      background:transparent;color:var(--crl-muted);cursor:pointer}
-    .sp-tab[aria-pressed="true"]{color:#06143f;background:var(--crl-accent2);border-color:transparent}
-    .sp-tab[data-m="arc"][aria-pressed="true"]{background:#3be9f4}
-    .sp-tab[data-m="corillo"][aria-pressed="true"]{background:#ff6a3d;color:#06143f}
-    .sp-frame{border-radius:14px;overflow:hidden;border:1px solid var(--sp-line);
-      box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 6px rgba(245,248,255,.03);transform:perspective(1400px) rotateY(-6deg) rotateX(2deg);transition:transform .4s}
-    .sp-frame:hover{transform:none}
-    .sp-frame img{display:block;width:100%;height:auto}
-    .sp-frame img[hidden]{display:none}
-    .sp-note{font-size:.72rem;color:var(--crl-muted);opacity:.7;text-align:right;margin:8px 4px 0}
+    .sp-btn small{font-weight:500;opacity:.78;font-size:.8em}
+    .sp-dl{margin:14px 0 0;font-size:.8rem;color:var(--crl-muted);line-height:1.6}
+    .sp-dl code,.sp code{font-family:var(--crl-mono);font-size:.86em;background:rgba(245,248,255,.07);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+    .sp-sha{display:block;margin-top:4px;font-size:.68rem!important;letter-spacing:-.02em;word-break:break-all;max-width:100%}
+    .sp-beta-line{display:flex;gap:9px;align-items:flex-start;margin:18px 0 0;padding:11px 14px;border-radius:12px;border:1px solid rgba(61,220,151,.3);background:rgba(61,220,151,.07);font-size:.88rem;line-height:1.5;color:var(--crl-muted);max-width:36em}
+    .sp-beta-line i{color:#3ddc97;margin-top:3px}
+    .sp-beta-line strong{color:var(--crl-white)}
+    .sp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+    .sp-chips li{display:flex;gap:7px;align-items:center;font-size:.82rem;padding:6px 11px;border-radius:999px;border:1px solid var(--sp-line);background:var(--sp-card);color:var(--crl-muted)}
+    .sp-chips i{color:#3ddc97}
 
-    .sp-sec{padding:56px 0;border-top:1px solid var(--sp-line)}
-    .sp-label{font-family:var(--crl-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--crl-accent);margin:0 0 8px}
-    .sp-h2{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
-    .sp-sub{color:var(--crl-muted);margin:0 0 30px;max-width:44em;line-height:1.6}
+    .sp-media{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--sp-line);background:#030a22;aspect-ratio:16/9;
+      box-shadow:0 40px 90px -30px rgba(0,0,0,.85),0 0 0 6px rgba(245,248,255,.03)}
+    .sp-media picture,.sp-media img,.sp-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .sp-media video{opacity:0;transition:opacity .4s}
+    .sp-media video.sp-on{opacity:1}
+    .sp-media-note{font-size:.74rem;color:var(--crl-muted);opacity:.8;margin:9px 4px 0;line-height:1.5}
 
-    .sp-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-    .sp-mode{position:relative;padding:22px;border-radius:16px;background:var(--sp-card);border:1px solid var(--sp-line)}
-    .sp-mode i{font-size:1.4rem;color:var(--crl-accent);margin-bottom:14px;display:block}
-    .sp-mode h3{margin:0 0 6px;font-size:1.1rem}
-    .sp-mode p{margin:0;color:var(--crl-muted);font-size:.92rem;line-height:1.55}
-    .sp-beta{position:absolute;top:16px;right:16px;font:700 .62rem var(--crl-mono);letter-spacing:.1em;padding:3px 7px;border-radius:6px;
-      background:rgba(var(--crl-accent2-rgb),.15);color:var(--crl-accent2)}
+    .sp-sec{padding:64px 0;border-top:1px solid var(--sp-line)}
+    .sp-label{font-family:var(--crl-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--sp-or);margin:0 0 8px}
+    .sp-h2{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.08;margin:0 0 12px;letter-spacing:-.015em}
+    .sp-sub{color:var(--crl-muted);margin:0 0 30px;max-width:46em;line-height:1.65}
 
-    .sp-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--sp-line);border-radius:16px;overflow:hidden}
-    .sp-feat{display:flex;gap:14px;padding:20px;border-right:1px solid var(--sp-line);border-bottom:1px solid var(--sp-line)}
-    .sp-feat:nth-child(3n){border-right:0}
-    .sp-feat:nth-last-child(-n+3){border-bottom:0}
-    .sp-feat i{flex:0 0 36px;height:36px;display:grid;place-items:center;border-radius:10px;background:rgba(var(--crl-accent-rgb),.12);color:var(--crl-accent)}
-    .sp-feat h3{margin:2px 0 4px;font-size:.98rem}
-    .sp-feat p{margin:0;font-size:.88rem;color:var(--crl-muted);line-height:1.5}
+    .sp-promesas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .sp-promesa{padding:22px;border-radius:18px;background:linear-gradient(170deg,rgba(255,106,61,.09),rgba(245,248,255,.02) 55%);border:1px solid var(--sp-line)}
+    .sp-promesa i{font-size:1.3rem;color:var(--sp-or);margin-bottom:14px;display:block}
+    .sp-promesa h3{margin:0 0 8px;font-family:'Outfit',var(--crl-body);font-size:1.15rem}
+    .sp-promesa p{margin:0;color:var(--crl-muted);font-size:.92rem;line-height:1.55}
+    .sp-cpu{display:flex;align-items:center;gap:24px;padding:26px 28px;margin:6px 0 16px;border-radius:20px;border:1px solid rgba(255,106,61,.4);
+      background:linear-gradient(120deg,rgba(255,106,61,.18),rgba(255,106,61,.03) 60%)}
+    .sp-cpu b{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(3rem,7vw,4.6rem);line-height:1;color:var(--sp-or);white-space:nowrap}
+    .sp-cpu div{font-size:1.08rem;line-height:1.55;color:var(--crl-muted);max-width:36em}
+    .sp-cpu strong{display:block;color:var(--crl-white);font-size:1.3rem;font-family:'Outfit',var(--crl-body);margin-bottom:2px}
+    .sp-meta{grid-template-columns:repeat(4,1fr)}
+    .sp-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+    .sp-num{padding:18px 20px;border-radius:16px;border:1px solid var(--sp-line);background:var(--sp-card)}
+    .sp-num b{display:block;font-family:'Outfit',var(--crl-body);font-size:2rem;font-weight:800;color:var(--sp-or);line-height:1.1}
+    .sp-num span{color:var(--crl-muted);font-size:.88rem;line-height:1.5}
+
+    .sp-shot{margin:0}
+    .sp-shot picture img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--sp-line);box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+    .sp-shot figcaption{font-size:.78rem;color:var(--crl-muted);margin:10px 2px 0;line-height:1.5}
+
+    .sp-funcs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
+    .sp-func{display:flex;flex-direction:column;border-radius:18px;border:1px solid var(--sp-line);background:var(--sp-card);overflow:hidden}
+    .sp-func-txt{padding:20px}
+    .sp-func i{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:rgba(255,106,61,.13);color:var(--sp-or);margin-bottom:12px}
+    .sp-func h3{margin:0 0 6px;font-size:1.06rem}
+    .sp-func p{margin:0;color:var(--crl-muted);font-size:.9rem;line-height:1.55}
+    .sp-func-img{margin-top:auto;padding:0 20px;display:flex;justify-content:center;align-items:flex-start;max-height:250px;overflow:hidden}
+    .sp-func-img img{display:block;max-width:100%;height:auto;border-radius:10px 10px 0 0;border:1px solid var(--sp-line);border-bottom:0}
+    .sp-kbd{display:inline-flex;gap:4px;margin-top:12px}
+    .sp-kbd kbd{font:700 .8rem var(--crl-mono);padding:5px 9px;border-radius:7px;background:#0d1d52;border:1px solid rgba(245,248,255,.18);border-bottom-width:3px;color:var(--crl-white)}
+
+    .sp-seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--sp-line);background:rgba(0,0,0,.25)}
+    .sp-seg button{border:0;border-radius:9px;padding:9px 14px;font:600 .9rem var(--crl-body);background:transparent;color:var(--crl-muted);cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+    .sp-seg button[aria-selected="true"]{background:var(--sp-or);color:var(--sp-navy)}
+    .sp-seg button:focus-visible{outline:2px solid #ffd23f;outline-offset:2px}
+    .sp-comp{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:20px}
+    .sp-stage{position:relative;display:flex;gap:14px;justify-content:center;align-items:flex-end;padding:22px;border-radius:18px;border:1px solid var(--sp-line);
+      background:radial-gradient(circle at 50% 120%,rgba(255,106,61,.16),transparent 60%),#040c2b;min-height:300px}
+    .sp-canvas{margin:0;transition:opacity .35s,transform .35s,flex-basis .35s;display:flex;flex-direction:column;gap:6px}
+    .sp-canvas img{display:block;width:100%;height:auto;border-radius:8px;border:2px solid rgba(255,106,61,.8)}
+    .sp-canvas figcaption{font:600 .7rem var(--crl-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--crl-muted)}
+    .sp-canvas.c-h{flex:0 1 68%}
+    .sp-canvas.c-v{flex:0 0 21.5%}
+    .sp-stage[data-f="h"] .c-v,.sp-stage[data-f="v"] .c-h{display:none}
+    .sp-stage[data-f="h"] .c-h{flex-basis:92%}
+    .sp-stage[data-f="v"] .c-v{flex-basis:34%}
+    .sp-comp-txt h3{font-family:'Outfit',var(--crl-body);font-size:1.5rem;margin:0 0 8px}
+    .sp-comp-txt p{color:var(--crl-muted);line-height:1.6;margin:0}
+
+    .sp-dest{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;margin-top:6px}
+    .sp-dest-list{display:flex;flex-direction:column;gap:6px}
+    .sp-dest-list button{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid var(--sp-line);background:var(--sp-card);
+      color:var(--crl-white);font:600 .98rem var(--crl-body);cursor:pointer;text-align:left}
+    .sp-dest-list button i{width:22px;text-align:center;color:var(--crl-muted)}
+    .sp-dest-list button[aria-selected="true"]{border-color:rgba(255,106,61,.6);background:rgba(255,106,61,.1)}
+    .sp-dest-list button[aria-selected="true"] i{color:var(--sp-or)}
+    .sp-dest-list button:focus-visible{outline:2px solid #ffd23f;outline-offset:2px}
+    .sp-dest-panel{padding:24px;border-radius:18px;border:1px solid var(--sp-line);background:linear-gradient(160deg,rgba(255,106,61,.07),rgba(245,248,255,.02))}
+    .sp-dest-panel h3{margin:0 0 14px;font-family:'Outfit',var(--crl-body);font-size:1.5rem;display:flex;gap:10px;align-items:center}
+    .sp-dest-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+    .sp-dest-meta div{padding:12px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--sp-line);min-width:0}
+    .sp-dest-meta dt{font:700 .64rem var(--crl-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--crl-muted);margin:0 0 5px}
+    .sp-dest-meta dd{margin:0;font-weight:600;font-size:.9rem;overflow-wrap:anywhere}
+    .sp-dest-meta dd code{font-size:.78rem}
+    .sp-dest-panel ol{margin:0;padding-left:20px;color:var(--crl-muted);line-height:1.7}
+    .sp-dest-panel[hidden]{display:none}
 
     .sp-steps{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start}
     .sp-steps ol{list-style:none;margin:0;padding:0;counter-reset:p}
     .sp-steps li{counter-increment:p;position:relative;padding:0 0 22px 52px}
     .sp-steps li::before{content:counter(p);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-      font-weight:800;background:var(--crl-accent);color:#06143f}
+      font-weight:800;background:var(--sp-or);color:var(--sp-navy)}
     .sp-steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:36px;bottom:4px;width:2px;background:var(--sp-line)}
     .sp-steps h3{margin:4px 0 4px;font-size:1.02rem}
     .sp-steps p{margin:0;color:var(--crl-muted);font-size:.93rem;line-height:1.55}
-    .sp-box{padding:24px;border-radius:16px;background:linear-gradient(160deg,rgba(var(--crl-accent-rgb),.12),rgba(245,248,255,.03));border:1px solid rgba(var(--crl-accent-rgb),.25)}
+    .sp-box{padding:24px;border-radius:18px;background:linear-gradient(160deg,rgba(255,106,61,.12),rgba(245,248,255,.03));border:1px solid rgba(255,106,61,.25)}
     .sp-box h3{margin:0 0 4px}
-    .sp-box p{margin:0 0 16px;color:var(--crl-muted);font-size:.92rem;line-height:1.55}
+    .sp-box p{margin:0 0 14px;color:var(--crl-muted);font-size:.92rem;line-height:1.55}
     .sp-copy{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid var(--sp-line);margin-bottom:12px}
-    .sp-copy code{flex:1;font-family:var(--crl-mono);font-size:.9rem;color:var(--crl-white);overflow-wrap:anywhere}
-    .sp-copy button{border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;background:var(--crl-white);color:#06143f}
-    .sp-copy-l{font:700 .68rem var(--crl-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--crl-muted);margin:0 0 6px}
+    .sp-copy code{flex:1;background:none!important;padding:0!important;font-size:.88rem;color:var(--crl-white)}
+    .sp-copy button{border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;background:var(--crl-white);color:var(--sp-navy)}
+    .sp-copy-l{font:700 .68rem var(--crl-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--crl-muted);margin:0 0 6px!important}
+
+    .sp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .sp-card{padding:20px;border-radius:16px;border:1px solid var(--sp-line);background:var(--sp-card)}
+    .sp-card i{color:var(--sp-or);font-size:1.15rem;margin-bottom:10px;display:block}
+    .sp-card h3{margin:0 0 6px;font-size:1rem}
+    .sp-card p{margin:0;color:var(--crl-muted);font-size:.88rem;line-height:1.55}
+    .sp-soon{position:relative}
+    .sp-soon::after{content:"EN CAMINO";position:absolute;top:16px;right:16px;font:700 .6rem var(--crl-mono);letter-spacing:.1em;padding:3px 7px;border-radius:6px;background:rgba(255,210,63,.14);color:#ffd23f}
+
+    .sp-oss{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:30px;align-items:start}
+    .sp-facts{margin:0;display:grid;gap:10px}
+    .sp-facts div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--sp-line);background:var(--sp-card)}
+    .sp-facts dt{font:700 .68rem var(--crl-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--crl-muted);padding-top:3px}
+    .sp-facts dd{margin:0;font-size:.92rem;line-height:1.55;overflow-wrap:anywhere}
+    .sp-pipe{list-style:none;margin:0;padding:0;position:relative}
+    .sp-pipe li{position:relative;padding:0 0 18px 34px}
+    .sp-pipe li::before{content:"";position:absolute;left:6px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--sp-navy);border:2px solid var(--sp-or)}
+    .sp-pipe li:not(:last-child)::after{content:"";position:absolute;left:12px;top:22px;bottom:0;width:2px;background:rgba(255,106,61,.3)}
+    .sp-pipe li:last-child::before{background:var(--sp-or)}
+    .sp-pipe h3{margin:0 0 3px;font-size:.98rem}
+    .sp-pipe p{margin:0;color:var(--crl-muted);font-size:.88rem;line-height:1.55}
+    .sp-verify{margin-top:18px;padding:16px;border-radius:14px;border:1px solid var(--sp-line);background:rgba(0,0,0,.3)}
+    .sp-verify p{margin:0 0 8px;color:var(--crl-muted);font-size:.88rem}
+    .sp-verify pre{margin:0;white-space:pre-wrap;word-break:break-all;font:500 .8rem var(--crl-mono);color:var(--crl-white)}
+
+    .sp-policy{padding:26px;border-radius:18px;border:1px dashed rgba(255,210,63,.45);background:rgba(255,210,63,.04)}
+    .sp-draft{display:inline-block;font:700 .66rem var(--crl-mono);letter-spacing:.12em;padding:4px 8px;border-radius:6px;background:rgba(255,210,63,.16);color:#ffd23f;margin-bottom:12px}
+    .sp-policy h3{margin:18px 0 6px;font-size:1rem}
+    .sp-policy p,.sp-policy li{color:var(--crl-muted);font-size:.92rem;line-height:1.6}
+    .sp-policy p{margin:0 0 8px}
+    .sp-policy ul{margin:0;padding-left:20px}
 
     .sp-vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .sp-vs div{padding:22px;border-radius:16px;border:1px solid var(--sp-line);background:var(--sp-card)}
-    .sp-vs h3{margin:0 0 10px;font-size:1.05rem}
-    .sp-vs ul{margin:0;padding-left:18px;color:var(--crl-muted);line-height:1.7;font-size:.93rem}
-    .sp-vs .sp-yo{border-color:rgba(var(--crl-accent-rgb),.35);background:rgba(var(--crl-accent-rgb),.06)}
+    .sp-vs > div{padding:22px;border-radius:16px;border:1px solid var(--sp-line);background:var(--sp-card)}
+    .sp-vs h3{margin:0 0 8px;font-size:1.08rem}
+    .sp-vs p{margin:0 0 14px;color:var(--crl-muted);font-size:.92rem;line-height:1.6}
+    .sp-vs .sp-yo{border-color:rgba(255,106,61,.35);background:rgba(255,106,61,.06)}
 
     .sp-faq details{border-bottom:1px solid var(--sp-line);padding:16px 0}
     .sp-faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
     .sp-faq summary::-webkit-details-marker{display:none}
-    .sp-faq summary::after{content:"+";color:var(--crl-accent);font-size:1.3rem;line-height:1}
+    .sp-faq summary::after{content:"+";color:var(--sp-or);font-size:1.3rem;line-height:1}
     .sp-faq details[open] summary::after{content:"–"}
     .sp-faq p{margin:10px 0 0;color:var(--crl-muted);line-height:1.6;max-width:52em}
-    .sp-faq a{color:var(--crl-accent)}
-    .sp-faq code,.sp-steps code{font-family:var(--crl-mono);font-size:.88em;background:rgba(245,248,255,.07);padding:1px 6px;border-radius:5px}
 
-    .sp-end{text-align:center;padding:64px 0 72px;border-top:1px solid var(--sp-line)}
+    .sp-end{text-align:center;padding:72px 0 80px;border-top:1px solid var(--sp-line);background:radial-gradient(circle at 50% 100%,rgba(255,106,61,.14),transparent 60%)}
     .sp-end .sp-cta{justify-content:center}
-    .sp-credit{margin:22px 0 0;font-size:.82rem;color:var(--crl-muted)}
-    .sp-credit a{color:inherit}
+    .sp-credit{margin:24px auto 0;font-size:.82rem;color:var(--crl-muted);max-width:50em;line-height:1.6}
+    .sp-credit a{color:inherit!important}
 
-    @media (max-width:900px){
-      .sp-hero-grid,.sp-steps{grid-template-columns:1fr}
-      .sp-frame{transform:none}
-      .sp-modes{grid-template-columns:repeat(2,1fr)}
-      .sp-feats{grid-template-columns:repeat(2,1fr)}
-      .sp-feat:nth-child(3n){border-right:1px solid var(--sp-line)}
-      .sp-feat:nth-child(2n){border-right:0}
-      .sp-feat:nth-last-child(-n+3){border-bottom:1px solid var(--sp-line)}
-      .sp-feat:nth-last-child(-n+2){border-bottom:0}
+    @media (max-width:980px){
+      .sp-hero-grid,.sp-steps,.sp-oss,.sp-comp{grid-template-columns:1fr}
+      .sp-promesas,.sp-meta{grid-template-columns:repeat(2,1fr)}
+      .sp-funcs,.sp-cards{grid-template-columns:repeat(2,1fr)}
+      .sp-dest{grid-template-columns:1fr}
+      .sp-dest-list{flex-direction:row;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+      .sp-dest-list button{flex:0 0 auto}
     }
-    @media (max-width:560px){
-      .sp-hero{padding-top:32px}
-      .sp-modes,.sp-feats,.sp-vs{grid-template-columns:1fr}
-      .sp-feat{border-right:0!important;border-bottom:1px solid var(--sp-line)!important}
-      .sp-feat:last-child{border-bottom:0!important}
-      .sp-btn{width:100%;justify-content:center}
+    @media (max-width:700px) and (orientation:portrait){
+      .sp-media{aspect-ratio:9/16;max-height:78vh;margin:0 auto;max-width:calc(78vh * 9 / 16)}
     }
+    @media (max-width:600px){
+      .sp-hero{padding-top:26px}
+      .sp-brand svg{flex-basis:52px;width:52px;height:52px}
+      .sp-promesas,.sp-meta,.sp-funcs,.sp-cards,.sp-vs,.sp-nums{grid-template-columns:1fr}
+      .sp-cpu{flex-direction:column;align-items:flex-start;gap:10px;padding:22px}
+      .sp-btn{width:100%;justify-content:center;flex-wrap:wrap}
+      .sp-dest-meta{grid-template-columns:1fr}
+      .sp-facts div{grid-template-columns:1fr;gap:4px}
+      .sp-stage{padding:14px;gap:10px;min-height:0}
+      .sp-sec{padding:48px 0}
+    }
+    @media (prefers-reduced-motion:reduce){.sp *{transition:none!important}}
     [data-theme="light"] .sp{--sp-line:rgba(6,20,63,.1);--sp-card:rgba(6,20,63,.03);color:#06143f}
-    [data-theme="light"] .sp-copy{background:#fff}
-    [data-theme="light"] .sp-copy code{color:#06143f}
-    [data-theme="light"] .sp-copy button{background:#06143f;color:#fff}
-  .sp-prueba-beta { margin: 14px 0 0; font-size: .92rem; color: var(--crl-bone-dim, #b9c3dd); }
-  .sp-prueba-beta i { color: #ff6a3d; margin-right: 6px; }
-  .sp-prueba-beta a { color: #ff6a3d; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-</style>
+  </style>
 </Fragment>
 
 <div class="sp">
+  <!-- Portada -->
   <section class="sp-hero">
     <div class="sp-wrap sp-hero-grid">
       <div>
-        <p class="sp-eyebrow"><b>Gratis</b> · Windows 10 y 11 · Hecho en Puerto Rico</p>
-        <h1 class="sp-title">Streamer<br><span>Pro</span></h1>
-        <p class="sp-lead">Transmite a <strong>Corillo, Twitch, YouTube o Kick</strong> sin montar escenas. Una carpeta de clips, un video, una fuente en línea o tu pantalla: lo escoges, le das Start y se queda al aire.</p>
-        <div class="sp-cta">
-          <a class="sp-btn sp-btn-main" href={DESCARGA}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar <small>v{version} · Windows</small></a>
-          <a class="sp-btn" href={REPO} target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Código</a>
+        <p class="sp-eyebrow"><b>Gratis</b> · <b>Código abierto</b> · Windows 10 y 11 · Hecho en Puerto Rico</p>
+        <div class="sp-brand">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b2a8a"/><circle cx="38" cy="26" r="7.5" fill="#f5f8ff"/><circle cx="64" cy="26" r="7.5" fill="#ff6a3d"/><circle cx="24" cy="50" r="7.5" fill="#f5f8ff"/><circle cx="38" cy="74" r="7.5" fill="#f5f8ff"/><circle cx="64" cy="74" r="7.5" fill="#f5f8ff"/><path d="M47 37.5v25l22-12.5z" fill="#ff6a3d"/></svg>
+          <h1 class="sp-title">Streamer Pro&nbsp;<span>4</span><em>BETA</em></h1>
         </div>
-        {beta && (
-          <p class="sp-prueba-beta"><i class="fa-solid fa-flask" aria-hidden="true"></i> ¿Quieres probar lo nuevo? <a href={beta.url}>Bajar la beta {beta.tag.replace('-beta.', ' beta ')}</a> — tema Corillo y logo nuevo. Es de prueba: no se instala sola.</p>
+        <p class="sp-lead sp-que"><strong>Streamer Pro es un programa gratis para transmitir tus partidas en vivo a Twitch, YouTube, TikTok o Corillo, o para grabarlas en tu PC y editarlas después. Tú escoges: en vivo, grabado o las dos cosas a la vez.</strong></p>
+        <p class="sp-lead">Sales en horizontal y vertical a la vez, guardas la mejor jugada con una tecla y te dice qué calidad aguanta tu internet. Hecho con cariño para gamers, desde Puerto Rico.</p>
+        <div class="sp-cta">
+          <a class="sp-btn sp-btn-main" href={DESCARGA4}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar gratis <small>v{version4Txt}{rel && ` · ${rel.mb} MB`} · .zip</small></a>
+          <a class="sp-btn" href={RAMA4} target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Ver el código</a>
+        </div>
+        {rel ? (
+          <p class="sp-dl">Para Windows 10 y 11 · {rel.mb} MB · <a href="#codigo-abierto">cómo comprobar la descarga</a></p>
+        ) : (
+          <p class="sp-dl">Te lleva a la versión en GitHub: baja el archivo que termina en <code>-win-x64.zip</code>.</p>
         )}
-        <p class="sp-prueba-beta"><i class="fa-solid fa-flask" aria-hidden="true"></i> ¿Quieres ver lo que viene? <a href="/streamer-pro/4/">Prueba Streamer Pro 4 (beta)</a></p>
-        <ul class="sp-facts">
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Un solo .exe</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Se actualiza sola</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Código abierto</li>
+        <p class="sp-beta-line"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span><strong>Beta:</strong> estable, y mejora cada semana.</span></p>
+        <ul class="sp-chips">
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Horizontal + vertical a la vez</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> En español</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Licencia GPL-3.0</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Sin anuncios ni rastreo</li>
         </ul>
       </div>
-      <div class="sp-shot">
-        <div class="sp-tabs" role="group" aria-label="Tema de la app">
-          <button class="sp-tab" type="button" data-m="corillo" aria-pressed="true">CORILLO</button>
-          <button class="sp-tab" type="button" data-m="pro" aria-pressed="false">PRO</button>
-          <button class="sp-tab" type="button" data-m="arc" aria-pressed="false">ARC</button>
+      <div>
+        <div class="sp-media" id="sp-promo">
+          <picture>
+            <source media="(max-width:700px) and (orientation:portrait)" srcset={`${V}/poster-9x16.avif`} type="image/avif">
+            <source media="(max-width:700px) and (orientation:portrait)" srcset={`${V}/poster-9x16.webp`} type="image/webp">
+            <source srcset={`${V}/poster-16x9.avif`} type="image/avif">
+            <img src={`${V}/poster-16x9.webp`} width="1280" height="720" alt="Streamer Pro 4 transmitiendo una partida de Battlefield 6" fetchpriority="high">
+          </picture>
+          <video muted playsinline loop controls preload="none" aria-label="Video: Streamer Pro 4 en 76 segundos"
+            data-h={`${V}/sp4-promo-16x9.mp4`} data-v={`${V}/sp4-promo-9x16.mp4`}></video>
         </div>
-        <div class="sp-frame">
-          <picture data-m="corillo"><source srcset="/streamer-pro/corillo-mode.webp" type="image/webp"><img src="/streamer-pro/corillo-mode.jpg" width="1100" height="788" alt="Streamer Pro 3.1 con el tema Corillo: destino Corillo.live en línea, FFmpeg detectado, fuentes y botón de Start" fetchpriority="high"></picture>
-          <picture data-m="pro" hidden><source srcset="/streamer-pro/pro-mode.webp" type="image/webp"><img src="/streamer-pro/pro-mode.jpg" width="1100" height="788" alt="Streamer Pro 3.1 con el tema PRO" loading="lazy"></picture>
-          <picture data-m="arc" hidden><source srcset="/streamer-pro/arc-mode.webp" type="image/webp"><img src="/streamer-pro/arc-mode.jpg" width="1100" height="788" alt="Streamer Pro 3.1 con el tema ARC" loading="lazy"></picture>
-        </div>
-        <p class="sp-note">La app trae tres temas: Corillo, PRO y ARC.</p>
+        <p class="sp-media-note">Streamer Pro 4 en 76 segundos.</p>
       </div>
     </div>
   </section>
 
+  <!-- La meta -->
   <section class="sp-sec">
     <div class="sp-wrap">
-      <p class="sp-label">Fuentes</p>
-      <h2 class="sp-h2">Cuatro formas de salir al aire</h2>
-      <p class="sp-sub">Escoges de dónde sale el video y Streamer Pro se encarga de mandarlo a la plataforma, con la calidad que le digas.</p>
-      <div class="sp-modes">
-        {modos.map(m => (
-          <div class="sp-mode">
-            {m.beta && <span class="sp-beta">BETA</span>}
-            <i class={`fa-solid ${m.i}`} aria-hidden="true"></i>
-            <h3>{m.t}</h3>
-            <p>{m.d}</p>
-          </div>
+      <p class="sp-label">Por qué confiar</p>
+      <h2 class="sp-h2">Confiable, estable, seguro y nítido</h2>
+      <div class="sp-cpu">
+        <b>~7&nbsp;%</b>
+        <div><strong>Casi no usa tu computadora.</strong> Alrededor de 7 % de CPU transmitiendo en 1080p con una tarjeta NVIDIA (NVENC). Lo demás queda para tu juego.</div>
+      </div>
+      <div class="sp-promesas sp-meta">
+        {meta.map(p => (
+          <div class="sp-promesa"><i class={`fa-solid ${p.i}`} aria-hidden="true"></i><h3>{p.t}</h3><p>{p.d}</p></div>
         ))}
       </div>
     </div>
   </section>
 
+  <!-- Beneficios -->
   <section class="sp-sec">
     <div class="sp-wrap">
-      <p class="sp-label">Lo que trae</p>
-      <h2 class="sp-h2">Todo en una sola ventana</h2>
-      <p class="sp-sub">Sin instalar nada más y sin tocar la configuración de Windows.</p>
-      <div class="sp-feats">
-        {trae.map(f => (
-          <div class="sp-feat">
-            <i class={`fa-solid ${f.i}`} aria-hidden="true"></i>
-            <div><h3>{f.t}</h3><p>{f.d}</p></div>
-          </div>
+      <p class="sp-label">Por qué Streamer Pro</p>
+      <h2 class="sp-h2">Lo que te resuelve</h2>
+      <p class="sp-sub">Todo lo que necesitas para jugar, transmitir y sacar contenido de tus partidas, en un solo programa.</p>
+      <div class="sp-promesas">
+        {beneficios.map(p => (
+          <div class="sp-promesa"><i class={`fa-solid ${p.i}`} aria-hidden="true"></i><h3>{p.t}</h3><p>{p.d}</p></div>
         ))}
       </div>
     </div>
   </section>
 
+  <!-- La ventana -->
+  <section class="sp-sec">
+    <div class="sp-wrap">
+      <p class="sp-label">Todo a la mano</p>
+      <h2 class="sp-h2">Todo a la mano en una sola pantalla</h2>
+      <p class="sp-sub">Tus escenas, tu audio y lo que ve tu público, juntos. Sabes siempre qué está saliendo y si tu conexión va bien.</p>
+      <figure class="sp-shot">
+        <picture>
+          <source type="image/avif" srcset={`${V}/ui-en-vivo-960.avif 960w, ${V}/ui-en-vivo.avif 1600w`} sizes="(max-width:1180px) 100vw, 1140px">
+          <source type="image/webp" srcset={`${V}/ui-en-vivo-960.webp 960w, ${V}/ui-en-vivo.webp 1600w`} sizes="(max-width:1180px) 100vw, 1140px">
+          <img src={`${V}/ui-en-vivo.webp`} width="1600" height="900" loading="lazy" decoding="async" alt="Streamer Pro en vivo: la partida en horizontal y en vertical, el mezclador de audio y el botón Terminar">
+        </picture>
+        <figcaption>Streamer Pro transmitiendo en horizontal y vertical a la vez, y grabando.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Funciones -->
+  <section class="sp-sec" id="funciones">
+    <div class="sp-wrap">
+      <p class="sp-label">Para tu contenido</p>
+      <h2 class="sp-h2">Graba, ponte en cámara y suena bien</h2>
+      <p class="sp-sub">Todo esto ya funciona hoy. Lo que viene, más abajo.</p>
+      <div class="sp-funcs">
+        {funciones.map(f => (
+          <article class="sp-func" id={`f-${f.id}`}>
+            <div class="sp-func-txt">
+              <i class={`fa-solid ${f.i}`} aria-hidden="true"></i>
+              <h3>{f.t}</h3>
+              <p>{f.d}</p>
+                          </div>
+            {f.img && (
+              <div class="sp-func-img">
+                <picture>
+                  <source type="image/avif" srcset={`${V}/${f.img}.avif`}>
+                  <img src={`${V}/${f.img}.webp`} width={f.w} height={f.h} loading="lazy" decoding="async" alt={f.alt}>
+                </picture>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparador horizontal / vertical -->
+  <section class="sp-sec" id="formatos">
+    <div class="sp-wrap">
+      <p class="sp-label">Horizontal y vertical</p>
+      <h2 class="sp-h2">Una partida, dos formatos</h2>
+      <p class="sp-sub">Toca un formato y mira lo que sale. Con «Horizontal + Vertical» sales en los dos a la vez.</p>
+      <div class="sp-seg" role="tablist" aria-label="Formato">
+        <button type="button" role="tab" data-f="h" aria-selected="false"><i class="fa-solid fa-tv" aria-hidden="true"></i> Horizontal</button>
+        <button type="button" role="tab" data-f="hv" aria-selected="true"><i class="fa-solid fa-clone" aria-hidden="true"></i> Horizontal + Vertical</button>
+        <button type="button" role="tab" data-f="v" aria-selected="false"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Vertical</button>
+      </div>
+      <div class="sp-comp">
+        <div class="sp-stage" data-f="hv" id="sp-stage" aria-live="polite">
+          <figure class="sp-canvas c-h">
+            <figcaption>Horizontal · Twitch, YouTube, Kick</figcaption>
+            <picture><source type="image/avif" srcset={`${V}/lienzo-h.avif`}><img src={`${V}/lienzo-h.webp`} width="932" height="524" loading="lazy" decoding="async" alt="La partida en horizontal, con la cámara en la esquina"></picture>
+          </figure>
+          <figure class="sp-canvas c-v">
+            <figcaption>Vertical · TikTok, Reels, Shorts</figcaption>
+            <picture><source type="image/avif" srcset={`${V}/lienzo-v.avif`}><img src={`${V}/lienzo-v.webp`} width="294" height="524" loading="lazy" decoding="async" alt="La misma partida en vertical, con la cámara arriba"></picture>
+          </figure>
+        </div>
+        <div class="sp-comp-txt">
+          <h3 id="sp-f-t">{formatos.hv.t}</h3>
+          <p id="sp-f-d">{formatos.hv.d}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selector de destino -->
+  <section class="sp-sec" id="destinos">
+    <div class="sp-wrap">
+      <p class="sp-label">Destinos</p>
+      <h2 class="sp-h2">¿A dónde vas a salir?</h2>
+      <p class="sp-sub">Escoge tu plataforma y mira cómo se configura. La dirección del servidor ya viene puesta: tú solo pegas tu clave.</p>
+      <div class="sp-dest">
+        <div class="sp-dest-list" role="tablist" aria-label="Plataforma">
+          {destinos.map((d, i) => (
+            <button type="button" role="tab" id={`tab-${d.id}`} aria-controls={`dest-${d.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><i class={d.i} aria-hidden="true"></i>{d.n}</button>
+          ))}
+        </div>
+        <div>
+          {destinos.map((d, i) => (
+            <div class="sp-dest-panel" role="tabpanel" id={`dest-${d.id}`} aria-labelledby={`tab-${d.id}`} hidden={i !== 0}>
+              <h3><i class={d.i} aria-hidden="true"></i> {d.n}</h3>
+              <dl class="sp-dest-meta">
+                <div><dt>Sale en</dt><dd>{d.formatos}</dd></div>
+                <div><dt>Servidor</dt><dd>{d.servidor.includes('://') ? <code>{d.servidor}</code> : d.servidor}</dd></div>
+                <div><dt>Calidad sugerida</dt><dd>{d.kbps === '—' ? 'El que aguante tu conexión' : `${d.kbps} kbps`}</dd></div>
+              </dl>
+              <ol>{d.pasos.map(p => <li set:html={p} />)}</ol>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo empezar -->
   <section class="sp-sec" id="empezar">
     <div class="sp-wrap">
       <p class="sp-label">Cómo empezar</p>
-      <h2 class="sp-h2">De cero a en vivo en Corillo</h2>
+      <h2 class="sp-h2">De la descarga a en vivo</h2>
       <div class="sp-steps">
         <ol>
-          <li><h3>Bájala</h3><p>Descarga <code>Streamer Pro.exe</code> y ponla en una carpeta suya, por ejemplo <code>C:\streamerpro</code>.</p></li>
-          <li><h3>Ábrela</h3><p>La primera vez te ofrece bajar FFmpeg (unos 35 MB). Dile que sí y lo deja en la misma carpeta.</p></li>
-          <li><h3>Escoge Corillo.live</h3><p>En Plataforma escoge Corillo.live y pega tu clave de transmisión. La dirección del servidor se llena sola.</p></li>
-          <li><h3>Escoge la fuente y dale Start</h3><p>Carpeta, archivo, en línea o pantalla; el perfil de calidad, y a transmitir.</p></li>
+          <li><h3>Descomprime el .zip</h3><p>En una carpeta suya, por ejemplo <code>C:\StreamerPro4</code>. No se instala nada y no toca tu OBS.</p></li>
+          <li><h3>Abre <code>StreamerPro4.exe</code></h3><p>Si Windows avisa que es una app desconocida (todavía no está firmada), dale a «Más información» y «Ejecutar de todas formas».</p></li>
+          <li><h3>Escoge plataforma y pega tu clave</h3><p>En Ajustes. Dale a «Probar conexión» y te dice qué calidad aguanta tu internet. Los clips: <span class="sp-kbd" aria-label="Control más Alt más C"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>C</kbd></span></p></li>
+          <li><h3>Arma tu escena y dale a SALIR EN VIVO</h3><p>Pantalla, juego, cámara, video o música. O dale a GRABAR para guardarla sin transmitir.</p></li>
         </ol>
         <div class="sp-box">
           <h3>Tus datos para Corillo</h3>
-          <p>Si usas otro programa (OBS, por ejemplo), estos son los mismos datos.</p>
+          <p>Sirven también para OBS u otro programa.</p>
           <p class="sp-copy-l">Servidor</p>
           <div class="sp-copy"><code>{SERVIDOR}</code><button type="button" data-copiar={SERVIDOR}>Copiar</button></div>
-          <p class="sp-copy-l">Clave de transmisión</p>
-          <p style="margin:0 0 16px">Está en <a href="/perfil/" style="color:var(--crl-accent)">tu perfil</a>. ¿No tienes canal? <a href="/join/" style="color:var(--crl-accent)">Créalo gratis</a>.</p>
+          <p class="sp-copy-l">Canal y clave</p>
+          <p>Están en <a href="/perfil/">tu perfil</a>. ¿No tienes canal? <a href="/join/">Créalo gratis</a>.</p>
           <a class="sp-btn" href="/configuracion/"><i class="fa-solid fa-gear" aria-hidden="true"></i> Guía de configuración</a>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Color -->
+  <section class="sp-sec">
+    <div class="sp-wrap sp-oss">
+      <div>
+        <p class="sp-label">Para tu cámara</p>
+        <h2 class="sp-h2">Color de cine, si lo quieres</h2>
+        <p class="sp-sub">¿Tu cámara saca la imagen lavada porque graba en Log? Streamer Pro le devuelve el color con un clic. También trae looks de Corillo y puedes usar tu propia carpeta de LUTs, viendo cómo se ve tu cámara con cada uno. Si no lo usas, no gasta nada.</p>
+      </div>
+      <figure class="sp-shot">
+        <picture><source type="image/avif" srcset={`${V}/galeria-luts.avif`}><img src={`${V}/galeria-luts.webp`} width="900" height="760" loading="lazy" decoding="async" alt="Galería de looks de color, con buscador y una muestra de cada uno"></picture>
+        <figcaption>Escoges el look viendo cómo se ve tu cámara con cada uno.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- En camino -->
   <section class="sp-sec">
     <div class="sp-wrap">
-      <p class="sp-label">¿Es para ti?</p>
-      <h2 class="sp-h2">No es OBS, y esa es la idea</h2>
-      <p class="sp-sub">OBS es una sala de producción. Streamer Pro es el cable que lleva el video a la plataforma y no se suelta.</p>
-      <div class="sp-vs">
-        <div class="sp-yo">
-          <h3>Usa Streamer Pro si…</h3>
-          <ul>
-            <li>quieres un canal de clips o repeticiones 24/7</li>
-            <li>vas a transmitir un video o un evento ya grabado</li>
-            <li>quieres que tus jugadas salgan al stream solas</li>
-            <li>quieres programar un stream y olvidarte</li>
-          </ul>
+      <p class="sp-label">En camino</p>
+      <h2 class="sp-h2">Lo que viene</h2>
+      <p class="sp-sub">Todavía no está, pero ya se está trabajando. Sale cuando esté listo y estable, sin fecha prometida.</p>
+      <div class="sp-cards">
+        <div class="sp-card sp-soon"><i class="fa-solid fa-table-cells" aria-hidden="true"></i><h3>Stream Deck</h3><p>Un plugin para cambiar escenas, silenciar el micrófono, grabar o guardar un clip desde los botones.</p></div>
+        <div class="sp-card sp-soon"><i class="fa-solid fa-bookmark" aria-hidden="true"></i><h3>Marcadores</h3><p>Marca la jugada con una tecla y la encuentras fácil después.</p></div>
+        <div class="sp-card sp-soon"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i><h3>Voz lista con un clic</h3><p>Tu micrófono claro y parejo, sin ruido, con un solo clic.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Código abierto y cómo se construye -->
+  <section class="sp-sec" id="codigo-abierto">
+    <div class="sp-wrap">
+      <p class="sp-label">Código abierto</p>
+      <h2 class="sp-h2">Lo puedes revisar todo</h2>
+      <p class="sp-sub">El código, las pruebas y la forma en que se construye cada versión están a la vista en GitHub. Ningún archivo que bajas de aquí se compila a mano en una computadora: lo hace GitHub, desde el código público.</p>
+      <div class="sp-oss">
+        <div>
+          <dl class="sp-facts">
+            <div><dt>Repositorio</dt><dd><a href={REPO} target="_blank" rel="noopener">github.com/marcosstgo/Streamer</a> (público). Streamer Pro 4 está en la rama <a href={RAMA4} target="_blank" rel="noopener"><code>streamer-pro-4</code></a>.</dd></div>
+            <div><dt>Licencia</dt><dd><a href={LICENCIA} target="_blank" rel="noopener">GPL-3.0 o posterior</a>. © 2026 Marcos Santiago.</dd></div>
+            <div><dt>Terceros</dt><dd>OBS Studio 33.0.3 / libobs (GPL-2.0 o posterior), sin modificar; FFmpeg y x264. Detalle en <a href={TERCEROS} target="_blank" rel="noopener">THIRD-PARTY-NOTICES.md</a>. Streamer Pro no está afiliado al OBS Project.</dd></div>
+            <div><dt>Lenguaje</dt><dd>C# y .NET (WPF), con una envoltura propia de libobs, sin librerías de terceros para hablar con el motor.</dd></div>
+            <div><dt>Versiones</dt><dd><a href={`${REPO}/releases`} target="_blank" rel="noopener">Releases en GitHub</a>, cada una con su <code>.zip</code> y su <code>.sha256</code>. <a href="/streamer-pro/historial/">Historial completo</a>.</dd></div>
+          </dl>
+          <div class="sp-verify">
+            <p>Para comprobar tu descarga en Windows (PowerShell), el resultado tiene que ser igual a este SHA-256:</p>
+            {rel?.sha && <pre style="margin-bottom:10px;color:#3ddc97">{rel.sha}</pre>}
+            <pre>Get-FileHash .\{rel ? rel.nombre : 'StreamerPro4-<versión>-win-x64.zip'} -Algorithm SHA256</pre>
+          </div>
         </div>
         <div>
-          <h3>Usa OBS si…</h3>
-          <ul>
-            <li>vas con cámara, escenas y transiciones</li>
-            <li>necesitas alertas, chat en pantalla o fuentes de navegador</li>
-            <li>mezclas varias fuentes a la vez</li>
-          </ul>
+          <h3 style="margin:0 0 16px;font-size:1.1rem">Cómo se construye cada versión</h3>
+          <ol class="sp-pipe">
+            {pipeline.map(p => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}
+          </ol>
+          <p class="sp-dl" style="margin:0 0 16px">En la PC de Marcos: una hora de Battlefield 6 en vivo sin perder un cuadro.</p>
+          <p class="sp-cta"><a class="sp-btn" href={WORKFLOW} target="_blank" rel="noopener"><i class="fa-solid fa-file-code" aria-hidden="true"></i> El workflow</a> <a class="sp-btn" href={ACCIONES} target="_blank" rel="noopener"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Corridas en GitHub Actions</a></p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sp-sec sp-faq">
+  <!-- Política de firma (borrador) -->
+  <section class="sp-sec" id="firma">
+    <div class="sp-wrap">
+      <p class="sp-label">Firma de código</p>
+      <h2 class="sp-h2">Política de firma</h2>
+      <div class="sp-policy">
+        <span class="sp-draft">BORRADOR · PENDIENTE</span>
+        <p><strong>Hoy los archivos de Streamer Pro no están firmados</strong>, por eso Windows avisa que es una app desconocida. Estamos solicitando la firma de código gratuita para proyectos de código abierto. Cuando se apruebe, esta sección dirá quién la da y cómo se aplica.</p>
+        <h3>Qué se firma</h3>
+        <ul>
+          <li>Solo los archivos que construye GitHub Actions desde el código público de este repositorio, con el workflow de arriba.</li>
+          <li>Solo versiones publicadas con una etiqueta (<code>v4…</code>). Nada compilado a mano ni de otro repositorio.</li>
+        </ul>
+        <h3>Quién decide</h3>
+        <ul>
+          <li>Autor, cambios y revisión: Marcos Santiago (dueño del repositorio).</li>
+          <li>Aprobación de cada firma: Marcos Santiago, a mano, versión por versión.</li>
+        </ul>
+        <h3>Privacidad</h3>
+        <p>Este programa no envía información a otros sistemas en la red salvo lo que el usuario pide (su transmisión, la prueba de conexión) y lo que se explica en <a href="#privacidad">Privacidad</a>: buscar versiones nuevas en GitHub y la lista de servicios del motor de OBS.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacidad -->
+  <section class="sp-sec" id="privacidad">
+    <div class="sp-wrap">
+      <p class="sp-label">Privacidad</p>
+      <h2 class="sp-h2">Qué datos toca Streamer Pro 4</h2>
+      <p class="sp-sub">Revisado en el código de la beta 6. Nada se manda a Corillo ni a terceros, salvo tu transmisión a la plataforma que escojas y lo que se explica aquí.</p>
+      <div class="sp-cards">
+        {privacidad.map(p => (
+          <div class="sp-card"><i class={`fa-solid ${p.i}`} aria-hidden="true"></i><h3>{p.t}</h3><p>{p.d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="sp-sec sp-faq" id="preguntas">
     <div class="sp-wrap">
       <p class="sp-label">Preguntas</p>
       <h2 class="sp-h2">Lo que más preguntan</h2>
       {preguntas.map(p => (
         <details>
           <summary>{p.q}</summary>
-          <p set:html={p.a} />
+          <p>{p.a}</p>
         </details>
       ))}
     </div>
@@ -358,24 +703,81 @@ const ld = {
 
   <section class="sp-end">
     <div class="sp-wrap">
-      <h2 class="sp-h2">¿Listo para transmitir?</h2>
-      <p class="sp-sub" style="margin:0 auto 24px">Gratis, sin cuenta y sin instalar nada más.</p>
+      <h2 class="sp-h2">Tu partida. Tu stream.</h2>
+      <p class="sp-sub" style="margin:0 auto 24px">Gratis, sin cuenta y sin anuncios. Si algo falla, avísanos en el <a href="/discord/">Discord de Corillo</a>.</p>
       <div class="sp-cta">
-        <a class="sp-btn sp-btn-main" href={DESCARGA}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar <small>v{version}</small></a>
-        <a class="sp-btn" href={`${REPO}/releases`} target="_blank" rel="noopener"><i class="fa-solid fa-list" aria-hidden="true"></i> Versiones y cambios</a>
-        <a class="sp-btn" href="/streamer-pro/historial/"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Historial de versiones</a>
+        <a class="sp-btn sp-btn-main" href={DESCARGA4}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar Streamer Pro 4 <small>v{version4Txt}</small></a>
+        <a class="sp-btn" href={rel ? rel.pagina : RESPALDO4} target="_blank" rel="noopener"><i class="fa-solid fa-list" aria-hidden="true"></i> Notas de la versión</a>
+        <a class="sp-btn" href="/streamer-pro/4/"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Novedades de cada beta</a>
+        <a class="sp-btn" href="/streamer-pro/historial/"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Historial</a>
       </div>
-      <p class="sp-credit">Hecho por Marcos Santiago para Corillo. Usa <a href="https://ffmpeg.org" target="_blank" rel="noopener">FFmpeg</a>, que es software independiente.</p>
+      <p class="sp-credit">Hecho en Puerto Rico por Marcos Santiago para Corillo y para cualquier plataforma. Usa <a href="https://obsproject.com" target="_blank" rel="noopener">OBS Studio</a> (libobs, GPL-2.0 o posterior) y <a href="https://ffmpeg.org" target="_blank" rel="noopener">FFmpeg</a>. Streamer Pro no está afiliado al OBS Project. Twitch, YouTube, Kick, Facebook, TikTok y Battlefield son marcas de sus dueños.</p>
     </div>
   </section>
 </div>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('.sp-tab').forEach(b => b.addEventListener('click', () => {
-    const m = b.dataset.m;
-    document.querySelectorAll<HTMLButtonElement>('.sp-tab').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    document.querySelectorAll<HTMLElement>('.sp-frame picture').forEach(p => { p.hidden = p.dataset.m !== m; });
+  // Video de la portada: no carga nada hasta que se ve; vertical en el teléfono de pie. Sin autoplay si se pide ahorrar datos o menos movimiento.
+  const box = document.getElementById('sp-promo');
+  const vid = box?.querySelector('video');
+  if (box && vid) {
+    const vertical = matchMedia('(max-width:700px) and (orientation:portrait)').matches;
+    const ahorro = (navigator as any).connection?.saveData || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cargado = false;
+    const cargar = (jugar: boolean) => {
+      if (!cargado) { cargado = true; vid.src = (vertical ? vid.dataset.v : vid.dataset.h) || ''; vid.preload = 'metadata'; }
+      if (jugar) vid.play().catch(() => {});
+    };
+    vid.addEventListener('playing', () => vid.classList.add('sp-on'));
+    vid.addEventListener('loadeddata', () => { if (ahorro) vid.classList.add('sp-on'); });
+    // Se carga y se reproduce al verse; si sale de la vista se pausa (no gasta batería) y vuelve al regresar,
+    // salvo que la persona lo haya pausado con los controles.
+    let pausaPropia = false, pausaNuestra = false;
+    vid.addEventListener('pause', () => { if (!pausaNuestra) pausaPropia = true; pausaNuestra = false; });
+    vid.addEventListener('play', () => { pausaPropia = false; });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => {
+        for (const e of es) {
+          if (e.isIntersecting) cargar(!ahorro && !pausaPropia);
+          else if (cargado && !vid.paused) { pausaNuestra = true; vid.pause(); }
+        }
+      }, { threshold: 0.25 }).observe(box);
+    } else cargar(!ahorro);
+  }
+
+  // Comparador de formatos.
+  const textos: Record<string, { t: string; d: string }> = {
+    h: { t: 'Horizontal', d: 'El de siempre, 16:9, para Twitch, YouTube, Kick o Corillo.' },
+    hv: { t: 'Horizontal + Vertical', d: 'Los dos a la vez desde la misma escena: horizontal para Twitch o Corillo y vertical para TikTok, Reels o Shorts. Cada uno con su destino; o el vertical solo se graba.' },
+    v: { t: 'Vertical', d: 'Solo 9:16 (1080×1920), con acomodos listos: cámara arriba y juego abajo, burbuja, juego solo o pantalla partida.' },
+  };
+  const stage = document.getElementById('sp-stage');
+  document.querySelectorAll<HTMLButtonElement>('.sp-seg button').forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.f || 'hv';
+    document.querySelectorAll('.sp-seg button').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+    if (stage) stage.dataset.f = f;
+    const t = document.getElementById('sp-f-t'), d = document.getElementById('sp-f-d');
+    if (t) t.textContent = textos[f].t; if (d) d.textContent = textos[f].d;
   }));
+
+  // Selector de destino (pestañas con flechas).
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.sp-dest-list button'));
+  const escoger = (b: HTMLButtonElement, foco = false) => {
+    tabs.forEach(x => { const on = x === b; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+      const p = document.getElementById(x.getAttribute('aria-controls') || ''); if (p) p.hidden = !on; });
+    if (foco) b.focus();
+    b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => escoger(b));
+    b.addEventListener('keydown', e => {
+      const k = e.key; let j = -1;
+      if (k === 'ArrowDown' || k === 'ArrowRight') j = (i + 1) % tabs.length;
+      if (k === 'ArrowUp' || k === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      if (j >= 0) { e.preventDefault(); escoger(tabs[j], true); }
+    });
+  });
+
   document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach(b => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(b.dataset.copiar || ''); b.textContent = '¡Copiado!'; }
     catch { b.textContent = 'Cópialo a mano'; }
