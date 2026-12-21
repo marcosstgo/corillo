@@ -1200,6 +1200,11 @@ overlays.bind(lambda: _http)
 app.include_router(overlays.router)
 
 
+# ── Informes de diagnóstico de Streamer Pro 4 (/api/sp4/informe) ──
+import sp4_informes
+app.include_router(sp4_informes.router)
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -1209,6 +1214,7 @@ def health():
 async def startup():
     global _http
     _http = httpx.AsyncClient(timeout=8, limits=httpx.Limits(max_connections=10, max_keepalive_connections=3))
+    sp4_informes.arrancar()
 
 
 @app.on_event("shutdown")
