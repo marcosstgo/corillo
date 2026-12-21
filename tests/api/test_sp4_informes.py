@@ -165,3 +165,10 @@ def test_ver(cli):
     assert "Últimos 1 eventos" in out and "falló" in out
     out = subprocess.run([sys.executable, ver, "SP4-7K2Q", "log"], env=env, capture_output=True, text=True).stdout
     assert "Salida: Started" in out
+
+
+def test_carpetas_privadas(cli):
+    c, s, carpeta = cli
+    assert post(c, informe()).status_code == 200
+    assert oct(carpeta.stat().st_mode & 0o777) == "0o700"
+    assert all(oct(d.stat().st_mode & 0o777) == "0o700" for d in carpeta.iterdir() if d.is_dir())

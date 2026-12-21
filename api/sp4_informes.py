@@ -247,7 +247,9 @@ def guardar(d: dict) -> str:
     d["codigo"] = codigo
     d["recibido"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     carpeta = DIR / _hoy()
-    carpeta.mkdir(parents=True, exist_ok=True, mode=0o700)
+    DIR.mkdir(parents=True, exist_ok=True, mode=0o700)
+    os.chmod(DIR, 0o700)            # mode= solo vale para la última carpeta; la raíz salía 755 (21-dic)
+    carpeta.mkdir(exist_ok=True, mode=0o700)
     tmp = carpeta / f".{codigo}.tmp"
     with gzip.open(tmp, "wt", encoding="utf-8") as f:
         json.dump(d, f, ensure_ascii=False)
