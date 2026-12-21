@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20T05:23-04:00",
+ "actualizado": "2026-12-21T05:23-04:00",
  "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
   {
@@ -2105,7 +2105,9 @@
    "estudio": "GuruGuru",
    "editora": "Nippon Ichi Software",
    "grande": false,
-   "region": ""
+   "region": "",
+   "appid": 4880110,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4880110/57f581328ced3123f4af0a7088aca2b3fbb70d95/header.jpg"
   },
   {
    "titulo": "They Are Here: Alien Abduction Horror",
@@ -2123,7 +2125,9 @@
    "estudio": "DEKLAZON",
    "editora": "PQube",
    "grande": false,
-   "region": ""
+   "region": "",
+   "appid": 1547540,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1547540/5a62c4cf9b8056d882c77454682b00f36f6d4d91/header.jpg"
   },
   {
    "titulo": "Sagas of Lumin",
@@ -3775,6 +3779,24 @@
    "editora": "",
    "grande": false,
    "region": ""
+  },
+  {
+   "titulo": "Stronghold 4",
+   "slug": "stronghold-4",
+   "fecha": "2027-04-20",
+   "plataformas": [
+    "pc"
+   ],
+   "tipo": "Acceso anticipado",
+   "generos": [
+    "Estrategia en tiempo real"
+   ],
+   "estudio": "Firefly Studios",
+   "editora": "",
+   "grande": true,
+   "region": "",
+   "appid": 2153760,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2153760/c10b801e40c8e04cd8a46f363639837b4921eeb2/header.jpg"
   }
  ]
 }
