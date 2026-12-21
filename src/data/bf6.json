@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T18:35:22+00:00",
+ "actualizado": "2026-12-21T19:24:40+00:00",
  "noticias": [
   {
    "gid": "1852363463748298",
@@ -178,8 +178,15 @@
    "id": "UCkMIq70Im_rSUo8KXMVDlXQ",
    "pr": true,
    "url": "https://www.youtube.com/@CaptMatojo07",
-   "en_vivo": null,
+   "en_vivo": "u83Sg4a6S1Q",
    "videos": [
+    {
+     "id": "u83Sg4a6S1Q",
+     "titulo": "🎮 BF6 | 🚨 ¡LA BATALLA NOS ESPERA! HOY TOCA DISFRUTAR EN ZONA DE COMBATE ⚔️",
+     "detalle": "20 lo están viendo",
+     "vivo": true,
+     "directo": true
+    },
     {
      "id": "Tal8TOalLK8",
      "titulo": "🎮 BF6 | 🚨 ¡LA BATALLA NOS ESPERA! HOY TOCA DISFRUTAR EN ZONA DE COMBATE ⚔️",
@@ -226,13 +233,6 @@
      "id": "lfyjG4x1o2Q",
      "titulo": "🎮 BF6 | 😎 ¡LA ÚLTIMA BATALLA DEL DÍA! 🔥 UN RATITO DE DIVERSIÓN CON LOS CHANCLETEROS 🌙",
      "detalle": "683 · Transmitido hace 3 sem.",
-     "vivo": false,
-     "directo": true
-    },
-    {
-     "id": "ZOrJnC4D8yE",
-     "titulo": "🚨 BF6 | ¡VIERNES DE EMERGENCIA! ⚡ PROTOCOLO ELITE ACTIVADO 🔥 LET'S GO!",
-     "detalle": "889 · Transmitido hace 3 sem.",
      "vivo": false,
      "directo": true
     }
