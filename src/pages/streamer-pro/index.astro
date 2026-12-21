@@ -1,7 +1,7 @@
 ---
 import SiteShell from '../../layouts/SiteShell.astro';
 // Streamer Pro — rediseño (20-dic-2026, propuesta aprobada por Marcos para vista previa; NO publicado).
-// La página principal pasa a ser de Streamer Pro 4 (beta), con Streamer Pro 3 como la versión estable de siempre.
+// 20-dic-2026, decisión de Marcos: Streamer Pro 4 es la versión única. Streamer Pro 3 ya no se ofrece aquí (solo queda en /historial/).
 // Meta de Marcos: «un programa confiable, estable, seguro y nítido». Sirve también para la solicitud a SignPath Foundation:
 // código abierto, cómo se construye y publica, política de firma (borrador) y privacidad.
 // REGLA: todo lo que dice esta página está comprobado en el código de la etiqueta v4.0.0-beta.6 del repo marcosstgo/Streamer
@@ -15,7 +15,6 @@ const ACCIONES = `${REPO}/actions/workflows/streamer-pro-4.yml`;
 const LICENCIA = `${REPO}/blob/streamer-pro-4/LICENSE`;
 const TERCEROS = `${REPO}/blob/streamer-pro-4/THIRD-PARTY-NOTICES.md`;
 const RESPALDO4 = `${REPO}/releases/tag/v4.0.0-beta.6`;
-const DESCARGA3 = `${REPO}/releases/latest/download/Streamer.Pro.exe`;
 const SERVIDOR = 'rtmp://media.corillo.live/live/';
 const V = '/streamer-pro/v4';
 const gh = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'corillo-build' };
@@ -47,29 +46,29 @@ const DESCARGA4 = rel ? rel.url : RESPALDO4;
 const version4 = rel ? rel.version : '4.0.0-beta.6';
 const version4Txt = version4.replace('-beta.', ' beta ');
 
-// Streamer Pro 3 (estable): releases/latest.
-let version3 = '3.1.0';
-try {
-  const r = await fetch('https://api.github.com/repos/marcosstgo/Streamer/releases/latest', { headers: gh, signal: AbortSignal.timeout(8000) });
-  if (r.ok) { const j = await r.json(); if (j.tag_name) version3 = String(j.tag_name).replace(/^v/, ''); }
-} catch {}
-
-// Promesas: cada una con su prueba (números medidos en la PC de Marcos y en el CI).
-const promesas = [
-  { i: 'fa-shield-heart', t: 'Confiable', d: 'Antes de cada versión, GitHub abre la app de verdad, transmite 150 segundos al canal de pruebas de Corillo y exige 0 cuadros perdidos. Si algo falla, la versión no sale.' },
-  { i: 'fa-gauge-high', t: 'Estable', d: 'Por dentro corre el motor de OBS Studio 33 (libobs). En la PC de Marcos: 63 minutos de Battlefield 6 en partida sin perder un cuadro.' },
-  { i: 'fa-lock', t: 'Seguro', d: 'Tu clave se guarda cifrada con la protección de Windows (DPAPI), una por plataforma, y nunca sale en el registro. Las actualizaciones se comprueban con SHA-256 antes de instalarse.' },
-  { i: 'fa-gem', t: 'Nítido', d: '1080p a 6000 kbps de fábrica. Codifica con la tarjeta NVIDIA (NVENC) si la tienes; si no, con el procesador (x264).' },
+// La meta (títulos de Marcos) con lo que significa para el usuario. Verificado en v4.0.0-beta.6:
+// reconexión de rtmp_output (ObsStream), NVENC si hay NVIDIA, clave con DPAPI y una por plataforma, 1080p de fábrica y vertical 1080×1920.
+const meta = [
+  { i: 'fa-shield-heart', t: 'Confiable', d: 'No te deja a mitad del stream: si se cae tu internet, vuelve a conectar solo.' },
+  { i: 'fa-gauge-high', t: 'Estable', d: 'Tu juego sigue fluido: con tarjeta NVIDIA, la tarjeta hace el trabajo del stream y el procesador queda para jugar.' },
+  { i: 'fa-lock', t: 'Seguro', d: 'Tus claves se guardan cifradas en tu PC y nunca se mandan a otra plataforma. Sin anuncios ni rastreo.' },
+  { i: 'fa-gem', t: 'Nítido', d: 'La calidad del motor de OBS, en horizontal y vertical, a 1080p de fábrica.' },
+];
+// Beneficios de la portada (pedido de Marcos, 20-dic: lo que le importa a un gamer, sin números de pruebas).
+const beneficios = [
+  { i: 'fa-clone', t: 'Horizontal y vertical a la vez', d: 'Twitch o YouTube y TikTok desde un solo programa y una sola escena. O transmites el horizontal y el vertical se graba para tus reels.' },
+  { i: 'fa-scissors', t: 'Clips con una tecla', d: 'Pasó la jugada: Ctrl+Alt+C y se guardan los últimos segundos, aunque estés dentro del juego.' },
+  { i: 'fa-wifi', t: 'El bitrate ideal para tu internet', d: 'Antes de salir, mide tu internet y te dice qué calidad aguanta sin que se trabe.' },
+  { i: 'fa-language', t: 'En español, gratis y sin anuncios', d: 'Hecho en Puerto Rico. Sin cuenta, sin anuncios y sin rastreo. También en inglés.' },
+  { i: 'fa-arrows-rotate', t: 'Se actualiza con un clic', d: 'Te avisa cuando hay versión nueva y se pone al día sin tocar tus escenas. Nunca mientras estás en vivo.' },
+  { i: 'fa-cube', t: 'El motor de OBS por dentro', d: 'La misma calidad de OBS Studio, pero más sencillo. No tienes que instalar OBS.' },
 ];
 
 // Lo que trae la beta 6 (confirmado en el README y el código de v4.0.0-beta.6).
 const funciones = [
-  { id: 'grabar', i: 'fa-circle-dot', t: 'Graba sin transmitir', d: 'El botón GRABAR guarda tu partida en la PC sin clave ni internet: horizontal, vertical o los dos a la vez. Se guardan en Videos\\Streamer Pro.', img: 'grabar', w: 295, h: 590, alt: 'Panel Transmisión de Streamer Pro 4 grabando: botones PARAR GRABACIÓN y Guardar clip, contador REC y cuadros perdidos en 0' },
-  { id: 'clips', i: 'fa-scissors', t: 'Clips con Ctrl+Alt+C', d: 'Mientras transmites o grabas, Ctrl+Alt+C guarda los últimos 15 a 90 segundos, aunque estés dentro del juego. Clip vertical para TikTok y Reels, u horizontal para YouTube.' },
-  { id: 'conexion', i: 'fa-wifi', t: 'Prueba tu conexión', d: 'Mide tu subida sin salir en vivo y te recomienda el bitrate que aguanta tu internet, con margen para los tropiezos.', img: 'conexion', w: 518, h: 402, alt: 'Ventana Prueba de conexión: Conexión buena, recomendado 6000 kbps, con subida estable, latencia y conexiones fallidas' },
-  { id: 'camara', i: 'fa-video', t: 'Cámara con estilo y color', d: 'Redondeada, círculo o con borde y sombra suave. LUTs para cámaras en Log, looks de Corillo y tu propia carpeta de LUTs con muestras.', img: 'color', w: 382, h: 328, alt: 'Panel Color de Streamer Pro 4 con el look Noche gamer, Galería de LUTs, intensidad y Antes / después' },
-  { id: 'audio', i: 'fa-sliders', t: 'Audio claro', d: 'Mezclador con medidores. Opcional: bajar el juego cuando hablas y quitar el ruido del micrófono. Todo apagado de fábrica.' },
-  { id: 'update', i: 'fa-arrows-rotate', t: 'Se actualiza solo', d: 'Al abrir te avisa si hay versión nueva y se pone al día con un clic, nunca mientras estás en vivo. Si algo sale mal, vuelve a la versión anterior.' },
+  { id: 'grabar', i: 'fa-circle-dot', t: 'Graba sin transmitir', d: 'Juega sin salir en vivo y guarda la partida para editarla después: horizontal, vertical o las dos. No necesitas clave ni internet.', img: 'grabar', w: 295, h: 590, alt: 'Streamer Pro grabando, con los botones Parar grabación y Guardar clip' },
+  { id: 'camara', i: 'fa-video', t: 'Cámara con estilo y color', d: 'Tu cámara con esquinas redondas, en círculo o con borde y sombra. Y looks de color listos para darle otro ambiente.', img: 'color', w: 382, h: 328, alt: 'Panel de color de la cámara con el look Noche gamer y el botón Antes / después' },
+  { id: 'audio', i: 'fa-sliders', t: 'Audio claro', d: 'Si quieres, el juego baja solo cuando hablas y el ruido del micrófono se va. Tú decides: todo viene apagado.' },
 ];
 
 // Destinos: servidores y bitrate sugerido tal cual están en StreamTarget.cs y Vertical.cs (v4.0.0-beta.6).
@@ -81,9 +80,9 @@ const destinos = [
   { id: 'youtube', n: 'YouTube', i: 'fa-brands fa-youtube', formatos: 'Horizontal y vertical (Shorts)', servidor: 'rtmp://a.rtmp.youtube.com/live2', kbps: '9000',
     pasos: ['Escoge YouTube: el servidor se llena solo.', 'Pega la clave de transmisión de YouTube Studio → Emitir en directo.', 'Para el vertical usa la clave de una transmisión vertical aparte.'] },
   { id: 'kick', n: 'Kick', i: 'fa-solid fa-k', formatos: 'Horizontal', servidor: 'rtmps://fa723fc1b171.global-contribute.live-video.net:443/app', kbps: '8000',
-    pasos: ['Escoge Kick: viene con el servidor RTMPS de siempre.', 'Si el panel de Kick te da otro servidor (Stream URL), pégalo: el campo queda a la vista.', 'Pega tu clave (Stream Key).'] },
+    pasos: ['Escoge Kick: el servidor ya viene puesto.', 'Si el panel de Kick te da otro servidor (Stream URL), pégalo: el campo queda a la vista.', 'Pega tu clave (Stream Key).'] },
   { id: 'facebook', n: 'Facebook', i: 'fa-brands fa-facebook', formatos: 'Horizontal y vertical (Instagram / Facebook)', servidor: 'rtmps://live-api-s.facebook.com:443/rtmp', kbps: '6000',
-    pasos: ['Escoge Facebook: solo acepta conexión segura (RTMPS) y ya viene puesta.', 'Pega la clave de transmisión de Live Producer de Meta.', 'Para el vertical, el destino «Instagram / Facebook» usa el mismo servidor.'] },
+    pasos: ['Escoge Facebook: el servidor (con conexión segura) ya viene puesto.', 'Pega la clave de transmisión de Live Producer de Meta.', 'Para el vertical, el destino «Instagram / Facebook» usa el mismo servidor.'] },
   { id: 'tiktok', n: 'TikTok', i: 'fa-brands fa-tiktok', formatos: 'Vertical', servidor: 'El que te dé TikTok', kbps: '—',
     pasos: ['TikTok es un destino del vertical: escoge el formato «Horizontal + Vertical» o «Vertical».', 'Pega el servidor y la clave que te da TikTok. Cambian en cada LIVE.', 'TikTok no le da servidor y clave a todas las cuentas: si la tuya no los tiene, todavía no se puede.'] },
   { id: 'custom', n: 'Personalizado', i: 'fa-solid fa-server', formatos: 'Horizontal y vertical', servidor: 'El que escribas (RTMP o RTMPS)', kbps: '—',
@@ -91,9 +90,9 @@ const destinos = [
 ];
 
 const formatos = {
-  h: { t: 'Horizontal', d: 'El de siempre, 16:9, para Twitch, YouTube, Kick o Corillo.' },
-  hv: { t: 'Horizontal + Vertical', d: 'Los dos a la vez desde la misma escena: horizontal para Twitch o Corillo y vertical para TikTok, Reels o Shorts. Cada uno con su destino; o el vertical solo se graba.' },
-  v: { t: 'Vertical', d: 'Solo 9:16 (1080×1920), con acomodos listos: cámara arriba y juego abajo, burbuja, juego solo o pantalla partida.' },
+  h: { t: 'Horizontal', d: 'El de siempre, para Twitch, YouTube, Kick o Corillo.' },
+  hv: { t: 'Horizontal + Vertical', d: 'Sales en los dos a la vez con la misma escena: horizontal para Twitch y vertical para TikTok, Reels o Shorts. O transmites uno y el otro se graba.' },
+  v: { t: 'Vertical', d: 'Solo vertical, con acomodos listos: cámara arriba y juego abajo, cámara flotante, solo el juego o pantalla partida.' },
 };
 
 const pipeline = [
@@ -116,14 +115,15 @@ const privacidad = [
 
 const preguntas = [
   { q: '¿Cuánto cuesta?', a: 'Nada. Streamer Pro es gratis y de código abierto (GPL-3.0 o posterior). El código está en GitHub para quien lo quiera revisar o compilar.' },
-  { q: '¿Necesito OBS?', a: 'No. Streamer Pro 4 trae el motor de OBS Studio 33 por dentro, ya listo. No instala nada, no hace falta tener OBS y no toca el OBS que ya tengas.' },
-  { q: '¿Qué necesito para usarlo?', a: 'Windows 10 u 11 de 64 bits. La tarjeta NVIDIA es opcional: si la tienes, codifica con NVENC; si no, con el procesador (x264).' },
-  { q: 'Windows dice que es una app desconocida. ¿Es seguro?', a: 'Sale ese aviso porque el programa todavía no está firmado con un certificado. Bájalo solo de esta página o de GitHub y compara su SHA-256 (está junto al botón de descarga). Estamos solicitando la firma de código gratuita para proyectos de código abierto.' },
-  { q: '¿Funciona con juegos con anticheat?', a: 'Usa la misma captura de juego de OBS Studio, con su modo compatible con anticheat. Se probó una hora en Battlefield 6 en partida y 25 minutos en Bodycam sin perder un cuadro.' },
+  { q: '¿Necesito OBS?', a: 'No. Streamer Pro 4 trae el motor de OBS Studio por dentro, ya listo. No hace falta tener OBS y no toca el OBS que ya tengas.' },
+  { q: '¿Qué necesito para usarlo?', a: 'Windows 10 u 11 de 64 bits. La tarjeta NVIDIA es opcional: si la tienes, ella hace el trabajo del stream (NVENC); si no, lo hace el procesador.' },
+  { q: 'Windows dice que es una app desconocida. ¿Es seguro?', a: 'Sale ese aviso porque el programa todavía no está firmado con un certificado. Bájalo solo de esta página o de GitHub; si quieres, compara su SHA-256 (está en la sección Código abierto). Estamos solicitando la firma de código gratuita para proyectos de código abierto.' },
+  { q: '¿Funciona con juegos con anticheat?', a: 'Usa la misma captura de juego de OBS Studio, en su modo compatible con anticheat. Lo hemos usado en partidas de Battlefield 6 y Bodycam sin problemas.' },
   { q: '¿Puedo transmitir a TikTok?', a: 'Sí, como destino del vertical, si TikTok te da servidor y clave. TikTok no se los da a todas las cuentas; si la tuya no los tiene, todavía no se puede desde Streamer Pro.' },
   { q: '¿Dónde quedan mis grabaciones y clips?', a: 'En tu PC, en la carpeta Videos\\Streamer Pro (la puedes cambiar en Ajustes → Grabar en esta PC). Nunca se sube nada.' },
   { q: '¿Qué datos envía el programa?', a: 'Tu transmisión va solo a la plataforma que escojas. Además, al abrir consulta en GitHub si hay versión nueva y el motor de OBS baja su lista de servicios de obsproject.com. No tiene cuenta, analítica ni rastreo. El detalle está en la sección Privacidad de esta página.' },
-  { q: '¿Streamer Pro 3 o Streamer Pro 4?', a: 'Streamer Pro 4 es el futuro: escenas, cámara, vertical, grabar y clips, sobre el motor de OBS. Todavía es beta. Streamer Pro 3 es la versión estable para transmitir carpetas, archivos o fuentes en línea; las dos pueden estar en la misma PC.' },
+  { q: 'Dice beta. ¿Es estable?', a: 'Sí. Es beta porque sigue creciendo, no porque falle. Cada cambio se prueba transmitiendo de verdad antes de salir, y mejora cada semana: te avisa para ponerte al día con un clic.' },
+  { q: '¿Y Streamer Pro 3?', a: 'Ya no se desarrolla. Streamer Pro 4 es la versión que recomendamos y la única que recibe mejoras. Las versiones viejas siguen en el historial.' },
 ];
 
 const softwareLd = {
@@ -141,7 +141,7 @@ const softwareLd = {
   image: 'https://corillo.live/streamer-pro/v4/og-streamer-pro-4.jpg',
   screenshot: 'https://corillo.live/streamer-pro/v4/ui-en-vivo.webp',
   description: 'App gratis y de código abierto para Windows que transmite y graba con el motor de OBS Studio: horizontal y vertical a la vez, clips con una tecla, prueba de conexión y destinos Corillo, Twitch, YouTube, Kick, Facebook y TikTok.',
-  featureList: ['Horizontal y vertical a la vez', 'Grabar sin transmitir', 'Clips con Ctrl+Alt+C', 'Prueba de conexión con bitrate recomendado', 'Corillo, Twitch, YouTube, Kick, Facebook, TikTok y personalizado', 'Se actualiza solo'],
+  featureList: ['Horizontal y vertical a la vez', 'Grabar sin transmitir', 'Clips con Ctrl+Alt+C', 'Prueba de conexión con bitrate recomendado', 'En español e inglés', 'Corillo, Twitch, YouTube, Kick, Facebook, TikTok y personalizado', 'Se actualiza con un clic'],
   license: 'https://www.gnu.org/licenses/gpl-3.0.html',
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -192,6 +192,8 @@ const ld = {
       background:rgba(255,210,63,.14);color:#ffd23f;margin-left:8px;position:relative;top:-.5em}
     .sp-lead{font-size:1.14rem;line-height:1.6;color:var(--crl-muted);margin:0 0 24px;max-width:33em}
     .sp-lead strong{color:var(--crl-white);font-weight:600}
+    .sp-que{font-size:1.28rem;line-height:1.45;margin-bottom:12px}
+    .sp-que strong{font-weight:700}
     .sp-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
     .sp-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;
       border:1px solid var(--sp-line);color:var(--crl-white);background:var(--sp-card);transition:transform .15s,background .15s,border-color .15s}
@@ -202,6 +204,9 @@ const ld = {
     .sp-dl{margin:14px 0 0;font-size:.8rem;color:var(--crl-muted);line-height:1.6}
     .sp-dl code,.sp code{font-family:var(--crl-mono);font-size:.86em;background:rgba(245,248,255,.07);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
     .sp-sha{display:block;margin-top:4px;font-size:.68rem!important;letter-spacing:-.02em;word-break:break-all;max-width:100%}
+    .sp-beta-line{display:flex;gap:9px;align-items:flex-start;margin:18px 0 0;padding:11px 14px;border-radius:12px;border:1px solid rgba(61,220,151,.3);background:rgba(61,220,151,.07);font-size:.88rem;line-height:1.5;color:var(--crl-muted);max-width:36em}
+    .sp-beta-line i{color:#3ddc97;margin-top:3px}
+    .sp-beta-line strong{color:var(--crl-white)}
     .sp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
     .sp-chips li{display:flex;gap:7px;align-items:center;font-size:.82rem;padding:6px 11px;border-radius:999px;border:1px solid var(--sp-line);background:var(--sp-card);color:var(--crl-muted)}
     .sp-chips i{color:#3ddc97}
@@ -218,11 +223,17 @@ const ld = {
     .sp-h2{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.08;margin:0 0 12px;letter-spacing:-.015em}
     .sp-sub{color:var(--crl-muted);margin:0 0 30px;max-width:46em;line-height:1.65}
 
-    .sp-promesas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .sp-promesas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
     .sp-promesa{padding:22px;border-radius:18px;background:linear-gradient(170deg,rgba(255,106,61,.09),rgba(245,248,255,.02) 55%);border:1px solid var(--sp-line)}
     .sp-promesa i{font-size:1.3rem;color:var(--sp-or);margin-bottom:14px;display:block}
-    .sp-promesa h3{margin:0 0 8px;font-family:'Outfit',var(--crl-body);font-size:1.3rem}
+    .sp-promesa h3{margin:0 0 8px;font-family:'Outfit',var(--crl-body);font-size:1.15rem}
     .sp-promesa p{margin:0;color:var(--crl-muted);font-size:.92rem;line-height:1.55}
+    .sp-cpu{display:flex;align-items:center;gap:24px;padding:26px 28px;margin:6px 0 16px;border-radius:20px;border:1px solid rgba(255,106,61,.4);
+      background:linear-gradient(120deg,rgba(255,106,61,.18),rgba(255,106,61,.03) 60%)}
+    .sp-cpu b{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(3rem,7vw,4.6rem);line-height:1;color:var(--sp-or);white-space:nowrap}
+    .sp-cpu div{font-size:1.08rem;line-height:1.55;color:var(--crl-muted);max-width:36em}
+    .sp-cpu strong{display:block;color:var(--crl-white);font-size:1.3rem;font-family:'Outfit',var(--crl-body);margin-bottom:2px}
+    .sp-meta{grid-template-columns:repeat(4,1fr)}
     .sp-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
     .sp-num{padding:18px 20px;border-radius:16px;border:1px solid var(--sp-line);background:var(--sp-card)}
     .sp-num b{display:block;font-family:'Outfit',var(--crl-body);font-size:2rem;font-weight:800;color:var(--sp-or);line-height:1.1}
@@ -232,7 +243,7 @@ const ld = {
     .sp-shot picture img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--sp-line);box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
     .sp-shot figcaption{font-size:.78rem;color:var(--crl-muted);margin:10px 2px 0;line-height:1.5}
 
-    .sp-funcs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .sp-funcs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}
     .sp-func{display:flex;flex-direction:column;border-radius:18px;border:1px solid var(--sp-line);background:var(--sp-card);overflow:hidden}
     .sp-func-txt{padding:20px}
     .sp-func i{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:rgba(255,106,61,.13);color:var(--sp-or);margin-bottom:12px}
@@ -346,7 +357,7 @@ const ld = {
 
     @media (max-width:980px){
       .sp-hero-grid,.sp-steps,.sp-oss,.sp-comp{grid-template-columns:1fr}
-      .sp-promesas{grid-template-columns:repeat(2,1fr)}
+      .sp-promesas,.sp-meta{grid-template-columns:repeat(2,1fr)}
       .sp-funcs,.sp-cards{grid-template-columns:repeat(2,1fr)}
       .sp-dest{grid-template-columns:1fr}
       .sp-dest-list{flex-direction:row;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
@@ -358,7 +369,8 @@ const ld = {
     @media (max-width:600px){
       .sp-hero{padding-top:26px}
       .sp-brand svg{flex-basis:52px;width:52px;height:52px}
-      .sp-promesas,.sp-funcs,.sp-cards,.sp-vs,.sp-nums{grid-template-columns:1fr}
+      .sp-promesas,.sp-meta,.sp-funcs,.sp-cards,.sp-vs,.sp-nums{grid-template-columns:1fr}
+      .sp-cpu{flex-direction:column;align-items:flex-start;gap:10px;padding:22px}
       .sp-btn{width:100%;justify-content:center;flex-wrap:wrap}
       .sp-dest-meta{grid-template-columns:1fr}
       .sp-facts div{grid-template-columns:1fr;gap:4px}
@@ -380,18 +392,21 @@ const ld = {
           <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b2a8a"/><circle cx="38" cy="26" r="7.5" fill="#f5f8ff"/><circle cx="64" cy="26" r="7.5" fill="#ff6a3d"/><circle cx="24" cy="50" r="7.5" fill="#f5f8ff"/><circle cx="38" cy="74" r="7.5" fill="#f5f8ff"/><circle cx="64" cy="74" r="7.5" fill="#f5f8ff"/><path d="M47 37.5v25l22-12.5z" fill="#ff6a3d"/></svg>
           <h1 class="sp-title">Streamer Pro&nbsp;<span>4</span><em>BETA</em></h1>
         </div>
-        <p class="sp-lead">Transmite y graba tus partidas con el <strong>motor de OBS por dentro</strong> y una interfaz sencilla. <strong>Horizontal y vertical a la vez</strong>, clips con una tecla y Corillo, Twitch, YouTube, Kick, Facebook o TikTok. Hecho con cariño para gamers.</p>
+        <p class="sp-lead sp-que"><strong>Streamer Pro es un programa gratis para transmitir tus partidas en vivo a Twitch, YouTube, TikTok o Corillo, o para grabarlas en tu PC y editarlas después. Tú escoges: en vivo, grabado o las dos cosas a la vez.</strong></p>
+        <p class="sp-lead">Sales en horizontal y vertical a la vez, guardas la mejor jugada con una tecla y te dice qué calidad aguanta tu internet. Hecho con cariño para gamers, desde Puerto Rico.</p>
         <div class="sp-cta">
           <a class="sp-btn sp-btn-main" href={DESCARGA4}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar gratis <small>v{version4Txt}{rel && ` · ${rel.mb} MB`} · .zip</small></a>
           <a class="sp-btn" href={RAMA4} target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Ver el código</a>
         </div>
         {rel ? (
-          <p class="sp-dl">Windows de 64 bits · <code>{rel.nombre}</code>{rel.sha && <><br>SHA-256 <code class="sp-sha">{rel.sha}</code></>}</p>
+          <p class="sp-dl">Para Windows 10 y 11 · {rel.mb} MB · <a href="#codigo-abierto">cómo comprobar la descarga</a></p>
         ) : (
           <p class="sp-dl">Te lleva a la versión en GitHub: baja el archivo que termina en <code>-win-x64.zip</code>.</p>
         )}
+        <p class="sp-beta-line"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span><strong>Beta:</strong> estable, y mejora cada semana.</span></p>
         <ul class="sp-chips">
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> 0 cuadros perdidos en 63 min de BF6</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Horizontal + vertical a la vez</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> En español</li>
           <li><i class="fa-solid fa-check" aria-hidden="true"></i> Licencia GPL-3.0</li>
           <li><i class="fa-solid fa-check" aria-hidden="true"></i> Sin anuncios ni rastreo</li>
         </ul>
@@ -402,31 +417,43 @@ const ld = {
             <source media="(max-width:700px) and (orientation:portrait)" srcset={`${V}/poster-9x16.avif`} type="image/avif">
             <source media="(max-width:700px) and (orientation:portrait)" srcset={`${V}/poster-9x16.webp`} type="image/webp">
             <source srcset={`${V}/poster-16x9.avif`} type="image/avif">
-            <img src={`${V}/poster-16x9.webp`} width="1280" height="720" alt="Streamer Pro 4 con una partida de Battlefield 6 en la vista previa" fetchpriority="high">
+            <img src={`${V}/poster-16x9.webp`} width="1280" height="720" alt="Streamer Pro 4 transmitiendo una partida de Battlefield 6" fetchpriority="high">
           </picture>
           <video muted playsinline loop controls preload="none" aria-label="Video: Streamer Pro 4 en 76 segundos"
             data-h={`${V}/sp4-promo-16x9.mp4`} data-v={`${V}/sp4-promo-9x16.mp4`}></video>
         </div>
-        <p class="sp-media-note">Streamer Pro 4 en 76 segundos. La interfaz es la real de la beta 6, grabada en las pruebas automáticas de GitHub; en la vista previa, partidas de Battlefield 6 de Marcos.</p>
+        <p class="sp-media-note">Streamer Pro 4 en 76 segundos.</p>
       </div>
     </div>
   </section>
 
-  <!-- Promesas -->
+  <!-- La meta -->
   <section class="sp-sec">
     <div class="sp-wrap">
-      <p class="sp-label">La meta</p>
+      <p class="sp-label">Por qué confiar</p>
       <h2 class="sp-h2">Confiable, estable, seguro y nítido</h2>
-      <p class="sp-sub">Cada función nueva se mide antes de salir (CPU, tarjeta, memoria y cuadros perdidos) y viene apagada de fábrica. Si algo empeora, no sale.</p>
-      <div class="sp-promesas">
-        {promesas.map(p => (
+      <div class="sp-cpu">
+        <b>~7&nbsp;%</b>
+        <div><strong>Casi no usa tu computadora.</strong> Alrededor de 7 % de CPU transmitiendo en 1080p con una tarjeta NVIDIA (NVENC). Lo demás queda para tu juego.</div>
+      </div>
+      <div class="sp-promesas sp-meta">
+        {meta.map(p => (
           <div class="sp-promesa"><i class={`fa-solid ${p.i}`} aria-hidden="true"></i><h3>{p.t}</h3><p>{p.d}</p></div>
         ))}
       </div>
-      <div class="sp-nums">
-        <div class="sp-num"><b>63 min</b><span>de Battlefield 6 en partida, en vivo, sin perder un cuadro</span></div>
-        <div class="sp-num"><b>25 min</b><span>de Bodycam con la captura de juego, 0 cuadros perdidos</span></div>
-        <div class="sp-num"><b>~7 %</b><span>de CPU transmitiendo en 1080p con NVENC</span></div>
+    </div>
+  </section>
+
+  <!-- Beneficios -->
+  <section class="sp-sec">
+    <div class="sp-wrap">
+      <p class="sp-label">Por qué Streamer Pro</p>
+      <h2 class="sp-h2">Lo que te resuelve</h2>
+      <p class="sp-sub">Todo lo que necesitas para jugar, transmitir y sacar contenido de tus partidas, en un solo programa.</p>
+      <div class="sp-promesas">
+        {beneficios.map(p => (
+          <div class="sp-promesa"><i class={`fa-solid ${p.i}`} aria-hidden="true"></i><h3>{p.t}</h3><p>{p.d}</p></div>
+        ))}
       </div>
     </div>
   </section>
@@ -434,16 +461,16 @@ const ld = {
   <!-- La ventana -->
   <section class="sp-sec">
     <div class="sp-wrap">
-      <p class="sp-label">Todo en una ventana</p>
-      <h2 class="sp-h2">Ves lo que sale al aire, mientras sale</h2>
-      <p class="sp-sub">Escenas y fuentes a la izquierda, la vista previa en el centro, el mezclador abajo y el estado de la transmisión a la derecha: tiempo en el aire, bitrate, cuadros perdidos y CPU.</p>
+      <p class="sp-label">Todo a la mano</p>
+      <h2 class="sp-h2">Todo a la mano en una sola pantalla</h2>
+      <p class="sp-sub">Tus escenas, tu audio y lo que ve tu público, juntos. Sabes siempre qué está saliendo y si tu conexión va bien.</p>
       <figure class="sp-shot">
         <picture>
           <source type="image/avif" srcset={`${V}/ui-en-vivo-960.avif 960w, ${V}/ui-en-vivo.avif 1600w`} sizes="(max-width:1180px) 100vw, 1140px">
           <source type="image/webp" srcset={`${V}/ui-en-vivo-960.webp 960w, ${V}/ui-en-vivo.webp 1600w`} sizes="(max-width:1180px) 100vw, 1140px">
-          <img src={`${V}/ui-en-vivo.webp`} width="1600" height="900" loading="lazy" decoding="async" alt="Streamer Pro 4 en vivo en horizontal y vertical a la vez, grabando: vista previa de los dos lienzos, mezclador de audio, botón TERMINAR, 0 cuadros perdidos y actividad">
+          <img src={`${V}/ui-en-vivo.webp`} width="1600" height="900" loading="lazy" decoding="async" alt="Streamer Pro en vivo: la partida en horizontal y en vertical, el mezclador de audio y el botón Terminar">
         </picture>
-        <figcaption>Beta 6 en vivo a Corillo en horizontal y vertical, grabando los dos. Ventana real de las pruebas de GitHub (por eso dice «TU CÁMARA» donde iría la tuya); en la vista previa, una partida de Marcos.</figcaption>
+        <figcaption>Streamer Pro transmitiendo en horizontal y vertical a la vez, y grabando.</figcaption>
       </figure>
     </div>
   </section>
@@ -451,9 +478,9 @@ const ld = {
   <!-- Funciones -->
   <section class="sp-sec" id="funciones">
     <div class="sp-wrap">
-      <p class="sp-label">Lo que trae la beta 6</p>
-      <h2 class="sp-h2">Pensado para el que juega y transmite</h2>
-      <p class="sp-sub">Todo esto ya funciona y está probado en GitHub y en la PC de Marcos. Lo que todavía no está, va abajo como «en camino».</p>
+      <p class="sp-label">Para tu contenido</p>
+      <h2 class="sp-h2">Graba, ponte en cámara y suena bien</h2>
+      <p class="sp-sub">Todo esto ya funciona hoy. Lo que viene, más abajo.</p>
       <div class="sp-funcs">
         {funciones.map(f => (
           <article class="sp-func" id={`f-${f.id}`}>
@@ -461,8 +488,7 @@ const ld = {
               <i class={`fa-solid ${f.i}`} aria-hidden="true"></i>
               <h3>{f.t}</h3>
               <p>{f.d}</p>
-              {f.id === 'clips' && <span class="sp-kbd" aria-label="Control más Alt más C"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>C</kbd></span>}
-            </div>
+                          </div>
             {f.img && (
               <div class="sp-func-img">
                 <picture>
@@ -482,7 +508,7 @@ const ld = {
     <div class="sp-wrap">
       <p class="sp-label">Horizontal y vertical</p>
       <h2 class="sp-h2">Una partida, dos formatos</h2>
-      <p class="sp-sub">Escoge el formato arriba de la vista previa. Con «Horizontal + Vertical» salen los dos a la vez desde la misma escena.</p>
+      <p class="sp-sub">Toca un formato y mira lo que sale. Con «Horizontal + Vertical» sales en los dos a la vez.</p>
       <div class="sp-seg" role="tablist" aria-label="Formato">
         <button type="button" role="tab" data-f="h" aria-selected="false"><i class="fa-solid fa-tv" aria-hidden="true"></i> Horizontal</button>
         <button type="button" role="tab" data-f="hv" aria-selected="true"><i class="fa-solid fa-clone" aria-hidden="true"></i> Horizontal + Vertical</button>
@@ -491,12 +517,12 @@ const ld = {
       <div class="sp-comp">
         <div class="sp-stage" data-f="hv" id="sp-stage" aria-live="polite">
           <figure class="sp-canvas c-h">
-            <figcaption>Horizontal · 16:9</figcaption>
-            <picture><source type="image/avif" srcset={`${V}/lienzo-h.avif`}><img src={`${V}/lienzo-h.webp`} width="932" height="524" loading="lazy" decoding="async" alt="Lienzo horizontal: la partida a todo lo ancho con la cámara en la esquina"></picture>
+            <figcaption>Horizontal · Twitch, YouTube, Kick</figcaption>
+            <picture><source type="image/avif" srcset={`${V}/lienzo-h.avif`}><img src={`${V}/lienzo-h.webp`} width="932" height="524" loading="lazy" decoding="async" alt="La partida en horizontal, con la cámara en la esquina"></picture>
           </figure>
           <figure class="sp-canvas c-v">
-            <figcaption>Vertical · 9:16</figcaption>
-            <picture><source type="image/avif" srcset={`${V}/lienzo-v.avif`}><img src={`${V}/lienzo-v.webp`} width="294" height="524" loading="lazy" decoding="async" alt="Lienzo vertical: la cámara arriba y la partida abajo"></picture>
+            <figcaption>Vertical · TikTok, Reels, Shorts</figcaption>
+            <picture><source type="image/avif" srcset={`${V}/lienzo-v.avif`}><img src={`${V}/lienzo-v.webp`} width="294" height="524" loading="lazy" decoding="async" alt="La misma partida en vertical, con la cámara arriba"></picture>
           </figure>
         </div>
         <div class="sp-comp-txt">
@@ -512,7 +538,7 @@ const ld = {
     <div class="sp-wrap">
       <p class="sp-label">Destinos</p>
       <h2 class="sp-h2">¿A dónde vas a salir?</h2>
-      <p class="sp-sub">Escoge tu plataforma y mira cómo se configura. El servidor se llena solo; tú solo pegas tu clave, que se guarda cifrada y es una por plataforma.</p>
+      <p class="sp-sub">Escoge tu plataforma y mira cómo se configura. La dirección del servidor ya viene puesta: tú solo pegas tu clave.</p>
       <div class="sp-dest">
         <div class="sp-dest-list" role="tablist" aria-label="Plataforma">
           {destinos.map((d, i) => (
@@ -524,9 +550,9 @@ const ld = {
             <div class="sp-dest-panel" role="tabpanel" id={`dest-${d.id}`} aria-labelledby={`tab-${d.id}`} hidden={i !== 0}>
               <h3><i class={d.i} aria-hidden="true"></i> {d.n}</h3>
               <dl class="sp-dest-meta">
-                <div><dt>Formato</dt><dd>{d.formatos}</dd></div>
+                <div><dt>Sale en</dt><dd>{d.formatos}</dd></div>
                 <div><dt>Servidor</dt><dd>{d.servidor.includes('://') ? <code>{d.servidor}</code> : d.servidor}</dd></div>
-                <div><dt>Bitrate sugerido</dt><dd>{d.kbps === '—' ? 'El que aguante tu conexión' : `${d.kbps} kbps`}</dd></div>
+                <div><dt>Calidad sugerida</dt><dd>{d.kbps === '—' ? 'El que aguante tu conexión' : `${d.kbps} kbps`}</dd></div>
               </dl>
               <ol>{d.pasos.map(p => <li set:html={p} />)}</ol>
             </div>
@@ -543,9 +569,9 @@ const ld = {
       <h2 class="sp-h2">De la descarga a en vivo</h2>
       <div class="sp-steps">
         <ol>
-          <li><h3>Descomprime el .zip</h3><p>En una carpeta suya, por ejemplo <code>C:\StreamerPro4</code>. No se instala nada y no toca Streamer Pro 3 ni tu OBS.</p></li>
+          <li><h3>Descomprime el .zip</h3><p>En una carpeta suya, por ejemplo <code>C:\StreamerPro4</code>. No se instala nada y no toca tu OBS.</p></li>
           <li><h3>Abre <code>StreamerPro4.exe</code></h3><p>Si Windows avisa que es una app desconocida (todavía no está firmada), dale a «Más información» y «Ejecutar de todas formas».</p></li>
-          <li><h3>Escoge plataforma y pega tu clave</h3><p>En Ajustes. Si quieres, dale a «Probar conexión» y te dice qué bitrate aguanta tu internet.</p></li>
+          <li><h3>Escoge plataforma y pega tu clave</h3><p>En Ajustes. Dale a «Probar conexión» y te dice qué calidad aguanta tu internet. Los clips: <span class="sp-kbd" aria-label="Control más Alt más C"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>C</kbd></span></p></li>
           <li><h3>Arma tu escena y dale a SALIR EN VIVO</h3><p>Pantalla, juego, cámara, video o música. O dale a GRABAR para guardarla sin transmitir.</p></li>
         </ol>
         <div class="sp-box">
@@ -567,11 +593,11 @@ const ld = {
       <div>
         <p class="sp-label">Para tu cámara</p>
         <h2 class="sp-h2">Color de cine, si lo quieres</h2>
-        <p class="sp-sub">Si grabas con una cámara en Log (S-Log3, V-Log, D-Log y otras), Streamer Pro trae la conversión a color normal, looks de Corillo y tu propia carpeta de LUTs con una muestra de tu cámara en cada uno. Corre en la tarjeta de video y sin nada puesto no gasta nada.</p>
+        <p class="sp-sub">¿Tu cámara saca la imagen lavada porque graba en Log? Streamer Pro le devuelve el color con un clic. También trae looks de Corillo y puedes usar tu propia carpeta de LUTs, viendo cómo se ve tu cámara con cada uno. Si no lo usas, no gasta nada.</p>
       </div>
       <figure class="sp-shot">
-        <picture><source type="image/avif" srcset={`${V}/galeria-luts.avif`}><img src={`${V}/galeria-luts.webp`} width="900" height="760" loading="lazy" decoding="async" alt="Galería de LUTs de Streamer Pro 4 con grupos, buscador y miniaturas"></picture>
-        <figcaption>Galería de LUTs, en la prueba de GitHub con una biblioteca de 352 LUTs.</figcaption>
+        <picture><source type="image/avif" srcset={`${V}/galeria-luts.avif`}><img src={`${V}/galeria-luts.webp`} width="900" height="760" loading="lazy" decoding="async" alt="Galería de looks de color, con buscador y una muestra de cada uno"></picture>
+        <figcaption>Escoges el look viendo cómo se ve tu cámara con cada uno.</figcaption>
       </figure>
     </div>
   </section>
@@ -579,13 +605,13 @@ const ld = {
   <!-- En camino -->
   <section class="sp-sec">
     <div class="sp-wrap">
-      <p class="sp-label">Honestamente</p>
+      <p class="sp-label">En camino</p>
       <h2 class="sp-h2">Lo que viene</h2>
-      <p class="sp-sub">Esto todavía no está en la beta. Se está trabajando, sin fecha prometida: sale cuando esté medido y estable.</p>
+      <p class="sp-sub">Todavía no está, pero ya se está trabajando. Sale cuando esté listo y estable, sin fecha prometida.</p>
       <div class="sp-cards">
         <div class="sp-card sp-soon"><i class="fa-solid fa-table-cells" aria-hidden="true"></i><h3>Stream Deck</h3><p>Un plugin para cambiar escenas, silenciar el micrófono, grabar o guardar un clip desde los botones.</p></div>
-        <div class="sp-card sp-soon"><i class="fa-solid fa-bookmark" aria-hidden="true"></i><h3>Marcadores</h3><p>Marcar un momento con una tecla mientras juegas, para encontrarlo después.</p></div>
-        <div class="sp-card sp-soon"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i><h3>Voz lista con un clic</h3><p>Quitar ruido, compresor y volumen parejo para tu micrófono, de un solo golpe.</p></div>
+        <div class="sp-card sp-soon"><i class="fa-solid fa-bookmark" aria-hidden="true"></i><h3>Marcadores</h3><p>Marca la jugada con una tecla y la encuentras fácil después.</p></div>
+        <div class="sp-card sp-soon"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i><h3>Voz lista con un clic</h3><p>Tu micrófono claro y parejo, sin ruido, con un solo clic.</p></div>
       </div>
     </div>
   </section>
@@ -606,7 +632,8 @@ const ld = {
             <div><dt>Versiones</dt><dd><a href={`${REPO}/releases`} target="_blank" rel="noopener">Releases en GitHub</a>, cada una con su <code>.zip</code> y su <code>.sha256</code>. <a href="/streamer-pro/historial/">Historial completo</a>.</dd></div>
           </dl>
           <div class="sp-verify">
-            <p>Para comprobar tu descarga en Windows (PowerShell), el resultado tiene que ser igual al SHA-256 de arriba:</p>
+            <p>Para comprobar tu descarga en Windows (PowerShell), el resultado tiene que ser igual a este SHA-256:</p>
+            {rel?.sha && <pre style="margin-bottom:10px;color:#3ddc97">{rel.sha}</pre>}
             <pre>Get-FileHash .\{rel ? rel.nombre : 'StreamerPro4-<versión>-win-x64.zip'} -Algorithm SHA256</pre>
           </div>
         </div>
@@ -615,6 +642,7 @@ const ld = {
           <ol class="sp-pipe">
             {pipeline.map(p => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}
           </ol>
+          <p class="sp-dl" style="margin:0 0 16px">En la PC de Marcos: una hora de Battlefield 6 en vivo sin perder un cuadro.</p>
           <p class="sp-cta"><a class="sp-btn" href={WORKFLOW} target="_blank" rel="noopener"><i class="fa-solid fa-file-code" aria-hidden="true"></i> El workflow</a> <a class="sp-btn" href={ACCIONES} target="_blank" rel="noopener"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Corridas en GitHub Actions</a></p>
         </div>
       </div>
@@ -659,26 +687,6 @@ const ld = {
     </div>
   </section>
 
-  <!-- Streamer Pro 3 -->
-  <section class="sp-sec" id="streamer-pro-3">
-    <div class="sp-wrap">
-      <p class="sp-label">La versión estable</p>
-      <h2 class="sp-h2">¿Buscas Streamer Pro 3?</h2>
-      <div class="sp-vs">
-        <div class="sp-yo">
-          <h3>Streamer Pro 3 · v{version3}</h3>
-          <p>Un solo .exe para mandar video a una plataforma sin escenas: una carpeta de clips 24/7, un archivo, una fuente en línea o tu pantalla, con comienzo programado y modo Highlights. Se actualiza sola. Usa FFmpeg, que la app baja de gyan.dev si no lo tienes.</p>
-          <a class="sp-btn" href={DESCARGA3}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar v{version3} <small>.exe</small></a>
-        </div>
-        <div>
-          <h3>¿Cuál uso?</h3>
-          <p>Para jugar y transmitir con cámara, vertical, grabar y clips: <strong>Streamer Pro 4</strong>. Para un canal de repeticiones o transmitir un archivo y olvidarte: <strong>Streamer Pro 3</strong>. Las dos pueden estar en la misma PC.</p>
-          <a class="sp-btn" href="/streamer-pro/4/"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Novedades de cada beta</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Preguntas -->
   <section class="sp-sec sp-faq" id="preguntas">
     <div class="sp-wrap">
@@ -700,6 +708,7 @@ const ld = {
       <div class="sp-cta">
         <a class="sp-btn sp-btn-main" href={DESCARGA4}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar Streamer Pro 4 <small>v{version4Txt}</small></a>
         <a class="sp-btn" href={rel ? rel.pagina : RESPALDO4} target="_blank" rel="noopener"><i class="fa-solid fa-list" aria-hidden="true"></i> Notas de la versión</a>
+        <a class="sp-btn" href="/streamer-pro/4/"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Novedades de cada beta</a>
         <a class="sp-btn" href="/streamer-pro/historial/"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Historial</a>
       </div>
       <p class="sp-credit">Hecho en Puerto Rico por Marcos Santiago para Corillo y para cualquier plataforma. Usa <a href="https://obsproject.com" target="_blank" rel="noopener">OBS Studio</a> (libobs, GPL-2.0 o posterior) y <a href="https://ffmpeg.org" target="_blank" rel="noopener">FFmpeg</a>. Streamer Pro no está afiliado al OBS Project. Twitch, YouTube, Kick, Facebook, TikTok y Battlefield son marcas de sus dueños.</p>

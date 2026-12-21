@@ -63,7 +63,7 @@ const falta = [
   { i: 'fa-wand-magic-sparkles', t: 'Filtros', d: 'Croma (pantalla verde), nitidez y más filtros para la cámara.' },
   { i: 'fa-crop-simple', t: 'Recortar fuentes', d: 'Recortar los bordes de una fuente en la vista previa.' },
   { i: 'fa-circle-dot', t: 'Grabar a disco', d: 'Guardar el stream en tu PC mientras transmites.' },
-  { i: 'fa-folder-open', t: 'Lo mejor de Streamer Pro 3', d: 'Modo Carpeta, comerciales y transmisiones programadas.' },
+  { i: 'fa-folder-open', t: 'Carpeta y programar', d: 'Modo Carpeta, comerciales y transmisiones programadas.' },
   { i: 'fa-share-nodes', t: 'Varias plataformas a la vez', d: 'Salir en Corillo y en Twitch (u otra) con una sola transmisión.' },
   { i: 'fa-box', t: 'Instalador más liviano', d: 'Un instalador sencillo y un paquete más pequeño que el zip de hoy.' },
 ];
@@ -250,7 +250,7 @@ const ld = {
         ) : (
           <p class="sp-dl">Te lleva a la página de la versión en GitHub: baja el archivo que termina en <code>-win-x64.zip</code>.</p>
         )}
-        <p class="sp-aviso"><i class="fa-solid fa-flask" aria-hidden="true"></i> Es una <strong>beta</strong>: le faltan cosas y puede fallar. Para transmitir todos los días, sigue con <a href="/streamer-pro/">Streamer Pro 3</a>.</p>
+        <p class="sp-aviso"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> <strong>Beta:</strong> estable y probada (0 cuadros perdidos en 1 hora de BF6, pruebas automáticas en cada cambio) y mejora cada semana. Todo sobre el programa en <a href="/streamer-pro/">la página de Streamer Pro</a>.</p>
       </div>
       <div>
         <div class="sp-frame">
@@ -277,7 +277,7 @@ const ld = {
       <div class="sp-nums">
         <div class="sp-num"><b>63 min</b><span>de Battlefield 6 en partida sin perder un cuadro</span></div>
         <div class="sp-num"><b>25 min</b><span>de Bodycam con captura de juego, 0 cuadros perdidos</span></div>
-        <div class="sp-num"><b>~7 %</b><span>de CPU en 1080p con NVENC</span></div>
+        <div class="sp-num"><b>150 s</b><span>en vivo en cada versión en las pruebas de GitHub, 0 cuadros perdidos</span></div>
       </div>
     </div>
   </section>
@@ -286,7 +286,7 @@ const ld = {
     <div class="sp-wrap">
       <p class="sp-label">Cómo usarla</p>
       <h2 class="sp-h2">De la descarga a en vivo</h2>
-      <p class="sp-sub">No instala nada y no toca Streamer Pro 3: las dos pueden estar en la misma PC.</p>
+      <p class="sp-sub">No instala nada y no toca tu OBS.</p>
       <ol>
         <li><h3>Descomprime el .zip</h3><p>En una carpeta suya, por ejemplo <code>C:\StreamerPro4</code>.</p></li>
         <li><h3>Abre <code>StreamerPro4.exe</code></h3><p>Si Windows avisa que es una app desconocida (no está firmada), dale a «Más información» y «Ejecutar de todas formas».</p></li>
@@ -321,13 +321,6 @@ const ld = {
         {falta.map(f => (
           <div class="sp-feat"><i class={`fa-solid ${f.i}`} aria-hidden="true"></i><div><h3>{f.t}</h3><p>{f.d}</p></div></div>
         ))}
-      </div>
-      <div class="sp-vs" style="margin-top:24px">
-        <div class="sp-yo">
-          <h3>¿Necesitas algo de esto hoy?</h3>
-          <p>Streamer Pro 3 es la versión estable: un solo .exe, se actualiza sola y transmite carpetas, archivos, fuentes en línea y pantalla.</p>
-          <a class="sp-btn" href="/streamer-pro/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Ir a Streamer Pro 3</a>
-        </div>
       </div>
     </div>
   </section>
