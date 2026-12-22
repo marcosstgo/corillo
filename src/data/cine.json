@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22T06:14:15",
+ "actualizado": "2026-12-22T18:12:25",
  "pegao": [
   {
    "tmdb": 1003596,
@@ -15,7 +15,7 @@
     "Aventura"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/3A4IzhQHCzX5nuQParZp07F5rCT.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/dWqNVcZ0NOK9MCNdI6qHTcuSzZ3.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/tXNt66khUBZcusc22INKCeGRr4l.jpg",
    "direccion": [
     "Joe Russo",
     "Anthony Russo"
@@ -143,6 +143,140 @@
    "pr": false
   },
   {
+   "tmdb": 1117898,
+   "title": "El gato con sombrero",
+   "original": "The Cat in the Hat",
+   "estreno": "2026-11-05",
+   "clasificacion": "PG",
+   "duracion": 108,
+   "resumen": "Un astuto gato lleva el caos con sus travesuras a la vida de un par de hermanos que lidian con su mudanza a una nueva ciudad.",
+   "generos": [
+    "Animación",
+    "Fantasía",
+    "Aventura",
+    "Familia",
+    "Comedia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/s1ROQLMLPUzED76XqBdgG6ymGrf.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/9QkFzfMS35nj21MMzqmLkfQq55a.jpg",
+   "direccion": [
+    "Erica Rivinoja",
+    "Alessandro Carloni"
+   ],
+   "reparto": [
+    "Bill Hader",
+    "Xochitl Gomez",
+    "Tiago Martinez",
+    "Matt Berry",
+    "Quinta Brunson",
+    "Bowen Yang",
+    "Giancarlo Esposito",
+    "America Ferrera"
+   ],
+   "trailer": "bRMu8S6FQ9c",
+   "dondeVer": [],
+   "popularidad": 73.1,
+   "pr": false
+  },
+  {
+   "tmdb": 1585239,
+   "title": "Club Kid",
+   "original": "Club Kid",
+   "estreno": "2026-12-03",
+   "clasificacion": "R",
+   "duracion": 122,
+   "resumen": "La frenética vida de un promotor de discotecas de Nueva York, amante de la fiesta, da un vuelco con la llegada del hijo de 10 años que nunca supo que tenía.",
+   "generos": [
+    "Comedia",
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/l4q1gziNMhpVQAzCIwmtbLSB1T9.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/m5zcXuV4qR9fBgXjPndLIPOcasF.jpg",
+   "direccion": [
+    "Jordan Firstman"
+   ],
+   "reparto": [
+    "Jordan Firstman",
+    "Reggie Absolom",
+    "Cara Delevingne",
+    "Diego Calva",
+    "Kirby Howell-Baptiste",
+    "Colleen Camp",
+    "Vicki Pepperdine",
+    "Nigil Whyte"
+   ],
+   "trailer": "guKEdb_iRXw",
+   "dondeVer": [],
+   "popularidad": 16.3,
+   "pr": false
+  },
+  {
+   "tmdb": 1368337,
+   "title": "La Odisea",
+   "original": "The Odyssey",
+   "estreno": "2026-07-16",
+   "clasificacion": "R",
+   "duracion": 173,
+   "resumen": "Odiseo, el legendario rey de Ítaca, emprende un largo y peligroso viaje de regreso a casa tras la guerra de Troya. A lo largo de su travesía, se ve obligado a enfrentarse a los caprichos de los dioses, a monstruos mitológicos y a pruebas que ponen a prueba su astucia y su humanidad hasta el límite.",
+   "generos": [
+    "Aventura",
+    "Acción",
+    "Fantasía"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/sRxbUe5FB25Gde0e2FnwwSckpXb.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/iDiTY1wA35YWzTmXLTtqaxtN6tc.jpg",
+   "direccion": [
+    "Christopher Nolan"
+   ],
+   "reparto": [
+    "Matt Damon",
+    "Tom Holland",
+    "Anne Hathaway",
+    "Robert Pattinson",
+    "Himesh Patel",
+    "Charlize Theron",
+    "John Leguizamo",
+    "Travis Scott"
+   ],
+   "trailer": "X9nUrOnHlz0",
+   "dondeVer": [],
+   "popularidad": 144.7,
+   "pr": false
+  },
+  {
+   "tmdb": 1177369,
+   "title": "La leyenda de Zelda",
+   "original": "The Legend of Zelda",
+   "estreno": "2027-04-30",
+   "clasificacion": null,
+   "duracion": null,
+   "resumen": "Una adaptación en acción real de la serie de videojuegos The Legend of Zelda, de Nintendo.",
+   "generos": [
+    "Acción",
+    "Aventura",
+    "Fantasía"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/9qA9JEwEKbnkLuy03uPiRUpdHZ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/r7oFHcqNHbedefw5fPh9ETfTZK5.jpg",
+   "direccion": [
+    "Wes Ball"
+   ],
+   "reparto": [
+    "Benjamin Evan Ainsworth",
+    "Bo Bragason",
+    "Uli Latukefu",
+    "Dichen Lachman",
+    "Sam Neill",
+    "Yvonne Strahovski",
+    "Lydia Peckham",
+    "Samara Weaving"
+   ],
+   "trailer": "nij2SeF120M",
+   "dondeVer": [],
+   "popularidad": 6.5,
+   "pr": false
+  },
+  {
    "tmdb": 1286656,
    "title": "Yo soy Rocky",
    "original": "I Play Rocky",
@@ -175,72 +309,136 @@
    "pr": false
   },
   {
-   "tmdb": 1117898,
-   "title": "El gato con sombrero",
-   "original": "The Cat in the Hat",
-   "estreno": "2026-11-05",
-   "clasificacion": "PG",
-   "duracion": 108,
-   "resumen": "Un astuto gato lleva el caos con sus travesuras a la vida de un par de hermanos que lidian con su mudanza a una nueva ciudad.",
+   "tmdb": 791523,
+   "title": "Wildwood: El bosque salvaje",
+   "original": "Wildwood",
+   "estreno": "2026-10-29",
+   "clasificacion": "PG-13",
+   "duracion": 132,
+   "resumen": "Después de que su hermano bebé es secuestrado por una parvada de cuervos, la decidida adolescente Prue McKeel y su compañero Curtis Mehlberg inician una desesperada misión de rescate hacia el Bosque Impasable, un bosque encantado oculto justo más allá de Portland, Oregón.",
    "generos": [
     "Animación",
     "Fantasía",
-    "Aventura",
-    "Familia",
-    "Comedia"
+    "Aventura"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/s1ROQLMLPUzED76XqBdgG6ymGrf.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/9y9o686DsQg0KzPtERzcW7Cf8IE.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/a9VUx5xsjfOiha3mO8gn5Ok2yT7.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
    "direccion": [
-    "Erica Rivinoja",
-    "Alessandro Carloni"
+    "Travis Knight"
    ],
    "reparto": [
-    "Bill Hader",
-    "Xochitl Gomez",
-    "Tiago Martinez",
-    "Matt Berry",
-    "Quinta Brunson",
-    "Bowen Yang",
-    "Giancarlo Esposito",
-    "America Ferrera"
+    "Peyton Elizabeth Lee",
+    "Jacob Tremblay",
+    "Carey Mulligan",
+    "Mahershala Ali",
+    "Richard E. Grant",
+    "Angela Bassett",
+    "Awkwafina",
+    "Amandla Stenberg"
    ],
-   "trailer": "bRMu8S6FQ9c",
+   "trailer": "qWX1ba0f-Qg",
    "dondeVer": [],
-   "popularidad": 73.1,
+   "popularidad": 61.8,
    "pr": false
   },
   {
-   "tmdb": 1368337,
-   "title": "La Odisea",
-   "original": "The Odyssey",
-   "estreno": "2026-07-16",
+   "tmdb": 1381273,
+   "title": "Tigre De Papel",
+   "original": "Paper Tiger",
+   "estreno": "2026-11-25",
    "clasificacion": "R",
-   "duracion": 173,
-   "resumen": "Odiseo, el legendario rey de Ítaca, emprende un largo y peligroso viaje de regreso a casa tras la guerra de Troya. A lo largo de su travesía, se ve obligado a enfrentarse a los caprichos de los dioses, a monstruos mitológicos y a pruebas que ponen a prueba su astucia y su humanidad hasta el límite.",
+   "duracion": 115,
+   "resumen": "Dos hermanos persiguen el sueño americano, pero se ven envueltos en una peligrosa trama de la mafia rusa que aterroriza a su familia, poniendo a prueba su vínculo a medida que la traición se hace posible.",
    "generos": [
-    "Aventura",
-    "Acción",
-    "Fantasía"
+    "Crimen",
+    "Drama",
+    "Suspense"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/sRxbUe5FB25Gde0e2FnwwSckpXb.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/CB00q3rBf09v8OC0FVNPlBtwmN.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/z5R6J4a1OPuXcB0bIASyikJocNb.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
    "direccion": [
-    "Christopher Nolan"
+    "James Gray"
    ],
    "reparto": [
-    "Matt Damon",
-    "Tom Holland",
-    "Anne Hathaway",
-    "Robert Pattinson",
-    "Himesh Patel",
-    "Charlize Theron",
-    "John Leguizamo",
-    "Travis Scott"
+    "Adam Driver",
+    "Miles Teller",
+    "Scarlett Johansson",
+    "Gavin Goudey",
+    "Roman Engel",
+    "Cindy Katz",
+    "Yavor Vesselinov",
+    "Victor Ptak"
    ],
-   "trailer": "X9nUrOnHlz0",
+   "trailer": "MLwTyQOhBkw",
    "dondeVer": [],
-   "popularidad": 144.7,
+   "popularidad": 66.6,
+   "pr": false
+  },
+  {
+   "tmdb": 1260649,
+   "title": "Jumanji: En el mundo real",
+   "original": "Jumanji: Open World",
+   "estreno": "2026-12-25",
+   "clasificacion": "PG-13",
+   "duracion": 121,
+   "resumen": "Los héroes lograron escapar de las traicioneras selvas de Jumanji en el pasado, pero esta vez la partida se juega aquí: el juego ha roto los límites de la consola para desatar el caos en nuestro propio mundo.",
+   "generos": [
+    "Aventura",
+    "Comedia",
+    "Fantasía",
+    "Acción"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/bhR6ki6T9yfPkzxNAstM7ckWwOR.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/v6WWebk9e4wu9Ft8y623eDVgiYw.jpg",
+   "direccion": [
+    "Jake Kasdan"
+   ],
+   "reparto": [
+    "Dwayne Johnson",
+    "Kevin Hart",
+    "Jack Black",
+    "Karen Gillan",
+    "Alex Wolff",
+    "Morgan Turner",
+    "Madison Iseman",
+    "Ser'Darius Blain"
+   ],
+   "trailer": "ynYeK7nVE3U",
+   "dondeVer": [],
+   "popularidad": 55.4,
+   "pr": false
+  },
+  {
+   "tmdb": 1423191,
+   "title": "Resident Evil: Noche cero",
+   "original": "Resident Evil",
+   "estreno": "2026-09-17",
+   "clasificacion": "R",
+   "duracion": 94,
+   "resumen": "Un desafortunado mensajero, encargado de entregar un paquete a un hospital remoto, se ve atrapado en medio de un brote y debe luchar contra hordas de criaturas mutantes para sobrevivir.",
+   "generos": [
+    "Terror",
+    "Ciencia ficción",
+    "Aventura"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/hSfOgxhZu604ZGd2nMYp3EDh6nD.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
+   "direccion": [
+    "Zach Cregger"
+   ],
+   "reparto": [
+    "Austin Abrams",
+    "Zach Cherry",
+    "Kali Reis",
+    "Paul Walter Hauser",
+    "Will Merrick",
+    "Andrea Miltner",
+    "Karel Dobrý",
+    "Zoé Bellas"
+   ],
+   "trailer": "d6oszs7f5aI",
+   "dondeVer": [],
+   "popularidad": 69.9,
    "pr": false
   },
   {
@@ -284,36 +482,71 @@
    "pr": false
   },
   {
-   "tmdb": 1381273,
-   "title": "Tigre De Papel",
-   "original": "Paper Tiger",
-   "estreno": "2026-11-25",
+   "tmdb": 1400940,
+   "title": "Clayface",
+   "original": "Clayface",
+   "estreno": "2026-10-22",
    "clasificacion": "R",
-   "duracion": 115,
-   "resumen": "Dos hermanos persiguen el sueño americano, pero se ven envueltos en una peligrosa trama de la mafia rusa que aterroriza a su familia, poniendo a prueba su vínculo a medida que la traición se hace posible.",
+   "duracion": 109,
+   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
    "generos": [
-    "Crimen",
-    "Drama",
-    "Suspense"
+    "Terror",
+    "Suspense",
+    "Ciencia ficción"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/z5R6J4a1OPuXcB0bIASyikJocNb.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
    "direccion": [
-    "James Gray"
+    "James Watkins"
    ],
    "reparto": [
-    "Adam Driver",
-    "Miles Teller",
-    "Scarlett Johansson",
-    "Gavin Goudey",
-    "Roman Engel",
-    "Cindy Katz",
-    "Yavor Vesselinov",
-    "Victor Ptak"
+    "Tom Rhys Harries",
+    "Naomi Ackie",
+    "Eddie Marsan",
+    "Max Minghella",
+    "David Dencik",
+    "Tim Faraday",
+    "Naomi Joy Todd",
+    "Melanie-Joyce Bermudez"
    ],
-   "trailer": "MLwTyQOhBkw",
+   "trailer": "WGOv9Pzh9cE",
    "dondeVer": [],
-   "popularidad": 66.6,
+   "popularidad": 98.1,
+   "pr": false
+  },
+  {
+   "tmdb": 1300926,
+   "title": "Angry Birds 3: La Película",
+   "original": "The Angry Birds Movie 3",
+   "estreno": "2026-12-23",
+   "clasificacion": "PG",
+   "duracion": 96,
+   "resumen": "Un Angry Bird se enfrentará al mayor reto de su vida, la paternidad... y, de paso, salvará el mundo.",
+   "generos": [
+    "Aventura",
+    "Animación",
+    "Comedia",
+    "Familia",
+    "Ciencia ficción"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/Ac6pEfyqB2Aqvw5VQ2gYwESWHNz.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/ieAytQ8YcWEZGQpbBy7vHVddwd.jpg",
+   "direccion": [
+    "John Rice"
+   ],
+   "reparto": [
+    "Jason Sudeikis",
+    "Josh Gad",
+    "Rachel Bloom",
+    "Emma Myers",
+    "Walker Scobell",
+    "Danny McBride",
+    "Marcello Hernández",
+    "Tim Robinson"
+   ],
+   "trailer": "-EFxXA0mPII",
+   "dondeVer": [],
+   "popularidad": 31.5,
    "pr": false
   },
   {
@@ -350,164 +583,6 @@
    "pr": false
   },
   {
-   "tmdb": 1870711,
-   "title": "Avengers: Doomsday World Premiere",
-   "original": "Avengers: Doomsday World Premiere",
-   "estreno": "2026-12-14",
-   "clasificacion": "NR",
-   "duracion": 82,
-   "resumen": "Especial audiovisual que recoge la gran premiere mundial de Avengers: Doomsday, celebrada en Los Ángeles. El evento reúne a las principales estrellas del Universo Cinematográfico de Marvel, directores, productores e invitados especiales en una celebración dedicada a una de las producciones más esperadas de Marvel Studios. Incluye llegadas de los protagonistas, momentos exclusivos, entrevistas y encuentros con el elenco, ofreciendo una mirada especial a la celebración cinematográfica que precede al estreno de la película.",
-   "generos": [],
-   "afiche": "https://image.tmdb.org/t/p/w342/fayItKZbAVYe5hU0K3nza6RcKHO.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/yFTlywWh3qYy3HiFajlKfUUJUWw.jpg",
-   "direccion": [],
-   "reparto": [
-    "Reece Feldman",
-    "Tamara Krinsky",
-    "Anthony Carboni",
-    "Drew Afualo",
-    "James Arthur M.",
-    "Letitia Wright",
-    "Simu Liu",
-    "Anthony Russo"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 33.1,
-   "pr": false
-  },
-  {
-   "tmdb": 791523,
-   "title": "Wildwood: El bosque salvaje",
-   "original": "Wildwood",
-   "estreno": "2026-10-29",
-   "clasificacion": "PG-13",
-   "duracion": 132,
-   "resumen": "Después de que su hermano bebé es secuestrado por una parvada de cuervos, la decidida adolescente Prue McKeel y su compañero Curtis Mehlberg inician una desesperada misión de rescate hacia el Bosque Impasable, un bosque encantado oculto justo más allá de Portland, Oregón.",
-   "generos": [
-    "Animación",
-    "Fantasía",
-    "Aventura"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/a9VUx5xsjfOiha3mO8gn5Ok2yT7.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
-   "direccion": [
-    "Travis Knight"
-   ],
-   "reparto": [
-    "Peyton Elizabeth Lee",
-    "Jacob Tremblay",
-    "Carey Mulligan",
-    "Mahershala Ali",
-    "Richard E. Grant",
-    "Angela Bassett",
-    "Awkwafina",
-    "Amandla Stenberg"
-   ],
-   "trailer": "qWX1ba0f-Qg",
-   "dondeVer": [],
-   "popularidad": 61.8,
-   "pr": false
-  },
-  {
-   "tmdb": 1260649,
-   "title": "Jumanji: En el mundo real",
-   "original": "Jumanji: Open World",
-   "estreno": "2026-12-25",
-   "clasificacion": "PG-13",
-   "duracion": 121,
-   "resumen": "Los héroes lograron escapar de las traicioneras selvas de Jumanji en el pasado, pero esta vez la partida se juega aquí: el juego ha roto los límites de la consola para desatar el caos en nuestro propio mundo.",
-   "generos": [
-    "Aventura",
-    "Comedia",
-    "Fantasía"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/bhR6ki6T9yfPkzxNAstM7ckWwOR.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/v6WWebk9e4wu9Ft8y623eDVgiYw.jpg",
-   "direccion": [
-    "Jake Kasdan"
-   ],
-   "reparto": [
-    "Dwayne Johnson",
-    "Kevin Hart",
-    "Jack Black",
-    "Karen Gillan",
-    "Alex Wolff",
-    "Morgan Turner",
-    "Madison Iseman",
-    "Ser'Darius Blain"
-   ],
-   "trailer": "ynYeK7nVE3U",
-   "dondeVer": [],
-   "popularidad": 55.4,
-   "pr": false
-  },
-  {
-   "tmdb": 1585239,
-   "title": "Club Kid",
-   "original": "Club Kid",
-   "estreno": "2026-12-03",
-   "clasificacion": "R",
-   "duracion": 122,
-   "resumen": "La frenética vida de un promotor de discotecas de Nueva York, amante de la fiesta, da un vuelco con la llegada del hijo de 10 años que nunca supo que tenía.",
-   "generos": [
-    "Comedia",
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/l4q1gziNMhpVQAzCIwmtbLSB1T9.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/m5zcXuV4qR9fBgXjPndLIPOcasF.jpg",
-   "direccion": [
-    "Jordan Firstman"
-   ],
-   "reparto": [
-    "Jordan Firstman",
-    "Reggie Absolom",
-    "Cara Delevingne",
-    "Diego Calva",
-    "Kirby Howell-Baptiste",
-    "Colleen Camp",
-    "Vicki Pepperdine",
-    "Nigil Whyte"
-   ],
-   "trailer": "guKEdb_iRXw",
-   "dondeVer": [],
-   "popularidad": 16.3,
-   "pr": false
-  },
-  {
-   "tmdb": 1400940,
-   "title": "Clayface",
-   "original": "Clayface",
-   "estreno": "2026-10-22",
-   "clasificacion": "R",
-   "duracion": 109,
-   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
-   "generos": [
-    "Terror",
-    "Suspense",
-    "Ciencia ficción"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
-   "direccion": [
-    "James Watkins"
-   ],
-   "reparto": [
-    "Tom Rhys Harries",
-    "Naomi Ackie",
-    "Eddie Marsan",
-    "Max Minghella",
-    "David Dencik",
-    "Tim Faraday",
-    "Naomi Joy Todd",
-    "Melanie-Joyce Bermudez"
-   ],
-   "trailer": "WGOv9Pzh9cE",
-   "dondeVer": [],
-   "popularidad": 98.1,
-   "pr": false
-  },
-  {
    "tmdb": 1458099,
    "title": "The Only Living Pickpocket in New York",
    "original": "The Only Living Pickpocket in New York",
@@ -541,6 +616,33 @@
    "pr": false
   },
   {
+   "tmdb": 1870711,
+   "title": "Avengers: Doomsday World Premiere",
+   "original": "Avengers: Doomsday World Premiere",
+   "estreno": "2026-12-14",
+   "clasificacion": "NR",
+   "duracion": 82,
+   "resumen": "Especial audiovisual que recoge la gran premiere mundial de Avengers: Doomsday, celebrada en Los Ángeles. El evento reúne a las principales estrellas del Universo Cinematográfico de Marvel, directores, productores e invitados especiales en una celebración dedicada a una de las producciones más esperadas de Marvel Studios. Incluye llegadas de los protagonistas, momentos exclusivos, entrevistas y encuentros con el elenco, ofreciendo una mirada especial a la celebración cinematográfica que precede al estreno de la película.",
+   "generos": [],
+   "afiche": "https://image.tmdb.org/t/p/w342/fayItKZbAVYe5hU0K3nza6RcKHO.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/yFTlywWh3qYy3HiFajlKfUUJUWw.jpg",
+   "direccion": [],
+   "reparto": [
+    "Reece Feldman",
+    "Tamara Krinsky",
+    "Anthony Carboni",
+    "Drew Afualo",
+    "James Arthur M.",
+    "Letitia Wright",
+    "Simu Liu",
+    "Anthony Russo"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 33.1,
+   "pr": false
+  },
+  {
    "tmdb": 1567605,
    "title": "Ebenezer: Los fantasmas de Navidad",
    "original": "Ebenezer",
@@ -571,110 +673,6 @@
    "dondeVer": [],
    "popularidad": 53.8,
    "pr": false
-  },
-  {
-   "tmdb": 1515392,
-   "title": "Un mal día",
-   "original": "Bad Day",
-   "estreno": "2026-12-11",
-   "clasificacion": "PG-13",
-   "duracion": 102,
-   "resumen": "En uno de los peores y más caóticos días de su vida, la madre soltera Joy lucha por cumplir una pequeña promesa que le hizo a su hija.",
-   "generos": [
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/bzAtbMrSaZhCNzeAXAwJtUiOhhY.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/rjZyftXMGmrMMxvbULQpacqhkSi.jpg",
-   "direccion": [
-    "Jake Szymanski"
-   ],
-   "reparto": [
-    "Cameron Diaz",
-    "Rhenzy Feliz",
-    "Danielle Brooks",
-    "Jessica Belkin",
-    "Ed O'Neill",
-    "John Higgins",
-    "Emma Pearson",
-    "Ben Schwartz"
-   ],
-   "trailer": "zHSYXDLH4io",
-   "dondeVer": [
-    {
-     "name": "Netflix"
-    },
-    {
-     "name": "Netflix Standard with Ads"
-    }
-   ],
-   "popularidad": 86.0,
-   "pr": false
-  },
-  {
-   "tmdb": 1300968,
-   "title": "Los juegos del hambre: Amanecer en la cosecha",
-   "original": "The Hunger Games: Sunrise on the Reaping",
-   "estreno": "2026-11-19",
-   "clasificacion": "PG-13",
-   "duracion": 159,
-   "resumen": "Ambientada décadas antes de los eventos liderados por Katniss y Peeta, la historia sigue a Haymitch Abernathy, el enigmático ganador del 50° Torneo de Los juegos del hambre, en una versión más brutal y decisiva de la competencia. La película también mostrará la primera aparición televisiva de Caesar Flickerman, cuya cobertura transformará para siempre la forma en que Panem vive los Juegos.",
-   "generos": [
-    "Ciencia ficción",
-    "Acción",
-    "Aventura"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/8K4lZ5oepk3kArMWfQuqSegxSRe.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg",
-   "direccion": [
-    "Francis Lawrence"
-   ],
-   "reparto": [
-    "Joseph Zada",
-    "Jesse Plemons",
-    "Mckenna Grace",
-    "Ralph Fiennes",
-    "Glenn Close",
-    "Whitney Peak",
-    "Elle Fanning",
-    "Kieran Culkin"
-   ],
-   "trailer": "bwZzXTUcaQo",
-   "dondeVer": [],
-   "popularidad": 127.2,
-   "pr": false
-  },
-  {
-   "tmdb": 1423191,
-   "title": "Resident Evil: Noche cero",
-   "original": "Resident Evil",
-   "estreno": "2026-09-17",
-   "clasificacion": "R",
-   "duracion": 94,
-   "resumen": "Un desafortunado mensajero, encargado de entregar un paquete a un hospital remoto, se ve atrapado en medio de un brote y debe luchar contra hordas de criaturas mutantes para sobrevivir.",
-   "generos": [
-    "Terror",
-    "Ciencia ficción",
-    "Aventura"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/hSfOgxhZu604ZGd2nMYp3EDh6nD.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
-   "direccion": [
-    "Zach Cregger"
-   ],
-   "reparto": [
-    "Austin Abrams",
-    "Zach Cherry",
-    "Kali Reis",
-    "Paul Walter Hauser",
-    "Will Merrick",
-    "Andrea Miltner",
-    "Karel Dobrý",
-    "Zoé Bellas"
-   ],
-   "trailer": "d6oszs7f5aI",
-   "dondeVer": [],
-   "popularidad": 69.9,
-   "pr": false
   }
  ],
  "cartelera": [
@@ -692,7 +690,7 @@
     "Aventura"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/3A4IzhQHCzX5nuQParZp07F5rCT.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/dWqNVcZ0NOK9MCNdI6qHTcuSzZ3.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/tXNt66khUBZcusc22INKCeGRr4l.jpg",
    "direccion": [
     "Joe Russo",
     "Anthony Russo"
@@ -1089,38 +1087,6 @@
    "pr": false
   },
   {
-   "tmdb": 1379537,
-   "title": "La galerista",
-   "original": "The Gallerist",
-   "estreno": "2026-12-17",
-   "clasificacion": "R",
-   "duracion": 94,
-   "resumen": "Una marchante de arte guiada por la ambición se enfrentará a rivalidades y escándalos durante el Miami Art Basel.",
-   "generos": [
-    "Comedia",
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/lcN6FRm3AXaUEj4FDiZ9z1HTd7p.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/wGhCtIvzi9GSV6v2WymX7GQfxuT.jpg",
-   "direccion": [
-    "Cathy Yan"
-   ],
-   "reparto": [
-    "Natalie Portman",
-    "Jenna Ortega",
-    "Catherine Zeta-Jones",
-    "Zach Galifianakis",
-    "Charli xcx",
-    "Sterling K. Brown",
-    "Daniel Brühl",
-    "Da'Vine Joy Randolph"
-   ],
-   "trailer": "2ZW9QDB_PHA",
-   "dondeVer": [],
-   "popularidad": 15.5,
-   "pr": false
-  },
-  {
    "tmdb": 1585239,
    "title": "Club Kid",
    "original": "Club Kid",
@@ -1150,6 +1116,38 @@
    "trailer": "guKEdb_iRXw",
    "dondeVer": [],
    "popularidad": 16.3,
+   "pr": false
+  },
+  {
+   "tmdb": 1379537,
+   "title": "La galerista",
+   "original": "The Gallerist",
+   "estreno": "2026-12-17",
+   "clasificacion": "R",
+   "duracion": 94,
+   "resumen": "Una marchante de arte guiada por la ambición se enfrentará a rivalidades y escándalos durante el Miami Art Basel.",
+   "generos": [
+    "Comedia",
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/lcN6FRm3AXaUEj4FDiZ9z1HTd7p.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/wGhCtIvzi9GSV6v2WymX7GQfxuT.jpg",
+   "direccion": [
+    "Cathy Yan"
+   ],
+   "reparto": [
+    "Natalie Portman",
+    "Jenna Ortega",
+    "Catherine Zeta-Jones",
+    "Zach Galifianakis",
+    "Charli xcx",
+    "Sterling K. Brown",
+    "Daniel Brühl",
+    "Da'Vine Joy Randolph"
+   ],
+   "trailer": "2ZW9QDB_PHA",
+   "dondeVer": [],
+   "popularidad": 15.5,
    "pr": false
   },
   {
@@ -1216,36 +1214,6 @@
    "pr": false
   },
   {
-   "tmdb": 1198746,
-   "title": "Above the Below",
-   "original": "Above the Below",
-   "estreno": "2026-12-03",
-   "clasificacion": null,
-   "duracion": 87,
-   "resumen": "",
-   "generos": [
-    "Ciencia ficción",
-    "Suspense"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/f9muAWuy6QOX6aLtX4la2alQr6n.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/iQyfEtvOlBYH4jGVDsdkVdTK8sN.jpg",
-   "direccion": [
-    "Martin Owen",
-    "Idris Elba"
-   ],
-   "reparto": [
-    "Idris Elba",
-    "Caitlin FitzGerald",
-    "Hero Fiennes Tiffin",
-    "Isla Jackson-Ritchie",
-    "Lucy Boynton"
-   ],
-   "trailer": "uO4wsV7HEUY",
-   "dondeVer": [],
-   "popularidad": 4.5,
-   "pr": false
-  },
-  {
    "tmdb": 1088548,
    "title": "Amarga Navidad",
    "original": "Amarga Navidad",
@@ -1275,6 +1243,36 @@
    "trailer": "SNbVMk-nLu4",
    "dondeVer": [],
    "popularidad": 4.9,
+   "pr": false
+  },
+  {
+   "tmdb": 1198746,
+   "title": "Above the Below",
+   "original": "Above the Below",
+   "estreno": "2026-12-03",
+   "clasificacion": null,
+   "duracion": 87,
+   "resumen": "",
+   "generos": [
+    "Ciencia ficción",
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/f9muAWuy6QOX6aLtX4la2alQr6n.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/iQyfEtvOlBYH4jGVDsdkVdTK8sN.jpg",
+   "direccion": [
+    "Martin Owen",
+    "Idris Elba"
+   ],
+   "reparto": [
+    "Idris Elba",
+    "Caitlin FitzGerald",
+    "Hero Fiennes Tiffin",
+    "Isla Jackson-Ritchie",
+    "Lucy Boynton"
+   ],
+   "trailer": "uO4wsV7HEUY",
+   "dondeVer": [],
+   "popularidad": 4.5,
    "pr": false
   },
   {
@@ -1343,38 +1341,6 @@
    "pr": false
   },
   {
-   "tmdb": 1736705,
-   "title": "El mal padre",
-   "original": "El mal padre",
-   "estreno": "2026-12-10",
-   "clasificacion": "NR",
-   "duracion": 120,
-   "resumen": "",
-   "generos": [
-    "Comedia",
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/6mkvrIjJ7913uXrUuTpaER7cijQ.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/dnnMzLIaKJYzhHArwZSDEHQ4qrN.jpg",
-   "direccion": [
-    "Roberto Bueso"
-   ],
-   "reparto": [
-    "Eduard Fernández",
-    "Adam Jezierski",
-    "Francesco Carril",
-    "Meritxell Calvo",
-    "Cristina Plazas",
-    "María Maroto",
-    "Joan Solé Martí",
-    "Berta Bolufer"
-   ],
-   "trailer": "3-AgW_RineQ",
-   "dondeVer": [],
-   "popularidad": 0.9,
-   "pr": false
-  },
-  {
    "tmdb": 1755954,
    "title": "Fight Back",
    "original": "Fight Back",
@@ -1439,6 +1405,38 @@
    "pr": false
   },
   {
+   "tmdb": 1736705,
+   "title": "El mal padre",
+   "original": "El mal padre",
+   "estreno": "2026-12-10",
+   "clasificacion": "NR",
+   "duracion": 120,
+   "resumen": "",
+   "generos": [
+    "Comedia",
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/6mkvrIjJ7913uXrUuTpaER7cijQ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/dnnMzLIaKJYzhHArwZSDEHQ4qrN.jpg",
+   "direccion": [
+    "Roberto Bueso"
+   ],
+   "reparto": [
+    "Eduard Fernández",
+    "Adam Jezierski",
+    "Francesco Carril",
+    "Meritxell Calvo",
+    "Cristina Plazas",
+    "María Maroto",
+    "Joan Solé Martí",
+    "Berta Bolufer"
+   ],
+   "trailer": "3-AgW_RineQ",
+   "dondeVer": [],
+   "popularidad": 0.9,
+   "pr": false
+  },
+  {
    "tmdb": 1819475,
    "title": "Raíces",
    "original": "Raíces",
@@ -1498,30 +1496,6 @@
    "pr": true
   },
   {
-   "tmdb": 1858573,
-   "title": "REFLECTION",
-   "original": "REFLECTION",
-   "estreno": "2026-12-12",
-   "clasificacion": "PG-13",
-   "duracion": 3,
-   "resumen": "",
-   "generos": [
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/zgZlJca0E8yWTac5hDvH1DqkSHe.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/UbNZwKMQ9UpGxe32EA9ZQYz5yS.jpg",
-   "direccion": [
-    "Jeanpier Vélez García"
-   ],
-   "reparto": [
-    "Michael Pietro"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 0.2,
-   "pr": false
-  },
-  {
    "tmdb": 1843343,
    "title": "Lord, Have Mercy",
    "original": "Lord, Have Mercy",
@@ -1553,31 +1527,6 @@
    "pr": false
   },
   {
-   "tmdb": 1814007,
-   "title": "PRACTICE",
-   "original": "PRACTICE",
-   "estreno": "2026-11-14",
-   "clasificacion": "G",
-   "duracion": 3,
-   "resumen": "",
-   "generos": [
-    "Drama",
-    "Música"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/jWwYlUhSU5PumwpmOMx6gmutqzo.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/kciFsbcJD2dZHOCfk1w9oE5BBPD.jpg",
-   "direccion": [
-    "Jeanpier Vélez García"
-   ],
-   "reparto": [
-    "Omar David Zayas Vazquez"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 0.1,
-   "pr": false
-  },
-  {
    "tmdb": 1823639,
    "title": "Concepción",
    "original": "Concepción",
@@ -1604,6 +1553,55 @@
    "dondeVer": [],
    "popularidad": 0.3,
    "pr": true
+  },
+  {
+   "tmdb": 1858573,
+   "title": "REFLECTION",
+   "original": "REFLECTION",
+   "estreno": "2026-12-12",
+   "clasificacion": "PG-13",
+   "duracion": 3,
+   "resumen": "",
+   "generos": [
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/zgZlJca0E8yWTac5hDvH1DqkSHe.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/UbNZwKMQ9UpGxe32EA9ZQYz5yS.jpg",
+   "direccion": [
+    "Jeanpier Vélez García"
+   ],
+   "reparto": [
+    "Michael Pietro"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 0.2,
+   "pr": false
+  },
+  {
+   "tmdb": 1814007,
+   "title": "PRACTICE",
+   "original": "PRACTICE",
+   "estreno": "2026-11-14",
+   "clasificacion": "G",
+   "duracion": 3,
+   "resumen": "",
+   "generos": [
+    "Drama",
+    "Música"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/jWwYlUhSU5PumwpmOMx6gmutqzo.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/kciFsbcJD2dZHOCfk1w9oE5BBPD.jpg",
+   "direccion": [
+    "Jeanpier Vélez García"
+   ],
+   "reparto": [
+    "Omar David Zayas Vazquez"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 0.1,
+   "pr": false
   },
   {
    "tmdb": 1833747,
@@ -1645,7 +1643,8 @@
    "generos": [
     "Aventura",
     "Comedia",
-    "Fantasía"
+    "Fantasía",
+    "Acción"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/bhR6ki6T9yfPkzxNAstM7ckWwOR.jpg",
    "fondo": "https://image.tmdb.org/t/p/w1280/v6WWebk9e4wu9Ft8y623eDVgiYw.jpg",
@@ -1760,7 +1759,7 @@
     "Jaideep Ahlawat",
     "Raghav Juyal"
    ],
-   "trailer": null,
+   "trailer": "6AEju7_sZxg",
    "dondeVer": [],
    "popularidad": 19.4,
    "pr": false
@@ -1798,6 +1797,39 @@
    "pr": false
   },
   {
+   "tmdb": 1437981,
+   "title": "Cobarde",
+   "original": "Les Braves",
+   "estreno": "2026-12-25",
+   "clasificacion": "NR",
+   "duracion": 127,
+   "resumen": "En 1916, en pleno frente belga de la Primera Guerra Mundial, Pierre acaba de incorporarse al ejército con ganas de demostrar su valía. En la retaguardia conoce a Francis, que organiza espectáculos para levantar la moral de las tropas. Mientras la violencia arrecia, ambos buscan alguna forma de escapar —aunque sea por un instante— de la brutalidad de la guerra.",
+   "generos": [
+    "Drama",
+    "Romance",
+    "Bélica"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/uN8NTdWa6TfPCa9kJWwh8fKJn8Z.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/m8s442rSiRc6tXxmxeqs7UWTP2D.jpg",
+   "direccion": [
+    "Lukas Dhont"
+   ],
+   "reparto": [
+    "Emmanuel Macchia",
+    "Valentin Campagne",
+    "Jef Jacobs",
+    "Willem De Schryver",
+    "Liam Jacqmin",
+    "Mistral Guidotti",
+    "Jonas Wertz",
+    "Boris Bouchat"
+   ],
+   "trailer": "wF_pSyIW8I0",
+   "dondeVer": [],
+   "popularidad": 12.3,
+   "pr": false
+  },
+  {
    "tmdb": 1372443,
    "title": "Corazón de gigante",
    "original": "Mr. Irrelevant",
@@ -1826,39 +1858,6 @@
    "trailer": "cwVE1qf6Ixs",
    "dondeVer": [],
    "popularidad": 13.0,
-   "pr": false
-  },
-  {
-   "tmdb": 1437981,
-   "title": "Cobarde",
-   "original": "Les Braves",
-   "estreno": "2026-12-25",
-   "clasificacion": "NR",
-   "duracion": 127,
-   "resumen": "En 1916, en pleno frente belga de la Primera Guerra Mundial, Pierre acaba de incorporarse al ejército con ganas de demostrar su valía. En la retaguardia conoce a Francis, que organiza espectáculos para levantar la moral de las tropas. Mientras la violencia arrecia, ambos buscan alguna forma de escapar —aunque sea por un instante— de la brutalidad de la guerra.",
-   "generos": [
-    "Drama",
-    "Romance",
-    "Bélica"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/uN8NTdWa6TfPCa9kJWwh8fKJn8Z.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/m8s442rSiRc6tXxmxeqs7UWTP2D.jpg",
-   "direccion": [
-    "Lukas Dhont"
-   ],
-   "reparto": [
-    "Emmanuel Macchia",
-    "Valentin Campagne",
-    "Jef Jacobs",
-    "Willem De Schryver",
-    "Liam Jacqmin",
-    "Mistral Guidotti",
-    "Jonas Wertz",
-    "Boris Bouchat"
-   ],
-   "trailer": "zELcqKfRKOI",
-   "dondeVer": [],
-   "popularidad": 12.3,
    "pr": false
   },
   {
@@ -2032,7 +2031,33 @@
    "generos": [
     "Documental"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/mzocxy2wpTGoStwUlqcfHaNSxm2.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/6KJjoZ0qjK2BJeiGm6EFv06HO8E.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/vMZSG9ppXdHHSW7zXoThi4EvU6o.jpg",
+   "direccion": [
+    "Pegah Ahangarani"
+   ],
+   "reparto": [
+    "Pegah Ahangarani",
+    "Jamshid Ahangarani",
+    "Manijeh Hekmat"
+   ],
+   "trailer": "kSVJUYeyvnA",
+   "dondeVer": [],
+   "popularidad": 2.4,
+   "pr": false
+  },
+  {
+   "tmdb": 1666864,
+   "title": "Rehearsals for a Revolution",
+   "original": "تمرین‌هایی برای یک انقلاب",
+   "estreno": "2027-01-08",
+   "clasificacion": "PG-13",
+   "duracion": 101,
+   "resumen": "",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/6KJjoZ0qjK2BJeiGm6EFv06HO8E.jpg",
    "fondo": "https://image.tmdb.org/t/p/w1280/vMZSG9ppXdHHSW7zXoThi4EvU6o.jpg",
    "direccion": [
     "Pegah Ahangarani"
@@ -2079,31 +2104,34 @@
    "pr": false
   },
   {
-   "tmdb": 1286030,
-   "title": "Apophis 2029",
-   "original": "Apophis 2029",
-   "estreno": "2026-12-30",
-   "clasificacion": null,
+   "tmdb": 1091227,
+   "title": "Hurricanna",
+   "original": "Hurricanna",
+   "estreno": "2027-01-08",
+   "clasificacion": "R",
    "duracion": 96,
    "resumen": "",
    "generos": [
-    "Ciencia ficción",
-    "Comedia"
+    "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/m4XqrmHjRXtsWLtxDO974LA4yIE.jpg",
-   "fondo": null,
+   "afiche": "https://image.tmdb.org/t/p/w342/a2plpf491COUX1j3vei3wkgZmlo.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/gbZ8HSPt15AtEbimr3wO867nG2o.jpg",
    "direccion": [
-    "Jeffrey Schneider"
+    "Francesca Gregorini"
    ],
    "reparto": [
-    "Nick Dent",
-    "Geno Romo",
-    "Bob Olin",
-    "Jeffrey Schneider"
+    "Sylvia Hoeks",
+    "Holly Hunter",
+    "Mark Duplass",
+    "Nicholas Hamilton",
+    "Kevin Sussman",
+    "Michael Nouri",
+    "Dan Matteucci",
+    "Iqbal Theba"
    ],
-   "trailer": null,
+   "trailer": "tsDfE5toccI",
    "dondeVer": [],
-   "popularidad": 2.4,
+   "popularidad": 2.2,
    "pr": false
   },
   {
@@ -2138,37 +2166,6 @@
    "trailer": null,
    "dondeVer": [],
    "popularidad": 2.1,
-   "pr": false
-  },
-  {
-   "tmdb": 1091227,
-   "title": "Hurricanna",
-   "original": "Hurricanna",
-   "estreno": "2027-01-08",
-   "clasificacion": "R",
-   "duracion": 96,
-   "resumen": "",
-   "generos": [
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/a2plpf491COUX1j3vei3wkgZmlo.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/gbZ8HSPt15AtEbimr3wO867nG2o.jpg",
-   "direccion": [
-    "Francesca Gregorini"
-   ],
-   "reparto": [
-    "Sylvia Hoeks",
-    "Holly Hunter",
-    "Mark Duplass",
-    "Nicholas Hamilton",
-    "Kevin Sussman",
-    "Michael Nouri",
-    "Dan Matteucci",
-    "Iqbal Theba"
-   ],
-   "trailer": "tsDfE5toccI",
-   "dondeVer": [],
-   "popularidad": 2.2,
    "pr": false
   },
   {
@@ -2230,6 +2227,65 @@
    "pr": false
   },
   {
+   "tmdb": 1865969,
+   "title": "Laser Eye Dog",
+   "original": "Laser Eye Dog",
+   "estreno": "2027-01-04",
+   "clasificacion": "PG-13",
+   "duracion": 15,
+   "resumen": "",
+   "generos": [
+    "Comedia",
+    "Acción",
+    "Terror"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/m4V7gQOxqtNDj0L73PaTfEwwA4v.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/k19ObKR8vLybcMhgOaIyub8sq79.jpg",
+   "direccion": [
+    "Abe Drlich"
+   ],
+   "reparto": [
+    "Jayvyn Delemore",
+    "Samson Drlich",
+    "Liam Garrity",
+    "Jack Newberg",
+    "Loki Mullally",
+    "Ezekiel Gornik",
+    "Abe Drlich",
+    "Diego Cuello"
+   ],
+   "trailer": "le6R3Okt1QI",
+   "dondeVer": [],
+   "popularidad": 1.4,
+   "pr": false
+  },
+  {
+   "tmdb": 1443069,
+   "title": "3xHelô",
+   "original": "3xHelô",
+   "estreno": "2026-12-31",
+   "clasificacion": null,
+   "duracion": null,
+   "resumen": "",
+   "generos": [
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/uD8ScsbQgz6EsXU2GyvdyTbQEMe.jpg",
+   "fondo": null,
+   "direccion": [
+    "Lucas Pelaes"
+   ],
+   "reparto": [
+    "Laura Paro",
+    "Lia Diwonko",
+    "Valéria Lima"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 1.4,
+   "pr": false
+  },
+  {
    "tmdb": 1500774,
    "title": "Ugly Cry",
    "original": "Ugly Cry",
@@ -2260,6 +2316,37 @@
    "trailer": "8Vvjkorv8SY",
    "dondeVer": [],
    "popularidad": 1.3,
+   "pr": false
+  },
+  {
+   "tmdb": 1802863,
+   "title": "Sisters",
+   "original": "Sisters",
+   "estreno": "2026-12-30",
+   "clasificacion": "PG-13",
+   "duracion": 10,
+   "resumen": "",
+   "generos": [
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/jKgvSin3HWX0Y33k02SmYOYmHgi.jpg",
+   "fondo": null,
+   "direccion": [
+    "Enrique Parra"
+   ],
+   "reparto": [
+    "Kylee Nord",
+    "Kady Stoker",
+    "Lucy Hawkins",
+    "Keira Augustus",
+    "Van Marley",
+    "Brendon Edwards",
+    "Eric Steadman",
+    "Enrique Parra"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 1.2,
    "pr": false
   },
   {
@@ -2296,67 +2383,27 @@
    "pr": false
   },
   {
-   "tmdb": 1865969,
-   "title": "Laser Eye Dog",
-   "original": "Laser Eye Dog",
-   "estreno": "2027-01-04",
-   "clasificacion": "PG-13",
-   "duracion": 15,
-   "resumen": "",
-   "generos": [
-    "Comedia",
-    "Acción",
-    "Terror"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/m4V7gQOxqtNDj0L73PaTfEwwA4v.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/k19ObKR8vLybcMhgOaIyub8sq79.jpg",
-   "direccion": [
-    "Abe Drlich"
-   ],
-   "reparto": [
-    "Jayvyn Delemore",
-    "Samson Drlich",
-    "Liam Garrity",
-    "Jack Newberg",
-    "Loki Mullally",
-    "Ezekiel Gornik",
-    "Abe Drlich",
-    "Diego Cuello"
-   ],
-   "trailer": "le6R3Okt1QI",
-   "dondeVer": [],
-   "popularidad": 1.4,
-   "pr": false
-  },
-  {
-   "tmdb": 1802863,
-   "title": "Sisters",
-   "original": "Sisters",
-   "estreno": "2026-12-30",
-   "clasificacion": "PG-13",
+   "tmdb": 1686715,
+   "title": "Bleeders",
+   "original": "Bleeders",
+   "estreno": "2027-01-01",
+   "clasificacion": null,
    "duracion": 10,
    "resumen": "",
-   "generos": [
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/jKgvSin3HWX0Y33k02SmYOYmHgi.jpg",
+   "generos": [],
+   "afiche": "https://image.tmdb.org/t/p/w342/pcFEIDge2BgcoqU6IpT1gjHhTEd.jpg",
    "fondo": null,
    "direccion": [
-    "Enrique Parra"
+    "John Liang"
    ],
    "reparto": [
-    "Kylee Nord",
-    "Kady Stoker",
-    "Lucy Hawkins",
-    "Keira Augustus",
-    "Van Marley",
-    "Brendon Edwards",
-    "Eric Steadman",
-    "Enrique Parra"
+    "Isa García",
+    "Diana Cody",
+    "Ethan Riley"
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.2,
+   "popularidad": 1.1,
    "pr": false
   },
   {
@@ -2391,29 +2438,31 @@
    "pr": false
   },
   {
-   "tmdb": 1443069,
-   "title": "3xHelô",
-   "original": "3xHelô",
+   "tmdb": 1702398,
+   "title": "Limerence",
+   "original": "Limerence",
    "estreno": "2026-12-31",
    "clasificacion": null,
-   "duracion": null,
+   "duracion": 18,
    "resumen": "",
    "generos": [
-    "Drama"
+    "Terror",
+    "Comedia",
+    "Romance",
+    "Fantasía"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/uD8ScsbQgz6EsXU2GyvdyTbQEMe.jpg",
-   "fondo": null,
+   "afiche": "https://image.tmdb.org/t/p/w342/ZqMHbuXVDxQAcUrBjfvMUelmUd.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/74r3bNCPJRX96xgqMhHIIjQ4oRW.jpg",
    "direccion": [
-    "Lucas Pelaes"
+    "Anna Scholl"
    ],
    "reparto": [
-    "Laura Paro",
-    "Lia Diwonko",
-    "Valéria Lima"
+    "Emma Early",
+    "Cole Deline"
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.4,
+   "popularidad": 0.9,
    "pr": false
   },
   {
@@ -2443,34 +2492,6 @@
     "Dorothy Hadley Joly"
    ],
    "trailer": "8_zZB0IyLR4",
-   "dondeVer": [],
-   "popularidad": 0.9,
-   "pr": false
-  },
-  {
-   "tmdb": 1702398,
-   "title": "Limerence",
-   "original": "Limerence",
-   "estreno": "2026-12-31",
-   "clasificacion": null,
-   "duracion": 18,
-   "resumen": "",
-   "generos": [
-    "Terror",
-    "Comedia",
-    "Romance",
-    "Fantasía"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/ZqMHbuXVDxQAcUrBjfvMUelmUd.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/74r3bNCPJRX96xgqMhHIIjQ4oRW.jpg",
-   "direccion": [
-    "Anna Scholl"
-   ],
-   "reparto": [
-    "Emma Early",
-    "Cole Deline"
-   ],
-   "trailer": null,
    "dondeVer": [],
    "popularidad": 0.9,
    "pr": false
