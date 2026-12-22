@@ -1,99 +1,7 @@
 {
- "actualizado": "2026-12-21T05:23-04:00",
+ "actualizado": "2026-12-22T05:24-04:00",
  "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
-  {
-   "titulo": "Lumines Arise",
-   "slug": "lumines-arise",
-   "fecha": "2026-12-14",
-   "plataformas": [
-    "vr"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Ritmo",
-    "Rompecabezas"
-   ],
-   "estudio": "Enhance, Monstars, Camouflaj",
-   "editora": "Enhance",
-   "grande": true,
-   "region": "",
-   "appid": 2370000,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2370000/b3416ea55318a28142922206c47eff907b457e59/header.jpg"
-  },
-  {
-   "titulo": "Silver Palace",
-   "slug": "silver-palace",
-   "fecha": "2026-12-14",
-   "plataformas": [
-    "movil",
-    "pc",
-    "ps5"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "RPG de acción"
-   ],
-   "estudio": "Silver Studio",
-   "editora": "Elementa",
-   "grande": true,
-   "region": "",
-   "igdb": "silver-palace",
-   "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar77di.jpg"
-  },
-  {
-   "titulo": "The Invincible",
-   "slug": "the-invincible",
-   "fecha": "2026-12-14",
-   "plataformas": [
-    "switch"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Acción y aventura"
-   ],
-   "estudio": "Starward Industries",
-   "editora": "11 bit studios",
-   "grande": true,
-   "region": "",
-   "appid": 731040,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/731040/header.jpg"
-  },
-  {
-   "titulo": "Dome Keeper",
-   "slug": "dome-keeper",
-   "fecha": "2026-12-14",
-   "plataformas": [
-    "ps5",
-    "switch"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Acción",
-    "Roguelike"
-   ],
-   "estudio": "Bippinbits",
-   "editora": "Raw Fury",
-   "grande": false,
-   "region": ""
-  },
-  {
-   "titulo": "Stardust: Wish of Witch",
-   "slug": "stardust-wish-of-witch",
-   "fecha": "2026-12-14",
-   "plataformas": [
-    "ps5",
-    "switch2"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "RPG táctico"
-   ],
-   "estudio": "Kniv Studio",
-   "editora": "Silver Lining Interactive",
-   "grande": false,
-   "region": ""
-  },
   {
    "titulo": "Commandos: Origins Deluxe Edition",
    "slug": "commandos-origins-deluxe-edition",
@@ -435,6 +343,22 @@
    "editora": "Nacon",
    "grande": false,
    "region": "NA"
+  },
+  {
+   "titulo": "ReStory",
+   "slug": "restory",
+   "fecha": "2026-12-21",
+   "plataformas": [
+    "movil"
+   ],
+   "tipo": "Llega a otra consola",
+   "generos": [
+    "Simulación"
+   ],
+   "estudio": "Mandragora",
+   "editora": "tinyBuild",
+   "grande": true,
+   "region": ""
   },
   {
    "titulo": "Dungeon Artifact",
@@ -2144,7 +2068,9 @@
    "estudio": "Elos Games And Arts",
    "editora": "GameDev.ist",
    "grande": false,
-   "region": ""
+   "region": "",
+   "appid": 3130220,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3130220/edd24b61ce2157f6a90199377527f32eceb986c3/header.jpg"
   },
   {
    "titulo": "Sopa: Tale of the Stolen Potato",
@@ -2405,6 +2331,22 @@
    "region": "",
    "appid": 4416300,
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4416300/95163803bcc15b0147bd0bd8e63a77c4d3bbcd09/header.jpg"
+  },
+  {
+   "titulo": "Monsterest",
+   "slug": "monsterest",
+   "fecha": "2027-02-16",
+   "plataformas": [
+    "pc"
+   ],
+   "tipo": "Acceso anticipado",
+   "generos": [
+    "Simulación"
+   ],
+   "estudio": "Sile",
+   "editora": "",
+   "grande": false,
+   "region": ""
   },
   {
    "titulo": "Among Us Story: On Guard",

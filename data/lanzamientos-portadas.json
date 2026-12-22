@@ -342,6 +342,7 @@
 "appid": 4651960,
 "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4651960/26a1be62327b66611022bb69d7f8a7c8f794c8f2/header.jpg"
 },
+"ReStory": null,
 "Replaced": {
 "appid": 1663850,
 "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1663850/9079d7a26c8720ed0616f1bd7f912ccc22a535d4/header.jpg"
@@ -365,6 +366,10 @@
 "Romancing SaGa 3: Destinies United": {
 "appid": 4214960,
 "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4214960/ed8b297631e87b3983714a901cef852f3f8c84b5/header.jpg"
+},
+"Sagas of Lumin": {
+"appid": 3130220,
+"imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3130220/edd24b61ce2157f6a90199377527f32eceb986c3/header.jpg"
 },
 "Sanitarium Enhanced": {
 "appid": 4980620,
@@ -652,6 +657,9 @@
 },
 "igdb:Psikyo Memories": {
 "falta": "2026-12-17"
+},
+"igdb:ReStory": {
+"falta": "2026-12-22"
 },
 "igdb:Sentimental Graffiti Re": {
 "igdb": "sentimental-graffiti-re",
