@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T18:13:25",
+ "actualizado": "2026-12-22T06:14:15",
  "pegao": [
   {
    "tmdb": 1003596,
@@ -15,7 +15,7 @@
     "Aventura"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/3A4IzhQHCzX5nuQParZp07F5rCT.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/tXNt66khUBZcusc22INKCeGRr4l.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/dWqNVcZ0NOK9MCNdI6qHTcuSzZ3.jpg",
    "direccion": [
     "Joe Russo",
     "Anthony Russo"
@@ -32,7 +32,7 @@
    ],
    "trailer": "kZ2Nhqkx3-I",
    "dondeVer": [],
-   "popularidad": 1801.8,
+   "popularidad": 1651.3,
    "pr": false
   },
   {
@@ -58,14 +58,14 @@
     "Zendaya",
     "Jason Momoa",
     "Florence Pugh",
-    "Rebecca Ferguson",
-    "Isaach de Bankolé",
-    "Charlotte Rampling",
-    "Anya Taylor-Joy"
+    "Anya Taylor-Joy",
+    "Robert Pattinson",
+    "Dave Whitehead",
+    "Ida Brooke"
    ],
    "trailer": "qdfXYN5kMBY",
    "dondeVer": [],
-   "popularidad": 429.7,
+   "popularidad": 400.5,
    "pr": false
   },
   {
@@ -106,7 +106,7 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 156.6,
+   "popularidad": 177.1,
    "pr": false
   },
   {
@@ -123,7 +123,7 @@
     "Aventura"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/fBFjaDWfNslvrs6bJjknmG27wOS.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/dzeCorl61ZdxbzfnciUkrc8JSZj.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/subj7knTn4DeS6KS7qI66EQKe9i.jpg",
    "direccion": [
     "Destin Daniel Cretton"
    ],
@@ -139,7 +139,39 @@
    ],
    "trailer": "owfWVJoxXR4",
    "dondeVer": [],
-   "popularidad": 257.6,
+   "popularidad": 253.8,
+   "pr": false
+  },
+  {
+   "tmdb": 1286656,
+   "title": "Yo soy Rocky",
+   "original": "I Play Rocky",
+   "estreno": "2026-11-06",
+   "clasificacion": "PG-13",
+   "duracion": 128,
+   "resumen": "Un actor desconocido, sin dinero ni contactos, tenía una sola convicción: no solo escribiría Rocky, sino que él sería Rocky Balboa. Rechazado una y otra vez por los estudios, Sylvester Stallone lo apostó todo por sí mismo y se negó a ceder el papel, incluso cuando le ofrecieron una fortuna por hacerlo.",
+   "generos": [
+    "Drama",
+    "Historia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/okZinlQ2KjZNGWeBtOgttI8s9P4.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/1lnnjBCRLZzKRhQipK5zm61YkPe.jpg",
+   "direccion": [
+    "Peter Farrelly"
+   ],
+   "reparto": [
+    "Anthony Ippolito",
+    "AnnaSophia Robb",
+    "P.J. Byrne",
+    "Toby Kebbell",
+    "Jay Duplass",
+    "Tracy Letts",
+    "Matt Dillon",
+    "Stephan James"
+   ],
+   "trailer": "JtkPJREm_9o",
+   "dondeVer": [],
+   "popularidad": 94.2,
    "pr": false
   },
   {
@@ -175,39 +207,7 @@
    ],
    "trailer": "bRMu8S6FQ9c",
    "dondeVer": [],
-   "popularidad": 59.5,
-   "pr": false
-  },
-  {
-   "tmdb": 1286656,
-   "title": "Yo soy Rocky",
-   "original": "I Play Rocky",
-   "estreno": "2026-11-06",
-   "clasificacion": "PG-13",
-   "duracion": 128,
-   "resumen": "Un actor desconocido, sin dinero ni contactos, tenía una sola convicción: no solo escribiría Rocky, sino que él sería Rocky Balboa. Rechazado una y otra vez por los estudios, Sylvester Stallone lo apostó todo por sí mismo y se negó a ceder el papel, incluso cuando le ofrecieron una fortuna por hacerlo.",
-   "generos": [
-    "Drama",
-    "Historia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/okZinlQ2KjZNGWeBtOgttI8s9P4.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/1lnnjBCRLZzKRhQipK5zm61YkPe.jpg",
-   "direccion": [
-    "Peter Farrelly"
-   ],
-   "reparto": [
-    "Anthony Ippolito",
-    "AnnaSophia Robb",
-    "P.J. Byrne",
-    "Toby Kebbell",
-    "Jay Duplass",
-    "Tracy Letts",
-    "Matt Dillon",
-    "Stephan James"
-   ],
-   "trailer": "JtkPJREm_9o",
-   "dondeVer": [],
-   "popularidad": 97.8,
+   "popularidad": 73.1,
    "pr": false
   },
   {
@@ -240,40 +240,7 @@
    ],
    "trailer": "X9nUrOnHlz0",
    "dondeVer": [],
-   "popularidad": 145.5,
-   "pr": false
-  },
-  {
-   "tmdb": 1381273,
-   "title": "Tigre De Papel",
-   "original": "Paper Tiger",
-   "estreno": "2026-11-25",
-   "clasificacion": "R",
-   "duracion": 115,
-   "resumen": "Dos hermanos persiguen el sueño americano, pero se ven envueltos en una peligrosa trama de la mafia rusa que aterroriza a su familia, poniendo a prueba su vínculo a medida que la traición se hace posible.",
-   "generos": [
-    "Crimen",
-    "Drama",
-    "Suspense"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/z5R6J4a1OPuXcB0bIASyikJocNb.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
-   "direccion": [
-    "James Gray"
-   ],
-   "reparto": [
-    "Adam Driver",
-    "Miles Teller",
-    "Scarlett Johansson",
-    "Gavin Goudey",
-    "Roman Engel",
-    "Cindy Katz",
-    "Yavor Vesselinov",
-    "Victor Ptak"
-   ],
-   "trailer": "MLwTyQOhBkw",
-   "dondeVer": [],
-   "popularidad": 70.6,
+   "popularidad": 144.7,
    "pr": false
   },
   {
@@ -313,7 +280,100 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 195.3,
+   "popularidad": 200.2,
+   "pr": false
+  },
+  {
+   "tmdb": 1381273,
+   "title": "Tigre De Papel",
+   "original": "Paper Tiger",
+   "estreno": "2026-11-25",
+   "clasificacion": "R",
+   "duracion": 115,
+   "resumen": "Dos hermanos persiguen el sueño americano, pero se ven envueltos en una peligrosa trama de la mafia rusa que aterroriza a su familia, poniendo a prueba su vínculo a medida que la traición se hace posible.",
+   "generos": [
+    "Crimen",
+    "Drama",
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/z5R6J4a1OPuXcB0bIASyikJocNb.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
+   "direccion": [
+    "James Gray"
+   ],
+   "reparto": [
+    "Adam Driver",
+    "Miles Teller",
+    "Scarlett Johansson",
+    "Gavin Goudey",
+    "Roman Engel",
+    "Cindy Katz",
+    "Yavor Vesselinov",
+    "Victor Ptak"
+   ],
+   "trailer": "MLwTyQOhBkw",
+   "dondeVer": [],
+   "popularidad": 66.6,
+   "pr": false
+  },
+  {
+   "tmdb": 656908,
+   "title": "Ramayana: El Nacimiento de una Leyenda",
+   "original": "रामायणम्",
+   "estreno": "2026-11-05",
+   "clasificacion": "PG-13",
+   "duracion": 168,
+   "resumen": "Una antigua epopeya sigue a un joven príncipe y a una princesa, cuyo matrimonio y posterior exilio marcan el comienzo de un viaje legendario. Su historia de amor, deber y destino prepara el terreno para desafíos aún mayores.",
+   "generos": [
+    "Acción",
+    "Aventura",
+    "Fantasía"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/bMfhefbP33wWGWrH84e9Fu8pWx1.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/prbMZ3DPf8taS6JYQd6igPnm2mA.jpg",
+   "direccion": [
+    "Nitesh Tiwari"
+   ],
+   "reparto": [
+    "Ranbir Kapoor",
+    "ಯಶ್",
+    "Sai Pallavi",
+    "Ravi Dubey",
+    "अरुण गोविल",
+    "Shobana",
+    "लारा दत्ता",
+    "Rakul Preet Singh"
+   ],
+   "trailer": "tPf0_b026Ck",
+   "dondeVer": [],
+   "popularidad": 107.2,
+   "pr": false
+  },
+  {
+   "tmdb": 1870711,
+   "title": "Avengers: Doomsday World Premiere",
+   "original": "Avengers: Doomsday World Premiere",
+   "estreno": "2026-12-14",
+   "clasificacion": "NR",
+   "duracion": 82,
+   "resumen": "Especial audiovisual que recoge la gran premiere mundial de Avengers: Doomsday, celebrada en Los Ángeles. El evento reúne a las principales estrellas del Universo Cinematográfico de Marvel, directores, productores e invitados especiales en una celebración dedicada a una de las producciones más esperadas de Marvel Studios. Incluye llegadas de los protagonistas, momentos exclusivos, entrevistas y encuentros con el elenco, ofreciendo una mirada especial a la celebración cinematográfica que precede al estreno de la película.",
+   "generos": [],
+   "afiche": "https://image.tmdb.org/t/p/w342/fayItKZbAVYe5hU0K3nza6RcKHO.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/yFTlywWh3qYy3HiFajlKfUUJUWw.jpg",
+   "direccion": [],
+   "reparto": [
+    "Reece Feldman",
+    "Tamara Krinsky",
+    "Anthony Carboni",
+    "Drew Afualo",
+    "James Arthur M.",
+    "Letitia Wright",
+    "Simu Liu",
+    "Anthony Russo"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 33.1,
    "pr": false
   },
   {
@@ -346,7 +406,72 @@
    ],
    "trailer": "qWX1ba0f-Qg",
    "dondeVer": [],
-   "popularidad": 65.2,
+   "popularidad": 61.8,
+   "pr": false
+  },
+  {
+   "tmdb": 1260649,
+   "title": "Jumanji: En el mundo real",
+   "original": "Jumanji: Open World",
+   "estreno": "2026-12-25",
+   "clasificacion": "PG-13",
+   "duracion": 121,
+   "resumen": "Los héroes lograron escapar de las traicioneras selvas de Jumanji en el pasado, pero esta vez la partida se juega aquí: el juego ha roto los límites de la consola para desatar el caos en nuestro propio mundo.",
+   "generos": [
+    "Aventura",
+    "Comedia",
+    "Fantasía"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/bhR6ki6T9yfPkzxNAstM7ckWwOR.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/v6WWebk9e4wu9Ft8y623eDVgiYw.jpg",
+   "direccion": [
+    "Jake Kasdan"
+   ],
+   "reparto": [
+    "Dwayne Johnson",
+    "Kevin Hart",
+    "Jack Black",
+    "Karen Gillan",
+    "Alex Wolff",
+    "Morgan Turner",
+    "Madison Iseman",
+    "Ser'Darius Blain"
+   ],
+   "trailer": "ynYeK7nVE3U",
+   "dondeVer": [],
+   "popularidad": 55.4,
+   "pr": false
+  },
+  {
+   "tmdb": 1585239,
+   "title": "Club Kid",
+   "original": "Club Kid",
+   "estreno": "2026-12-03",
+   "clasificacion": "R",
+   "duracion": 122,
+   "resumen": "La frenética vida de un promotor de discotecas de Nueva York, amante de la fiesta, da un vuelco con la llegada del hijo de 10 años que nunca supo que tenía.",
+   "generos": [
+    "Comedia",
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/l4q1gziNMhpVQAzCIwmtbLSB1T9.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/m5zcXuV4qR9fBgXjPndLIPOcasF.jpg",
+   "direccion": [
+    "Jordan Firstman"
+   ],
+   "reparto": [
+    "Jordan Firstman",
+    "Reggie Absolom",
+    "Cara Delevingne",
+    "Diego Calva",
+    "Kirby Howell-Baptiste",
+    "Colleen Camp",
+    "Vicki Pepperdine",
+    "Nigil Whyte"
+   ],
+   "trailer": "guKEdb_iRXw",
+   "dondeVer": [],
+   "popularidad": 16.3,
    "pr": false
   },
   {
@@ -379,7 +504,72 @@
    ],
    "trailer": "WGOv9Pzh9cE",
    "dondeVer": [],
-   "popularidad": 111.2,
+   "popularidad": 98.1,
+   "pr": false
+  },
+  {
+   "tmdb": 1458099,
+   "title": "The Only Living Pickpocket in New York",
+   "original": "The Only Living Pickpocket in New York",
+   "estreno": "2026-11-12",
+   "clasificacion": "R",
+   "duracion": 88,
+   "resumen": "Harry Lehman es un carterista entrado en años que ejerce su oficio con resultados cada vez más escasos en una Nueva York que ha cambiado drásticamente. Las carteras repletas de efectivo han sido sustituidas por tarjetas de crédito fáciles de anular, y Harry lucha por llegar a fin de mes mientras cuida de su esposa, Rosie, quien tiene una discapacidad. Cuando, sin saberlo, roba y vende una valiosa memoria USB, Harry se ve inmerso en una carrera contra el tiempo: debe devolver el botín o enfrentarse a la furia de una familia criminal sedienta de venganza.",
+   "generos": [
+    "Drama",
+    "Suspense",
+    "Crimen"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/8Ah853G7ofCoEnIj9qVwHzhWYzk.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/oahXjJ0UxnkJthITntGMrXVXQsJ.jpg",
+   "direccion": [
+    "Noah Segan"
+   ],
+   "reparto": [
+    "John Turturro",
+    "Will Price",
+    "Steve Buscemi",
+    "Giancarlo Esposito",
+    "Jamie Lee Curtis",
+    "Tatiana Maslany",
+    "Karina Arroyave",
+    "Victoria Moroles"
+   ],
+   "trailer": "iXA7BmrBBxs",
+   "dondeVer": [],
+   "popularidad": 55.9,
+   "pr": false
+  },
+  {
+   "tmdb": 1567605,
+   "title": "Ebenezer: Los fantasmas de Navidad",
+   "original": "Ebenezer",
+   "estreno": "2026-11-12",
+   "clasificacion": "PG-13",
+   "duracion": 115,
+   "resumen": "Una emocionante historia de fantasmas ambientada en el Londres de Dickens, que sigue el viaje sobrenatural de un hombre para enfrentar su pasado, presente y futuro mientras lucha por una segunda oportunidad de redención.",
+   "generos": [
+    "Fantasía",
+    "Comedia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/ekfB30eDEJAHHEW7yI4gLcq0k3A.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/274ahmbkJSzdmcWrWSTu9DFv5rp.jpg",
+   "direccion": [
+    "Ti West"
+   ],
+   "reparto": [
+    "Johnny Depp",
+    "Rupert Grint",
+    "Daisy Ridley",
+    "Ian McKellen",
+    "Andrea Riseborough",
+    "Sam Claflin",
+    "Tramell Tillman",
+    "Arthur Conti"
+   ],
+   "trailer": "A7lyvgnDuDE",
+   "dondeVer": [],
+   "popularidad": 53.8,
    "pr": false
   },
   {
@@ -417,133 +607,7 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 98.0,
-   "pr": false
-  },
-  {
-   "tmdb": 1870711,
-   "title": "Avengers: Doomsday World Premiere",
-   "original": "Avengers: Doomsday World Premiere",
-   "estreno": "2026-12-14",
-   "clasificacion": "NR",
-   "duracion": 82,
-   "resumen": "Especial audiovisual que recoge la gran premiere mundial de Avengers: Doomsday, celebrada en Los Ángeles. El evento reúne a las principales estrellas del Universo Cinematográfico de Marvel, directores, productores e invitados especiales en una celebración dedicada a una de las producciones más esperadas de Marvel Studios. Incluye llegadas de los protagonistas, momentos exclusivos, entrevistas y encuentros con el elenco, ofreciendo una mirada especial a la celebración cinematográfica que precede al estreno de la película.",
-   "generos": [],
-   "afiche": "https://image.tmdb.org/t/p/w342/fayItKZbAVYe5hU0K3nza6RcKHO.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/yFTlywWh3qYy3HiFajlKfUUJUWw.jpg",
-   "direccion": [],
-   "reparto": [
-    "Reece Feldman",
-    "Tamara Krinsky",
-    "Anthony Carboni",
-    "Drew Afualo",
-    "James Arthur M.",
-    "Letitia Wright",
-    "Simu Liu",
-    "Anthony Russo"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 34.9,
-   "pr": false
-  },
-  {
-   "tmdb": 656908,
-   "title": "Ramayana: El Nacimiento de una Leyenda",
-   "original": "रामायणम्",
-   "estreno": "2026-11-05",
-   "clasificacion": "PG-13",
-   "duracion": 168,
-   "resumen": "Una antigua epopeya sigue a un joven príncipe y a una princesa, cuyo matrimonio y posterior exilio marcan el comienzo de un viaje legendario. Su historia de amor, deber y destino prepara el terreno para desafíos aún mayores.",
-   "generos": [
-    "Acción",
-    "Aventura",
-    "Fantasía"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/bMfhefbP33wWGWrH84e9Fu8pWx1.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/prbMZ3DPf8taS6JYQd6igPnm2mA.jpg",
-   "direccion": [
-    "Nitesh Tiwari"
-   ],
-   "reparto": [
-    "Ranbir Kapoor",
-    "ಯಶ್",
-    "Sai Pallavi",
-    "Ravi Dubey",
-    "अरुण गोविल",
-    "Shobana",
-    "लारा दत्ता",
-    "Rakul Preet Singh"
-   ],
-   "trailer": "tPf0_b026Ck",
-   "dondeVer": [],
-   "popularidad": 110.8,
-   "pr": false
-  },
-  {
-   "tmdb": 1423191,
-   "title": "Resident Evil: Noche cero",
-   "original": "Resident Evil",
-   "estreno": "2026-09-17",
-   "clasificacion": "R",
-   "duracion": 94,
-   "resumen": "Un desafortunado mensajero, encargado de entregar un paquete a un hospital remoto, se ve atrapado en medio de un brote y debe luchar contra hordas de criaturas mutantes para sobrevivir.",
-   "generos": [
-    "Terror",
-    "Ciencia ficción",
-    "Aventura"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/hSfOgxhZu604ZGd2nMYp3EDh6nD.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
-   "direccion": [
-    "Zach Cregger"
-   ],
-   "reparto": [
-    "Austin Abrams",
-    "Zach Cherry",
-    "Kali Reis",
-    "Paul Walter Hauser",
-    "Will Merrick",
-    "Andrea Miltner",
-    "Karel Dobrý",
-    "Zoé Bellas"
-   ],
-   "trailer": "d6oszs7f5aI",
-   "dondeVer": [],
-   "popularidad": 72.2,
-   "pr": false
-  },
-  {
-   "tmdb": 1458099,
-   "title": "The Only Living Pickpocket in New York",
-   "original": "The Only Living Pickpocket in New York",
-   "estreno": "2026-11-12",
-   "clasificacion": "R",
-   "duracion": 88,
-   "resumen": "Harry Lehman es un carterista entrado en años que ejerce su oficio con resultados cada vez más escasos en una Nueva York que ha cambiado drásticamente. Las carteras repletas de efectivo han sido sustituidas por tarjetas de crédito fáciles de anular, y Harry lucha por llegar a fin de mes mientras cuida de su esposa, Rosie, quien tiene una discapacidad. Cuando, sin saberlo, roba y vende una valiosa memoria USB, Harry se ve inmerso en una carrera contra el tiempo: debe devolver el botín o enfrentarse a la furia de una familia criminal sedienta de venganza.",
-   "generos": [
-    "Drama",
-    "Suspense",
-    "Crimen"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/8Ah853G7ofCoEnIj9qVwHzhWYzk.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/oahXjJ0UxnkJthITntGMrXVXQsJ.jpg",
-   "direccion": [
-    "Noah Segan"
-   ],
-   "reparto": [
-    "John Turturro",
-    "Will Price",
-    "Steve Buscemi",
-    "Giancarlo Esposito",
-    "Jamie Lee Curtis",
-    "Tatiana Maslany",
-    "Karina Arroyave",
-    "Victoria Moroles"
-   ],
-   "trailer": "iXA7BmrBBxs",
-   "dondeVer": [],
-   "popularidad": 59.7,
+   "popularidad": 86.0,
    "pr": false
   },
   {
@@ -576,111 +640,40 @@
    ],
    "trailer": "bwZzXTUcaQo",
    "dondeVer": [],
-   "popularidad": 131.1,
+   "popularidad": 127.2,
    "pr": false
   },
   {
-   "tmdb": 1339713,
-   "title": "Obsesión",
-   "original": "Obsession",
-   "estreno": "2026-05-14",
+   "tmdb": 1423191,
+   "title": "Resident Evil: Noche cero",
+   "original": "Resident Evil",
+   "estreno": "2026-09-17",
    "clasificacion": "R",
-   "duracion": 109,
-   "resumen": "Tras romper el misterioso \"Sauce de un Deseo\" para conquistar el corazón de la chica que le gusta, un romántico empedernido consigue exactamente lo que pedía, pero pronto descubre que algunos deseos tienen un precio oscuro y siniestro.",
+   "duracion": 94,
+   "resumen": "Un desafortunado mensajero, encargado de entregar un paquete a un hospital remoto, se ve atrapado en medio de un brote y debe luchar contra hordas de criaturas mutantes para sobrevivir.",
    "generos": [
     "Terror",
-    "Suspense"
+    "Ciencia ficción",
+    "Aventura"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/rmCkNtzYR2xTOO3ZXmIqB5zgYdE.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/hSfOgxhZu604ZGd2nMYp3EDh6nD.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
    "direccion": [
-    "Curry Barker"
+    "Zach Cregger"
    ],
    "reparto": [
-    "Michael Johnston",
-    "Inde Navarrette",
-    "Cooper Tomlinson",
-    "Megan Lawless",
-    "Andy Richter",
-    "Haley Fitzgerald",
-    "Darin Toonder",
-    "Anthony Pavone"
+    "Austin Abrams",
+    "Zach Cherry",
+    "Kali Reis",
+    "Paul Walter Hauser",
+    "Will Merrick",
+    "Andrea Miltner",
+    "Karel Dobrý",
+    "Zoé Bellas"
    ],
-   "trailer": "WbziExW1-i4",
-   "dondeVer": [
-    {
-     "name": "Netflix"
-    },
-    {
-     "name": "Netflix Standard with Ads"
-    }
-   ],
-   "popularidad": 54.8,
-   "pr": false
-  },
-  {
-   "tmdb": 1567605,
-   "title": "Ebenezer: Los fantasmas de Navidad",
-   "original": "Ebenezer",
-   "estreno": "2026-11-12",
-   "clasificacion": "PG-13",
-   "duracion": 115,
-   "resumen": "Una emocionante historia de fantasmas ambientada en el Londres de Dickens, que sigue el viaje sobrenatural de un hombre para enfrentar su pasado, presente y futuro mientras lucha por una segunda oportunidad de redención.",
-   "generos": [
-    "Fantasía",
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/ekfB30eDEJAHHEW7yI4gLcq0k3A.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/274ahmbkJSzdmcWrWSTu9DFv5rp.jpg",
-   "direccion": [
-    "Ti West"
-   ],
-   "reparto": [
-    "Johnny Depp",
-    "Rupert Grint",
-    "Daisy Ridley",
-    "Ian McKellen",
-    "Andrea Riseborough",
-    "Sam Claflin",
-    "Tramell Tillman",
-    "Arthur Conti"
-   ],
-   "trailer": "A7lyvgnDuDE",
+   "trailer": "d6oszs7f5aI",
    "dondeVer": [],
-   "popularidad": 50.4,
-   "pr": false
-  },
-  {
-   "tmdb": 1260649,
-   "title": "Jumanji: En el mundo real",
-   "original": "Jumanji: Open World",
-   "estreno": "2026-12-25",
-   "clasificacion": "PG-13",
-   "duracion": 121,
-   "resumen": "Los héroes lograron escapar de las traicioneras selvas de Jumanji en el pasado, pero esta vez la partida se juega aquí: el juego ha roto los límites de la consola para desatar el caos en nuestro propio mundo.",
-   "generos": [
-    "Aventura",
-    "Comedia",
-    "Fantasía"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/bhR6ki6T9yfPkzxNAstM7ckWwOR.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/v6WWebk9e4wu9Ft8y623eDVgiYw.jpg",
-   "direccion": [
-    "Jake Kasdan"
-   ],
-   "reparto": [
-    "Dwayne Johnson",
-    "Kevin Hart",
-    "Jack Black",
-    "Karen Gillan",
-    "Alex Wolff",
-    "Morgan Turner",
-    "Madison Iseman",
-    "Ser'Darius Blain"
-   ],
-   "trailer": "ynYeK7nVE3U",
-   "dondeVer": [],
-   "popularidad": 46.9,
+   "popularidad": 69.9,
    "pr": false
   }
  ],
@@ -699,7 +692,7 @@
     "Aventura"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/3A4IzhQHCzX5nuQParZp07F5rCT.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/tXNt66khUBZcusc22INKCeGRr4l.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/dWqNVcZ0NOK9MCNdI6qHTcuSzZ3.jpg",
    "direccion": [
     "Joe Russo",
     "Anthony Russo"
@@ -716,7 +709,7 @@
    ],
    "trailer": "kZ2Nhqkx3-I",
    "dondeVer": [],
-   "popularidad": 1801.8,
+   "popularidad": 1651.3,
    "pr": false
   },
   {
@@ -742,14 +735,14 @@
     "Zendaya",
     "Jason Momoa",
     "Florence Pugh",
-    "Rebecca Ferguson",
-    "Isaach de Bankolé",
-    "Charlotte Rampling",
-    "Anya Taylor-Joy"
+    "Anya Taylor-Joy",
+    "Robert Pattinson",
+    "Dave Whitehead",
+    "Ida Brooke"
    ],
    "trailer": "qdfXYN5kMBY",
    "dondeVer": [],
-   "popularidad": 429.7,
+   "popularidad": 400.5,
    "pr": false
   },
   {
@@ -766,7 +759,7 @@
     "Aventura"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/fBFjaDWfNslvrs6bJjknmG27wOS.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/dzeCorl61ZdxbzfnciUkrc8JSZj.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/subj7knTn4DeS6KS7qI66EQKe9i.jpg",
    "direccion": [
     "Destin Daniel Cretton"
    ],
@@ -782,7 +775,7 @@
    ],
    "trailer": "owfWVJoxXR4",
    "dondeVer": [],
-   "popularidad": 257.6,
+   "popularidad": 253.8,
    "pr": false
   },
   {
@@ -823,7 +816,7 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 156.6,
+   "popularidad": 177.1,
    "pr": false
   },
   {
@@ -856,7 +849,7 @@
    ],
    "trailer": "bwZzXTUcaQo",
    "dondeVer": [],
-   "popularidad": 131.1,
+   "popularidad": 127.2,
    "pr": false
   },
   {
@@ -889,7 +882,7 @@
    ],
    "trailer": "MLwTyQOhBkw",
    "dondeVer": [],
-   "popularidad": 70.6,
+   "popularidad": 66.6,
    "pr": false
   },
   {
@@ -922,7 +915,7 @@
    ],
    "trailer": "iXA7BmrBBxs",
    "dondeVer": [],
-   "popularidad": 59.7,
+   "popularidad": 55.9,
    "pr": false
   },
   {
@@ -954,7 +947,7 @@
    ],
    "trailer": "A7lyvgnDuDE",
    "dondeVer": [],
-   "popularidad": 50.4,
+   "popularidad": 53.8,
    "pr": false
   },
   {
@@ -987,7 +980,7 @@
    ],
    "trailer": "ORxw68y3lyw",
    "dondeVer": [],
-   "popularidad": 44.1,
+   "popularidad": 38.7,
    "pr": false
   },
   {
@@ -1023,7 +1016,7 @@
    ],
    "trailer": "wkr5TpxKOTw",
    "dondeVer": [],
-   "popularidad": 40.4,
+   "popularidad": 38.4,
    "pr": false
   },
   {
@@ -1045,8 +1038,8 @@
    ],
    "reparto": [
     "Ben Stiller",
-    "Robert De Niro",
     "Ariana Grande",
+    "Robert De Niro",
     "Skyler Gisondo",
     "Teri Polo",
     "Beanie Feldstein",
@@ -1055,7 +1048,7 @@
    ],
    "trailer": "j0MROuSV-pA",
    "dondeVer": [],
-   "popularidad": 31.9,
+   "popularidad": 30.6,
    "pr": false
   },
   {
@@ -1092,7 +1085,7 @@
      "name": "Angel Studios"
     }
    ],
-   "popularidad": 20.9,
+   "popularidad": 19.2,
    "pr": false
   },
   {
@@ -1124,7 +1117,7 @@
    ],
    "trailer": "2ZW9QDB_PHA",
    "dondeVer": [],
-   "popularidad": 17.1,
+   "popularidad": 15.5,
    "pr": false
   },
   {
@@ -1156,7 +1149,7 @@
    ],
    "trailer": "guKEdb_iRXw",
    "dondeVer": [],
-   "popularidad": 16.0,
+   "popularidad": 16.3,
    "pr": false
   },
   {
@@ -1188,7 +1181,7 @@
    ],
    "trailer": "I6tMFYT9s7E",
    "dondeVer": [],
-   "popularidad": 14.4,
+   "popularidad": 13.9,
    "pr": false
   },
   {
@@ -1219,7 +1212,7 @@
    ],
    "trailer": "SzopCeFAWF0",
    "dondeVer": [],
-   "popularidad": 8.9,
+   "popularidad": 8.6,
    "pr": false
   },
   {
@@ -1249,7 +1242,7 @@
    ],
    "trailer": "uO4wsV7HEUY",
    "dondeVer": [],
-   "popularidad": 5.2,
+   "popularidad": 4.5,
    "pr": false
   },
   {
@@ -1315,7 +1308,7 @@
    ],
    "trailer": "IXZMB2cSnls",
    "dondeVer": [],
-   "popularidad": 3.6,
+   "popularidad": 4.1,
    "pr": false
   },
   {
@@ -1346,7 +1339,7 @@
    ],
    "trailer": "AyYaNvtC2i0",
    "dondeVer": [],
-   "popularidad": 3.3,
+   "popularidad": 3.4,
    "pr": false
   },
   {
@@ -1378,7 +1371,7 @@
    ],
    "trailer": "3-AgW_RineQ",
    "dondeVer": [],
-   "popularidad": 1.0,
+   "popularidad": 0.9,
    "pr": false
   },
   {
@@ -1411,7 +1404,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.9,
+   "popularidad": 1.0,
    "pr": true
   },
   {
@@ -1442,7 +1435,7 @@
    ],
    "trailer": "3vVLiARu62s",
    "dondeVer": [],
-   "popularidad": 0.9,
+   "popularidad": 1.0,
    "pr": false
   },
   {
@@ -1472,7 +1465,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.8,
+   "popularidad": 0.7,
    "pr": true
   },
   {
@@ -1501,7 +1494,7 @@
    ],
    "trailer": "ZyNMlP3THNo",
    "dondeVer": [],
-   "popularidad": 0.5,
+   "popularidad": 0.4,
    "pr": true
   },
   {
@@ -1525,7 +1518,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.3,
+   "popularidad": 0.2,
    "pr": false
   },
   {
@@ -1581,7 +1574,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.2,
+   "popularidad": 0.1,
    "pr": false
   },
   {
@@ -1609,7 +1602,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.1,
+   "popularidad": 0.3,
    "pr": true
   },
   {
@@ -1671,7 +1664,7 @@
    ],
    "trailer": "ynYeK7nVE3U",
    "dondeVer": [],
-   "popularidad": 46.9,
+   "popularidad": 55.4,
    "pr": false
   },
   {
@@ -1706,7 +1699,7 @@
    ],
    "trailer": "-EFxXA0mPII",
    "dondeVer": [],
-   "popularidad": 28.0,
+   "popularidad": 31.5,
    "pr": false
   },
   {
@@ -1718,8 +1711,7 @@
    "duracion": 120,
    "resumen": "Un relato estremecedor sobre la devoción, la condenación y el diablo que habita en nuestro interior.",
    "generos": [
-    "Terror",
-    "Fantasía"
+    "Terror"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/7EzkEMmXhS0w6F4yxiQjnzKqPxK.jpg",
    "fondo": "https://image.tmdb.org/t/p/w1280/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg",
@@ -1738,7 +1730,7 @@
    ],
    "trailer": "m7oRH0jExvI",
    "dondeVer": [],
-   "popularidad": 24.2,
+   "popularidad": 25.7,
    "pr": false
   },
   {
@@ -1770,7 +1762,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 18.9,
+   "popularidad": 19.4,
    "pr": false
   },
   {
@@ -1802,7 +1794,7 @@
    ],
    "trailer": "rDZplZFnbOk",
    "dondeVer": [],
-   "popularidad": 12.6,
+   "popularidad": 14.0,
    "pr": false
   },
   {
@@ -1833,7 +1825,7 @@
    ],
    "trailer": "cwVE1qf6Ixs",
    "dondeVer": [],
-   "popularidad": 12.1,
+   "popularidad": 13.0,
    "pr": false
   },
   {
@@ -1866,7 +1858,7 @@
    ],
    "trailer": "zELcqKfRKOI",
    "dondeVer": [],
-   "popularidad": 11.6,
+   "popularidad": 12.3,
    "pr": false
   },
   {
@@ -1899,7 +1891,7 @@
    ],
    "trailer": "lb8FebGKTIg",
    "dondeVer": [],
-   "popularidad": 9.8,
+   "popularidad": 11.2,
    "pr": false
   },
   {
@@ -1930,7 +1922,7 @@
    ],
    "trailer": "_JuFzykd75c",
    "dondeVer": [],
-   "popularidad": 5.4,
+   "popularidad": 5.3,
    "pr": false
   },
   {
@@ -1963,39 +1955,7 @@
    ],
    "trailer": "UdLKENyhjKM",
    "dondeVer": [],
-   "popularidad": 4.5,
-   "pr": false
-  },
-  {
-   "tmdb": 1380163,
-   "title": "Péndulo",
-   "original": "Pendulum",
-   "estreno": "2027-01-01",
-   "clasificacion": "R",
-   "duracion": 109,
-   "resumen": "Una pareja viaja a un retiro en Nuevo México en busca de sanación. Patrick empieza a mostrarse escéptico respecto a la líder del retiro, mientras que Abigail cae bajo su influencia. Se preguntan si las prácticas del grupo ofrecen una sanación auténtica o si esconden una verdad aterradora.",
-   "generos": [
-    "Terror",
-    "Misterio"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/zspiaAnb9UPvmo3q1tPbqNSR0NI.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/zD8AaOuVE0YCXixuTztxsWnIGfM.jpg",
-   "direccion": [
-    "Mark Heyman"
-   ],
-   "reparto": [
-    "Joseph Gordon-Levitt",
-    "Phoebe Dynevor",
-    "Jena Malone",
-    "Norman Reedus",
-    "Jacki Weaver",
-    "Anna Deavere Smith",
-    "Kevin B. London",
-    "Rebekah Wiggins"
-   ],
-   "trailer": "0z9o6EP6wvw",
-   "dondeVer": [],
-   "popularidad": 3.2,
+   "popularidad": 4.8,
    "pr": false
   },
   {
@@ -2027,7 +1987,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 2.9,
+   "popularidad": 3.6,
    "pr": false
   },
   {
@@ -2058,7 +2018,7 @@
    ],
    "trailer": "u7LPjmId2ZM",
    "dondeVer": [],
-   "popularidad": 2.4,
+   "popularidad": 2.6,
    "pr": false
   },
   {
@@ -2084,7 +2044,7 @@
    ],
    "trailer": "kSVJUYeyvnA",
    "dondeVer": [],
-   "popularidad": 2.2,
+   "popularidad": 2.4,
    "pr": false
   },
   {
@@ -2115,7 +2075,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 2.2,
+   "popularidad": 2.3,
    "pr": false
   },
   {
@@ -2143,7 +2103,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 2.1,
+   "popularidad": 2.4,
    "pr": false
   },
   {
@@ -2177,7 +2137,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 2.0,
+   "popularidad": 2.1,
    "pr": false
   },
   {
@@ -2208,7 +2168,7 @@
    ],
    "trailer": "tsDfE5toccI",
    "dondeVer": [],
-   "popularidad": 1.9,
+   "popularidad": 2.2,
    "pr": false
   },
   {
@@ -2235,7 +2195,7 @@
    ],
    "trailer": "vtJ1mgsXNZI",
    "dondeVer": [],
-   "popularidad": 1.6,
+   "popularidad": 1.7,
    "pr": false
   },
   {
@@ -2266,7 +2226,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.3,
+   "popularidad": 1.5,
    "pr": false
   },
   {
@@ -2299,7 +2259,7 @@
    ],
    "trailer": "8Vvjkorv8SY",
    "dondeVer": [],
-   "popularidad": 1.2,
+   "popularidad": 1.3,
    "pr": false
   },
   {
@@ -2365,7 +2325,7 @@
    ],
    "trailer": "le6R3Okt1QI",
    "dondeVer": [],
-   "popularidad": 1.2,
+   "popularidad": 1.4,
    "pr": false
   },
   {
@@ -2396,7 +2356,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.1,
+   "popularidad": 1.2,
    "pr": false
   },
   {
@@ -2427,7 +2387,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.1,
+   "popularidad": 1.0,
    "pr": false
   },
   {
@@ -2453,7 +2413,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.1,
+   "popularidad": 1.4,
    "pr": false
   },
   {
@@ -2484,7 +2444,7 @@
    ],
    "trailer": "8_zZB0IyLR4",
    "dondeVer": [],
-   "popularidad": 0.8,
+   "popularidad": 0.9,
    "pr": false
   },
   {
@@ -2512,7 +2472,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.7,
+   "popularidad": 0.9,
    "pr": false
   }
  ]
