@@ -1,156 +1,7 @@
 {
- "actualizado": "2026-12-22T05:24-04:00",
+ "actualizado": "2026-12-23T05:21-04:00",
  "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
-  {
-   "titulo": "Commandos: Origins Deluxe Edition",
-   "slug": "commandos-origins-deluxe-edition",
-   "fecha": "2026-12-15",
-   "plataformas": [
-    "switch2"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Estrategia en tiempo real"
-   ],
-   "estudio": "Claymore Game Studios, Engine Software",
-   "editora": "Kalypso Media",
-   "grande": true,
-   "region": "",
-   "appid": 1479730,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1479730/header.jpg"
-  },
-  {
-   "titulo": "FlatOut 4: Total Insanity VR",
-   "slug": "flatout-4-total-insanity-vr",
-   "fecha": "2026-12-15",
-   "plataformas": [
-    "vr"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Carreras"
-   ],
-   "estudio": "Strategy First, Flat2VR Studios",
-   "editora": "Strategy First",
-   "grande": true,
-   "region": "",
-   "appid": 3844750,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3844750/6fb522dd9b6cb94dbd9312abc74070aacb305974/header.jpg"
-  },
-  {
-   "titulo": "Hubert",
-   "slug": "hubert",
-   "fecha": "2026-12-15",
-   "plataformas": [
-    "ps5"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Aventura"
-   ],
-   "estudio": "Brocap Studio",
-   "editora": "",
-   "grande": true,
-   "region": "",
-   "appid": 764930,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/764930/55f135a3312f2eacb033d86c9527f574ca360a83/header.jpg"
-  },
-  {
-   "titulo": "Sanitarium Enhanced",
-   "slug": "sanitarium-enhanced",
-   "fecha": "2026-12-15",
-   "plataformas": [
-    "pc",
-    "ps4",
-    "ps5",
-    "xbox"
-   ],
-   "tipo": "Remaster",
-   "generos": [
-    "Point and click"
-   ],
-   "estudio": "DreamForge Intertainment, QUByte Interactive",
-   "editora": "Ziggurat Interactive",
-   "grande": true,
-   "region": "",
-   "appid": 4980620,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4980620/f54c350bbd38a844d695aba4784cd91c319a4bb8/header.jpg"
-  },
-  {
-   "titulo": "Star Wars: The Old Republic – Masters of the Force",
-   "slug": "star-wars-the-old-republic-masters-of-the-force",
-   "fecha": "2026-12-15",
-   "plataformas": [
-    "pc"
-   ],
-   "tipo": "Expansión",
-   "generos": [
-    "MMO",
-    "RPG"
-   ],
-   "estudio": "Broadsword Online Games",
-   "editora": "Electronic Arts",
-   "grande": true,
-   "region": "",
-   "appid": 1286830,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1286830/header.jpg"
-  },
-  {
-   "titulo": "Yooka-Laylee and the Impossible Lair: Definitive Edition",
-   "slug": "yooka-laylee-and-the-impossible-lair-definitive-edition",
-   "fecha": "2026-12-15",
-   "plataformas": [
-    "pc",
-    "ps5",
-    "switch2"
-   ],
-   "tipo": "Remaster",
-   "generos": [
-    "Plataformas"
-   ],
-   "estudio": "Playtonic Games",
-   "editora": "Playtonic Friends",
-   "grande": true,
-   "region": "",
-   "appid": 846870,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/846870/header.jpg"
-  },
-  {
-   "titulo": "Crushed Nuts",
-   "slug": "crushed-nuts",
-   "fecha": "2026-12-15",
-   "plataformas": [
-    "pc"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "Beat 'em up",
-    "Fiesta"
-   ],
-   "estudio": "Clever Beans",
-   "editora": "poncle presents",
-   "grande": false,
-   "region": "",
-   "appid": 3431310,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3431310/dfdb4da568b07a7ebad7554ac4b937deee69fcfd/header.jpg"
-  },
-  {
-   "titulo": "Elements Destiny",
-   "slug": "elements-destiny",
-   "fecha": "2026-12-15",
-   "plataformas": [
-    "switch"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "RPG"
-   ],
-   "estudio": "ShrooMoon UG",
-   "editora": "Deck13 Spotlight",
-   "grande": false,
-   "region": ""
-  },
   {
    "titulo": "Bokura",
    "slug": "bokura",
@@ -3739,6 +3590,104 @@
    "region": "",
    "appid": 2153760,
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2153760/c10b801e40c8e04cd8a46f363639837b4921eeb2/header.jpg"
+  },
+  {
+   "titulo": "Kitaria Fables 2",
+   "slug": "kitaria-fables-2",
+   "fecha": "2027-04-22",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "switch2",
+    "xbox"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "RPG de acción"
+   ],
+   "estudio": "Secret Level Studios, Twin Hearts",
+   "editora": "PQube",
+   "grande": true,
+   "region": "",
+   "appid": 3471750,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3471750/2be0cb250125ee594eb0cb2d4bd178ed19c3b5db/header.jpg"
+  },
+  {
+   "titulo": "Lufia I & II: The Sinistrals Saga",
+   "slug": "lufia-i-ii-the-sinistrals-saga",
+   "fecha": "2027-04-22",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "switch",
+    "switch2"
+   ],
+   "tipo": "",
+   "generos": [
+    "RPG"
+   ],
+   "estudio": "Taito",
+   "editora": "",
+   "grande": true,
+   "region": "",
+   "appid": 4027620,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4027620/297c9d8bbe749f00dafc92b9e741fa5d5f0d42fd/header.jpg"
+  },
+  {
+   "titulo": "Melty Blood: Twi-Lumina",
+   "slug": "melty-blood-twi-lumina",
+   "fecha": "2027-04-22",
+   "plataformas": [
+    "pc",
+    "ps4",
+    "ps5",
+    "switch",
+    "switch2",
+    "xbox"
+   ],
+   "tipo": "Remaster",
+   "generos": [
+    "Peleas"
+   ],
+   "estudio": "French-Bread",
+   "editora": "Aniplex",
+   "grande": true,
+   "region": "",
+   "appid": 4113000,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4113000/475ef7b77db69201f849c024ac52b9d7cf90a983/header.jpg"
+  },
+  {
+   "titulo": "Rabi x Laby: The Forgotten Story",
+   "slug": "rabi-x-laby-the-forgotten-story",
+   "fecha": "2027-04-22",
+   "plataformas": [
+    "switch2"
+   ],
+   "tipo": "Remake",
+   "generos": [
+    "Acción",
+    "Rompecabezas"
+   ],
+   "estudio": "SilverStarJapan",
+   "editora": "",
+   "grande": true,
+   "region": "JP"
+  },
+  {
+   "titulo": "Funghi Days",
+   "slug": "funghi-days",
+   "fecha": "2027-04-22",
+   "plataformas": [
+    "switch2"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Aventura"
+   ],
+   "estudio": "Beeworks",
+   "editora": "Success",
+   "grande": false,
+   "region": ""
   }
  ]
 }
