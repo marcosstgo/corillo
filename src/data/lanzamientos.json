@@ -1,45 +1,7 @@
 {
- "actualizado": "2026-12-23T05:21-04:00",
+ "actualizado": "2026-12-24T05:22-04:00",
  "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
-  {
-   "titulo": "Bokura",
-   "slug": "bokura",
-   "fecha": "2026-12-16",
-   "plataformas": [
-    "ps4",
-    "ps5"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Rompecabezas",
-    "Acción y aventura"
-   ],
-   "estudio": "Tokoronyori",
-   "editora": "Kodansha",
-   "grande": false,
-   "region": ""
-  },
-  {
-   "titulo": "The First Zombie",
-   "slug": "the-first-zombie",
-   "fecha": "2026-12-16",
-   "plataformas": [
-    "pc",
-    "switch"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "Acción",
-    "Simulación"
-   ],
-   "estudio": "Phoenixx",
-   "editora": "",
-   "grande": false,
-   "region": "",
-   "appid": 5099420,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5099420/4776521c87ef3eda8cd0e6e7c6a0cc2a6b79a513/header.jpg"
-  },
   {
    "titulo": "Ao Oni 2",
    "slug": "ao-oni-2",
@@ -3686,6 +3648,48 @@
    ],
    "estudio": "Beeworks",
    "editora": "Success",
+   "grande": false,
+   "region": ""
+  },
+  {
+   "titulo": "Mega Man: Dual Override",
+   "slug": "mega-man-dual-override",
+   "fecha": "2027-04-23",
+   "plataformas": [
+    "pc",
+    "ps4",
+    "ps5",
+    "switch",
+    "switch2",
+    "xbox"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Plataformas"
+   ],
+   "estudio": "Capcom",
+   "editora": "",
+   "grande": true,
+   "region": "",
+   "appid": 4223290,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4223290/114281b3bfaf6f8d3bdd74b732a265b2bed423fc/header.jpg"
+  },
+  {
+   "titulo": "Design & Conjure",
+   "slug": "design-conjure",
+   "fecha": "2027-04-23",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "switch",
+    "xbox"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Tranquilo"
+   ],
+   "estudio": "Tiny Kiwi Games",
+   "editora": "Thermite Games",
    "grande": false,
    "region": ""
   }
