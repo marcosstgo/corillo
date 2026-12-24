@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T06:11:25",
+ "actualizado": "2026-12-24T18:12:25",
  "pegao": [
   {
    "tmdb": 1003596,
@@ -81,7 +81,7 @@
     "Comedia",
     "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/40bbOEa0ISI1KQmQmy2zQ2DD0tD.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/f126CpntAx0nRH2E27nIE3ocZJe.jpg",
    "fondo": "https://image.tmdb.org/t/p/w1280/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
    "direccion": [
     "David Fincher"
@@ -97,7 +97,14 @@
     "JB Tadena"
    ],
    "trailer": "RjEZaUBbUvU",
-   "dondeVer": [],
+   "dondeVer": [
+    {
+     "name": "Netflix"
+    },
+    {
+     "name": "Netflix Standard with Ads"
+    }
+   ],
    "popularidad": 141.8,
    "pr": false
   },
@@ -309,6 +316,39 @@
    "pr": false
   },
   {
+   "tmdb": 791523,
+   "title": "Wildwood: El bosque salvaje",
+   "original": "Wildwood",
+   "estreno": "2026-10-29",
+   "clasificacion": "PG-13",
+   "duracion": 132,
+   "resumen": "Después de que su hermano bebé es secuestrado por una parvada de cuervos, la decidida adolescente Prue McKeel y su compañero Curtis Mehlberg inician una desesperada misión de rescate hacia el Bosque Impasable, un bosque encantado oculto justo más allá de Portland, Oregón.",
+   "generos": [
+    "Animación",
+    "Fantasía",
+    "Aventura"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/a9VUx5xsjfOiha3mO8gn5Ok2yT7.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
+   "direccion": [
+    "Travis Knight"
+   ],
+   "reparto": [
+    "Peyton Elizabeth Lee",
+    "Jacob Tremblay",
+    "Carey Mulligan",
+    "Mahershala Ali",
+    "Richard E. Grant",
+    "Angela Bassett",
+    "Awkwafina",
+    "Amandla Stenberg"
+   ],
+   "trailer": "qWX1ba0f-Qg",
+   "dondeVer": [],
+   "popularidad": 62.4,
+   "pr": false
+  },
+  {
    "tmdb": 1145110,
    "title": "King",
    "original": "किंग",
@@ -381,69 +421,36 @@
    "pr": false
   },
   {
-   "tmdb": 656908,
-   "title": "Ramayana: El Nacimiento de una Leyenda",
-   "original": "रामायणम्",
-   "estreno": "2026-11-05",
-   "clasificacion": "PG-13",
-   "duracion": 168,
-   "resumen": "Una antigua epopeya sigue a un joven príncipe y a una princesa, cuyo matrimonio y posterior exilio marcan el comienzo de un viaje legendario. Su historia de amor, deber y destino prepara el terreno para desafíos aún mayores.",
-   "generos": [
-    "Acción",
-    "Aventura",
-    "Fantasía"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/bMfhefbP33wWGWrH84e9Fu8pWx1.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/prbMZ3DPf8taS6JYQd6igPnm2mA.jpg",
-   "direccion": [
-    "Nitesh Tiwari"
-   ],
-   "reparto": [
-    "Ranbir Kapoor",
-    "ಯಶ್",
-    "Sai Pallavi",
-    "Ravi Dubey",
-    "अरुण गोविल",
-    "Shobana",
-    "लारा दत्ता",
-    "Rakul Preet Singh"
-   ],
-   "trailer": "tPf0_b026Ck",
-   "dondeVer": [],
-   "popularidad": 99.3,
-   "pr": false
-  },
-  {
-   "tmdb": 1400940,
-   "title": "Clayface",
-   "original": "Clayface",
-   "estreno": "2026-10-22",
+   "tmdb": 1423191,
+   "title": "Resident Evil: Noche cero",
+   "original": "Resident Evil",
+   "estreno": "2026-09-17",
    "clasificacion": "R",
-   "duracion": 109,
-   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
+   "duracion": 94,
+   "resumen": "Un desafortunado mensajero, encargado de entregar un paquete a un hospital remoto, se ve atrapado en medio de un brote y debe luchar contra hordas de criaturas mutantes para sobrevivir.",
    "generos": [
     "Terror",
-    "Suspense",
-    "Ciencia ficción"
+    "Ciencia ficción",
+    "Aventura"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/hSfOgxhZu604ZGd2nMYp3EDh6nD.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
    "direccion": [
-    "James Watkins"
+    "Zach Cregger"
    ],
    "reparto": [
-    "Tom Rhys Harries",
-    "Naomi Ackie",
-    "Eddie Marsan",
-    "Max Minghella",
-    "David Dencik",
-    "Tim Faraday",
-    "Naomi Joy Todd",
-    "Melanie-Joyce Bermudez"
+    "Austin Abrams",
+    "Zach Cherry",
+    "Kali Reis",
+    "Paul Walter Hauser",
+    "Will Merrick",
+    "Andrea Miltner",
+    "Karel Dobrý",
+    "Zoé Bellas"
    ],
-   "trailer": "WGOv9Pzh9cE",
+   "trailer": "d6oszs7f5aI",
    "dondeVer": [],
-   "popularidad": 81.9,
+   "popularidad": 72.0,
    "pr": false
   },
   {
@@ -481,36 +488,67 @@
    "pr": false
   },
   {
-   "tmdb": 1423191,
-   "title": "Resident Evil: Noche cero",
-   "original": "Resident Evil",
-   "estreno": "2026-09-17",
+   "tmdb": 1421903,
+   "title": "Werwulf",
+   "original": "Werwulf",
+   "estreno": "2026-12-24",
    "clasificacion": "R",
-   "duracion": 94,
-   "resumen": "Un desafortunado mensajero, encargado de entregar un paquete a un hospital remoto, se ve atrapado en medio de un brote y debe luchar contra hordas de criaturas mutantes para sobrevivir.",
+   "duracion": 120,
+   "resumen": "Un relato estremecedor sobre la devoción, la condenación y el diablo que habita en nuestro interior.",
    "generos": [
-    "Terror",
-    "Ciencia ficción",
-    "Aventura"
+    "Terror"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/hSfOgxhZu604ZGd2nMYp3EDh6nD.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/7EzkEMmXhS0w6F4yxiQjnzKqPxK.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg",
    "direccion": [
-    "Zach Cregger"
+    "Robert Eggers"
    ],
    "reparto": [
-    "Austin Abrams",
-    "Zach Cherry",
-    "Kali Reis",
-    "Paul Walter Hauser",
-    "Will Merrick",
-    "Andrea Miltner",
-    "Karel Dobrý",
-    "Zoé Bellas"
+    "Aaron Taylor-Johnson",
+    "Lily-Rose Depp",
+    "Willem Dafoe",
+    "Vidal Arzoni",
+    "Bodhi Rae Breathnach",
+    "Ralph Ineson",
+    "Ned Dennehy",
+    "Jack Morris"
    ],
-   "trailer": "d6oszs7f5aI",
+   "trailer": "m7oRH0jExvI",
    "dondeVer": [],
-   "popularidad": 72.0,
+   "popularidad": 37.7,
+   "pr": false
+  },
+  {
+   "tmdb": 1400940,
+   "title": "Clayface",
+   "original": "Clayface",
+   "estreno": "2026-10-22",
+   "clasificacion": "R",
+   "duracion": 109,
+   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
+   "generos": [
+    "Terror",
+    "Suspense",
+    "Ciencia ficción"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
+   "direccion": [
+    "James Watkins"
+   ],
+   "reparto": [
+    "Tom Rhys Harries",
+    "Naomi Ackie",
+    "Eddie Marsan",
+    "Max Minghella",
+    "David Dencik",
+    "Tim Faraday",
+    "Naomi Joy Todd",
+    "Melanie-Joyce Bermudez"
+   ],
+   "trailer": "WGOv9Pzh9cE",
+   "dondeVer": [],
+   "popularidad": 81.9,
    "pr": false
   },
   {
@@ -582,94 +620,75 @@
    "pr": false
   },
   {
-   "tmdb": 791523,
-   "title": "Wildwood: El bosque salvaje",
-   "original": "Wildwood",
-   "estreno": "2026-10-29",
-   "clasificacion": "PG-13",
-   "duracion": 132,
-   "resumen": "Después de que su hermano bebé es secuestrado por una parvada de cuervos, la decidida adolescente Prue McKeel y su compañero Curtis Mehlberg inician una desesperada misión de rescate hacia el Bosque Impasable, un bosque encantado oculto justo más allá de Portland, Oregón.",
-   "generos": [
-    "Animación",
-    "Fantasía",
-    "Aventura"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/a9VUx5xsjfOiha3mO8gn5Ok2yT7.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
-   "direccion": [
-    "Travis Knight"
-   ],
-   "reparto": [
-    "Peyton Elizabeth Lee",
-    "Jacob Tremblay",
-    "Carey Mulligan",
-    "Mahershala Ali",
-    "Richard E. Grant",
-    "Angela Bassett",
-    "Awkwafina",
-    "Amandla Stenberg"
-   ],
-   "trailer": "qWX1ba0f-Qg",
-   "dondeVer": [],
-   "popularidad": 62.4,
-   "pr": false
-  },
-  {
-   "tmdb": 1870711,
-   "title": "Avengers: Doomsday World Premiere",
-   "original": "Avengers: Doomsday World Premiere",
-   "estreno": "2026-12-14",
-   "clasificacion": "NR",
-   "duracion": 82,
-   "resumen": "Especial audiovisual que recoge la gran premiere mundial de Avengers: Doomsday, celebrada en Los Ángeles. El evento reúne a las principales estrellas del Universo Cinematográfico de Marvel, directores, productores e invitados especiales en una celebración dedicada a una de las producciones más esperadas de Marvel Studios. Incluye llegadas de los protagonistas, momentos exclusivos, entrevistas y encuentros con el elenco, ofreciendo una mirada especial a la celebración cinematográfica que precede al estreno de la película.",
-   "generos": [],
-   "afiche": "https://image.tmdb.org/t/p/w342/fayItKZbAVYe5hU0K3nza6RcKHO.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/yFTlywWh3qYy3HiFajlKfUUJUWw.jpg",
-   "direccion": [],
-   "reparto": [
-    "Reece Feldman",
-    "Tamara Krinsky",
-    "Anthony Carboni",
-    "Drew Afualo",
-    "James Arthur M.",
-    "Letitia Wright",
-    "Simu Liu",
-    "Anthony Russo"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 23.1,
-   "pr": false
-  },
-  {
-   "tmdb": 1421903,
-   "title": "Werwulf",
-   "original": "Werwulf",
-   "estreno": "2026-12-24",
+   "tmdb": 1339713,
+   "title": "Obsesión",
+   "original": "Obsession",
+   "estreno": "2026-05-14",
    "clasificacion": "R",
-   "duracion": 120,
-   "resumen": "Un relato estremecedor sobre la devoción, la condenación y el diablo que habita en nuestro interior.",
+   "duracion": 109,
+   "resumen": "Tras romper el misterioso \"Sauce de un Deseo\" para conquistar el corazón de la chica que le gusta, un romántico empedernido consigue exactamente lo que pedía, pero pronto descubre que algunos deseos tienen un precio oscuro y siniestro.",
    "generos": [
-    "Terror"
+    "Terror",
+    "Suspense"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/7EzkEMmXhS0w6F4yxiQjnzKqPxK.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/rmCkNtzYR2xTOO3ZXmIqB5zgYdE.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg",
    "direccion": [
-    "Robert Eggers"
+    "Curry Barker"
    ],
    "reparto": [
-    "Aaron Taylor-Johnson",
-    "Lily-Rose Depp",
-    "Willem Dafoe",
-    "Vidal Arzoni",
-    "Bodhi Rae Breathnach",
-    "Ralph Ineson",
-    "Ned Dennehy",
-    "Jack Morris"
+    "Michael Johnston",
+    "Inde Navarrette",
+    "Cooper Tomlinson",
+    "Megan Lawless",
+    "Andy Richter",
+    "Haley Fitzgerald",
+    "Darin Toonder",
+    "Anthony Pavone"
    ],
-   "trailer": "m7oRH0jExvI",
+   "trailer": "WbziExW1-i4",
+   "dondeVer": [
+    {
+     "name": "Netflix"
+    },
+    {
+     "name": "Netflix Standard with Ads"
+    }
+   ],
+   "popularidad": 63.6,
+   "pr": false
+  },
+  {
+   "tmdb": 656908,
+   "title": "Ramayana: El Nacimiento de una Leyenda",
+   "original": "रामायणम्",
+   "estreno": "2026-11-05",
+   "clasificacion": "PG-13",
+   "duracion": 168,
+   "resumen": "Una antigua epopeya sigue a un joven príncipe y a una princesa, cuyo matrimonio y posterior exilio marcan el comienzo de un viaje legendario. Su historia de amor, deber y destino prepara el terreno para desafíos aún mayores.",
+   "generos": [
+    "Acción",
+    "Aventura",
+    "Fantasía"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/bMfhefbP33wWGWrH84e9Fu8pWx1.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/prbMZ3DPf8taS6JYQd6igPnm2mA.jpg",
+   "direccion": [
+    "Nitesh Tiwari"
+   ],
+   "reparto": [
+    "Ranbir Kapoor",
+    "ಯಶ್",
+    "Sai Pallavi",
+    "Ravi Dubey",
+    "अरुण गोविल",
+    "Shobana",
+    "लारा दत्ता",
+    "Rakul Preet Singh"
+   ],
+   "trailer": "tPf0_b026Ck",
    "dondeVer": [],
-   "popularidad": 37.7,
+   "popularidad": 99.3,
    "pr": false
   }
  ],
@@ -828,7 +847,7 @@
     "Comedia",
     "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/40bbOEa0ISI1KQmQmy2zQ2DD0tD.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/f126CpntAx0nRH2E27nIE3ocZJe.jpg",
    "fondo": "https://image.tmdb.org/t/p/w1280/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
    "direccion": [
     "David Fincher"
@@ -844,7 +863,14 @@
     "JB Tadena"
    ],
    "trailer": "RjEZaUBbUvU",
-   "dondeVer": [],
+   "dondeVer": [
+    {
+     "name": "Netflix"
+    },
+    {
+     "name": "Netflix Standard with Ads"
+    }
+   ],
    "popularidad": 141.8,
    "pr": false
   },
@@ -882,6 +908,38 @@
    "pr": false
   },
   {
+   "tmdb": 1585239,
+   "title": "Club Kid",
+   "original": "Club Kid",
+   "estreno": "2026-12-03",
+   "clasificacion": "R",
+   "duracion": 122,
+   "resumen": "La frenética vida de un promotor de discotecas de Nueva York, amante de la fiesta, da un vuelco con la llegada del hijo de 10 años que nunca supo que tenía.",
+   "generos": [
+    "Drama",
+    "Comedia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/l4q1gziNMhpVQAzCIwmtbLSB1T9.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/4gOsPyhL50VaSpmHXffquJsbYQB.jpg",
+   "direccion": [
+    "Jordan Firstman"
+   ],
+   "reparto": [
+    "Jordan Firstman",
+    "Reggie Absolom",
+    "Cara Delevingne",
+    "Diego Calva",
+    "Kirby Howell-Baptiste",
+    "Colleen Camp",
+    "Vicki Pepperdine",
+    "Nigil Whyte"
+   ],
+   "trailer": "guKEdb_iRXw",
+   "dondeVer": [],
+   "popularidad": 54.8,
+   "pr": false
+  },
+  {
    "tmdb": 1381273,
    "title": "Tigre De Papel",
    "original": "Paper Tiger",
@@ -912,38 +970,6 @@
    "trailer": "MLwTyQOhBkw",
    "dondeVer": [],
    "popularidad": 48.3,
-   "pr": false
-  },
-  {
-   "tmdb": 1585239,
-   "title": "Club Kid",
-   "original": "Club Kid",
-   "estreno": "2026-12-03",
-   "clasificacion": "R",
-   "duracion": 122,
-   "resumen": "La frenética vida de un promotor de discotecas de Nueva York, amante de la fiesta, da un vuelco con la llegada del hijo de 10 años que nunca supo que tenía.",
-   "generos": [
-    "Drama",
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/l4q1gziNMhpVQAzCIwmtbLSB1T9.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/4gOsPyhL50VaSpmHXffquJsbYQB.jpg",
-   "direccion": [
-    "Jordan Firstman"
-   ],
-   "reparto": [
-    "Jordan Firstman",
-    "Reggie Absolom",
-    "Cara Delevingne",
-    "Diego Calva",
-    "Kirby Howell-Baptiste",
-    "Colleen Camp",
-    "Vicki Pepperdine",
-    "Nigil Whyte"
-   ],
-   "trailer": "guKEdb_iRXw",
-   "dondeVer": [],
-   "popularidad": 54.8,
    "pr": false
   },
   {
@@ -1046,6 +1072,38 @@
    "pr": false
   },
   {
+   "tmdb": 1379537,
+   "title": "La galerista",
+   "original": "The Gallerist",
+   "estreno": "2026-12-17",
+   "clasificacion": "R",
+   "duracion": 94,
+   "resumen": "Una marchante de arte guiada por la ambición se enfrentará a rivalidades y escándalos durante el Miami Art Basel.",
+   "generos": [
+    "Comedia",
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/lcN6FRm3AXaUEj4FDiZ9z1HTd7p.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/wGhCtIvzi9GSV6v2WymX7GQfxuT.jpg",
+   "direccion": [
+    "Cathy Yan"
+   ],
+   "reparto": [
+    "Natalie Portman",
+    "Jenna Ortega",
+    "Catherine Zeta-Jones",
+    "Zach Galifianakis",
+    "Charli xcx",
+    "Sterling K. Brown",
+    "Daniel Brühl",
+    "Da'Vine Joy Randolph"
+   ],
+   "trailer": "2ZW9QDB_PHA",
+   "dondeVer": [],
+   "popularidad": 14.7,
+   "pr": false
+  },
+  {
    "tmdb": 1461490,
    "title": "Hershey",
    "original": "Hershey",
@@ -1080,38 +1138,6 @@
     }
    ],
    "popularidad": 12.8,
-   "pr": false
-  },
-  {
-   "tmdb": 1379537,
-   "title": "La galerista",
-   "original": "The Gallerist",
-   "estreno": "2026-12-17",
-   "clasificacion": "R",
-   "duracion": 94,
-   "resumen": "Una marchante de arte guiada por la ambición se enfrentará a rivalidades y escándalos durante el Miami Art Basel.",
-   "generos": [
-    "Comedia",
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/lcN6FRm3AXaUEj4FDiZ9z1HTd7p.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/wGhCtIvzi9GSV6v2WymX7GQfxuT.jpg",
-   "direccion": [
-    "Cathy Yan"
-   ],
-   "reparto": [
-    "Natalie Portman",
-    "Jenna Ortega",
-    "Catherine Zeta-Jones",
-    "Zach Galifianakis",
-    "Charli xcx",
-    "Sterling K. Brown",
-    "Daniel Brühl",
-    "Da'Vine Joy Randolph"
-   ],
-   "trailer": "2ZW9QDB_PHA",
-   "dondeVer": [],
-   "popularidad": 14.7,
    "pr": false
   },
   {
@@ -1453,9 +1479,11 @@
    "original": "Los Domirriqueños 3",
    "estreno": "2026-12-03",
    "clasificacion": null,
-   "duracion": null,
+   "duracion": 99,
    "resumen": "",
-   "generos": [],
+   "generos": [
+    "Comedia"
+   ],
    "afiche": "https://image.tmdb.org/t/p/w342/7uCdoYaCMbZU5J1znwhGJutsFMb.jpg",
    "fondo": null,
    "direccion": [
@@ -1464,7 +1492,8 @@
    "reparto": [
     "Jorge Pabón",
     "Fausto Mata",
-    "Larissa Dones"
+    "Larissa Dones",
+    "Cristina Sánchez"
    ],
    "trailer": null,
    "dondeVer": [],
@@ -1699,35 +1728,27 @@
    "pr": false
   },
   {
-   "tmdb": 701244,
-   "title": "Perspectiva",
-   "original": "The Take",
+   "tmdb": 1804914,
+   "title": "Sending Spree",
+   "original": "Sending Spree",
    "estreno": "2027-01-15",
-   "clasificacion": "R",
-   "duracion": 105,
-   "resumen": "Un guardia de banco, una cajera y un ladrón experto se involucran en un juego letal de estafas y traiciones en esta película poco convencional sobre un atraco.",
+   "clasificacion": null,
+   "duracion": 20,
+   "resumen": "",
    "generos": [
-    "Suspense",
-    "Crimen"
+    "Documental"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/vT6Jv1UKnn562eQlXDAVTj48kB0.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/9kBIW4o8xE137IE6XbLdnxXlgTn.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/9ChBYzOgK7lkKZ8WJbOv0KFCqYy.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/eRcnZm52TnCLTUdAxmr2giBGlEn.jpg",
    "direccion": [
-    "Fernando Meirelles"
+    "Brett Lowell"
    ],
    "reparto": [
-    "Denzel Washington",
-    "Robert Pattinson",
-    "Daisy Edgar-Jones",
-    "Sean Harris",
-    "Danai Gurira",
-    "Moisés Arias",
-    "Justin Kirk",
-    "Jacob Moskovitz"
+    "Michaela Kiersch"
    ],
-   "trailer": "JoVhGToY-SA",
+   "trailer": "KJ345dGPHJk",
    "dondeVer": [],
-   "popularidad": 5.3,
+   "popularidad": 6.4,
    "pr": false
   },
   {
@@ -1762,27 +1783,35 @@
    "pr": false
   },
   {
-   "tmdb": 1804914,
-   "title": "Sending Spree",
-   "original": "Sending Spree",
+   "tmdb": 701244,
+   "title": "Perspectiva",
+   "original": "The Take",
    "estreno": "2027-01-15",
-   "clasificacion": null,
-   "duracion": 20,
-   "resumen": "",
+   "clasificacion": "R",
+   "duracion": 105,
+   "resumen": "Un guardia de banco, una cajera y un ladrón experto se involucran en un juego letal de estafas y traiciones en esta película poco convencional sobre un atraco.",
    "generos": [
-    "Documental"
+    "Suspense",
+    "Crimen"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/9ChBYzOgK7lkKZ8WJbOv0KFCqYy.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/eRcnZm52TnCLTUdAxmr2giBGlEn.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/vT6Jv1UKnn562eQlXDAVTj48kB0.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/9kBIW4o8xE137IE6XbLdnxXlgTn.jpg",
    "direccion": [
-    "Brett Lowell"
+    "Fernando Meirelles"
    ],
    "reparto": [
-    "Michaela Kiersch"
+    "Denzel Washington",
+    "Robert Pattinson",
+    "Daisy Edgar-Jones",
+    "Sean Harris",
+    "Danai Gurira",
+    "Moisés Arias",
+    "Justin Kirk",
+    "Jacob Moskovitz"
    ],
-   "trailer": "KJ345dGPHJk",
+   "trailer": "JoVhGToY-SA",
    "dondeVer": [],
-   "popularidad": 6.4,
+   "popularidad": 5.3,
    "pr": false
   },
   {
@@ -1843,30 +1872,6 @@
    "pr": false
   },
   {
-   "tmdb": 1806775,
-   "title": "Janja Garnbret vs Bibliographie",
-   "original": "Janja Garnbret vs Bibliographie",
-   "estreno": "2027-01-15",
-   "clasificacion": null,
-   "duracion": 25,
-   "resumen": "",
-   "generos": [
-    "Documental"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/31KJiIHaaz3eJptHvd9n9eJBQFQ.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/lC3HktRwUfJHzharuAwXsOHeHvZ.jpg",
-   "direccion": [
-    "Jon Glassberg"
-   ],
-   "reparto": [
-    "Janja Garnbret"
-   ],
-   "trailer": "KJ345dGPHJk",
-   "dondeVer": [],
-   "popularidad": 4.6,
-   "pr": false
-  },
-  {
    "tmdb": 1804909,
    "title": "Alone on the Torre",
    "original": "Alone on the Torre",
@@ -1885,6 +1890,30 @@
    ],
    "reparto": [
     "Colin Haley"
+   ],
+   "trailer": "KJ345dGPHJk",
+   "dondeVer": [],
+   "popularidad": 4.6,
+   "pr": false
+  },
+  {
+   "tmdb": 1806775,
+   "title": "Janja Garnbret vs Bibliographie",
+   "original": "Janja Garnbret vs Bibliographie",
+   "estreno": "2027-01-15",
+   "clasificacion": null,
+   "duracion": 25,
+   "resumen": "",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/31KJiIHaaz3eJptHvd9n9eJBQFQ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/lC3HktRwUfJHzharuAwXsOHeHvZ.jpg",
+   "direccion": [
+    "Jon Glassberg"
+   ],
+   "reparto": [
+    "Janja Garnbret"
    ],
    "trailer": "KJ345dGPHJk",
    "dondeVer": [],
@@ -1924,59 +1953,6 @@
    "pr": false
   },
   {
-   "tmdb": 1874718,
-   "title": "What Remains",
-   "original": "What Remains",
-   "estreno": "2027-01-16",
-   "clasificacion": null,
-   "duracion": 14,
-   "resumen": "",
-   "generos": [
-    "Documental"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/5PjeZ3TawgA6dvqFyutyUlDy1Te.jpg",
-   "fondo": null,
-   "direccion": [
-    "Kassidy Thacker"
-   ],
-   "reparto": [],
-   "trailer": "tJj82cjIauA",
-   "dondeVer": [],
-   "popularidad": 3.1,
-   "pr": false
-  },
-  {
-   "tmdb": 1029639,
-   "title": "Billy Knight",
-   "original": "Billy Knight",
-   "estreno": "2027-01-08",
-   "clasificacion": null,
-   "duracion": 90,
-   "resumen": "",
-   "generos": [
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/5EeJHzHLFbj7YwWpF48IrwLyzFK.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/94w7oop5Dp6Q1NSqRad7lS1O283.jpg",
-   "direccion": [
-    "Alec Griffen Roth"
-   ],
-   "reparto": [
-    "Al Pacino",
-    "Charlie Heaton",
-    "Diana Silvers",
-    "Angela Sarafyan",
-    "Sara Sampaio",
-    "Patrick Schwarzenegger",
-    "Vincent Foster",
-    "Judah McFadden"
-   ],
-   "trailer": "u7LPjmId2ZM",
-   "dondeVer": [],
-   "popularidad": 2.5,
-   "pr": false
-  },
-  {
    "tmdb": 1563588,
    "title": "Hangar rojo",
    "original": "Hangar rojo",
@@ -2006,6 +1982,63 @@
    "trailer": "XT0Dd_ZUj9g",
    "dondeVer": [],
    "popularidad": 3.5,
+   "pr": false
+  },
+  {
+   "tmdb": 1874718,
+   "title": "What Remains",
+   "original": "What Remains",
+   "estreno": "2027-01-16",
+   "clasificacion": null,
+   "duracion": 14,
+   "resumen": "",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/5PjeZ3TawgA6dvqFyutyUlDy1Te.jpg",
+   "fondo": null,
+   "direccion": [
+    "Kassidy Thacker"
+   ],
+   "reparto": [],
+   "trailer": "tJj82cjIauA",
+   "dondeVer": [],
+   "popularidad": 3.1,
+   "pr": false
+  },
+  {
+   "tmdb": 1450980,
+   "title": "FING!",
+   "original": "FING!",
+   "estreno": "2027-01-15",
+   "clasificacion": null,
+   "duracion": 97,
+   "resumen": "Los bibliotecarios, el señor y la señora Meek, consienten todos los caprichos de su exigente hija Myrtle. Cuando ella quiere un Fing, se adentran en lo profundo de la selva. Tras encontrar uno, Myrtle se enfrenta a un vizconde que desea capturar a la rara criatura.",
+   "generos": [
+    "Aventura",
+    "Familia",
+    "Fantasía",
+    "Misterio",
+    "Ciencia ficción"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/4YB91INfnD8Nu7OPDD7f9T0hd7u.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/k1cwtvXOfzqcARtFSNKIS5L7EUh.jpg",
+   "direccion": [
+    "Jeffrey Walker"
+   ],
+   "reparto": [
+    "Iona Bell",
+    "Taika Waititi",
+    "Mia Wasikowska",
+    "Richard Roxburgh",
+    "Matt Lucas",
+    "Penelope Wilton",
+    "Blake Harrison",
+    "Sidhant Anand"
+   ],
+   "trailer": "_WJ7rBaAC_Y",
+   "dondeVer": [],
+   "popularidad": 2.8,
    "pr": false
   },
   {
@@ -2069,29 +2102,34 @@
    "pr": false
   },
   {
-   "tmdb": 1666864,
-   "title": "Rehearsals for a Revolution",
-   "original": "تمرین‌هایی برای یک انقلاب",
+   "tmdb": 1029639,
+   "title": "Billy Knight",
+   "original": "Billy Knight",
    "estreno": "2027-01-08",
-   "clasificacion": "PG-13",
-   "duracion": 101,
+   "clasificacion": null,
+   "duracion": 90,
    "resumen": "",
    "generos": [
-    "Documental"
+    "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/6KJjoZ0qjK2BJeiGm6EFv06HO8E.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/vMZSG9ppXdHHSW7zXoThi4EvU6o.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/5EeJHzHLFbj7YwWpF48IrwLyzFK.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/94w7oop5Dp6Q1NSqRad7lS1O283.jpg",
    "direccion": [
-    "Pegah Ahangarani"
+    "Alec Griffen Roth"
    ],
    "reparto": [
-    "Pegah Ahangarani",
-    "Jamshid Ahangarani",
-    "Manijeh Hekmat"
+    "Al Pacino",
+    "Charlie Heaton",
+    "Diana Silvers",
+    "Angela Sarafyan",
+    "Sara Sampaio",
+    "Patrick Schwarzenegger",
+    "Vincent Foster",
+    "Judah McFadden"
    ],
-   "trailer": "kSVJUYeyvnA",
+   "trailer": "u7LPjmId2ZM",
    "dondeVer": [],
-   "popularidad": 2.3,
+   "popularidad": 2.5,
    "pr": false
   },
   {
@@ -2126,38 +2164,30 @@
    "pr": false
   },
   {
-   "tmdb": 1450980,
-   "title": "FING!",
-   "original": "FING!",
-   "estreno": "2027-01-15",
+   "tmdb": 1544948,
+   "title": "Holy Father",
+   "original": "Holy Father",
+   "estreno": "2027-01-16",
    "clasificacion": null,
-   "duracion": 97,
-   "resumen": "Los bibliotecarios, el señor y la señora Meek, consienten todos los caprichos de su exigente hija Myrtle. Cuando ella quiere un Fing, se adentran en lo profundo de la selva. Tras encontrar uno, Myrtle se enfrenta a un vizconde que desea capturar a la rara criatura.",
+   "duracion": null,
+   "resumen": "",
    "generos": [
-    "Aventura",
-    "Familia",
-    "Fantasía",
-    "Misterio",
-    "Ciencia ficción"
+    "Terror"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/4YB91INfnD8Nu7OPDD7f9T0hd7u.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/k1cwtvXOfzqcARtFSNKIS5L7EUh.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/t23omkDF2U8nW10D9p26qcCEujD.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/kGsXLFBwFC8URDVDZ2t0Wjydzx.jpg",
    "direccion": [
-    "Jeffrey Walker"
+    "Shravan Tiwari"
    ],
    "reparto": [
-    "Iona Bell",
-    "Taika Waititi",
-    "Mia Wasikowska",
-    "Richard Roxburgh",
-    "Matt Lucas",
-    "Penelope Wilton",
-    "Blake Harrison",
-    "Sidhant Anand"
+    "Eric Roberts",
+    "Mario Lirette",
+    "Robert Gunton",
+    "Austin Lampe"
    ],
-   "trailer": "_WJ7rBaAC_Y",
+   "trailer": "qZQBUop20QA",
    "dondeVer": [],
-   "popularidad": 2.8,
+   "popularidad": 2.4,
    "pr": false
   },
   {
@@ -2195,6 +2225,57 @@
    "pr": false
   },
   {
+   "tmdb": 1666864,
+   "title": "Rehearsals for a Revolution",
+   "original": "تمرین‌هایی برای یک انقلاب",
+   "estreno": "2027-01-08",
+   "clasificacion": "PG-13",
+   "duracion": 101,
+   "resumen": "",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/6KJjoZ0qjK2BJeiGm6EFv06HO8E.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/vMZSG9ppXdHHSW7zXoThi4EvU6o.jpg",
+   "direccion": [
+    "Pegah Ahangarani"
+   ],
+   "reparto": [
+    "Pegah Ahangarani",
+    "Jamshid Ahangarani",
+    "Manijeh Hekmat"
+   ],
+   "trailer": "kSVJUYeyvnA",
+   "dondeVer": [],
+   "popularidad": 2.3,
+   "pr": false
+  },
+  {
+   "tmdb": 1712229,
+   "title": "Palimpseste",
+   "original": "Palimpseste",
+   "estreno": "2027-01-15",
+   "clasificacion": "NR",
+   "duracion": 17,
+   "resumen": "",
+   "generos": [
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/1yic1SUnj5xIQ1Bbqs7a3tcOeOQ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/ff12NbMkYgJpVpLh56UUO6EOjsN.jpg",
+   "direccion": [
+    "Loris Marseille"
+   ],
+   "reparto": [
+    "Noémie Boplé",
+    "Loris Marseille"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 2.1,
+   "pr": false
+  },
+  {
    "tmdb": 1504630,
    "title": "Mysaa",
    "original": "మైసా",
@@ -2225,33 +2306,6 @@
    "trailer": "NacYvYkzUs0",
    "dondeVer": [],
    "popularidad": 2.0,
-   "pr": false
-  },
-  {
-   "tmdb": 1544948,
-   "title": "Holy Father",
-   "original": "Holy Father",
-   "estreno": "2027-01-16",
-   "clasificacion": null,
-   "duracion": null,
-   "resumen": "",
-   "generos": [
-    "Terror"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/t23omkDF2U8nW10D9p26qcCEujD.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/kGsXLFBwFC8URDVDZ2t0Wjydzx.jpg",
-   "direccion": [
-    "Shravan Tiwari"
-   ],
-   "reparto": [
-    "Eric Roberts",
-    "Mario Lirette",
-    "Robert Gunton",
-    "Austin Lampe"
-   ],
-   "trailer": "qZQBUop20QA",
-   "dondeVer": [],
-   "popularidad": 2.4,
    "pr": false
   },
   {
@@ -2313,67 +2367,36 @@
    "pr": false
   },
   {
-   "tmdb": 1288248,
-   "title": "Trüebadour",
-   "original": "Trüebadour",
-   "estreno": "2027-01-07",
+   "tmdb": 1500774,
+   "title": "Ugly Cry",
+   "original": "Ugly Cry",
+   "estreno": "2027-01-08",
    "clasificacion": null,
    "duracion": 94,
    "resumen": "",
    "generos": [
-    "Ciencia ficción"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/qdkwDGKYZOAkss8TT0hbjEXX8nS.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/8wIIKq3JeuWjJvVO6Z37WqWBROp.jpg",
-   "direccion": [
-    "Jennifer Zhang"
-   ],
-   "reparto": [
-    "Ryan Bergara",
-    "Kevin Kreider",
-    "Matt Gottlieb",
-    "Jennifer Zhang",
-    "Gina Su",
-    "Tom Herrick",
-    "William Magno Alejandrino",
-    "Eugene Hsiang"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 1.5,
-   "pr": false
-  },
-  {
-   "tmdb": 1865969,
-   "title": "Laser Eye Dog",
-   "original": "Laser Eye Dog",
-   "estreno": "2027-01-04",
-   "clasificacion": "PG-13",
-   "duracion": 15,
-   "resumen": "",
-   "generos": [
+    "Terror",
     "Comedia",
-    "Acción",
-    "Terror"
+    "Suspense"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/m4V7gQOxqtNDj0L73PaTfEwwA4v.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/k19ObKR8vLybcMhgOaIyub8sq79.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/byW94YVuob0xT96XIXRT1zfddZZ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/iKGn9xB7S6sSp3bmsEe824g8iPE.jpg",
    "direccion": [
-    "Abe Drlich"
+    "Emily Robinson"
    ],
    "reparto": [
-    "Jayvyn Delemore",
-    "Samson Drlich",
-    "Liam Garrity",
-    "Jack Newberg",
-    "Loki Mullally",
-    "Ezekiel Gornik",
-    "Abe Drlich",
-    "Diego Cuello"
+    "Emily Robinson",
+    "Ryan Simpkins",
+    "Aaron Dominguez",
+    "Robin Tunney",
+    "Andrew Leeds",
+    "Heather Morris",
+    "Chalia La Tour",
+    "Ray Abruzzo"
    ],
-   "trailer": "le6R3Okt1QI",
+   "trailer": "8Vvjkorv8SY",
    "dondeVer": [],
-   "popularidad": 1.3,
+   "popularidad": 1.7,
    "pr": false
   }
  ]
