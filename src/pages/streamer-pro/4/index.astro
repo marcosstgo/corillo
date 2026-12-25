@@ -1,5 +1,6 @@
 ---
 import SiteShell from '../../../layouts/SiteShell.astro';
+import Sp4Estilos from '../../../components/streamer-pro/Sp4Estilos.astro';
 // Streamer Pro 4 · Beta (18-dic-2026, pedido de Marcos: «hacerle una paginita al Streamer 4 y ponerle un download beta»).
 // La interfaz nueva sobre el motor de OBS (libobs). La descarga se lee de GitHub en cada build: la prerelease más nueva
 // con tag v4* que tenga un .zip -win-x64. Si GitHub no contesta, el botón lleva a la página de la v4.0.0-beta.1.
@@ -8,7 +9,7 @@ const REPO = 'https://github.com/marcosstgo/Streamer';
 const FUENTE = `${REPO}/tree/streamer-pro-4`;
 const RESPALDO = `${REPO}/releases/tag/v4.0.0-beta.5`;
 const gh = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'corillo-build' };
-let rel: { tag: string; version: string; url: string; nombre: string; mb: string; sha: string; pagina: string; fecha: string } | null = null;
+let rel: { tag: string; version: string; url: string; nombre: string; mb: string; sha: string; pagina: string; fecha: string; plugin: string; companion: string } | null = null;
 try {
   const r = await fetch('https://api.github.com/repos/marcosstgo/Streamer/releases?per_page=20', { headers: gh, signal: AbortSignal.timeout(8000) });
   if (r.ok) {
@@ -35,12 +36,17 @@ try {
         sha,
         pagina: b.html_url,
         fecha: b.published_at || '',
+        // Complementos que van en la misma beta (25-dic): el plugin de Stream Deck y el módulo de Companion.
+        plugin: ((b.assets || []).find((a: any) => String(a.name).endsWith('.streamDeckPlugin')) || {}).browser_download_url || '',
+        companion: ((b.assets || []).find((a: any) => /^corillo-streamerpro-.*\.tgz$/.test(String(a.name))) || {}).browser_download_url || '',
       };
     }
   }
 } catch {}
 const versionTxt = rel ? rel.version.replace('-beta.', ' beta ') : '4.0.0 beta 1';
 const DESCARGA = rel ? rel.url : RESPALDO;
+// El comando sp4 y el módulo de Companion salen juntos en la misma beta: si la beta trae el módulo, trae sp4.
+const conSp4 = !!rel?.companion;
 
 const trae = [
   { i: 'fa-eye', t: 'Vista previa en vivo', d: 'Ves exactamente lo que sale al aire mientras transmites.' },
@@ -152,104 +158,7 @@ const ld = {
 >
 <Fragment slot="head">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <style is:global>
-    @font-face{font-family:'Outfit';src:url('/assets/fonts/outfit-latin.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
-    .sp{--sp-line:rgba(245,248,255,.08);--sp-card:rgba(245,248,255,.035);color:var(--crl-white)}
-    .sp-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-    .sp-hero{position:relative;padding:56px 0 40px;overflow:hidden}
-    .sp-hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:620px;height:620px;border-radius:50%;
-      background:radial-gradient(circle,rgba(var(--crl-accent-rgb),.22),transparent 65%);pointer-events:none}
-    .sp-hero-grid{position:relative;display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
-    .sp-eyebrow{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--crl-mono);font-size:.74rem;letter-spacing:.14em;
-      text-transform:uppercase;color:var(--crl-muted);margin:0 0 14px}
-    .sp-eyebrow b{color:var(--crl-accent);font-weight:700}
-    .sp-title{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(2.6rem,6vw,4.4rem);line-height:.95;letter-spacing:-.02em;margin:0 0 16px}
-    .sp-title span{color:var(--crl-accent)}
-    .sp-title em{font-style:normal;display:inline-block;vertical-align:middle;font:700 .9rem var(--crl-mono);letter-spacing:.12em;padding:5px 10px;border-radius:8px;
-      background:rgba(var(--crl-accent2-rgb),.15);color:var(--crl-accent2);margin-left:6px;position:relative;top:-.4em}
-    .sp-lead{font-size:1.12rem;line-height:1.6;color:var(--crl-muted);margin:0 0 26px;max-width:34em}
-    .sp-lead strong{color:var(--crl-white);font-weight:600}
-    .sp-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-    .sp-btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;
-      border:1px solid var(--sp-line);color:var(--crl-white);background:var(--sp-card);transition:transform .15s,background .15s,border-color .15s}
-    .sp-btn:hover{transform:translateY(-1px);border-color:rgba(var(--crl-accent-rgb),.5)}
-    .sp-btn-main{background:var(--crl-accent);border-color:transparent;color:#06143f;box-shadow:0 10px 30px -10px rgba(var(--crl-accent-rgb),.7)}
-    .sp-btn-main:hover{background:#ff7d55}
-    .sp-btn-big{padding:18px 28px;font-size:1.08rem}
-    .sp-btn small{font-weight:500;opacity:.75;font-size:.8em}
-    .sp-dl{margin:16px 0 0;font-size:.84rem;color:var(--crl-muted);line-height:1.6}
-    .sp-dl code{font-family:var(--crl-mono);font-size:.78rem;overflow-wrap:anywhere;background:rgba(245,248,255,.07);padding:1px 6px;border-radius:5px}
-    .sp-dl .sp-sha{display:block;width:fit-content;max-width:100%;margin-top:3px;font-size:.66rem;letter-spacing:-.03em;word-break:break-all}
-    .sp-aviso{margin:18px 0 0;padding:12px 14px;border-radius:12px;border:1px solid rgba(var(--crl-accent2-rgb),.3);background:rgba(var(--crl-accent2-rgb),.07);
-      font-size:.9rem;color:var(--crl-muted);line-height:1.55}
-    .sp-aviso i{color:var(--crl-accent2);margin-right:6px}
-    .sp-aviso a,.sp-sec a:not(.sp-btn),.sp-end a:not(.sp-btn){color:var(--crl-accent)}
-    .sp-frame{border-radius:14px;overflow:hidden;border:1px solid var(--sp-line);
-      box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 6px rgba(245,248,255,.03);transform:perspective(1400px) rotateY(-6deg) rotateX(2deg);transition:transform .4s}
-    .sp-frame:hover{transform:none}
-    .sp-frame img{display:block;width:100%;height:auto}
-    .sp-note{font-size:.72rem;color:var(--crl-muted);opacity:.7;text-align:right;margin:8px 4px 0}
-
-    .sp-sec{padding:56px 0;border-top:1px solid var(--sp-line)}
-    .sp-label{font-family:var(--crl-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--crl-accent);margin:0 0 8px}
-    .sp-h2{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.1;margin:0 0 10px;letter-spacing:-.01em}
-    .sp-sub{color:var(--crl-muted);margin:0 0 30px;max-width:44em;line-height:1.6}
-
-    .sp-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--sp-line);border-radius:16px;overflow:hidden}
-    .sp-feat{display:flex;gap:14px;padding:20px;border-right:1px solid var(--sp-line);border-bottom:1px solid var(--sp-line)}
-    .sp-feat:nth-child(3n){border-right:0}
-    .sp-feat:nth-last-child(-n+3){border-bottom:0}
-    .sp-feat i{flex:0 0 36px;height:36px;display:grid;place-items:center;border-radius:10px;background:rgba(var(--crl-accent-rgb),.12);color:var(--crl-accent)}
-    .sp-feat h3{margin:2px 0 4px;font-size:.98rem}
-    .sp-feat p{margin:0;font-size:.88rem;color:var(--crl-muted);line-height:1.5}
-
-    .sp-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-    .sp-num{padding:20px;border-radius:16px;background:var(--sp-card);border:1px solid var(--sp-line)}
-    .sp-num b{display:block;font-family:'Outfit',var(--crl-body);font-size:2rem;font-weight:800;color:var(--crl-accent);line-height:1.1}
-    .sp-num span{color:var(--crl-muted);font-size:.9rem;line-height:1.5}
-
-    .sp-steps ol{list-style:none;margin:0;padding:0;counter-reset:p;max-width:46em}
-    .sp-steps li{counter-increment:p;position:relative;padding:0 0 22px 52px}
-    .sp-steps li::before{content:counter(p);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-      font-weight:800;background:var(--crl-accent);color:#06143f}
-    .sp-steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:36px;bottom:4px;width:2px;background:var(--sp-line)}
-    .sp-steps h3{margin:4px 0 4px;font-size:1.02rem}
-    .sp-steps p{margin:0;color:var(--crl-muted);font-size:.93rem;line-height:1.55}
-    .sp-steps code,.sp-sub code{font-family:var(--crl-mono);font-size:.88em;background:rgba(245,248,255,.07);padding:1px 6px;border-radius:5px}
-
-    .sp-vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .sp-vs > div{padding:22px;border-radius:16px;border:1px solid var(--sp-line);background:var(--sp-card)}
-    .sp-vs h3{margin:0 0 10px;font-size:1.05rem}
-    .sp-vs ul{margin:0;padding-left:18px;color:var(--crl-muted);line-height:1.8;font-size:.93rem}
-    .sp-vs p{margin:0 0 14px;color:var(--crl-muted);font-size:.93rem;line-height:1.6}
-    .sp-vs .sp-yo{border-color:rgba(var(--crl-accent-rgb),.35);background:rgba(var(--crl-accent-rgb),.06)}
-
-    .sp-end{text-align:center;padding:64px 0 72px;border-top:1px solid var(--sp-line)}
-    .sp-end .sp-cta{justify-content:center}
-    .sp-credit{margin:22px auto 0;font-size:.82rem;color:var(--crl-muted);max-width:46em;line-height:1.6}
-    .sp-credit a{color:inherit}
-
-    @media (max-width:900px){
-      .sp-hero-grid{grid-template-columns:1fr}
-      .sp-frame{transform:none}
-      .sp-feats{grid-template-columns:repeat(2,1fr)}
-      .sp-feat:nth-child(3n){border-right:1px solid var(--sp-line)}
-      .sp-feat:nth-child(2n){border-right:0}
-      .sp-feat:nth-last-child(-n+3){border-bottom:1px solid var(--sp-line)}
-      .sp-feat:nth-last-child(-n+2){border-bottom:0}
-    }
-    @media (max-width:560px){
-      .sp-hero{padding-top:32px}
-      .sp-feats,.sp-vs,.sp-nums{grid-template-columns:1fr}
-      .sp-feat{border-right:0!important;border-bottom:1px solid var(--sp-line)!important}
-      .sp-feat:last-child{border-bottom:0!important}
-      .sp-btn{width:100%;justify-content:center}
-      .sp-btn-big{flex-wrap:wrap;gap:4px 10px}
-      .sp-btn-big small{flex-basis:100%;text-align:center}
-    }
-    [data-theme="light"] .sp{--sp-line:rgba(6,20,63,.1);--sp-card:rgba(6,20,63,.03);color:#06143f}
-  </style>
+  <Sp4Estilos />
 </Fragment>
 
 <div class="sp">
@@ -314,6 +223,37 @@ const ld = {
         <li><h3>Pon tu canal y tu clave</h3><p>En Ajustes escoge el canal y pega tu clave de transmisión. La de Corillo está en <a href="/perfil/">tu perfil</a>.</p></li>
         <li><h3>Dale a SALIR EN VIVO</h3><p>Arma tu escena con las fuentes que quieras y sal al aire.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="complementos">
+    <div class="sp-wrap">
+      <p class="sp-label">Complementos</p>
+      <h2 class="sp-h2">Contrólalo desde donde quieras</h2>
+      <p class="sp-sub">Botones para salir en vivo, guardar un clip, marcar el momento o cambiar de escena sin soltar el juego. Son gratis y se prenden en Ajustes → <b>Stream Deck y botoneras</b>.</p>
+      <div class="sp-cmps">
+        <div class="sp-cmp">
+          <div class="sp-cmp-top"><i class="fa-solid fa-table-cells" aria-hidden="true"></i><div><h3>Stream Deck</h3><p class="sp-cmp-para">Elgato Stream Deck</p></div></div>
+          <p>12 botones: en vivo, grabar, clip, marcador, escena, micrófono, volumen (con perilla en el Stream Deck +), LUT y más. Cambian de color con lo que pasa.</p>
+          <div class="sp-cta">{rel?.plugin ? <a class="sp-btn sp-btn-main" href={rel.plugin}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar plugin</a> : <span class="sp-pronto">Viene en la próxima beta</span>}</div>
+        </div>
+        <div class="sp-cmp">
+          <div class="sp-cmp-top"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><div><h3>Companion y el teléfono</h3><p class="sp-cmp-para">Bitfocus Companion</p></div></div>
+          <p>Para botoneras de cualquier marca, controles MIDI y <b>botones en tu teléfono o tablet</b>. Gratis, con botones listos para arrastrar.</p>
+          <div class="sp-cta">{rel?.companion ? <a class="sp-btn sp-btn-main" href={rel.companion}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar módulo</a> : <span class="sp-pronto">Viene en la próxima beta</span>}</div>
+        </div>
+        <div class="sp-cmp">
+          <div class="sp-cmp-top"><i class="fa-solid fa-comments" aria-hidden="true"></i><div><h3>Que el chat marque</h3><p class="sp-cmp-para">Streamer.bot</p></div></div>
+          <p>Un <code>!clip</code> de tus moderadores o un canje de puntos del canal guarda el clip o marca el mejor momento para editarlo después.{!conSp4 && ' Desde la próxima beta.'}</p>
+          <div class="sp-cta"><a class="sp-btn" href="/streamer-pro/4/complementos/#streamerbot"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Cómo se arma</a></div>
+        </div>
+        <div class="sp-cmp">
+          <div class="sp-cmp-top"><i class="fa-solid fa-terminal" aria-hidden="true"></i><div><h3>Todo lo demás</h3><p class="sp-cmp-para">El comando sp4</p></div></div>
+          <p>Los botones extra del ratón, AutoHotkey o un script: <code>sp4 marcador</code>, <code>sp4 clip</code>, <code>sp4 escena Juego</code>. {conSp4 ? 'Viene con Streamer Pro.' : 'Llega con Streamer Pro en la próxima beta.'}</p>
+          <div class="sp-cta"><a class="sp-btn" href="/streamer-pro/4/complementos/#sp4"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Ver comandos</a></div>
+        </div>
+      </div>
+      <p class="sp-cta" style="margin-top:18px"><a class="sp-btn" href="/streamer-pro/4/complementos/"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i> Todos los complementos y cómo hacer los tuyos (también con IA)</a></p>
     </div>
   </section>
 

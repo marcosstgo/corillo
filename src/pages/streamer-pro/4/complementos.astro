@@ -1,0 +1,257 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+import Sp4Estilos from '../../../components/streamer-pro/Sp4Estilos.astro';
+// Complementos de Streamer Pro 4 (25-dic-2026, pedido de Marcos: «ponerlo como un download en la página… y seguir
+// inventando más»; «documentar… cómo trabaja Streamer Pro y cómo debe hacer la integración», también con IA).
+// Las descargas salen de la beta más nueva en GitHub (como /streamer-pro/4/). El texto para la IA se lee del repo en
+// cada build (docs/para-ia.md), así la página dice siempre lo mismo que la guía.
+const REPO = 'https://github.com/marcosstgo/Streamer';
+const gh = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'corillo-build' };
+let beta: { version: string; plugin: string; companion: string; zip: string } | null = null;
+try {
+  const r = await fetch('https://api.github.com/repos/marcosstgo/Streamer/releases?per_page=20', { headers: gh, signal: AbortSignal.timeout(8000) });
+  if (r.ok) {
+    const lista = await r.json();
+    const de = (x: any, f: (n: string) => boolean) => ((x.assets || []).find((a: any) => f(String(a.name))) || {}).browser_download_url || '';
+    const b = (lista || []).find((x: any) => x.prerelease && !x.draft && String(x.tag_name).startsWith('v4') && de(x, (n) => n.endsWith('-win-x64.zip')));
+    if (b) beta = {
+      version: String(b.tag_name).replace(/^v/, '').replace('-beta.', ' beta '),
+      plugin: de(b, (n) => n.endsWith('.streamDeckPlugin')),
+      companion: de(b, (n) => /^corillo-streamerpro-.*\.tgz$/.test(n)),
+      zip: de(b, (n) => n.endsWith('-win-x64.zip')),
+    };
+  }
+} catch {}
+// sp4.exe y el módulo de Companion salen en la misma beta.
+const conSp4 = !!beta?.companion;
+const RAMA = 'streamer-pro-4';
+let paraIa = '';
+let ramaDocs = RAMA;
+for (const rama of [RAMA, 'sp4-complementos']) {
+  try {
+    const t = await fetch(`https://raw.githubusercontent.com/marcosstgo/Streamer/${rama}/StreamerPro4/docs/para-ia.md`, { headers: { 'User-Agent': 'corillo-build' }, signal: AbortSignal.timeout(8000) });
+    if (t.ok) { paraIa = (await t.text()).trim(); ramaDocs = rama; break; }
+  } catch {}
+}
+const DOCS = `${REPO}/blob/${ramaDocs}/StreamerPro4/docs`;
+
+const comandos = [
+  ['sp4 marcador', 'Marca el momento (en vivo o grabando)'],
+  ['sp4 clip', 'Guarda un clip'],
+  ['sp4 escena Juego', 'Cambia de escena'],
+  ['sp4 mic', 'Silencia o activa el micrófono (o mic silenciar / mic activar)'],
+  ['sp4 volumen Juego -3', 'Baja 3 dB un canal (positivo sube)'],
+  ['sp4 grabar', 'GRABAR (o grabar iniciar / grabar parar)'],
+  ['sp4 pausa', 'Pausa o sigue la grabación'],
+  ['sp4 fuente Cámara ocultar', 'El ojo de una fuente (mostrar / ocultar)'],
+  ['sp4 clips', 'Prende o apaga «Clips con tecla»'],
+  ['sp4 captura', 'Foto del lienzo en tu carpeta de grabaciones'],
+  ['sp4 estado', 'Cómo está todo: en vivo, grabando, escena, micrófono'],
+  ['sp4 ayuda', 'Todos los comandos'],
+];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'TechArticle',
+      headline: 'Complementos de Streamer Pro 4: Stream Deck, Companion, Streamer.bot y los tuyos',
+      description: 'Controla Streamer Pro 4 con Stream Deck, Bitfocus Companion (también desde el teléfono), el chat con Streamer.bot o el comando sp4, y aprende a hacer tus propios complementos, también con inteligencia artificial.',
+      inLanguage: 'es',
+      url: 'https://corillo.live/streamer-pro/4/complementos/',
+      author: { '@type': 'Person', name: 'Marcos Santiago' },
+      publisher: { '@type': 'Organization', name: 'Corillo', url: 'https://corillo.live/' },
+      about: { '@type': 'SoftwareApplication', name: 'Streamer Pro 4', url: 'https://corillo.live/streamer-pro/4/' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Streamer Pro', item: 'https://corillo.live/streamer-pro/' },
+        { '@type': 'ListItem', position: 2, name: 'Streamer Pro 4', item: 'https://corillo.live/streamer-pro/4/' },
+        { '@type': 'ListItem', position: 3, name: 'Complementos', item: 'https://corillo.live/streamer-pro/4/complementos/' },
+      ],
+    },
+  ],
+};
+---
+<SiteShell
+  title="Complementos de Streamer Pro 4: Stream Deck, Companion, Streamer.bot | CORILLO"
+  description="Controla Streamer Pro 4 con Stream Deck, Bitfocus Companion (también desde tu teléfono), el chat con Streamer.bot o el comando sp4. Gratis. Y aprende a hacer los tuyos, también con IA."
+  canonical="https://corillo.live/streamer-pro/4/complementos/"
+  ogImage="/streamer-pro/sp4-en-vivo.jpg"
+>
+<Fragment slot="head">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Sp4Estilos />
+</Fragment>
+<div class="sp">
+  <section class="sp-hero" style="padding-bottom:24px">
+    <div class="sp-wrap">
+      <p class="sp-eyebrow"><a href="/streamer-pro/4/" style="color:inherit">Streamer Pro 4</a> · <b>Complementos</b> · Gratis</p>
+      <h1 class="sp-title" style="font-size:clamp(2.2rem,5vw,3.6rem)">Controla tu stream <span>sin soltar el juego</span></h1>
+      <p class="sp-lead">Un botón para marcar el mejor momento, guardar un clip, cambiar de escena o silenciar el micrófono: en tu Stream Deck, en cualquier botonera, en tu teléfono o desde el chat. Y si quieres otra cosa, <a href="#haz-los-tuyos" style="color:var(--crl-accent)">hazla tú</a> (también con IA).</p>
+      <p class="sp-aviso"><i class="fa-solid fa-toggle-on" aria-hidden="true"></i> <strong>Primero, en Streamer Pro:</strong> Ajustes → <b>Stream Deck y botoneras</b> → prende <b>«Control local»</b>. Ahí mismo está el <b>token</b> que te piden los complementos. Solo escucha en tu PC, nunca en internet, y apagado no gasta nada.</p>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="stream-deck">
+    <div class="sp-wrap">
+      <p class="sp-label">Elgato Stream Deck</p>
+      <h2 class="sp-h2">Plugin de Stream Deck</h2>
+      <div class="sp-vs">
+        <div>
+          <h3>Qué trae</h3>
+          <ul>
+            <li>SALIR EN VIVO y TERMINAR (con dos toques, para que no se termine sin querer)</li>
+            <li>GRABAR, pausar, guardar clip y prender o apagar los clips</li>
+            <li><b>Marcador</b>: marca el momento y queda como capítulo en el video</li>
+            <li>Escena, micrófono o cualquier canal, volumen (perilla del Stream Deck +)</li>
+            <li>Mostrar u ocultar una fuente, poner un LUT y sacar captura</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Instalarlo</h3>
+          <ol style="margin:0;padding-left:18px;color:var(--crl-muted);line-height:1.8;font-size:.93rem">
+            <li>Baja el plugin y ábrelo con doble clic (Stream Deck 7.1 o más nuevo).</li>
+            <li>Arrastra una acción de «Streamer Pro 4» a una tecla.</li>
+            <li>En su panel pega el token y deja el puerto (4466).</li>
+          </ol>
+          <p class="sp-cta" style="margin-top:16px">{beta?.plugin ? <a class="sp-btn sp-btn-main" href={beta.plugin}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar plugin <small>v{beta.version}</small></a> : <span class="sp-pronto">Viene en la próxima beta</span>}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="companion">
+    <div class="sp-wrap">
+      <p class="sp-label">Bitfocus Companion</p>
+      <h2 class="sp-h2">Cualquier botonera, y botones en tu teléfono</h2>
+      <p class="sp-sub"><a href="https://bitfocus.io/companion" target="_blank" rel="noopener">Companion</a> es gratis y maneja Stream Decks de cualquier modelo (también sin el programa de Elgato), X-keys, controles MIDI y más. Además pone tus botones en una página para el <b>teléfono o la tablet</b>.</p>
+      <div class="sp-vs">
+        <div>
+          <h3>Instalarlo</h3>
+          <ol style="margin:0;padding-left:18px;color:var(--crl-muted);line-height:1.8;font-size:.93rem">
+            <li>Instala Companion en <b>la misma PC</b> que Streamer Pro.</li>
+            <li>En Companion, importa el módulo (el archivo <code>.tgz</code>) en la parte de módulos.</li>
+            <li>Agrega la conexión <b>Streamer Pro 4</b> y pega el token.</li>
+            <li>Arrastra los botones listos de <b>Presets → Streamer Pro 4</b>: hay uno por cada escena y cada canal de audio.</li>
+          </ol>
+          <p class="sp-cta" style="margin-top:16px">{beta?.companion ? <a class="sp-btn sp-btn-main" href={beta.companion}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar módulo <small>v{beta.version}</small></a> : <span class="sp-pronto">Viene en la próxima beta</span>}</p>
+        </div>
+        <div>
+          <h3>En el teléfono</h3>
+          <p>Con el teléfono en el wifi de tu casa, abre la página de botones de Companion (la dirección sale en Companion, algo como <code>http://IP-de-tu-PC:8000/tablet</code>) y guárdala en la pantalla de inicio.</p>
+          <p><b>Ojo:</b> cualquiera en tu red que abra esa página puede tocar los botones. Ponle contraseña a Companion y úsalo solo en tu casa. Streamer Pro sigue escuchando solo en tu PC: el teléfono habla con Companion, no con Streamer Pro.</p>
+          <p>Los botones cambian de color con lo que pasa (rojo en vivo, la escena que sale en verde) y pueden enseñar los kbps o la hora del último marcador.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="streamerbot">
+    <div class="sp-wrap">
+      <p class="sp-label">Streamer.bot</p>
+      <h2 class="sp-h2">Que el chat marque los mejores momentos</h2>
+      <p class="sp-sub">Con <a href="https://streamer.bot" target="_blank" rel="noopener">Streamer.bot</a> (gratis para Twitch, YouTube y Kick), un <code>!clip</code> de tus moderadores o un canje de puntos del canal guarda el clip o marca el momento, y después lo encuentras al editar.{!conSp4 && ' Usa el comando sp4, que llega con Streamer Pro en la próxima beta.'}</p>
+      <div class="sp-vs">
+        <div>
+          <h3>Armarlo</h3>
+          <ol style="margin:0;padding-left:18px;color:var(--crl-muted);line-height:1.8;font-size:.93rem">
+            <li>En Streamer.bot crea una acción con el sub-action <b>Run a Program</b>.</li>
+            <li><b>Target</b>: <code>sp4.exe</code> de la carpeta de Streamer Pro. <b>Arguments</b>: <code>clip --silencio</code> (o <code>marcador --silencio</code>).</li>
+            <li>Crea el comando <code>!clip</code> solo para moderadores y VIP, con espera de 30 s, y ponle esa acción.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Bueno saber</h3>
+          <p>No hace falta pegar el token: <code>sp4</code> lo lee de Streamer Pro en tu PC. Nunca pongas «en vivo» ni «terminar» en el chat.</p>
+          <p class="sp-cta"><a class="sp-btn" href={`${DOCS}/streamerbot.md`} target="_blank" rel="noopener"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Guía paso a paso</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="sp4">
+    <div class="sp-wrap">
+      <p class="sp-label">El comando sp4</p>
+      <h2 class="sp-h2">Para todo lo demás</h2>
+      <p class="sp-sub"><code>sp4.exe</code> {conSp4 ? 'viene' : 'llega en la próxima beta'} en la carpeta de Streamer Pro. Lo que pueda abrir un programa lo puede usar: los botones extra del ratón (Logitech G Hub, Razer), AutoHotkey, el Programador de tareas o un script. No pide token: lo lee de Streamer Pro en tu PC.</p>
+      <div class="sp-feats">
+        {comandos.map(([c, d]) => (
+          <div class="sp-feat"><i class="fa-solid fa-terminal" aria-hidden="true"></i><div><h3><code style="font-size:.9em">{c}</code></h3><p>{d}</p></div></div>
+        ))}
+      </div>
+      <p class="sp-sub" style="margin-top:18px">Ejemplo con AutoHotkey v2 (F9 marca el momento): <code>{'F9::Run(\'"C:\\StreamerPro4\\sp4.exe" marcador --silencio\',, "Hide")'}</code></p>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="haz-los-tuyos">
+    <div class="sp-wrap">
+      <p class="sp-label">Para los que crean</p>
+      <h2 class="sp-h2">Haz tus propios complementos</h2>
+      <p class="sp-sub">Streamer Pro 4 usa el motor de OBS por dentro (gracias, OBS) y le pone encima su propia interfaz, el vertical, los clips, los marcadores y el <b>control local</b>: un WebSocket en tu PC que cualquier programa con el token puede usar.</p>
+      <div class="sp-vs">
+        <div>
+          <h3>Cómo funciona</h3>
+          <ul>
+            <li>Te conectas a <code>ws://127.0.0.1:4466/</code> con <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+            <li>Mandas comandos en JSON: <code>{'{"comando":"escena","escena":"Juego"}'}</code>.</li>
+            <li>Recibes el estado cada vez que algo cambia (en vivo, grabando, escena, micrófono, kbps…).</li>
+            <li>Todo pasa por los mismos botones de la app: salir en vivo hace las mismas revisiones.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Tres reglas</h3>
+          <ul>
+            <li><b>Es un programa, no una página web</b>: Streamer Pro rechaza las páginas web para que ninguna pueda controlar tu stream.</li>
+            <li><b>TERMINAR pide dos toques</b>, y Streamer Pro lo exige: nadie se lo salta.</li>
+            <li><b>El token no se enseña</b> ni se guarda a la vista.</li>
+          </ul>
+          <p class="sp-cta" style="margin-top:14px">
+            <a class="sp-btn sp-btn-main" href={`${DOCS}/hacer-controles.md`} target="_blank" rel="noopener"><i class="fa-solid fa-book" aria-hidden="true"></i> La guía completa</a>
+            <a class="sp-btn" href={`${REPO}/tree/${ramaDocs}/StreamerPro4/docs/ejemplos`} target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Ejemplos en Python y Node</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-sec" id="con-ia">
+    <div class="sp-wrap">
+      <p class="sp-label">Con inteligencia artificial</p>
+      <h2 class="sp-h2">Pídeselo a una IA</h2>
+      <p class="sp-sub">Copia este texto en Claude, ChatGPT u otra IA y después dile lo que quieres, por ejemplo: <i>«Hazme un plugin de Touch Portal con botones de Clip, Marcador y Micrófono para Streamer Pro 4»</i> o <i>«Hazme un script de AutoHotkey: F9 marca el momento y F10 guarda un clip»</i>. Tiene el protocolo y las reglas, para que salga bien a la primera.</p>
+      {paraIa ? (
+        <>
+          <p class="sp-cta" style="margin-bottom:12px"><button type="button" class="sp-btn sp-btn-main" id="copiar-ia"><i class="fa-solid fa-copy" aria-hidden="true"></i> <span>Copiar el texto para la IA</span></button> <a class="sp-btn" href={`${DOCS}/para-ia.md`} target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Verlo en GitHub</a></p>
+          <div class="sp-pre"><pre id="texto-ia">{paraIa}</pre></div>
+        </>
+      ) : (
+        <p class="sp-cta"><a class="sp-btn sp-btn-main" href={`${DOCS}/para-ia.md`} target="_blank" rel="noopener"><i class="fa-solid fa-robot" aria-hidden="true"></i> El texto para la IA</a></p>
+      )}
+    </div>
+  </section>
+
+  <section class="sp-end">
+    <div class="sp-wrap">
+      <h2 class="sp-h2">¿Hiciste uno?</h2>
+      <p class="sp-sub" style="margin:0 auto 24px">Compártelo en el <a href="/discord/">Discord de Corillo</a> o en <a href={`${REPO}/issues`} target="_blank" rel="noopener">GitHub</a>. Si lo probamos y está bien, lo ponemos aquí con tu nombre.</p>
+      <div class="sp-cta">
+        <a class="sp-btn sp-btn-main" href={beta?.zip || '/streamer-pro/4/'}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar Streamer Pro 4 {beta && <small>v{beta.version}</small>}</a>
+        <a class="sp-btn" href="/streamer-pro/4/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Volver a Streamer Pro 4</a>
+      </div>
+      <p class="sp-credit">Streamer Pro usa <a href="https://obsproject.com" target="_blank" rel="noopener">OBS Studio</a> (libobs) y no está afiliado al OBS Project. Stream Deck es de Elgato, Companion de Bitfocus y Streamer.bot de su equipo; los complementos de Corillo son gratis y no están afiliados a ellos.</p>
+    </div>
+  </section>
+</div>
+<script>
+  const b = document.getElementById('copiar-ia');
+  const t = document.getElementById('texto-ia');
+  b?.addEventListener('click', async () => {
+    const span = b.querySelector('span');
+    try { await navigator.clipboard.writeText(t?.textContent ?? ''); if (span) span.textContent = '¡Copiado! Pégalo en la IA'; }
+    catch { const r = document.createRange(); if (t) { r.selectNodeContents(t); const s = getSelection(); s?.removeAllRanges(); s?.addRange(r); } if (span) span.textContent = 'Selecciónalo y cópialo (Ctrl+C)'; }
+    setTimeout(() => { if (span) span.textContent = 'Copiar el texto para la IA'; }, 3000);
+  });
+</script>
+</SiteShell>
