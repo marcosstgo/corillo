@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T01:22:09+00:00",
+ "actualizado": "2026-12-25T04:22:17+00:00",
  "noticias": [
   {
    "gid": "1852363463748298",
@@ -177,12 +177,19 @@
    "id": "UCkMIq70Im_rSUo8KXMVDlXQ",
    "pr": true,
    "url": "https://www.youtube.com/@CaptMatojo07",
-   "en_vivo": null,
+   "en_vivo": "PjKHA6q7HqM",
    "videos": [
+    {
+     "id": "PjKHA6q7HqM",
+     "titulo": "🎄🎅 ¡BF6 | NAVIDAD EN LA ZONA DE COMBATE! ❤️ ¡HOY CELEBRAMOS EN FAMILIA! ⚔️",
+     "detalle": "15 lo están viendo",
+     "vivo": true,
+     "directo": true
+    },
     {
      "id": "u83Sg4a6S1Q",
      "titulo": "🎮 BF6 | 🚨 ¡LA BATALLA NOS ESPERA! HOY TOCA DISFRUTAR EN ZONA DE COMBATE ⚔️",
-     "detalle": "1.2 K · Transmitido hace 2 días",
+     "detalle": "1.2 K · Transmitido hace 3 días",
      "vivo": false,
      "directo": true
     },
@@ -203,14 +210,14 @@
     {
      "id": "3fyfHNaCUVc",
      "titulo": "🎮 BF6 | 🔥 ¡HABLEMOS Y JUGUEMOS! HOY SE ACTIVA LA ZONA DE COMBATE ⚔️",
-     "detalle": "1.1 K · Transmitido hace 11 días",
+     "detalle": "1.1 K · Transmitido hace 12 días",
      "vivo": false,
      "directo": true
     },
     {
      "id": "0i1Ag-QvT60",
      "titulo": "💀 BF6 | ¡HOY VAMOS CON TODO! ⚔️ LET'S GO! 🔥",
-     "detalle": "842 · Transmitido hace 13 días",
+     "detalle": "842 · Transmitido hace 2 sem.",
      "vivo": false,
      "directo": true
     },
@@ -225,13 +232,6 @@
      "id": "g8jsCjv2dt0",
      "titulo": "🚨 BF6 | ¡NUEVA ACTUALIZACIÓN! 🔥 ¿NERFEO TOTAL? 🎮🔫 ¡PONEMOS A PRUEBA! ⚔️ LET'S GO!",
      "detalle": "1 K · Transmitido hace 2 sem.",
-     "vivo": false,
-     "directo": true
-    },
-    {
-     "id": "lfyjG4x1o2Q",
-     "titulo": "🎮 BF6 | 😎 ¡LA ÚLTIMA BATALLA DEL DÍA! 🔥 UN RATITO DE DIVERSIÓN CON LOS CHANCLETEROS 🌙",
-     "detalle": "683 · Transmitido hace 3 sem.",
      "vivo": false,
      "directo": true
     }
