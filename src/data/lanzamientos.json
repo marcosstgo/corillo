@@ -1,111 +1,7 @@
 {
- "actualizado": "2026-12-24T05:22-04:00",
+ "actualizado": "2026-12-25T05:21-04:00",
  "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
-  {
-   "titulo": "Ao Oni 2",
-   "slug": "ao-oni-2",
-   "fecha": "2026-12-17",
-   "plataformas": [
-    "ps5"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Terror"
-   ],
-   "estudio": "Game Studio",
-   "editora": "Game Studio, LiTMUS",
-   "grande": true,
-   "region": "",
-   "igdb": "ao-oni-2",
-   "imagen": "https://images.igdb.com/igdb/image/upload/t_cover_big/co3242.jpg"
-  },
-  {
-   "titulo": "Ao Oni: The Horror of Blueberry Onsen Plus",
-   "slug": "ao-oni-the-horror-of-blueberry-onsen-plus",
-   "fecha": "2026-12-17",
-   "plataformas": [
-    "ps5"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Terror"
-   ],
-   "estudio": "Game Studio",
-   "editora": "Game Studio, LiTMUS",
-   "grande": true,
-   "region": ""
-  },
-  {
-   "titulo": "Uta no Prince-sama: Shining Live",
-   "slug": "uta-no-prince-sama-shining-live",
-   "fecha": "2026-12-17",
-   "plataformas": [
-    "switch"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Ritmo"
-   ],
-   "estudio": "Broccoli",
-   "editora": "",
-   "grande": true,
-   "region": "JP",
-   "igdb": "uta-no-prince-sama-shining-live",
-   "imagen": "https://images.igdb.com/igdb/image/upload/t_cover_big/co27um.jpg"
-  },
-  {
-   "titulo": "Ame no Chi Hare Onna",
-   "slug": "ame-no-chi-hare-onna",
-   "fecha": "2026-12-17",
-   "plataformas": [
-    "movil"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "Casual"
-   ],
-   "estudio": "Chronogate, Game Freak",
-   "editora": "Game Freak",
-   "grande": false,
-   "region": "JP"
-  },
-  {
-   "titulo": "Dice Gambit",
-   "slug": "dice-gambit",
-   "fecha": "2026-12-17",
-   "plataformas": [
-    "ps4",
-    "ps5",
-    "switch"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "RPG táctico"
-   ],
-   "estudio": "Chromatic Ink",
-   "editora": "Silesia Games, Spelkollektivet, WhisperGames",
-   "grande": false,
-   "region": ""
-  },
-  {
-   "titulo": "Sunsoft is Back! Retro Game Selection 2",
-   "slug": "sunsoft-is-back-retro-game-selection-2",
-   "fecha": "2026-12-17",
-   "plataformas": [
-    "pc",
-    "ps5",
-    "switch"
-   ],
-   "tipo": "",
-   "generos": [],
-   "estudio": "Sunsoft",
-   "editora": "",
-   "grande": false,
-   "region": "",
-   "appid": 5129770,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5129770/e544b3763659959ca034b1e35fa60cc2b636b50c/header.jpg"
-  },
   {
    "titulo": "Vampire Party",
    "slug": "vampire-party",
@@ -2201,6 +2097,23 @@
    "region": ""
   },
   {
+   "titulo": "Zeverland",
+   "slug": "zeverland",
+   "fecha": "2027-02-17",
+   "plataformas": [
+    "pc"
+   ],
+   "tipo": "Acceso anticipado",
+   "generos": [
+    "Sandbox",
+    "Supervivencia"
+   ],
+   "estudio": "Quantum Quirks",
+   "editora": "",
+   "grande": false,
+   "region": ""
+  },
+  {
    "titulo": "Monster Jam Mania",
    "slug": "monster-jam-mania",
    "fecha": "2027-02-18",
@@ -2458,6 +2371,24 @@
    "region": "",
    "appid": 579180,
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/579180/header.jpg"
+  },
+  {
+   "titulo": "ARIA BLUE I. Natsuoto",
+   "slug": "aria-blue-i-natsuoto",
+   "fecha": "2027-02-25",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "switch"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Novela visual"
+   ],
+   "estudio": "Entergram",
+   "editora": "RICOL, Entergram",
+   "grande": false,
+   "region": "JP"
   },
   {
    "titulo": "Demon Kill Demon: Yomi 1984",
@@ -3292,6 +3223,20 @@
    "region": "",
    "appid": 4069520,
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4069520/447743c3a9b7b178f7e71676d3a334766aee739c/header_alt_assets_3.jpg"
+  },
+  {
+   "titulo": "White Album 2 Visual Enhanced",
+   "slug": "white-album-2-visual-enhanced",
+   "fecha": "2027-03-25",
+   "plataformas": [],
+   "tipo": "Remaster",
+   "generos": [
+    "Novela visual"
+   ],
+   "estudio": "AQUAPLUS",
+   "editora": "",
+   "grande": true,
+   "region": ""
   },
   {
    "titulo": "Baptiste",
