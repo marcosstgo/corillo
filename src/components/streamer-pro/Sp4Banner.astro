@@ -5,8 +5,8 @@
    - content-visibility: auto → fuera de pantalla el navegador no lo pinta ni corre la animación.
    - prefers-reduced-motion → quieto, en el estado «en vivo».
    Tres acomodos para escoger (A, B, C); la vista previa de los tres está en /streamer-pro/banner-vista/ (noindex). */
-interface Props { variante?: 'A' | 'B' | 'C' }
-const { variante = 'A' } = Astro.props;
+interface Props { variante?: 'A' | 'B' | 'C'; /** sin el margen de arriba (cuando la página ya pone su espacio) */ sinMargen?: boolean }
+const { variante = 'A', sinMargen = false } = Astro.props;
 const SP4 = '/streamer-pro/4/';
 const id = `sp4b-t-${variante.toLowerCase()}`;
 const KEYS = [
@@ -18,7 +18,7 @@ const KEYS = [
   { k: 'clip', i: 'fa-scissors', t: 'Clip' },
 ];
 ---
-<section class={`sp4b sp4b--${variante}`} aria-labelledby={id}>
+<section class:list={['sp4b', `sp4b--${variante}`, sinMargen && 'sp4b--sm']} aria-labelledby={id}>
   <div class="sp4b-in">
     <div class="sp4b-txt">
       <p class="sp4b-eye"><span class="sp4b-dot"></span>Nuevo · Beta gratis</p>
@@ -213,7 +213,9 @@ const KEYS = [
       linear-gradient(200deg, #0d2260 0%, #071a4d 55%, #06143f 100%);
   }
 
-  @media (max-width: 760px) { .sp4b { contain-intrinsic-size: auto 590px; } }
+  .sp4b--sm { margin-top: 0; }
+  .sp4b--B { contain-intrinsic-size: auto 208px; }
+  @media (max-width: 760px) { .sp4b { contain-intrinsic-size: auto 590px; } .sp4b--B { contain-intrinsic-size: auto 217px; } }
 
   /* ── Teléfono (o cualquier caja angosta): se apila; texto arriba, lo visual abajo ── */
   @container (max-width: 700px) {
