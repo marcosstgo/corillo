@@ -14,6 +14,7 @@ import { catOf } from '../data/news';
 import PeliCard from '../components/cine/PeliCard.astro';
 import { hechoEnPR, pegao, cartelera, proximos } from '../data/cine';
 import { DISCORD_INVITE } from '../data/site';
+import Sp4Banner from '../components/streamer-pro/Sp4Banner.astro';
 import { proximosGrandes, diasEntre, plataformas as platsDe, PLATAFORMA, tono } from '../data/lanzamientos';
 const LZ = proximosGrandes(10);                    // «Lo que viene»: los próximos lanzamientos grandes (16-dic-2026)
 type Slide = { kind: 'nota' | 'gratis' | 'equipo'; kicker: string; title: string; sub: string; href: string; cta: string; img: string; img2?: string; meta?: string; fecha?: number; hasta?: string };
@@ -205,6 +206,9 @@ const OFERTAS_HOME: Oferta[] = [
     </div>
   </section>
   )}
+
+  <!-- STREAMER PRO 4 (25-dic-2026): banner animado en CSS, entre Noticias y Ofertas -->
+  <Sp4Banner variante="A" />
 
   <!-- OFERTAS DE LA SEMANA -->
   {OFERTAS_HOME.length > 0 && (
