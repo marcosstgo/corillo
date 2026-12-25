@@ -69,7 +69,7 @@ const KEYS = [
     margin-top: clamp(56px, 9vw, 112px);
     container-type: inline-size;   /* se acomoda al ancho que le den (también sirve para la vista previa de teléfono) */
     content-visibility: auto;
-    contain-intrinsic-size: auto 420px;
+    contain-intrinsic-size: auto 440px;   /* alto real medido: 441 px en PC, 385 a 1024, 590 en teléfono; así no salta al aparecer */
     color: var(--h2-bone, #f5f8ff);
   }
   .sp4b-in {
@@ -212,6 +212,8 @@ const KEYS = [
       radial-gradient(60% 100% at 100% 100%, rgba(255,106,61,.22), transparent 60%),
       linear-gradient(200deg, #0d2260 0%, #071a4d 55%, #06143f 100%);
   }
+
+  @media (max-width: 760px) { .sp4b { contain-intrinsic-size: auto 590px; } }
 
   /* ── Teléfono (o cualquier caja angosta): se apila; texto arriba, lo visual abajo ── */
   @container (max-width: 700px) {
