@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T18:12:25",
+ "actualizado": "2026-12-25T06:13:25",
  "pegao": [
   {
    "tmdb": 1003596,
@@ -32,7 +32,7 @@
    ],
    "trailer": "kZ2Nhqkx3-I",
    "dondeVer": [],
-   "popularidad": 1389.6,
+   "popularidad": 1204.2,
    "pr": false
   },
   {
@@ -65,7 +65,7 @@
    ],
    "trailer": "qdfXYN5kMBY",
    "dondeVer": [],
-   "popularidad": 372.0,
+   "popularidad": 344.6,
    "pr": false
   },
   {
@@ -77,9 +77,9 @@
    "duracion": 141,
    "resumen": "Ocho años después de los sucesos de Érase una vez en... Hollywood, Cliff Booth regresa a un Los Ángeles en plena transformación. Ahora, trabajando como intermediario en las sombras del sistema de estudios de Hollywood, Cliff se ve envuelto en una peligrosa red de secretos, crímenes y traiciones que pondrá a prueba todo lo que sabe sobre lealtad y supervivencia.",
    "generos": [
-    "Suspense",
     "Comedia",
-    "Drama"
+    "Drama",
+    "Crimen"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/f126CpntAx0nRH2E27nIE3ocZJe.jpg",
    "fondo": "https://image.tmdb.org/t/p/w1280/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
@@ -105,7 +105,7 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 141.8,
+   "popularidad": 179.5,
    "pr": false
   },
   {
@@ -146,7 +146,7 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 193.9,
+   "popularidad": 192.3,
    "pr": false
   },
   {
@@ -179,7 +179,7 @@
    ],
    "trailer": "owfWVJoxXR4",
    "dondeVer": [],
-   "popularidad": 250.2,
+   "popularidad": 245.5,
    "pr": false
   },
   {
@@ -212,7 +212,39 @@
    ],
    "trailer": "X9nUrOnHlz0",
    "dondeVer": [],
-   "popularidad": 141.5,
+   "popularidad": 144.3,
+   "pr": false
+  },
+  {
+   "tmdb": 1145110,
+   "title": "King",
+   "original": "किंग",
+   "estreno": "2026-12-23",
+   "clasificacion": "NR",
+   "duracion": 197,
+   "resumen": "",
+   "generos": [
+    "Acción",
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/tInyP783MTHruydmJMSo7mfag1U.jpg",
+   "direccion": [
+    "Siddharth Anand"
+   ],
+   "reparto": [
+    "Shah Rukh Khan",
+    "Suhana Khan",
+    "Deepika Padukone",
+    "अनिल कपूर",
+    "जय किशन श्राफ",
+    "करीना कपूर खान",
+    "अभिषेक बच्चन",
+    "रानी मुखर्जी"
+   ],
+   "trailer": "6AEju7_sZxg",
+   "dondeVer": [],
+   "popularidad": 140.7,
    "pr": false
   },
   {
@@ -248,7 +280,7 @@
    ],
    "trailer": "bRMu8S6FQ9c",
    "dondeVer": [],
-   "popularidad": 81.2,
+   "popularidad": 82.9,
    "pr": false
   },
   {
@@ -280,7 +312,7 @@
    ],
    "trailer": "guKEdb_iRXw",
    "dondeVer": [],
-   "popularidad": 54.8,
+   "popularidad": 54.6,
    "pr": false
   },
   {
@@ -312,72 +344,7 @@
    ],
    "trailer": "JtkPJREm_9o",
    "dondeVer": [],
-   "popularidad": 77.4,
-   "pr": false
-  },
-  {
-   "tmdb": 791523,
-   "title": "Wildwood: El bosque salvaje",
-   "original": "Wildwood",
-   "estreno": "2026-10-29",
-   "clasificacion": "PG-13",
-   "duracion": 132,
-   "resumen": "Después de que su hermano bebé es secuestrado por una parvada de cuervos, la decidida adolescente Prue McKeel y su compañero Curtis Mehlberg inician una desesperada misión de rescate hacia el Bosque Impasable, un bosque encantado oculto justo más allá de Portland, Oregón.",
-   "generos": [
-    "Animación",
-    "Fantasía",
-    "Aventura"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/a9VUx5xsjfOiha3mO8gn5Ok2yT7.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
-   "direccion": [
-    "Travis Knight"
-   ],
-   "reparto": [
-    "Peyton Elizabeth Lee",
-    "Jacob Tremblay",
-    "Carey Mulligan",
-    "Mahershala Ali",
-    "Richard E. Grant",
-    "Angela Bassett",
-    "Awkwafina",
-    "Amandla Stenberg"
-   ],
-   "trailer": "qWX1ba0f-Qg",
-   "dondeVer": [],
-   "popularidad": 62.4,
-   "pr": false
-  },
-  {
-   "tmdb": 1145110,
-   "title": "King",
-   "original": "किंग",
-   "estreno": "2026-12-23",
-   "clasificacion": "NR",
-   "duracion": 197,
-   "resumen": "",
-   "generos": [
-    "Acción",
-    "Suspense"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/tInyP783MTHruydmJMSo7mfag1U.jpg",
-   "direccion": [
-    "Siddharth Anand"
-   ],
-   "reparto": [
-    "शाहरुख़ ख़ान",
-    "Suhana Khan",
-    "Deepika Padukone",
-    "अभिषेक बच्चन",
-    "रानी मुखर्जी",
-    "अनिल कपूर",
-    "Jaideep Ahlawat",
-    "Raghav Juyal"
-   ],
-   "trailer": "6AEju7_sZxg",
-   "dondeVer": [],
-   "popularidad": 23.5,
+   "popularidad": 72.8,
    "pr": false
   },
   {
@@ -417,40 +384,40 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 180.0,
+   "popularidad": 161.9,
    "pr": false
   },
   {
-   "tmdb": 1423191,
-   "title": "Resident Evil: Noche cero",
-   "original": "Resident Evil",
-   "estreno": "2026-09-17",
-   "clasificacion": "R",
-   "duracion": 94,
-   "resumen": "Un desafortunado mensajero, encargado de entregar un paquete a un hospital remoto, se ve atrapado en medio de un brote y debe luchar contra hordas de criaturas mutantes para sobrevivir.",
+   "tmdb": 791523,
+   "title": "Wildwood: El bosque salvaje",
+   "original": "Wildwood",
+   "estreno": "2026-10-29",
+   "clasificacion": "PG-13",
+   "duracion": 132,
+   "resumen": "Después de que su hermano bebé es secuestrado por una parvada de cuervos, la decidida adolescente Prue McKeel y su compañero Curtis Mehlberg inician una desesperada misión de rescate hacia el Bosque Impasable, un bosque encantado oculto justo más allá de Portland, Oregón.",
    "generos": [
-    "Terror",
-    "Ciencia ficción",
+    "Animación",
+    "Fantasía",
     "Aventura"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/hSfOgxhZu604ZGd2nMYp3EDh6nD.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/a9VUx5xsjfOiha3mO8gn5Ok2yT7.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
    "direccion": [
-    "Zach Cregger"
+    "Travis Knight"
    ],
    "reparto": [
-    "Austin Abrams",
-    "Zach Cherry",
-    "Kali Reis",
-    "Paul Walter Hauser",
-    "Will Merrick",
-    "Andrea Miltner",
-    "Karel Dobrý",
-    "Zoé Bellas"
+    "Peyton Elizabeth Lee",
+    "Jacob Tremblay",
+    "Carey Mulligan",
+    "Mahershala Ali",
+    "Richard E. Grant",
+    "Angela Bassett",
+    "Awkwafina",
+    "Amandla Stenberg"
    ],
-   "trailer": "d6oszs7f5aI",
+   "trailer": "qWX1ba0f-Qg",
    "dondeVer": [],
-   "popularidad": 72.0,
+   "popularidad": 64.4,
    "pr": false
   },
   {
@@ -484,38 +451,40 @@
    ],
    "trailer": "ynYeK7nVE3U",
    "dondeVer": [],
-   "popularidad": 80.7,
+   "popularidad": 92.7,
    "pr": false
   },
   {
-   "tmdb": 1421903,
-   "title": "Werwulf",
-   "original": "Werwulf",
-   "estreno": "2026-12-24",
+   "tmdb": 1423191,
+   "title": "Resident Evil: Noche cero",
+   "original": "Resident Evil",
+   "estreno": "2026-09-17",
    "clasificacion": "R",
-   "duracion": 120,
-   "resumen": "Un relato estremecedor sobre la devoción, la condenación y el diablo que habita en nuestro interior.",
+   "duracion": 94,
+   "resumen": "Un desafortunado mensajero, encargado de entregar un paquete a un hospital remoto, se ve atrapado en medio de un brote y debe luchar contra hordas de criaturas mutantes para sobrevivir.",
    "generos": [
-    "Terror"
+    "Terror",
+    "Ciencia ficción",
+    "Aventura"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/7EzkEMmXhS0w6F4yxiQjnzKqPxK.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/hSfOgxhZu604ZGd2nMYp3EDh6nD.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/3icyRAqgakNcQn6aDVz9libFmBA.jpg",
    "direccion": [
-    "Robert Eggers"
+    "Zach Cregger"
    ],
    "reparto": [
-    "Aaron Taylor-Johnson",
-    "Lily-Rose Depp",
-    "Willem Dafoe",
-    "Vidal Arzoni",
-    "Bodhi Rae Breathnach",
-    "Ralph Ineson",
-    "Ned Dennehy",
-    "Jack Morris"
+    "Austin Abrams",
+    "Zach Cherry",
+    "Kali Reis",
+    "Paul Walter Hauser",
+    "Will Merrick",
+    "Andrea Miltner",
+    "Karel Dobrý",
+    "Zoé Bellas"
    ],
-   "trailer": "m7oRH0jExvI",
+   "trailer": "d6oszs7f5aI",
    "dondeVer": [],
-   "popularidad": 37.7,
+   "popularidad": 73.2,
    "pr": false
   },
   {
@@ -548,40 +517,103 @@
    ],
    "trailer": "WGOv9Pzh9cE",
    "dondeVer": [],
-   "popularidad": 81.9,
+   "popularidad": 79.0,
    "pr": false
   },
   {
-   "tmdb": 1381273,
-   "title": "Tigre De Papel",
-   "original": "Paper Tiger",
-   "estreno": "2026-11-25",
-   "clasificacion": "R",
-   "duracion": 115,
-   "resumen": "Dos hermanos persiguen el sueño americano, pero se ven envueltos en una peligrosa trama de la mafia rusa que aterroriza a su familia, poniendo a prueba su vínculo a medida que la traición se hace posible.",
+   "tmdb": 656908,
+   "title": "Ramayana: El Nacimiento de una Leyenda",
+   "original": "रामायणम्",
+   "estreno": "2026-11-05",
+   "clasificacion": "PG-13",
+   "duracion": 168,
+   "resumen": "Una antigua epopeya sigue a un joven príncipe y a una princesa, cuyo matrimonio y posterior exilio marcan el comienzo de un viaje legendario. Su historia de amor, deber y destino prepara el terreno para desafíos aún mayores.",
    "generos": [
-    "Crimen",
-    "Drama",
-    "Suspense"
+    "Acción",
+    "Aventura",
+    "Fantasía"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/z5R6J4a1OPuXcB0bIASyikJocNb.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/7QshsnWS3NIZp60qMgcYm1C6dxm.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/bMfhefbP33wWGWrH84e9Fu8pWx1.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/prbMZ3DPf8taS6JYQd6igPnm2mA.jpg",
    "direccion": [
-    "James Gray"
+    "Nitesh Tiwari"
    ],
    "reparto": [
-    "Adam Driver",
-    "Miles Teller",
-    "Scarlett Johansson",
-    "Gavin Goudey",
-    "Roman Engel",
-    "Cindy Katz",
-    "Yavor Vesselinov",
-    "Victor Ptak"
+    "Ranbir Kapoor",
+    "ಯಶ್",
+    "Sai Pallavi",
+    "Ravi Dubey",
+    "अरुण गोविल",
+    "Shobana",
+    "लारा दत्ता",
+    "Rakul Preet Singh"
    ],
-   "trailer": "MLwTyQOhBkw",
+   "trailer": "tPf0_b026Ck",
    "dondeVer": [],
-   "popularidad": 48.3,
+   "popularidad": 91.2,
+   "pr": false
+  },
+  {
+   "tmdb": 1579433,
+   "title": "Mission: Cross 2",
+   "original": "크로스 2",
+   "estreno": "2026-12-25",
+   "clasificacion": null,
+   "duracion": 113,
+   "resumen": "",
+   "generos": [
+    "Acción",
+    "Comedia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/ym2DZMaUA9slGG18LGN7OfvbXeV.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/hzEDpvrYkhSzNhT6Y51JoHMUUjV.jpg",
+   "direccion": [
+    "이명훈"
+   ],
+   "reparto": [
+    "황정민",
+    "염정아",
+    "정만식",
+    "윤경호",
+    "임성재",
+    "차인표",
+    "김국희",
+    "차래형"
+   ],
+   "trailer": "aDrr_NnPoAY",
+   "dondeVer": [],
+   "popularidad": 5.0,
+   "pr": false
+  },
+  {
+   "tmdb": 1421903,
+   "title": "Werwulf",
+   "original": "Werwulf",
+   "estreno": "2026-12-24",
+   "clasificacion": "R",
+   "duracion": 120,
+   "resumen": "Un relato estremecedor sobre la devoción, la condenación y el diablo que habita en nuestro interior.",
+   "generos": [
+    "Terror"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/7EzkEMmXhS0w6F4yxiQjnzKqPxK.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/jmW9NkzbpI9vhyxJU2x644Nj7VU.jpg",
+   "direccion": [
+    "Robert Eggers"
+   ],
+   "reparto": [
+    "Aaron Taylor-Johnson",
+    "Lily-Rose Depp",
+    "Willem Dafoe",
+    "Vidal Arzoni",
+    "Bodhi Rae Breathnach",
+    "Ralph Ineson",
+    "Ned Dennehy",
+    "Jack Morris"
+   ],
+   "trailer": "m7oRH0jExvI",
+   "dondeVer": [],
+   "popularidad": 45.5,
    "pr": false
   },
   {
@@ -616,7 +648,7 @@
    ],
    "trailer": "-EFxXA0mPII",
    "dondeVer": [],
-   "popularidad": 42.8,
+   "popularidad": 47.4,
    "pr": false
   },
   {
@@ -655,40 +687,7 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 63.6,
-   "pr": false
-  },
-  {
-   "tmdb": 656908,
-   "title": "Ramayana: El Nacimiento de una Leyenda",
-   "original": "रामायणम्",
-   "estreno": "2026-11-05",
-   "clasificacion": "PG-13",
-   "duracion": 168,
-   "resumen": "Una antigua epopeya sigue a un joven príncipe y a una princesa, cuyo matrimonio y posterior exilio marcan el comienzo de un viaje legendario. Su historia de amor, deber y destino prepara el terreno para desafíos aún mayores.",
-   "generos": [
-    "Acción",
-    "Aventura",
-    "Fantasía"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/bMfhefbP33wWGWrH84e9Fu8pWx1.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/prbMZ3DPf8taS6JYQd6igPnm2mA.jpg",
-   "direccion": [
-    "Nitesh Tiwari"
-   ],
-   "reparto": [
-    "Ranbir Kapoor",
-    "ಯಶ್",
-    "Sai Pallavi",
-    "Ravi Dubey",
-    "अरुण गोविल",
-    "Shobana",
-    "लारा दत्ता",
-    "Rakul Preet Singh"
-   ],
-   "trailer": "tPf0_b026Ck",
-   "dondeVer": [],
-   "popularidad": 99.3,
+   "popularidad": 63.5,
    "pr": false
   }
  ],
@@ -724,7 +723,7 @@
    ],
    "trailer": "kZ2Nhqkx3-I",
    "dondeVer": [],
-   "popularidad": 1389.6,
+   "popularidad": 1204.2,
    "pr": false
   },
   {
@@ -757,7 +756,7 @@
    ],
    "trailer": "qdfXYN5kMBY",
    "dondeVer": [],
-   "popularidad": 372.0,
+   "popularidad": 344.6,
    "pr": false
   },
   {
@@ -790,7 +789,7 @@
    ],
    "trailer": "owfWVJoxXR4",
    "dondeVer": [],
-   "popularidad": 250.2,
+   "popularidad": 245.5,
    "pr": false
   },
   {
@@ -831,7 +830,7 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 193.9,
+   "popularidad": 192.3,
    "pr": false
   },
   {
@@ -843,9 +842,9 @@
    "duracion": 141,
    "resumen": "Ocho años después de los sucesos de Érase una vez en... Hollywood, Cliff Booth regresa a un Los Ángeles en plena transformación. Ahora, trabajando como intermediario en las sombras del sistema de estudios de Hollywood, Cliff se ve envuelto en una peligrosa red de secretos, crímenes y traiciones que pondrá a prueba todo lo que sabe sobre lealtad y supervivencia.",
    "generos": [
-    "Suspense",
     "Comedia",
-    "Drama"
+    "Drama",
+    "Crimen"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/f126CpntAx0nRH2E27nIE3ocZJe.jpg",
    "fondo": "https://image.tmdb.org/t/p/w1280/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
@@ -871,7 +870,7 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 141.8,
+   "popularidad": 179.5,
    "pr": false
   },
   {
@@ -904,7 +903,7 @@
    ],
    "trailer": "bwZzXTUcaQo",
    "dondeVer": [],
-   "popularidad": 121.3,
+   "popularidad": 117.5,
    "pr": false
   },
   {
@@ -936,7 +935,7 @@
    ],
    "trailer": "guKEdb_iRXw",
    "dondeVer": [],
-   "popularidad": 54.8,
+   "popularidad": 54.6,
    "pr": false
   },
   {
@@ -969,7 +968,7 @@
    ],
    "trailer": "MLwTyQOhBkw",
    "dondeVer": [],
-   "popularidad": 48.3,
+   "popularidad": 44.3,
    "pr": false
   },
   {
@@ -1000,7 +999,7 @@
    ],
    "trailer": "m7oRH0jExvI",
    "dondeVer": [],
-   "popularidad": 37.7,
+   "popularidad": 45.5,
    "pr": false
   },
   {
@@ -1036,7 +1035,7 @@
    ],
    "trailer": "wkr5TpxKOTw",
    "dondeVer": [],
-   "popularidad": 37.0,
+   "popularidad": 38.8,
    "pr": false
   },
   {
@@ -1068,7 +1067,7 @@
    ],
    "trailer": "j0MROuSV-pA",
    "dondeVer": [],
-   "popularidad": 30.4,
+   "popularidad": 31.7,
    "pr": false
   },
   {
@@ -1100,7 +1099,7 @@
    ],
    "trailer": "2ZW9QDB_PHA",
    "dondeVer": [],
-   "popularidad": 14.7,
+   "popularidad": 14.1,
    "pr": false
   },
   {
@@ -1137,7 +1136,7 @@
      "name": "Angel Studios"
     }
    ],
-   "popularidad": 12.8,
+   "popularidad": 11.7,
    "pr": false
   },
   {
@@ -1169,7 +1168,7 @@
    ],
    "trailer": "I6tMFYT9s7E",
    "dondeVer": [],
-   "popularidad": 12.2,
+   "popularidad": 11.7,
    "pr": false
   },
   {
@@ -1200,7 +1199,7 @@
    ],
    "trailer": "SzopCeFAWF0",
    "dondeVer": [],
-   "popularidad": 9.9,
+   "popularidad": 9.3,
    "pr": false
   },
   {
@@ -1232,7 +1231,7 @@
    ],
    "trailer": "SNbVMk-nLu4",
    "dondeVer": [],
-   "popularidad": 4.5,
+   "popularidad": 5.5,
    "pr": false
   },
   {
@@ -1262,7 +1261,7 @@
    ],
    "trailer": "uO4wsV7HEUY",
    "dondeVer": [],
-   "popularidad": 3.9,
+   "popularidad": 4.0,
    "pr": false
   },
   {
@@ -1296,7 +1295,7 @@
    ],
    "trailer": "IXZMB2cSnls",
    "dondeVer": [],
-   "popularidad": 3.5,
+   "popularidad": 3.6,
    "pr": false
   },
   {
@@ -1329,7 +1328,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 1.1,
+   "popularidad": 1.2,
    "pr": true
   },
   {
@@ -1361,7 +1360,7 @@
    ],
    "trailer": "3-AgW_RineQ",
    "dondeVer": [],
-   "popularidad": 0.7,
+   "popularidad": 1.1,
    "pr": false
   },
   {
@@ -1390,7 +1389,7 @@
    ],
    "trailer": "ZyNMlP3THNo",
    "dondeVer": [],
-   "popularidad": 0.6,
+   "popularidad": 1.0,
    "pr": true
   },
   {
@@ -1414,7 +1413,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.5,
+   "popularidad": 0.7,
    "pr": false
   },
   {
@@ -1445,7 +1444,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.3,
+   "popularidad": 0.4,
    "pr": false
   },
   {
@@ -1497,7 +1496,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.1,
+   "popularidad": 0.2,
    "pr": true
   },
   {
@@ -1524,7 +1523,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.1,
+   "popularidad": 0.0,
    "pr": false
   }
  ],
@@ -1543,7 +1542,7 @@
     "Suspense"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/9BdDBd1SN9twZuyZA97v6bzjC1s.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/zdZmiPdzrBlioFVvROuA57kPs4G.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/zrjfnlSoBOdl6V5ph86tysQ6xBa.jpg",
    "direccion": [
     "Timo Tjahjanto"
    ],
@@ -1559,39 +1558,7 @@
    ],
    "trailer": "5HK3wimDxBI",
    "dondeVer": [],
-   "popularidad": 17.1,
-   "pr": false
-  },
-  {
-   "tmdb": 1492198,
-   "title": "Artificial",
-   "original": "Artificial",
-   "estreno": "2026-12-25",
-   "clasificacion": "PG-13",
-   "duracion": 141,
-   "resumen": "",
-   "generos": [
-    "Drama",
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/zxsXhi17ItiLakD3mDFgU1C6SFf.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/ovHvZm64SPWJyE3xbEFfDsFmaR8.jpg",
-   "direccion": [
-    "Luca Guadagnino"
-   ],
-   "reparto": [
-    "Andrew Garfield",
-    "Юра Борисов",
-    "Jason Schwartzman",
-    "Cooper Koch",
-    "Cooper Hoffman",
-    "Monica Barbaro",
-    "Billie Lourd",
-    "Zosia Mamet"
-   ],
-   "trailer": "rDZplZFnbOk",
-   "dondeVer": [],
-   "popularidad": 15.3,
+   "popularidad": 18.3,
    "pr": false
   },
   {
@@ -1624,7 +1591,7 @@
    ],
    "trailer": "lb8FebGKTIg",
    "dondeVer": [],
-   "popularidad": 11.2,
+   "popularidad": 11.3,
    "pr": false
   },
   {
@@ -1692,7 +1659,7 @@
    ],
    "trailer": "xfniSyRH-CM",
    "dondeVer": [],
-   "popularidad": 7.1,
+   "popularidad": 7.8,
    "pr": false
   },
   {
@@ -1724,7 +1691,7 @@
    ],
    "trailer": "ox8lEnsxDag",
    "dondeVer": [],
-   "popularidad": 6.8,
+   "popularidad": 6.7,
    "pr": false
   },
   {
@@ -1748,7 +1715,7 @@
    ],
    "trailer": "KJ345dGPHJk",
    "dondeVer": [],
-   "popularidad": 6.4,
+   "popularidad": 7.2,
    "pr": false
   },
   {
@@ -1779,7 +1746,7 @@
    ],
    "trailer": "_JuFzykd75c",
    "dondeVer": [],
-   "popularidad": 6.2,
+   "popularidad": 7.5,
    "pr": false
   },
   {
@@ -1811,7 +1778,7 @@
    ],
    "trailer": "JoVhGToY-SA",
    "dondeVer": [],
-   "popularidad": 5.3,
+   "popularidad": 5.4,
    "pr": false
   },
   {
@@ -1835,7 +1802,7 @@
    ],
    "trailer": "KJ345dGPHJk",
    "dondeVer": [],
-   "popularidad": 4.8,
+   "popularidad": 4.4,
    "pr": false
   },
   {
@@ -1868,7 +1835,7 @@
    ],
    "trailer": "UdLKENyhjKM",
    "dondeVer": [],
-   "popularidad": 4.6,
+   "popularidad": 4.3,
    "pr": false
   },
   {
@@ -1893,7 +1860,7 @@
    ],
    "trailer": "KJ345dGPHJk",
    "dondeVer": [],
-   "popularidad": 4.6,
+   "popularidad": 4.3,
    "pr": false
   },
   {
@@ -1917,7 +1884,7 @@
    ],
    "trailer": "KJ345dGPHJk",
    "dondeVer": [],
-   "popularidad": 4.6,
+   "popularidad": 4.4,
    "pr": false
   },
   {
@@ -1949,7 +1916,7 @@
    ],
    "trailer": "0z9o6EP6wvw",
    "dondeVer": [],
-   "popularidad": 4.1,
+   "popularidad": 3.9,
    "pr": false
   },
   {
@@ -1981,7 +1948,39 @@
    ],
    "trailer": "XT0Dd_ZUj9g",
    "dondeVer": [],
-   "popularidad": 3.5,
+   "popularidad": 3.3,
+   "pr": false
+  },
+  {
+   "tmdb": 1563588,
+   "title": "Hangar rojo",
+   "original": "Hangar rojo",
+   "estreno": "2027-01-15",
+   "clasificacion": null,
+   "duracion": 81,
+   "resumen": "Mientras el golpe militar de 1973 se despliega en Chile, el Capitán Jorge Silva se debate entre el deber y la conciencia cuando su escuela de aviación se transforma en un centro de detención.",
+   "generos": [
+    "Drama",
+    "Historia",
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/e2smZi0wCDFgCbx2gSwbCetPZhF.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/7dvto6jc3R9w46uphDkupiLvqnv.jpg",
+   "direccion": [
+    "Juan Pablo Sallato"
+   ],
+   "reparto": [
+    "Nicolás Zárate",
+    "Boris Quercia",
+    "Marcial Tagle",
+    "Catalina Stuardo",
+    "Arón Hernández",
+    "Taiu Braver Iosovich",
+    "Juan Cano"
+   ],
+   "trailer": "XT0Dd_ZUj9g",
+   "dondeVer": [],
+   "popularidad": 3.3,
    "pr": false
   },
   {
@@ -2003,7 +2002,7 @@
    "reparto": [],
    "trailer": "tJj82cjIauA",
    "dondeVer": [],
-   "popularidad": 3.1,
+   "popularidad": 3.3,
    "pr": false
   },
   {
@@ -2038,7 +2037,7 @@
    ],
    "trailer": "_WJ7rBaAC_Y",
    "dondeVer": [],
-   "popularidad": 2.8,
+   "popularidad": 3.0,
    "pr": false
   },
   {
@@ -2098,7 +2097,7 @@
    ],
    "trailer": "wHLcQCGn5t8",
    "dondeVer": [],
-   "popularidad": 2.6,
+   "popularidad": 2.5,
    "pr": false
   },
   {
@@ -2129,7 +2128,7 @@
    ],
    "trailer": "u7LPjmId2ZM",
    "dondeVer": [],
-   "popularidad": 2.5,
+   "popularidad": 2.9,
    "pr": false
   },
   {
@@ -2187,7 +2186,7 @@
    ],
    "trailer": "qZQBUop20QA",
    "dondeVer": [],
-   "popularidad": 2.4,
+   "popularidad": 2.2,
    "pr": false
   },
   {
@@ -2221,7 +2220,7 @@
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 2.3,
+   "popularidad": 2.6,
    "pr": false
   },
   {
@@ -2247,7 +2246,7 @@
    ],
    "trailer": "kSVJUYeyvnA",
    "dondeVer": [],
-   "popularidad": 2.3,
+   "popularidad": 2.5,
    "pr": false
   },
   {
@@ -2305,7 +2304,7 @@
    ],
    "trailer": "NacYvYkzUs0",
    "dondeVer": [],
-   "popularidad": 2.0,
+   "popularidad": 2.2,
    "pr": false
   },
   {
@@ -2336,7 +2335,7 @@
    ],
    "trailer": "tsDfE5toccI",
    "dondeVer": [],
-   "popularidad": 2.0,
+   "popularidad": 2.1,
    "pr": false
   },
   {
@@ -2363,40 +2362,7 @@
    ],
    "trailer": "vtJ1mgsXNZI",
    "dondeVer": [],
-   "popularidad": 1.9,
-   "pr": false
-  },
-  {
-   "tmdb": 1500774,
-   "title": "Ugly Cry",
-   "original": "Ugly Cry",
-   "estreno": "2027-01-08",
-   "clasificacion": null,
-   "duracion": 94,
-   "resumen": "",
-   "generos": [
-    "Terror",
-    "Comedia",
-    "Suspense"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/byW94YVuob0xT96XIXRT1zfddZZ.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/iKGn9xB7S6sSp3bmsEe824g8iPE.jpg",
-   "direccion": [
-    "Emily Robinson"
-   ],
-   "reparto": [
-    "Emily Robinson",
-    "Ryan Simpkins",
-    "Aaron Dominguez",
-    "Robin Tunney",
-    "Andrew Leeds",
-    "Heather Morris",
-    "Chalia La Tour",
-    "Ray Abruzzo"
-   ],
-   "trailer": "8Vvjkorv8SY",
-   "dondeVer": [],
-   "popularidad": 1.7,
+   "popularidad": 2.0,
    "pr": false
   }
  ]
