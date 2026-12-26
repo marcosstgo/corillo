@@ -241,6 +241,7 @@ const KEYS = [
   .sp4b--sm { margin-top: 0; }
   .sp4b--B { contain-intrinsic-size: auto 208px; }
   @media (max-width: 760px) { .sp4b { contain-intrinsic-size: auto 556px; } .sp4b--B { contain-intrinsic-size: auto 196px; } }
+  @media (max-width: 379px) { .sp4b { contain-intrinsic-size: auto 536px; } .sp4b--B { contain-intrinsic-size: auto 173px; } }   /* 320–360 px: A 534–539, B 173 */
 
   /* ── Teléfono (o cualquier caja angosta): se apila; texto arriba, lo visual abajo ── */
   @container (max-width: 700px) {
@@ -265,6 +266,14 @@ const KEYS = [
     .sp4b--B .sp4b-t { font-size: 1.7rem; }
     .sp4b--B .sp4b-lema { font-size: .95rem; }
     .sp4b--B .sp4b-btn { grid-column: 1 / -1; grid-row: 3; margin-top: 8px; }
+  }
+
+  /* ── Muy angosto (teléfonos de 320 px): que «Streamer Pro 4» quepa entero (hallazgo de Codex en el PR #19) ── */
+  @container (max-width: 340px) {
+    .sp4b-t, .sp4b--B .sp4b-t { font-size: 1.6rem; }
+    .sp4b--B .sp4b-in { grid-template-columns: minmax(0, 1fr); }
+    .sp4b--B .sp4b-vis { display: none; }
+    .sp4b--B .sp4b-t, .sp4b--B .sp4b-lema { grid-column: 1; }
   }
 
   /* ── Quieto para quien lo pide: se queda en «en vivo» ── */
