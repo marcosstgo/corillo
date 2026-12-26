@@ -1,58 +1,7 @@
 {
- "actualizado": "2026-12-25T05:21-04:00",
+ "actualizado": "2026-12-26T05:22-04:00",
  "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
-  {
-   "titulo": "Vampire Party",
-   "slug": "vampire-party",
-   "fecha": "2026-12-18",
-   "plataformas": [
-    "pc"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "Fiesta"
-   ],
-   "estudio": "poncle",
-   "editora": "",
-   "grande": true,
-   "region": "",
-   "appid": 5711280,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5711280/621a051d00730c1833ef5745e105aeb2fa2803b2/header.jpg"
-  },
-  {
-   "titulo": "Iron Saga VS",
-   "slug": "iron-saga-vs",
-   "fecha": "2026-12-18",
-   "plataformas": [
-    "ps5"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Peleas"
-   ],
-   "estudio": "Gameduchy",
-   "editora": "",
-   "grande": false,
-   "region": ""
-  },
-  {
-   "titulo": "Ravenswatch - Nintendo Switch 2 Edition",
-   "slug": "ravenswatch-nintendo-switch-2-edition",
-   "fecha": "2026-12-18",
-   "plataformas": [
-    "switch2"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Acción",
-    "Roguelike"
-   ],
-   "estudio": "Passtech Games",
-   "editora": "Nacon",
-   "grande": false,
-   "region": "NA"
-  },
   {
    "titulo": "ReStory",
    "slug": "restory",
@@ -1831,7 +1780,9 @@
    "estudio": "Unigine Company",
    "editora": "Saber Interactive",
    "grande": false,
-   "region": ""
+   "region": "",
+   "appid": 2366590,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2366590/40f269982e4b124824113ddfb4c4b59e41e386c1/header.jpg"
   },
   {
    "titulo": "Rizz Dungeon: Skeleton Key to My Heart",
@@ -1847,7 +1798,9 @@
    "estudio": "Snoozy Kazoo",
    "editora": "",
    "grande": false,
-   "region": ""
+   "region": "",
+   "appid": 4029090,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4029090/e707c37866e60859ef943534dcaa4d56bb41c14c/header.jpg"
   },
   {
    "titulo": "Wardens of Avalon",
@@ -1863,7 +1816,9 @@
    "estudio": "Runes Studio",
    "editora": "The Arcade Crew, Dotemu",
    "grande": false,
-   "region": ""
+   "region": "",
+   "appid": 2409660,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2409660/5b1a7f8eceba825f0344a5e1a016f5c00475cc20/header.jpg"
   },
   {
    "titulo": "Astonishia Story",
