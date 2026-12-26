@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T06:14:25",
+ "actualizado": "2026-12-26T18:10:25",
  "pegao": [
   {
    "tmdb": 1003596,
@@ -15,7 +15,7 @@
     "Aventura"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/3A4IzhQHCzX5nuQParZp07F5rCT.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/tXNt66khUBZcusc22INKCeGRr4l.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/s4v0UX1anfXm0UvloLsTTJ4v222.jpg",
    "direccion": [
     "Joe Russo",
     "Anthony Russo"
@@ -106,6 +106,38 @@
     }
    ],
    "popularidad": 196.9,
+   "pr": false
+  },
+  {
+   "tmdb": 1562642,
+   "title": "El Ángel Guardián",
+   "original": "Ghost Soldier",
+   "estreno": "2026-11-11",
+   "clasificacion": "PG-13",
+   "duracion": 90,
+   "resumen": "Henry «Fitz» Fitzgerald ha pasado años viviendo discretamente, al margen de la sociedad y ocultando un pasado del que muy pocos saben algo. Sin embargo, cuando una poderosa corporación extranjera llega a su localidad natal con la intención de apoderarse de las tierras de sus vecinos para obtener un beneficio económico descomunal, Fitz se ve obligado a revelar quién es en realidad: un exsoldado de las Fuerzas Especiales y desarrollador de armamento avanzado. Provisto de tecnología experimental, letales habilidades de combate y un inquebrantable código de justicia, Fitz emprende una guerra en solitario contra un enemigo que jamás lo vio venir.",
+   "generos": [
+    "Acción",
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/4SGiw29f5tqLcfBIJV3Kv3bw73m.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/3yBbNsYEvhpC5IFTOie4muljvsI.jpg",
+   "direccion": [
+    "William Eubank"
+   ],
+   "reparto": [
+    "Jim Caviezel",
+    "Cameron Gayden",
+    "Olivia Thirlby",
+    "Shea Whigham",
+    "Beau Knapp",
+    "Michael Ironside",
+    "Garret Dillahunt",
+    "Carlos Gómez"
+   ],
+   "trailer": "l0pTZqZWs-c",
+   "dondeVer": [],
+   "popularidad": 55.5,
    "pr": false
   },
   {
@@ -248,35 +280,35 @@
    "pr": false
   },
   {
-   "tmdb": 1562642,
-   "title": "El Ángel Guardián",
-   "original": "Ghost Soldier",
-   "estreno": "2026-11-11",
-   "clasificacion": "PG-13",
-   "duracion": 90,
-   "resumen": "Henry «Fitz» Fitzgerald ha pasado años viviendo discretamente, al margen de la sociedad y ocultando un pasado del que muy pocos saben algo. Sin embargo, cuando una poderosa corporación extranjera llega a su localidad natal con la intención de apoderarse de las tierras de sus vecinos para obtener un beneficio económico descomunal, Fitz se ve obligado a revelar quién es en realidad: un exsoldado de las Fuerzas Especiales y desarrollador de armamento avanzado. Provisto de tecnología experimental, letales habilidades de combate y un inquebrantable código de justicia, Fitz emprende una guerra en solitario contra un enemigo que jamás lo vio venir.",
+   "tmdb": 1585239,
+   "title": "Club Kid",
+   "original": "Club Kid",
+   "estreno": "2026-12-03",
+   "clasificacion": "R",
+   "duracion": 122,
+   "resumen": "La frenética vida de un promotor de discotecas de Nueva York, amante de la fiesta, da un vuelco con la llegada del hijo de 10 años que nunca supo que tenía.",
    "generos": [
-    "Acción",
-    "Suspense"
+    "Drama",
+    "Comedia"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/4SGiw29f5tqLcfBIJV3Kv3bw73m.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/3yBbNsYEvhpC5IFTOie4muljvsI.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/l4q1gziNMhpVQAzCIwmtbLSB1T9.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/4qs6r9Qg1OuwUcoapD1hsEx7MPz.jpg",
    "direccion": [
-    "William Eubank"
+    "Jordan Firstman"
    ],
    "reparto": [
-    "Jim Caviezel",
-    "Cameron Gayden",
-    "Olivia Thirlby",
-    "Shea Whigham",
-    "Beau Knapp",
-    "Michael Ironside",
-    "Garret Dillahunt",
-    "Carlos Gómez"
+    "Jordan Firstman",
+    "Reggie Absolom",
+    "Cara Delevingne",
+    "Diego Calva",
+    "Kirby Howell-Baptiste",
+    "Colleen Camp",
+    "Vicki Pepperdine",
+    "Nigil Whyte"
    ],
-   "trailer": "l0pTZqZWs-c",
+   "trailer": "guKEdb_iRXw",
    "dondeVer": [],
-   "popularidad": 55.5,
+   "popularidad": 56.2,
    "pr": false
   },
   {
@@ -316,38 +348,6 @@
    "pr": false
   },
   {
-   "tmdb": 1585239,
-   "title": "Club Kid",
-   "original": "Club Kid",
-   "estreno": "2026-12-03",
-   "clasificacion": "R",
-   "duracion": 122,
-   "resumen": "La frenética vida de un promotor de discotecas de Nueva York, amante de la fiesta, da un vuelco con la llegada del hijo de 10 años que nunca supo que tenía.",
-   "generos": [
-    "Drama",
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/l4q1gziNMhpVQAzCIwmtbLSB1T9.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/4qs6r9Qg1OuwUcoapD1hsEx7MPz.jpg",
-   "direccion": [
-    "Jordan Firstman"
-   ],
-   "reparto": [
-    "Jordan Firstman",
-    "Reggie Absolom",
-    "Cara Delevingne",
-    "Diego Calva",
-    "Kirby Howell-Baptiste",
-    "Colleen Camp",
-    "Vicki Pepperdine",
-    "Nigil Whyte"
-   ],
-   "trailer": "guKEdb_iRXw",
-   "dondeVer": [],
-   "popularidad": 56.2,
-   "pr": false
-  },
-  {
    "tmdb": 1421903,
    "title": "Werwulf",
    "original": "Werwulf",
@@ -367,49 +367,15 @@
     "Aaron Taylor-Johnson",
     "Willem Dafoe",
     "Lily-Rose Depp",
+    "Vidal Arzoni",
     "Ralph Ineson",
     "Ned Dennehy",
     "Jack Morris",
-    "Bodhi Rae Breathnach",
-    "Hector Byker"
+    "Bodhi Rae Breathnach"
    ],
    "trailer": "m7oRH0jExvI",
    "dondeVer": [],
    "popularidad": 60.6,
-   "pr": false
-  },
-  {
-   "tmdb": 1260649,
-   "title": "Jumanji: En el mundo real",
-   "original": "Jumanji: Open World",
-   "estreno": "2026-12-25",
-   "clasificacion": "PG-13",
-   "duracion": 121,
-   "resumen": "Los héroes lograron escapar de las traicioneras selvas de Jumanji en el pasado, pero esta vez la partida se juega aquí: el juego ha roto los límites de la consola para desatar el caos en nuestro propio mundo.",
-   "generos": [
-    "Aventura",
-    "Comedia",
-    "Fantasía",
-    "Acción"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/bhR6ki6T9yfPkzxNAstM7ckWwOR.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/a8xudyesPoFALJ7l56MY27MJivu.jpg",
-   "direccion": [
-    "Jake Kasdan"
-   ],
-   "reparto": [
-    "Dwayne Johnson",
-    "Kevin Hart",
-    "Jack Black",
-    "Karen Gillan",
-    "Alex Wolff",
-    "Morgan Turner",
-    "Madison Iseman",
-    "Ser'Darius Blain"
-   ],
-   "trailer": "ynYeK7nVE3U",
-   "dondeVer": [],
-   "popularidad": 131.7,
    "pr": false
   },
   {
@@ -452,36 +418,37 @@
    "pr": false
   },
   {
-   "tmdb": 791523,
-   "title": "Wildwood: El bosque salvaje",
-   "original": "Wildwood",
-   "estreno": "2026-10-29",
+   "tmdb": 1260649,
+   "title": "Jumanji: En el mundo real",
+   "original": "Jumanji: Open World",
+   "estreno": "2026-12-25",
    "clasificacion": "PG-13",
-   "duracion": 132,
-   "resumen": "Después de que su hermano bebé es secuestrado por una parvada de cuervos, la decidida adolescente Prue McKeel y su compañero Curtis Mehlberg inician una desesperada misión de rescate hacia el Bosque Impasable, un bosque encantado oculto justo más allá de Portland, Oregón.",
+   "duracion": 121,
+   "resumen": "Los héroes lograron escapar de las traicioneras selvas de Jumanji en el pasado, pero esta vez la partida se juega aquí: el juego ha roto los límites de la consola para desatar el caos en nuestro propio mundo.",
    "generos": [
-    "Animación",
+    "Aventura",
+    "Comedia",
     "Fantasía",
-    "Aventura"
+    "Acción"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/a9VUx5xsjfOiha3mO8gn5Ok2yT7.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/bhR6ki6T9yfPkzxNAstM7ckWwOR.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/a8xudyesPoFALJ7l56MY27MJivu.jpg",
    "direccion": [
-    "Travis Knight"
+    "Jake Kasdan"
    ],
    "reparto": [
-    "Peyton Elizabeth Lee",
-    "Jacob Tremblay",
-    "Carey Mulligan",
-    "Mahershala Ali",
-    "Richard E. Grant",
-    "Angela Bassett",
-    "Awkwafina",
-    "Amandla Stenberg"
+    "Dwayne Johnson",
+    "Kevin Hart",
+    "Jack Black",
+    "Karen Gillan",
+    "Alex Wolff",
+    "Morgan Turner",
+    "Madison Iseman",
+    "Ser'Darius Blain"
    ],
-   "trailer": "qWX1ba0f-Qg",
+   "trailer": "ynYeK7nVE3U",
    "dondeVer": [],
-   "popularidad": 66.4,
+   "popularidad": 131.7,
    "pr": false
   },
   {
@@ -557,6 +524,39 @@
    "pr": false
   },
   {
+   "tmdb": 791523,
+   "title": "Wildwood: El bosque salvaje",
+   "original": "Wildwood",
+   "estreno": "2026-10-29",
+   "clasificacion": "PG-13",
+   "duracion": 132,
+   "resumen": "Después de que su hermano bebé es secuestrado por una parvada de cuervos, la decidida adolescente Prue McKeel y su compañero Curtis Mehlberg inician una desesperada misión de rescate hacia el Bosque Impasable, un bosque encantado oculto justo más allá de Portland, Oregón.",
+   "generos": [
+    "Animación",
+    "Fantasía",
+    "Aventura"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/a9VUx5xsjfOiha3mO8gn5Ok2yT7.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
+   "direccion": [
+    "Travis Knight"
+   ],
+   "reparto": [
+    "Peyton Elizabeth Lee",
+    "Jacob Tremblay",
+    "Carey Mulligan",
+    "Mahershala Ali",
+    "Richard E. Grant",
+    "Angela Bassett",
+    "Awkwafina",
+    "Amandla Stenberg"
+   ],
+   "trailer": "qWX1ba0f-Qg",
+   "dondeVer": [],
+   "popularidad": 66.4,
+   "pr": false
+  },
+  {
    "tmdb": 1423191,
    "title": "Resident Evil: Noche cero",
    "original": "Resident Evil",
@@ -587,72 +587,6 @@
    "trailer": "d6oszs7f5aI",
    "dondeVer": [],
    "popularidad": 71.5,
-   "pr": false
-  },
-  {
-   "tmdb": 1400940,
-   "title": "Clayface",
-   "original": "Clayface",
-   "estreno": "2026-10-22",
-   "clasificacion": "R",
-   "duracion": 109,
-   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
-   "generos": [
-    "Terror",
-    "Suspense",
-    "Ciencia ficción"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
-   "direccion": [
-    "James Watkins"
-   ],
-   "reparto": [
-    "Tom Rhys Harries",
-    "Naomi Ackie",
-    "Eddie Marsan",
-    "Max Minghella",
-    "David Dencik",
-    "Tim Faraday",
-    "Naomi Joy Todd",
-    "Melanie-Joyce Bermudez"
-   ],
-   "trailer": "WGOv9Pzh9cE",
-   "dondeVer": [],
-   "popularidad": 77.8,
-   "pr": false
-  },
-  {
-   "tmdb": 656908,
-   "title": "Ramayana: El Nacimiento de una Leyenda",
-   "original": "रामायणम्",
-   "estreno": "2026-11-05",
-   "clasificacion": "PG-13",
-   "duracion": 168,
-   "resumen": "Una antigua epopeya sigue a un joven príncipe y a una princesa, cuyo matrimonio y posterior exilio marcan el comienzo de un viaje legendario. Su historia de amor, deber y destino prepara el terreno para desafíos aún mayores.",
-   "generos": [
-    "Acción",
-    "Aventura",
-    "Fantasía"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/bMfhefbP33wWGWrH84e9Fu8pWx1.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/prbMZ3DPf8taS6JYQd6igPnm2mA.jpg",
-   "direccion": [
-    "Nitesh Tiwari"
-   ],
-   "reparto": [
-    "Ranbir Kapoor",
-    "ಯಶ್",
-    "Sai Pallavi",
-    "Ravi Dubey",
-    "अरुण गोविल",
-    "Shobana",
-    "लारा दत्ता",
-    "Rakul Preet Singh"
-   ],
-   "trailer": "tPf0_b026Ck",
-   "dondeVer": [],
-   "popularidad": 87.0,
    "pr": false
   },
   {
@@ -693,6 +627,74 @@
    ],
    "popularidad": 64.4,
    "pr": false
+  },
+  {
+   "tmdb": 1300926,
+   "title": "Angry Birds 3: La Película",
+   "original": "The Angry Birds Movie 3",
+   "estreno": "2026-12-23",
+   "clasificacion": "PG",
+   "duracion": 96,
+   "resumen": "Un Angry Bird se enfrentará al mayor reto de su vida, la paternidad... y, de paso, salvará el mundo.",
+   "generos": [
+    "Aventura",
+    "Animación",
+    "Comedia",
+    "Familia",
+    "Ciencia ficción"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/Ac6pEfyqB2Aqvw5VQ2gYwESWHNz.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/ieAytQ8YcWEZGQpbBy7vHVddwd.jpg",
+   "direccion": [
+    "John Rice"
+   ],
+   "reparto": [
+    "Jason Sudeikis",
+    "Josh Gad",
+    "Rachel Bloom",
+    "Emma Myers",
+    "Walker Scobell",
+    "Danny McBride",
+    "Marcello Hernández",
+    "Tim Robinson"
+   ],
+   "trailer": "-EFxXA0mPII",
+   "dondeVer": [],
+   "popularidad": 47.9,
+   "pr": false
+  },
+  {
+   "tmdb": 1400940,
+   "title": "Clayface",
+   "original": "Clayface",
+   "estreno": "2026-10-22",
+   "clasificacion": "R",
+   "duracion": 109,
+   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
+   "generos": [
+    "Terror",
+    "Suspense",
+    "Ciencia ficción"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
+   "direccion": [
+    "James Watkins"
+   ],
+   "reparto": [
+    "Tom Rhys Harries",
+    "Naomi Ackie",
+    "Eddie Marsan",
+    "Max Minghella",
+    "David Dencik",
+    "Tim Faraday",
+    "Naomi Joy Todd",
+    "Melanie-Joyce Bermudez"
+   ],
+   "trailer": "WGOv9Pzh9cE",
+   "dondeVer": [],
+   "popularidad": 77.8,
+   "pr": false
   }
  ],
  "cartelera": [
@@ -710,7 +712,7 @@
     "Aventura"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/3A4IzhQHCzX5nuQParZp07F5rCT.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/tXNt66khUBZcusc22INKCeGRr4l.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/s4v0UX1anfXm0UvloLsTTJ4v222.jpg",
    "direccion": [
     "Joe Russo",
     "Anthony Russo"
@@ -797,6 +799,46 @@
    "pr": false
   },
   {
+   "tmdb": 1457866,
+   "title": "Las nuevas desventuras de Cliff Booth",
+   "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+   "estreno": "2026-11-25",
+   "clasificacion": null,
+   "duracion": 141,
+   "resumen": "Ocho años después de los sucesos de Érase una vez en... Hollywood, Cliff Booth regresa a un Los Ángeles en plena transformación. Ahora, trabajando como intermediario en las sombras del sistema de estudios de Hollywood, Cliff se ve envuelto en una peligrosa red de secretos, crímenes y traiciones que pondrá a prueba todo lo que sabe sobre lealtad y supervivencia.",
+   "generos": [
+    "Comedia",
+    "Drama",
+    "Crimen"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/f126CpntAx0nRH2E27nIE3ocZJe.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
+   "direccion": [
+    "David Fincher"
+   ],
+   "reparto": [
+    "Brad Pitt",
+    "Elizabeth Debicki",
+    "Scott Caan",
+    "Yahya Abdul-Mateen II",
+    "Carla Gugino",
+    "Peter Weller",
+    "Matt Groove",
+    "JB Tadena"
+   ],
+   "trailer": "RjEZaUBbUvU",
+   "dondeVer": [
+    {
+     "name": "Netflix"
+    },
+    {
+     "name": "Netflix Standard with Ads"
+    }
+   ],
+   "popularidad": 196.9,
+   "pr": false
+  },
+  {
    "tmdb": 940009,
    "title": "Ray Gunn",
    "original": "Ray Gunn",
@@ -835,46 +877,6 @@
     }
    ],
    "popularidad": 179.6,
-   "pr": false
-  },
-  {
-   "tmdb": 1457866,
-   "title": "Las nuevas desventuras de Cliff Booth",
-   "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
-   "estreno": "2026-11-25",
-   "clasificacion": null,
-   "duracion": 141,
-   "resumen": "Ocho años después de los sucesos de Érase una vez en... Hollywood, Cliff Booth regresa a un Los Ángeles en plena transformación. Ahora, trabajando como intermediario en las sombras del sistema de estudios de Hollywood, Cliff se ve envuelto en una peligrosa red de secretos, crímenes y traiciones que pondrá a prueba todo lo que sabe sobre lealtad y supervivencia.",
-   "generos": [
-    "Comedia",
-    "Drama",
-    "Crimen"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/f126CpntAx0nRH2E27nIE3ocZJe.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
-   "direccion": [
-    "David Fincher"
-   ],
-   "reparto": [
-    "Brad Pitt",
-    "Elizabeth Debicki",
-    "Scott Caan",
-    "Yahya Abdul-Mateen II",
-    "Carla Gugino",
-    "Peter Weller",
-    "Matt Groove",
-    "JB Tadena"
-   ],
-   "trailer": "RjEZaUBbUvU",
-   "dondeVer": [
-    {
-     "name": "Netflix"
-    },
-    {
-     "name": "Netflix Standard with Ads"
-    }
-   ],
-   "popularidad": 196.9,
    "pr": false
   },
   {
@@ -930,11 +932,11 @@
     "Aaron Taylor-Johnson",
     "Willem Dafoe",
     "Lily-Rose Depp",
+    "Vidal Arzoni",
     "Ralph Ineson",
     "Ned Dennehy",
     "Jack Morris",
-    "Bodhi Rae Breathnach",
-    "Hector Byker"
+    "Bodhi Rae Breathnach"
    ],
    "trailer": "m7oRH0jExvI",
    "dondeVer": [],
@@ -1207,6 +1209,40 @@
    "pr": false
   },
   {
+   "tmdb": 1129104,
+   "title": "Flavia",
+   "original": "Flavia",
+   "estreno": "2026-12-10",
+   "clasificacion": "PG-13",
+   "duracion": 92,
+   "resumen": "",
+   "generos": [
+    "Aventura",
+    "Misterio",
+    "Familia",
+    "Comedia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/qQNNycnV8NDEbFTLHpNOn7TQp5m.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/6t9nSqZpD1mlT9DLugyZNmC3SsQ.jpg",
+   "direccion": [
+    "Bharat Nalluri"
+   ],
+   "reparto": [
+    "Molly Belle Wright",
+    "Martin Freeman",
+    "Toby Jones",
+    "Jonathan Pryce",
+    "Annette Badland",
+    "Karan Gill",
+    "Hannah New",
+    "Jamie Beamish"
+   ],
+   "trailer": "IXZMB2cSnls",
+   "dondeVer": [],
+   "popularidad": 4.7,
+   "pr": false
+  },
+  {
    "tmdb": 1088548,
    "title": "Amarga Navidad",
    "original": "Amarga Navidad",
@@ -1269,40 +1305,6 @@
    "pr": false
   },
   {
-   "tmdb": 1129104,
-   "title": "Flavia",
-   "original": "Flavia",
-   "estreno": "2026-12-10",
-   "clasificacion": "PG-13",
-   "duracion": 92,
-   "resumen": "",
-   "generos": [
-    "Aventura",
-    "Misterio",
-    "Familia",
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/qQNNycnV8NDEbFTLHpNOn7TQp5m.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/6t9nSqZpD1mlT9DLugyZNmC3SsQ.jpg",
-   "direccion": [
-    "Bharat Nalluri"
-   ],
-   "reparto": [
-    "Molly Belle Wright",
-    "Martin Freeman",
-    "Toby Jones",
-    "Jonathan Pryce",
-    "Annette Badland",
-    "Karan Gill",
-    "Hannah New",
-    "Jamie Beamish"
-   ],
-   "trailer": "IXZMB2cSnls",
-   "dondeVer": [],
-   "popularidad": 4.7,
-   "pr": false
-  },
-  {
    "tmdb": 1755954,
    "title": "Fight Back",
    "original": "Fight Back",
@@ -1333,6 +1335,35 @@
    "trailer": null,
    "dondeVer": [],
    "popularidad": 1.7,
+   "pr": true
+  },
+  {
+   "tmdb": 1824318,
+   "title": "Andrea Esperando",
+   "original": "Andrea Esperando",
+   "estreno": "2026-11-19",
+   "clasificacion": null,
+   "duracion": 93,
+   "resumen": "",
+   "generos": [
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/jc7OZoLA13p5pKYBfvuE7CfcrOR.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/tErA3LihWTXqL5YVEfQWgcsEuIT.jpg",
+   "direccion": [
+    "Alex Santiago Pérez"
+   ],
+   "reparto": [
+    "Maximiliano Rivas",
+    "Valentina Torres",
+    "Magali Carrasquillo",
+    "Aris Mejias",
+    "Modesto Lacen",
+    "Cristina Soler"
+   ],
+   "trailer": "ZyNMlP3THNo",
+   "dondeVer": [],
+   "popularidad": 1.2,
    "pr": true
   },
   {
@@ -1368,59 +1399,6 @@
    "pr": false
   },
   {
-   "tmdb": 1824318,
-   "title": "Andrea Esperando",
-   "original": "Andrea Esperando",
-   "estreno": "2026-11-19",
-   "clasificacion": null,
-   "duracion": 93,
-   "resumen": "",
-   "generos": [
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/jc7OZoLA13p5pKYBfvuE7CfcrOR.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/tErA3LihWTXqL5YVEfQWgcsEuIT.jpg",
-   "direccion": [
-    "Alex Santiago Pérez"
-   ],
-   "reparto": [
-    "Maximiliano Rivas",
-    "Valentina Torres",
-    "Magali Carrasquillo",
-    "Aris Mejias",
-    "Modesto Lacen",
-    "Cristina Soler"
-   ],
-   "trailer": "ZyNMlP3THNo",
-   "dondeVer": [],
-   "popularidad": 1.2,
-   "pr": true
-  },
-  {
-   "tmdb": 1858573,
-   "title": "REFLECTION",
-   "original": "REFLECTION",
-   "estreno": "2026-12-12",
-   "clasificacion": "PG-13",
-   "duracion": 3,
-   "resumen": "",
-   "generos": [
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/zgZlJca0E8yWTac5hDvH1DqkSHe.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/UbNZwKMQ9UpGxe32EA9ZQYz5yS.jpg",
-   "direccion": [
-    "Jeanpier Vélez García"
-   ],
-   "reparto": [
-    "Michael Pietro"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 0.5,
-   "pr": false
-  },
-  {
    "tmdb": 1843343,
    "title": "Lord, Have Mercy",
    "original": "Lord, Have Mercy",
@@ -1452,31 +1430,28 @@
    "pr": false
   },
   {
-   "tmdb": 1886204,
-   "title": "Los Domirriqueños 3",
-   "original": "Los Domirriqueños 3",
-   "estreno": "2026-12-03",
-   "clasificacion": null,
-   "duracion": 99,
+   "tmdb": 1858573,
+   "title": "REFLECTION",
+   "original": "REFLECTION",
+   "estreno": "2026-12-12",
+   "clasificacion": "PG-13",
+   "duracion": 3,
    "resumen": "",
    "generos": [
-    "Comedia"
+    "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/7uCdoYaCMbZU5J1znwhGJutsFMb.jpg",
-   "fondo": null,
+   "afiche": "https://image.tmdb.org/t/p/w342/zgZlJca0E8yWTac5hDvH1DqkSHe.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/UbNZwKMQ9UpGxe32EA9ZQYz5yS.jpg",
    "direccion": [
-    "Eduardo Ortiz"
+    "Jeanpier Vélez García"
    ],
    "reparto": [
-    "Jorge Pabón",
-    "Fausto Mata",
-    "Larissa Dones",
-    "Cristina Sánchez"
+    "Michael Pietro"
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 0.2,
-   "pr": true
+   "popularidad": 0.5,
+   "pr": false
   },
   {
    "tmdb": 1814007,
@@ -1502,6 +1477,33 @@
    "dondeVer": [],
    "popularidad": 0.2,
    "pr": false
+  },
+  {
+   "tmdb": 1886204,
+   "title": "Los Domirriqueños 3",
+   "original": "Los Domirriqueños 3",
+   "estreno": "2026-12-03",
+   "clasificacion": null,
+   "duracion": 99,
+   "resumen": "",
+   "generos": [
+    "Comedia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/7uCdoYaCMbZU5J1znwhGJutsFMb.jpg",
+   "fondo": null,
+   "direccion": [
+    "Eduardo Ortiz"
+   ],
+   "reparto": [
+    "Jorge Pabón",
+    "Fausto Mata",
+    "Larissa Dones",
+    "Cristina Sánchez"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 0.2,
+   "pr": true
   },
   {
    "tmdb": 1833747,
@@ -1667,37 +1669,6 @@
    "pr": false
   },
   {
-   "tmdb": 1591675,
-   "title": "Look Back",
-   "original": "ルックバック",
-   "estreno": "2026-12-30",
-   "clasificacion": "PG-13",
-   "duracion": 100,
-   "resumen": "",
-   "generos": [
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/6eXDHPwPDTZTgf4wuGIP49bxxJV.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/ceOdqFmZy5kKImbGThuDHuifGpm.jpg",
-   "direccion": [
-    "Hirokazu Koreeda"
-   ],
-   "reparto": [
-    "出口夏希",
-    "蒔田彩珠",
-    "七瀬ふうり",
-    "岡田六花",
-    "Masaki Suda",
-    "宮藤官九郎",
-    "野呂佳代",
-    "池田良"
-   ],
-   "trailer": "_JuFzykd75c",
-   "dondeVer": [],
-   "popularidad": 7.1,
-   "pr": false
-  },
-  {
    "tmdb": 1804914,
    "title": "Sending Spree",
    "original": "Sending Spree",
@@ -1754,6 +1725,37 @@
    "pr": false
   },
   {
+   "tmdb": 1591675,
+   "title": "Look Back",
+   "original": "ルックバック",
+   "estreno": "2026-12-30",
+   "clasificacion": "PG-13",
+   "duracion": 100,
+   "resumen": "",
+   "generos": [
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/6eXDHPwPDTZTgf4wuGIP49bxxJV.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/ceOdqFmZy5kKImbGThuDHuifGpm.jpg",
+   "direccion": [
+    "Hirokazu Koreeda"
+   ],
+   "reparto": [
+    "出口夏希",
+    "蒔田彩珠",
+    "七瀬ふうり",
+    "岡田六花",
+    "Masaki Suda",
+    "宮藤官九郎",
+    "野呂佳代",
+    "池田良"
+   ],
+   "trailer": "_JuFzykd75c",
+   "dondeVer": [],
+   "popularidad": 7.1,
+   "pr": false
+  },
+  {
    "tmdb": 701244,
    "title": "Perspectiva",
    "original": "The Take",
@@ -1783,199 +1785,6 @@
    "trailer": "JoVhGToY-SA",
    "dondeVer": [],
    "popularidad": 6.8,
-   "pr": false
-  },
-  {
-   "tmdb": 1805774,
-   "title": "Hold On, Pain Ends",
-   "original": "Hold On, Pain Ends",
-   "estreno": "2027-01-15",
-   "clasificacion": null,
-   "duracion": null,
-   "resumen": "",
-   "generos": [
-    "Documental"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/4MR4F9fusZ7Yi7V8XFX4bUJvtKh.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/mm6H2AIv2w1CNtMSjx4jTXvtMzn.jpg",
-   "direccion": [
-    "Gareth Leah"
-   ],
-   "reparto": [
-    "Ben Mayforth"
-   ],
-   "trailer": "KJ345dGPHJk",
-   "dondeVer": [],
-   "popularidad": 4.3,
-   "pr": false
-  },
-  {
-   "tmdb": 1806775,
-   "title": "Janja Garnbret vs Bibliographie",
-   "original": "Janja Garnbret vs Bibliographie",
-   "estreno": "2027-01-15",
-   "clasificacion": null,
-   "duracion": 25,
-   "resumen": "",
-   "generos": [
-    "Documental"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/31KJiIHaaz3eJptHvd9n9eJBQFQ.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/lC3HktRwUfJHzharuAwXsOHeHvZ.jpg",
-   "direccion": [
-    "Jon Glassberg"
-   ],
-   "reparto": [
-    "Janja Garnbret"
-   ],
-   "trailer": "KJ345dGPHJk",
-   "dondeVer": [],
-   "popularidad": 3.8,
-   "pr": false
-  },
-  {
-   "tmdb": 1151265,
-   "title": "Una Niña En Las Nubes",
-   "original": "La Fille dans les nuages",
-   "estreno": "2027-01-08",
-   "clasificacion": "PG",
-   "duracion": 88,
-   "resumen": "A una niña de 12 años, apasionada por la lectura, se le ha confiado una pluma mágica capaz de cumplir cualquier deseo que escriba. Acompañada por su cobaya parlante, se embarca en una peligrosa aventura para salvar el planeta de la destrucción medioambiental.",
-   "generos": [
-    "Animación",
-    "Aventura",
-    "Fantasía"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/mWv4HUYAUkjLAPnmkiyoCU2cx0Q.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/389wYUs5IbMRubAPbrJpj21Ftgb.jpg",
-   "direccion": [
-    "Philippe Riche"
-   ],
-   "reparto": [
-    "Louane",
-    "Jamel Debbouze",
-    "Grégoire Ludig",
-    "Patrick Brûll",
-    "Clémentine Domptail",
-    "Pauline Moulène",
-    "Érik Stouvenaker",
-    "Kaycie Chase"
-   ],
-   "trailer": "UdLKENyhjKM",
-   "dondeVer": [],
-   "popularidad": 4.7,
-   "pr": false
-  },
-  {
-   "tmdb": 1804909,
-   "title": "Alone on the Torre",
-   "original": "Alone on the Torre",
-   "estreno": "2027-01-15",
-   "clasificacion": null,
-   "duracion": null,
-   "resumen": "",
-   "generos": [
-    "Documental",
-    "Aventura"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/d3RtDRYa5YIpBKvTCSwe1gmZIBm.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/qO9hdKAxtwQ80cJraFL9LgZi0kE.jpg",
-   "direccion": [
-    "Ty Lekki"
-   ],
-   "reparto": [
-    "Colin Haley"
-   ],
-   "trailer": "KJ345dGPHJk",
-   "dondeVer": [],
-   "popularidad": 4.4,
-   "pr": false
-  },
-  {
-   "tmdb": 1380163,
-   "title": "Péndulo",
-   "original": "Pendulum",
-   "estreno": "2027-01-01",
-   "clasificacion": "R",
-   "duracion": 109,
-   "resumen": "Una pareja viaja a un retiro en Nuevo México en busca de sanación. Patrick empieza a mostrarse escéptico respecto a la líder del retiro, mientras que Abigail cae bajo su influencia. Se preguntan si las prácticas del grupo ofrecen una sanación auténtica o si esconden una verdad aterradora.",
-   "generos": [
-    "Terror",
-    "Misterio"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/zspiaAnb9UPvmo3q1tPbqNSR0NI.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/zD8AaOuVE0YCXixuTztxsWnIGfM.jpg",
-   "direccion": [
-    "Mark Heyman"
-   ],
-   "reparto": [
-    "Joseph Gordon-Levitt",
-    "Phoebe Dynevor",
-    "Jena Malone",
-    "Norman Reedus",
-    "Jacki Weaver",
-    "Anna Deavere Smith",
-    "Kevin B. London",
-    "Rebekah Wiggins"
-   ],
-   "trailer": "0z9o6EP6wvw",
-   "dondeVer": [],
-   "popularidad": 4.5,
-   "pr": false
-  },
-  {
-   "tmdb": 1874718,
-   "title": "What Remains",
-   "original": "What Remains",
-   "estreno": "2027-01-16",
-   "clasificacion": null,
-   "duracion": 14,
-   "resumen": "",
-   "generos": [
-    "Documental"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/5PjeZ3TawgA6dvqFyutyUlDy1Te.jpg",
-   "fondo": null,
-   "direccion": [
-    "Kassidy Thacker"
-   ],
-   "reparto": [],
-   "trailer": "tJj82cjIauA",
-   "dondeVer": [],
-   "popularidad": 4.0,
-   "pr": false
-  },
-  {
-   "tmdb": 1563588,
-   "title": "Hangar rojo",
-   "original": "Hangar rojo",
-   "estreno": "2027-01-15",
-   "clasificacion": null,
-   "duracion": 81,
-   "resumen": "Mientras el golpe militar de 1973 se despliega en Chile, el Capitán Jorge Silva se debate entre el deber y la conciencia cuando su escuela de aviación se transforma en un centro de detención.",
-   "generos": [
-    "Drama",
-    "Historia",
-    "Suspense"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/e2smZi0wCDFgCbx2gSwbCetPZhF.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/7dvto6jc3R9w46uphDkupiLvqnv.jpg",
-   "direccion": [
-    "Juan Pablo Sallato"
-   ],
-   "reparto": [
-    "Nicolás Zárate",
-    "Boris Quercia",
-    "Marcial Tagle",
-    "Catalina Stuardo",
-    "Arón Hernández",
-    "Taiu Braver Iosovich",
-    "Juan Cano",
-    "Bruno Arias van Lierde"
-   ],
-   "trailer": "XT0Dd_ZUj9g",
-   "dondeVer": [],
-   "popularidad": 3.2,
    "pr": false
   },
   {
@@ -2014,6 +1823,197 @@
    "pr": false
   },
   {
+   "tmdb": 1151265,
+   "title": "Una Niña En Las Nubes",
+   "original": "La Fille dans les nuages",
+   "estreno": "2027-01-08",
+   "clasificacion": "PG",
+   "duracion": 88,
+   "resumen": "A una niña de 12 años, apasionada por la lectura, se le ha confiado una pluma mágica capaz de cumplir cualquier deseo que escriba. Acompañada por su cobaya parlante, se embarca en una peligrosa aventura para salvar el planeta de la destrucción medioambiental.",
+   "generos": [
+    "Animación",
+    "Aventura",
+    "Fantasía"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/mWv4HUYAUkjLAPnmkiyoCU2cx0Q.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/389wYUs5IbMRubAPbrJpj21Ftgb.jpg",
+   "direccion": [
+    "Philippe Riche"
+   ],
+   "reparto": [
+    "Louane",
+    "Jamel Debbouze",
+    "Grégoire Ludig",
+    "Patrick Brûll",
+    "Clémentine Domptail",
+    "Pauline Moulène",
+    "Érik Stouvenaker",
+    "Kaycie Chase"
+   ],
+   "trailer": "UdLKENyhjKM",
+   "dondeVer": [],
+   "popularidad": 4.7,
+   "pr": false
+  },
+  {
+   "tmdb": 1380163,
+   "title": "Péndulo",
+   "original": "Pendulum",
+   "estreno": "2027-01-01",
+   "clasificacion": "R",
+   "duracion": 109,
+   "resumen": "Una pareja viaja a un retiro en Nuevo México en busca de sanación. Patrick empieza a mostrarse escéptico respecto a la líder del retiro, mientras que Abigail cae bajo su influencia. Se preguntan si las prácticas del grupo ofrecen una sanación auténtica o si esconden una verdad aterradora.",
+   "generos": [
+    "Terror",
+    "Misterio"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/zspiaAnb9UPvmo3q1tPbqNSR0NI.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/zD8AaOuVE0YCXixuTztxsWnIGfM.jpg",
+   "direccion": [
+    "Mark Heyman"
+   ],
+   "reparto": [
+    "Joseph Gordon-Levitt",
+    "Phoebe Dynevor",
+    "Jena Malone",
+    "Norman Reedus",
+    "Jacki Weaver",
+    "Anna Deavere Smith",
+    "Kevin B. London",
+    "Rebekah Wiggins"
+   ],
+   "trailer": "0z9o6EP6wvw",
+   "dondeVer": [],
+   "popularidad": 4.5,
+   "pr": false
+  },
+  {
+   "tmdb": 1804909,
+   "title": "Alone on the Torre",
+   "original": "Alone on the Torre",
+   "estreno": "2027-01-15",
+   "clasificacion": null,
+   "duracion": null,
+   "resumen": "",
+   "generos": [
+    "Documental",
+    "Aventura"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/d3RtDRYa5YIpBKvTCSwe1gmZIBm.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/qO9hdKAxtwQ80cJraFL9LgZi0kE.jpg",
+   "direccion": [
+    "Ty Lekki"
+   ],
+   "reparto": [
+    "Colin Haley"
+   ],
+   "trailer": "KJ345dGPHJk",
+   "dondeVer": [],
+   "popularidad": 4.4,
+   "pr": false
+  },
+  {
+   "tmdb": 1805774,
+   "title": "Hold On, Pain Ends",
+   "original": "Hold On, Pain Ends",
+   "estreno": "2027-01-15",
+   "clasificacion": null,
+   "duracion": null,
+   "resumen": "",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/4MR4F9fusZ7Yi7V8XFX4bUJvtKh.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/mm6H2AIv2w1CNtMSjx4jTXvtMzn.jpg",
+   "direccion": [
+    "Gareth Leah"
+   ],
+   "reparto": [
+    "Ben Mayforth"
+   ],
+   "trailer": "KJ345dGPHJk",
+   "dondeVer": [],
+   "popularidad": 4.3,
+   "pr": false
+  },
+  {
+   "tmdb": 1874718,
+   "title": "What Remains",
+   "original": "What Remains",
+   "estreno": "2027-01-16",
+   "clasificacion": null,
+   "duracion": 14,
+   "resumen": "",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/5PjeZ3TawgA6dvqFyutyUlDy1Te.jpg",
+   "fondo": null,
+   "direccion": [
+    "Kassidy Thacker"
+   ],
+   "reparto": [],
+   "trailer": "tJj82cjIauA",
+   "dondeVer": [],
+   "popularidad": 4.0,
+   "pr": false
+  },
+  {
+   "tmdb": 1091227,
+   "title": "Hurricanna",
+   "original": "Hurricanna",
+   "estreno": "2027-01-08",
+   "clasificacion": "R",
+   "duracion": 96,
+   "resumen": "",
+   "generos": [
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/a2plpf491COUX1j3vei3wkgZmlo.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/gbZ8HSPt15AtEbimr3wO867nG2o.jpg",
+   "direccion": [
+    "Francesca Gregorini"
+   ],
+   "reparto": [
+    "Sylvia Hoeks",
+    "Holly Hunter",
+    "Mark Duplass",
+    "Nicholas Hamilton",
+    "Kevin Sussman",
+    "Michael Nouri",
+    "Dan Matteucci",
+    "Iqbal Theba"
+   ],
+   "trailer": "tsDfE5toccI",
+   "dondeVer": [],
+   "popularidad": 4.0,
+   "pr": false
+  },
+  {
+   "tmdb": 1806775,
+   "title": "Janja Garnbret vs Bibliographie",
+   "original": "Janja Garnbret vs Bibliographie",
+   "estreno": "2027-01-15",
+   "clasificacion": null,
+   "duracion": 25,
+   "resumen": "",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/31KJiIHaaz3eJptHvd9n9eJBQFQ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/lC3HktRwUfJHzharuAwXsOHeHvZ.jpg",
+   "direccion": [
+    "Jon Glassberg"
+   ],
+   "reparto": [
+    "Janja Garnbret"
+   ],
+   "trailer": "KJ345dGPHJk",
+   "dondeVer": [],
+   "popularidad": 3.8,
+   "pr": false
+  },
+  {
    "tmdb": 1029639,
    "title": "Billy Knight",
    "original": "Billy Knight",
@@ -2045,6 +2045,67 @@
    "pr": false
   },
   {
+   "tmdb": 1563588,
+   "title": "Hangar rojo",
+   "original": "Hangar rojo",
+   "estreno": "2027-01-15",
+   "clasificacion": null,
+   "duracion": 81,
+   "resumen": "Mientras el golpe militar de 1973 se despliega en Chile, el Capitán Jorge Silva se debate entre el deber y la conciencia cuando su escuela de aviación se transforma en un centro de detención.",
+   "generos": [
+    "Drama",
+    "Historia",
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/e2smZi0wCDFgCbx2gSwbCetPZhF.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/7dvto6jc3R9w46uphDkupiLvqnv.jpg",
+   "direccion": [
+    "Juan Pablo Sallato"
+   ],
+   "reparto": [
+    "Nicolás Zárate",
+    "Boris Quercia",
+    "Marcial Tagle",
+    "Catalina Stuardo",
+    "Arón Hernández",
+    "Taiu Braver Iosovich",
+    "Juan Cano",
+    "Bruno Arias van Lierde"
+   ],
+   "trailer": "XT0Dd_ZUj9g",
+   "dondeVer": [],
+   "popularidad": 3.2,
+   "pr": false
+  },
+  {
+   "tmdb": 1286030,
+   "title": "Apophis 2029",
+   "original": "Apophis 2029",
+   "estreno": "2026-12-30",
+   "clasificacion": null,
+   "duracion": 96,
+   "resumen": "",
+   "generos": [
+    "Ciencia ficción",
+    "Comedia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/m4XqrmHjRXtsWLtxDO974LA4yIE.jpg",
+   "fondo": null,
+   "direccion": [
+    "Jeffrey Schneider"
+   ],
+   "reparto": [
+    "Nick Dent",
+    "Geno Romo",
+    "Bob Olin",
+    "Jeffrey Schneider"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 3.0,
+   "pr": false
+  },
+  {
    "tmdb": 1505506,
    "title": "Rocky Wake",
    "original": "Rocky Wake",
@@ -2072,34 +2133,6 @@
     "Alexis Ward",
     "Chip Sebastian",
     "Bernadette West-Fugate"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 3.0,
-   "pr": false
-  },
-  {
-   "tmdb": 1286030,
-   "title": "Apophis 2029",
-   "original": "Apophis 2029",
-   "estreno": "2026-12-30",
-   "clasificacion": null,
-   "duracion": 96,
-   "resumen": "",
-   "generos": [
-    "Ciencia ficción",
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/m4XqrmHjRXtsWLtxDO974LA4yIE.jpg",
-   "fondo": null,
-   "direccion": [
-    "Jeffrey Schneider"
-   ],
-   "reparto": [
-    "Nick Dent",
-    "Geno Romo",
-    "Bob Olin",
-    "Jeffrey Schneider"
    ],
    "trailer": null,
    "dondeVer": [],
@@ -2139,32 +2172,6 @@
    "pr": false
   },
   {
-   "tmdb": 1666864,
-   "title": "Rehearsals for a Revolution",
-   "original": "تمرین‌هایی برای یک انقلاب",
-   "estreno": "2027-01-08",
-   "clasificacion": "PG-13",
-   "duracion": 101,
-   "resumen": "",
-   "generos": [
-    "Documental"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/6KJjoZ0qjK2BJeiGm6EFv06HO8E.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/vMZSG9ppXdHHSW7zXoThi4EvU6o.jpg",
-   "direccion": [
-    "Pegah Ahangarani"
-   ],
-   "reparto": [
-    "Pegah Ahangarani",
-    "Jamshid Ahangarani",
-    "Manijeh Hekmat"
-   ],
-   "trailer": "kSVJUYeyvnA",
-   "dondeVer": [],
-   "popularidad": 2.2,
-   "pr": false
-  },
-  {
    "tmdb": 1632665,
    "title": "January 12 Vidudala",
    "original": "జనవరి 12 విడుదల",
@@ -2193,6 +2200,90 @@
    "trailer": null,
    "dondeVer": [],
    "popularidad": 2.4,
+   "pr": false
+  },
+  {
+   "tmdb": 1288248,
+   "title": "Trüebadour",
+   "original": "Trüebadour",
+   "estreno": "2027-01-07",
+   "clasificacion": null,
+   "duracion": 94,
+   "resumen": "",
+   "generos": [
+    "Ciencia ficción"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/qdkwDGKYZOAkss8TT0hbjEXX8nS.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/8wIIKq3JeuWjJvVO6Z37WqWBROp.jpg",
+   "direccion": [
+    "Jennifer Zhang"
+   ],
+   "reparto": [
+    "Ryan Bergara",
+    "Kevin Kreider",
+    "Matt Gottlieb",
+    "Jennifer Zhang",
+    "Gina Su",
+    "Tom Herrick",
+    "William Magno Alejandrino",
+    "Eugene Hsiang"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 2.3,
+   "pr": false
+  },
+  {
+   "tmdb": 1601885,
+   "title": "Light Pillar",
+   "original": "寒夜灯柱",
+   "estreno": "2027-01-08",
+   "clasificacion": null,
+   "duracion": 90,
+   "resumen": "En el futuro, los viajes espaciales ya no son un sueño. Un conserje solitario cuida los terrenos de un estudio cinematográfico en ruinas y en bancarrota, hasta que se embarca en un viaje romántico con una jugadora en un hermoso mundo virtual.",
+   "generos": [
+    "Animación",
+    "Drama",
+    "Romance"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/lJMJeXibeMaX46aBTVvdYPJNKWA.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/5rYinUJlxGzEzrIZxxdYrY4dfeX.jpg",
+   "direccion": [
+    "Jingwei Xu"
+   ],
+   "reparto": [
+    "董成鹏",
+    "卿衣"
+   ],
+   "trailer": "vtJ1mgsXNZI",
+   "dondeVer": [],
+   "popularidad": 2.2,
+   "pr": false
+  },
+  {
+   "tmdb": 1666864,
+   "title": "Rehearsals for a Revolution",
+   "original": "تمرین‌هایی برای یک انقلاب",
+   "estreno": "2027-01-08",
+   "clasificacion": "PG-13",
+   "duracion": 101,
+   "resumen": "",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/6KJjoZ0qjK2BJeiGm6EFv06HO8E.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/vMZSG9ppXdHHSW7zXoThi4EvU6o.jpg",
+   "direccion": [
+    "Pegah Ahangarani"
+   ],
+   "reparto": [
+    "Pegah Ahangarani",
+    "Jamshid Ahangarani",
+    "Manijeh Hekmat"
+   ],
+   "trailer": "kSVJUYeyvnA",
+   "dondeVer": [],
+   "popularidad": 2.2,
    "pr": false
   },
   {
@@ -2257,65 +2348,29 @@
    "pr": false
   },
   {
-   "tmdb": 1091227,
-   "title": "Hurricanna",
-   "original": "Hurricanna",
-   "estreno": "2027-01-08",
-   "clasificacion": "R",
-   "duracion": 96,
+   "tmdb": 1443069,
+   "title": "3xHelô",
+   "original": "3xHelô",
+   "estreno": "2026-12-31",
+   "clasificacion": null,
+   "duracion": null,
    "resumen": "",
    "generos": [
     "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/a2plpf491COUX1j3vei3wkgZmlo.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/gbZ8HSPt15AtEbimr3wO867nG2o.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/uD8ScsbQgz6EsXU2GyvdyTbQEMe.jpg",
+   "fondo": null,
    "direccion": [
-    "Francesca Gregorini"
+    "Lucas Pelaes"
    ],
    "reparto": [
-    "Sylvia Hoeks",
-    "Holly Hunter",
-    "Mark Duplass",
-    "Nicholas Hamilton",
-    "Kevin Sussman",
-    "Michael Nouri",
-    "Dan Matteucci",
-    "Iqbal Theba"
-   ],
-   "trailer": "tsDfE5toccI",
-   "dondeVer": [],
-   "popularidad": 4.0,
-   "pr": false
-  },
-  {
-   "tmdb": 1288248,
-   "title": "Trüebadour",
-   "original": "Trüebadour",
-   "estreno": "2027-01-07",
-   "clasificacion": null,
-   "duracion": 94,
-   "resumen": "",
-   "generos": [
-    "Ciencia ficción"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/qdkwDGKYZOAkss8TT0hbjEXX8nS.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/8wIIKq3JeuWjJvVO6Z37WqWBROp.jpg",
-   "direccion": [
-    "Jennifer Zhang"
-   ],
-   "reparto": [
-    "Ryan Bergara",
-    "Kevin Kreider",
-    "Matt Gottlieb",
-    "Jennifer Zhang",
-    "Gina Su",
-    "Tom Herrick",
-    "William Magno Alejandrino",
-    "Eugene Hsiang"
+    "Laura Paro",
+    "Lia Diwonko",
+    "Valéria Lima"
    ],
    "trailer": null,
    "dondeVer": [],
-   "popularidad": 2.3,
+   "popularidad": 2.0,
    "pr": false
   },
   {
@@ -2341,57 +2396,6 @@
    "trailer": null,
    "dondeVer": [],
    "popularidad": 2.0,
-   "pr": false
-  },
-  {
-   "tmdb": 1809664,
-   "title": "Grade A Bullsh*t",
-   "original": "Grade A Bullsh*t",
-   "estreno": "2027-01-15",
-   "clasificacion": null,
-   "duracion": 13,
-   "resumen": "",
-   "generos": [
-    "Documental"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/71BDH5sltr171uptf6PNqf8DdWg.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/trPZFTBUr0Uf0ReCyZjTNWTdYI3.jpg",
-   "direccion": [
-    "Gareth Leah"
-   ],
-   "reparto": [
-    "Maureen Beck"
-   ],
-   "trailer": "eu2OwPdLIo4",
-   "dondeVer": [],
-   "popularidad": 2.0,
-   "pr": false
-  },
-  {
-   "tmdb": 1601885,
-   "title": "Light Pillar",
-   "original": "寒夜灯柱",
-   "estreno": "2027-01-08",
-   "clasificacion": null,
-   "duracion": 90,
-   "resumen": "En el futuro, los viajes espaciales ya no son un sueño. Un conserje solitario cuida los terrenos de un estudio cinematográfico en ruinas y en bancarrota, hasta que se embarca en un viaje romántico con una jugadora en un hermoso mundo virtual.",
-   "generos": [
-    "Animación",
-    "Drama",
-    "Romance"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/lJMJeXibeMaX46aBTVvdYPJNKWA.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/5rYinUJlxGzEzrIZxxdYrY4dfeX.jpg",
-   "direccion": [
-    "Jingwei Xu"
-   ],
-   "reparto": [
-    "董成鹏",
-    "卿衣"
-   ],
-   "trailer": "vtJ1mgsXNZI",
-   "dondeVer": [],
-   "popularidad": 2.2,
    "pr": false
   }
  ]
