@@ -1,0 +1,59 @@
+---
+// Vista previa interna de los 3 acomodos del banner de Streamer Pro 4 para la portada (25-dic-2026). noindex: no es para Google.
+import SiteShell from '../../layouts/SiteShell.astro';
+import Sp4Banner from '../../components/streamer-pro/Sp4Banner.astro';
+const V = [
+  { v: 'A', t: 'A · Tarjeta partida', d: 'Texto a la izquierda; a la derecha la app con el Stream Deck delante. Es la que está puesta en la portada de esta rama.' },
+  { v: 'B', t: 'B · Franja baja', d: 'Solo el Stream Deck, el nombre y el botón. Ocupa menos de la mitad del alto; molesta menos.' },
+  { v: 'C', t: 'C · Lo visual primero', d: 'La app grande a la izquierda y el texto a la derecha. Más llamativa.' },
+] as const;
+---
+<SiteShell
+  title="Banner de Streamer Pro 4 · vista previa"
+  description="Vista previa interna del banner de Streamer Pro 4."
+  canonical="https://corillo.live/streamer-pro/banner-vista/"
+  pageClass="page-home"
+>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="stylesheet" href="/assets/home2.css?v=8" />
+    <script is:inline>document.documentElement.setAttribute('data-theme','dark');</script>
+    <style is:inline>
+      .bv { max-width: 1680px; margin: 0 auto; padding: 40px var(--h2-gutter, 24px) 120px; }
+      .bv h1 { font: 800 clamp(1.8rem, 3vw, 2.6rem)/1 var(--h2-display); margin: 0 0 8px; }
+      .bv > p { color: var(--h2-mute); margin: 0 0 20px; }
+      .bv-v { margin-top: 64px; }
+      .bv-v h2.bv-h { font: 700 1.4rem/1 var(--h2-display); margin: 0 0 6px; }
+      .bv-v .bv-d { color: var(--h2-mute); margin: 0; }
+      .bv .bv-v .sp4b { margin-top: 18px; }
+      .bv-tel { margin-top: 28px; display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+      .bv-tel figure { margin: 0; }
+      .bv-tel figcaption { color: var(--h2-mute); font-size: .85rem; margin-top: 6px; }
+      .bv-marco { width: 390px; box-sizing: border-box; padding: 16px; border-radius: 28px; box-shadow: 0 0 0 8px #1b1f2e; background: #06143f; }
+      .bv .bv-marco .sp4b { margin-top: 0; }
+      .bv .bv-v .sp4b { content-visibility: visible; }
+    </style>
+  </Fragment>
+
+  <main class="bv">
+    <h1>Banner de Streamer Pro 4</h1>
+    <p>Tres acomodos para la portada (entre Noticias y Ofertas). Página interna, no sale en Google. La animación dura 9 s y se repite; con «reducir movimiento» se queda quieta.</p>
+
+    {V.map(x => (
+      <section class="bv-v">
+        <h2 class="bv-h">{x.t}</h2>
+        <p class="bv-d">{x.d}</p>
+        <Sp4Banner variante={x.v} />
+      </section>
+    ))}
+
+    <section class="bv-v">
+      <h2 class="bv-h">En el teléfono (390 px)</h2>
+      <div class="bv-tel">
+        {V.map(x => (
+          <figure><div class="bv-marco"><Sp4Banner variante={x.v} /></div><figcaption>{x.t}</figcaption></figure>
+        ))}
+      </div>
+    </section>
+  </main>
+</SiteShell>

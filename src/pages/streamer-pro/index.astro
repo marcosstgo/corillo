@@ -155,6 +155,8 @@ const ld = {
   '@graph': [
     softwareLd,
     { '@type': 'SoftwareSourceCode', name: 'Streamer Pro', codeRepository: REPO, programmingLanguage: 'C#', license: 'https://www.gnu.org/licenses/gpl-3.0.html', author: { '@type': 'Person', name: 'Marcos Santiago' } },
+    { '@type': 'VideoObject', name: 'Anuncio de Streamer Pro 4', description: 'Streamer Pro 4 en 31 segundos: horizontal y vertical a la vez a Twitch, YouTube y TikTok, cámara con estilo, clips con un botón y control desde el Stream Deck. Gratis, en español y hecho en Puerto Rico.',
+      thumbnailUrl: 'https://corillo.live/streamer-pro/v4/poster-anuncio-16x9.webp', contentUrl: 'https://corillo.live/streamer-pro/v4/sp4-anuncio-16x9.mp4', uploadDate: '2026-12-25', duration: 'PT31S' },
     { '@type': 'VideoObject', name: 'Streamer Pro 4 en 76 segundos', description: 'La interfaz real de Streamer Pro 4: plataformas, prueba de conexión, cámara con estilo, horizontal y vertical a la vez, grabar, clips y salir en vivo.',
       thumbnailUrl: 'https://corillo.live/streamer-pro/v4/og-streamer-pro-4.jpg', contentUrl: 'https://corillo.live/streamer-pro/v4/sp4-promo-16x9.mp4', uploadDate: '2026-12-20', duration: 'PT1M16S' },
     { '@type': 'FAQPage', mainEntity: preguntas.map(p => ({ '@type': 'Question', name: p.q, acceptedAnswer: { '@type': 'Answer', text: p.a } })) },
@@ -216,6 +218,8 @@ const ld = {
     .sp-media picture,.sp-media img,.sp-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
     .sp-media video{opacity:0;transition:opacity .4s}
     .sp-media video.sp-on{opacity:1}
+    .sp-recorrido video{opacity:1;object-fit:contain;background:#000}
+    .sp-recorrido{max-width:960px;margin:0 auto}
     .sp-media-note{font-size:.74rem;color:var(--crl-muted);opacity:.8;margin:9px 4px 0;line-height:1.5}
 
     .sp-sec{padding:64px 0;border-top:1px solid var(--sp-line)}
@@ -365,6 +369,7 @@ const ld = {
     }
     @media (max-width:700px) and (orientation:portrait){
       .sp-media{aspect-ratio:9/16;max-height:78vh;margin:0 auto;max-width:calc(78vh * 9 / 16)}
+      .sp-media.sp-recorrido{aspect-ratio:16/9;max-height:none;max-width:none}
     }
     @media (max-width:600px){
       .sp-hero{padding-top:26px}
@@ -414,16 +419,30 @@ const ld = {
       <div>
         <div class="sp-media" id="sp-promo">
           <picture>
-            <source media="(max-width:700px) and (orientation:portrait)" srcset={`${V}/poster-9x16.avif`} type="image/avif">
-            <source media="(max-width:700px) and (orientation:portrait)" srcset={`${V}/poster-9x16.webp`} type="image/webp">
-            <source srcset={`${V}/poster-16x9.avif`} type="image/avif">
-            <img src={`${V}/poster-16x9.webp`} width="1280" height="720" alt="Streamer Pro 4 transmitiendo una partida de Battlefield 6" fetchpriority="high">
+            <source media="(max-width:700px) and (orientation:portrait)" srcset={`${V}/poster-anuncio-9x16.avif`} type="image/avif">
+            <source media="(max-width:700px) and (orientation:portrait)" srcset={`${V}/poster-anuncio-9x16.webp`} type="image/webp">
+            <source srcset={`${V}/poster-anuncio-16x9.avif`} type="image/avif">
+            <img src={`${V}/poster-anuncio-16x9.webp`} width="1280" height="720" alt="Un jugador con audífonos transmitiendo con Streamer Pro 4: «¿Quieres que el mundo te vea jugar?»" fetchpriority="high">
           </picture>
-          <video muted playsinline loop controls preload="none" aria-label="Video: Streamer Pro 4 en 76 segundos"
-            data-h={`${V}/sp4-promo-16x9.mp4`} data-v={`${V}/sp4-promo-9x16.mp4`}></video>
+          <video muted playsinline loop controls preload="none" aria-label="Video: anuncio de Streamer Pro 4, 31 segundos"
+            data-h={`${V}/sp4-anuncio-16x9.mp4`} data-v={`${V}/sp4-anuncio-9x16.mp4`}></video>
         </div>
-        <p class="sp-media-note">Streamer Pro 4 en 76 segundos.</p>
+        <p class="sp-media-note">Streamer Pro 4 en 31 segundos. Súbele el volumen 🔊 · <a href="#recorrido">Míralo por dentro (76 s)</a></p>
       </div>
+    </div>
+  </section>
+
+  <!-- Recorrido por dentro: el video de 76 s con la interfaz real (no se reproduce solo) -->
+  <section class="sp-sec" id="recorrido">
+    <div class="sp-wrap">
+      <p class="sp-label">Por dentro</p>
+      <h2 class="sp-h2">Streamer Pro 4 en 76 segundos</h2>
+      <div class="sp-media sp-recorrido">
+        <video controls playsinline preload="none" width="1280" height="720" poster={`${V}/poster-16x9.webp`} aria-label="Video: recorrido por la interfaz de Streamer Pro 4, 76 segundos">
+          <source src={`${V}/sp4-promo-16x9.mp4`} type="video/mp4">
+        </video>
+      </div>
+      <p class="sp-media-note">La interfaz real: plataformas, prueba de conexión, cámara con estilo, horizontal y vertical, grabar, clips y salir en vivo.</p>
     </div>
   </section>
 

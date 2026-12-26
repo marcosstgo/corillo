@@ -1,10 +1,13 @@
 ---
 /* /lanzamientos/ (15-dic-2026): lo que sale en juegos, por fecha. Página estática para Google; la arma cada mañana
    scripts/update-lanzamientos.py (Wikipedia + portadas de Steam e IGDB). Filtros y cuenta regresiva en /assets/lanzamientos.js. */
+import Sp4Banner from '../../components/streamer-pro/Sp4Banner.astro';
 import SiteShell from '../../layouts/SiteShell.astro';
 import { agrupar, juegos, plataformas, PLATAFORMA, dia, fechaActualizado, tono, hoyPR } from '../../data/lanzamientos';
 
 const grupos = agrupar();
+// Franja de Streamer Pro 4 (25-dic-2026): después del primer grupo que se ve de entrada («Solo los grandes» viene marcado), nunca arriba del todo
+const sp4Tras = Math.max(0, grupos.findIndex(g => g.clave !== 'ya' && g.juegos.some(j => j.grande)));
 const hoy = hoyPR();
 const canonical = 'https://corillo.live/lanzamientos/';
 const proximos = juegos.filter(j => j.fecha >= hoy);
@@ -49,7 +52,7 @@ const grande = (clave: string) => clave === 'hoy' || clave === 'manana';
       {grupos.filter(g => g.clave !== 'ya').map(g => <a href={`#${g.clave}`}>{g.titulo}</a>)}
     </nav>
 
-    {grupos.map(g => (
+    {grupos.map((g, gi) => (<>
       <section class:list={['lz-grupo', `lz-g-${g.clave}`]} id={g.clave} aria-labelledby={`t-${g.clave}`}>
         <h2 id={`t-${g.clave}`}>{g.titulo}{g.sub && <small>{g.sub}</small>}<span class="lz-n" data-n></span></h2>
         <div class:list={['lz-cartas', grande(g.clave) && 'lz-cartas-xl']}>
@@ -83,7 +86,8 @@ const grande = (clave: string) => clave === 'hoy' || clave === 'manana';
         </div>
         <p class="lz-vacio" hidden>Nada con este filtro.</p>
       </section>
-    ))}
+      {gi === sp4Tras && <Sp4Banner variante="B" />}
+    </>))}
 
     <footer class="lz-pie">
       <p>Fechas de <a href="https://en.wikipedia.org/wiki/List_of_video_games_released_in_2027" rel="noopener nofollow" target="_blank">Wikipedia</a>{" "}(cada juego cita su fuente allí) y portadas de Steam{juegos.some(j => j.igdb) && <> e <a href="https://www.igdb.com" rel="noopener" target="_blank">IGDB.com</a></>}. Las fechas pueden cambiar: los estudios las mueven.</p>
