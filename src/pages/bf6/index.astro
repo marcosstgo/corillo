@@ -4,6 +4,7 @@
    servidores en vivo, comunidad (aprobada a mano) y herramientas. Datos: scripts/update-bf6.py → src/data/bf6.json. */
 import { getCollection } from 'astro:content';
 import SiteShell from '../../layouts/SiteShell.astro';
+import Sp4Banner from '../../components/streamer-pro/Sp4Banner.astro';
 import Servidores from '../../components/bf6/Servidores.astro';
 import { anuncios, prensa, canales, comunidad, steam, fechaMini, ES_BF6, APPID } from '../../data/bf6';
 import { numero, fechaCorta } from '../../data/juegos';
@@ -88,6 +89,9 @@ const ld = { '@context': 'https://schema.org', '@graph': [
         <p class="b6-nota">Titulares de otros medios; cada enlace lleva a la nota original.</p>
       </>}
     </section>
+
+    <!-- Streamer Pro 4 (25-dic-2026): franja justo antes de «Directos» -->
+    <div style="margin-top:clamp(36px,5cqi,60px)"><Sp4Banner variante="B" sinMargen /></div>
 
     {matojo && (
       <section class="ov-sec" id="canales">

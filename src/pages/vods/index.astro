@@ -1,5 +1,6 @@
 ---
 import SiteShell from '../../layouts/SiteShell.astro';
+import Sp4Banner from '../../components/streamer-pro/Sp4Banner.astro';
 ---
 <SiteShell
   title="CORILLO — VODs y transmisiones pasadas"
@@ -38,6 +39,9 @@ import SiteShell from '../../layouts/SiteShell.astro';
     <div class="va-fcard" aria-hidden="true"><div class="sk sk-thumb" style="border-radius:24px"></div><div class="va-fcard-info"><span class="sk sk-line lg" style="width:75%"></span><span class="sk sk-line" style="width:34%"></span></div></div>
     <div class="va-side"><div class="va-scard" aria-hidden="true"><div class="sk sk-thumb" style="border-radius:12px"></div><div class="va-scard-body sk-stack"><span class="sk sk-line" style="width:40%"></span><span class="sk sk-line" style="width:85%"></span><span class="sk sk-line" style="width:50%"></span></div></div><div class="va-scard" aria-hidden="true"><div class="sk sk-thumb" style="border-radius:12px"></div><div class="va-scard-body sk-stack"><span class="sk sk-line" style="width:40%"></span><span class="sk sk-line" style="width:85%"></span><span class="sk sk-line" style="width:50%"></span></div></div></div>
   </div>
+
+  <!-- Streamer Pro 4 (25-dic-2026): franja fija entre los destacados y el Archivo; fuera de lo que arma el JS -->
+  <div style="margin:clamp(28px,4vw,48px) 0"><Sp4Banner variante="B" sinMargen /></div>
 
   <section>
     <div class="va-section-hd" id="vaSecHd">
