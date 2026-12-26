@@ -23,7 +23,7 @@ const KEYS = [
     <div class="sp4b-txt">
       <p class="sp4b-eye"><span class="sp4b-dot"></span>Nuevo · Beta gratis</p>
       <h2 id={id} class="sp4b-t">Streamer Pro&nbsp;<span>4</span></h2>
-      <p class="sp4b-lema">Transmite a Twitch, YouTube, TikTok y Corillo a la vez, con tu cámara con estilo.</p>
+      <p class="sp4b-lema"><span class="l-larga">Transmite en <b>horizontal y vertical</b> a Twitch, YouTube, TikTok y Corillo a la vez, con tu cámara con estilo.</span><span class="l-corta"><b>Horizontal y vertical</b>, a Twitch, YouTube, TikTok y Corillo a la vez.</span></p>
       <p class="sp4b-meta">Gratis · Para Windows · <span>Hecho en Puerto Rico</span></p>
       <a class="sp4b-btn" href={SP4}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar beta</a>
     </div>
@@ -51,6 +51,15 @@ const KEYS = [
         </div>
       </div>
 
+      <!-- la salida vertical (9:16) al lado de la horizontal: las dos a la vez -->
+      <div class="sp4b-vert">
+        <span class="sp4b-cielo"></span>
+        <span class="sp4b-sol"></span>
+        <span class="sp4b-monte m1"></span>
+        <span class="sp4b-vcam"><img src="/assets/streamer-pro/sp4-banner-cam.webp" width="320" height="320" alt="" loading="lazy" decoding="async" /></span>
+        <b class="sp4b-vtag">9:16</b>
+      </div>
+
       <div class="sp4b-deck">
         {KEYS.map(x => (
           <span class={`sp4b-key k-${x.k}`}><i class={`fa-solid ${x.i}`}></i><small>{x.t}</small></span>
@@ -69,7 +78,7 @@ const KEYS = [
     margin-top: clamp(56px, 9vw, 112px);
     container-type: inline-size;   /* se acomoda al ancho que le den (también sirve para la vista previa de teléfono) */
     content-visibility: auto;
-    contain-intrinsic-size: auto 440px;   /* alto real medido: 441 px en PC, 385 a 1024, 590 en teléfono; así no salta al aparecer */
+    contain-intrinsic-size: auto 398px;   /* alto real medido (25-dic, con la ventanita 9:16): A 398 px en PC, 556 en teléfono; B 208 y 196. Así no salta al aparecer */
     color: var(--h2-bone, #f5f8ff);
   }
   .sp4b-in {
@@ -109,7 +118,23 @@ const KEYS = [
   .sp4b-btn:focus-visible { outline: 3px solid var(--sp4-sol); outline-offset: 3px; }
 
   /* ── Lo visual: ventanita de la app + Stream Deck ── */
-  .sp4b-vis { position: relative; padding: 0 0 clamp(40px, 7cqi, 64px) clamp(30px, 7cqi, 70px); }
+  .sp4b-vis { position: relative; padding: 0 20% clamp(40px, 7cqi, 64px) clamp(30px, 7cqi, 70px); }
+  .sp4b-lema b { color: var(--h2-bone, #f5f8ff); font-weight: 800; }
+  .sp4b-lema .l-corta { display: none; }
+
+  /* ventanita vertical 9:16, a la derecha de la horizontal */
+  .sp4b-vert {
+    position: absolute; right: 0; top: 4%; width: 17%; aspect-ratio: 9 / 16; overflow: hidden;
+    border-radius: 12px; background: #0a0f24;
+    box-shadow: 0 24px 40px -20px rgba(0,0,0,.75), inset 0 0 0 1px rgba(245,248,255,.14), 0 0 0 4px #121a38;
+  }
+  .sp4b-vert .sp4b-sol { left: 30%; top: 30%; width: 50%; }
+  .sp4b-vert .sp4b-monte.m1 { bottom: 34%; height: 24%; animation: none; }
+  .sp4b-vcam { position: absolute; left: 50%; bottom: 7%; width: 56%; aspect-ratio: 1; margin-left: -28%; border-radius: 50%; padding: 2px; overflow: hidden; }
+  .sp4b-vcam::before { content: ''; position: absolute; inset: -40%; background: conic-gradient(#ffd27a, #ff6a3d, #ff2d55, #8a5cff, #ffd27a); animation: sp4b-gira 4s linear infinite; }
+  .sp4b-vcam img { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .sp4b-vtag { position: absolute; left: 50%; top: 6%; transform: translateX(-50%); padding: 4px 7px; border-radius: 6px; background: rgba(10,15,36,.6); color: #fff; font: 800 .62rem/1 var(--h2-body, sans-serif); letter-spacing: .04em; }
+  .sp4b--B .sp4b-vert { display: none; }
   .sp4b-app {
     position: relative; border-radius: 16px; overflow: hidden;
     background: #0a0f24; box-shadow: 0 30px 60px -25px rgba(0,0,0,.7), inset 0 0 0 1px rgba(245,248,255,.12);
@@ -140,12 +165,12 @@ const KEYS = [
   .sp4b-cam::before { content: ''; position: absolute; inset: -40%; background: conic-gradient(#ffd27a, #ff6a3d, #ff2d55, #8a5cff, #ffd27a); animation: sp4b-gira 4s linear infinite; }
   .sp4b-cam img { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 
-  .sp4b-plats { position: absolute; left: 3%; top: 5%; right: 3%; display: flex; flex-wrap: wrap; gap: 5px; }
+  .sp4b-plats { position: absolute; left: 3%; top: 5%; right: 3%; display: flex; flex-wrap: wrap; gap: 4px; }
   .sp4b-plats small { font: inherit; }
   .sp4b--C .sp4b-cam { right: auto; left: 4%; }
   .sp4b-plats span {
-    display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
-    font: 700 .72rem/1 var(--h2-body, sans-serif); color: rgba(245,248,255,.55); background: rgba(10,15,36,.55); backdrop-filter: blur(4px);
+    display: inline-flex; align-items: center; gap: 5px; padding: 5px 8px; border-radius: 999px;
+    font: 700 .68rem/1 var(--h2-body, sans-serif); color: rgba(245,248,255,.55); background: rgba(10,15,36,.55); backdrop-filter: blur(4px);
     animation: var(--c) ease infinite;
   }
   .sp4b-plats .p1 { --pc: #9146ff; animation-name: sp4b-p1; }
@@ -204,7 +229,7 @@ const KEYS = [
 
   /* ── C: lo visual a la izquierda y grande, texto a la derecha ── */
   .sp4b--C .sp4b-in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .sp4b--C .sp4b-vis { order: -1; padding: 0 clamp(30px, 7cqi, 70px) clamp(40px, 7cqi, 64px) 0; }
+  .sp4b--C .sp4b-vis { order: -1; padding: 0 20% clamp(40px, 7cqi, 64px) 0; }
   .sp4b--C .sp4b-deck { left: auto; right: 0; transform: rotate(4deg); }
   .sp4b--C .sp4b-in {
     background:
@@ -215,14 +240,17 @@ const KEYS = [
 
   .sp4b--sm { margin-top: 0; }
   .sp4b--B { contain-intrinsic-size: auto 208px; }
-  @media (max-width: 760px) { .sp4b { contain-intrinsic-size: auto 590px; } .sp4b--B { contain-intrinsic-size: auto 217px; } }
+  @media (max-width: 760px) { .sp4b { contain-intrinsic-size: auto 556px; } .sp4b--B { contain-intrinsic-size: auto 196px; } }
 
   /* ── Teléfono (o cualquier caja angosta): se apila; texto arriba, lo visual abajo ── */
   @container (max-width: 700px) {
     .sp4b-in, .sp4b--C .sp4b-in { grid-template-columns: minmax(0, 1fr); border-radius: 22px; }
-    .sp4b--C .sp4b-vis { order: 0; padding: 0 0 44px 34px; }
+    .sp4b--C .sp4b-vis { order: 0; padding: 0 20% 44px 34px; }
     .sp4b--C .sp4b-deck { left: 0; right: auto; transform: rotate(-4deg); }
-    .sp4b-vis { padding: 0 0 44px 34px; }
+    .sp4b-vis { padding: 0 20% 44px 34px; }
+    .sp4b-vtag { font-size: .5rem; padding: 3px 5px; }
+    .sp4b--B .sp4b-lema .l-larga { display: none; }
+    .sp4b--B .sp4b-lema .l-corta { display: inline; }
     .sp4b-deck { width: 46%; min-width: 150px; }
     .sp4b-btn { width: 100%; justify-content: center; }
     .sp4b-plats small { display: none; }
