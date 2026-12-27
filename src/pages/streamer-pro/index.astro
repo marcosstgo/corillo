@@ -393,7 +393,7 @@ const ld = {
   <section class="sp-hero">
     <div class="sp-wrap sp-hero-grid">
       <div>
-        <p class="sp-eyebrow"><b>Gratis</b> · <b>Código abierto</b> · Windows 10 y 11 · Hecho en Puerto Rico</p>
+        <p class="sp-eyebrow"><b>Gratis</b> · Windows 10 y 11 · Hecho en Puerto Rico</p>
         <div class="sp-brand">
           <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b2a8a"/><circle cx="38" cy="26" r="7.5" fill="#f5f8ff"/><circle cx="64" cy="26" r="7.5" fill="#ff6a3d"/><circle cx="24" cy="50" r="7.5" fill="#f5f8ff"/><circle cx="38" cy="74" r="7.5" fill="#f5f8ff"/><circle cx="64" cy="74" r="7.5" fill="#f5f8ff"/><path d="M47 37.5v25l22-12.5z" fill="#ff6a3d"/></svg>
           <h1 class="sp-title">Streamer Pro&nbsp;<span>4</span><em>BETA</em></h1>
@@ -402,7 +402,6 @@ const ld = {
         <p class="sp-lead">Sales en horizontal y vertical a la vez, guardas la mejor jugada con una tecla y te dice qué calidad aguanta tu internet. Hecho con cariño para gamers, desde Puerto Rico.</p>
         <div class="sp-cta">
           <a class="sp-btn sp-btn-main" href={DESCARGA4}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar gratis <small>v{version4Txt}{rel && ` · ${rel.mb} MB`} · .zip</small></a>
-          <a class="sp-btn" href={RAMA4} target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i> Ver el código</a>
         </div>
         {rel ? (
           <p class="sp-dl">Para Windows 10 y 11 · {rel.mb} MB · <a href="#codigo-abierto">cómo comprobar la descarga</a></p>
@@ -413,7 +412,7 @@ const ld = {
         <ul class="sp-chips">
           <li><i class="fa-solid fa-check" aria-hidden="true"></i> Horizontal + vertical a la vez</li>
           <li><i class="fa-solid fa-check" aria-hidden="true"></i> En español</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Licencia GPL-3.0</li>
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Clips con una tecla</li>
           <li><i class="fa-solid fa-check" aria-hidden="true"></i> Sin anuncios ni rastreo</li>
         </ul>
       </div>
@@ -634,11 +633,39 @@ const ld = {
     </div>
   </section>
 
+  <!-- Privacidad -->
+  <section class="sp-sec" id="privacidad">
+    <div class="sp-wrap">
+      <p class="sp-label">Privacidad</p>
+      <h2 class="sp-h2">Qué datos toca Streamer Pro 4</h2>
+      <p class="sp-sub">Revisado en el código de la beta 6. Nada se manda a Corillo ni a terceros, salvo tu transmisión a la plataforma que escojas y lo que se explica aquí.</p>
+      <div class="sp-cards">
+        {privacidad.map(p => (
+          <div class="sp-card"><i class={`fa-solid ${p.i}`} aria-hidden="true"></i><h3>{p.t}</h3><p>{p.d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="sp-sec sp-faq" id="preguntas">
+    <div class="sp-wrap">
+      <p class="sp-label">Preguntas</p>
+      <h2 class="sp-h2">Lo que más preguntan</h2>
+      {preguntas.map(p => (
+        <details>
+          <summary>{p.q}</summary>
+          <p>{p.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
   <!-- Código abierto y cómo se construye -->
   <section class="sp-sec" id="codigo-abierto">
     <div class="sp-wrap">
-      <p class="sp-label">Código abierto</p>
-      <h2 class="sp-h2">Lo puedes revisar todo</h2>
+      <p class="sp-label">Para los técnicos</p>
+      <h2 class="sp-h2">Cómo se construye cada versión</h2>
       <p class="sp-sub">El código, las pruebas y la forma en que se construye cada versión están a la vista en GitHub. Ningún archivo que bajas de aquí se compila a mano en una computadora: lo hace GitHub, desde el código público.</p>
       <div class="sp-oss">
         <div>
@@ -688,34 +715,6 @@ const ld = {
         <h3>Privacidad</h3>
         <p>Este programa no envía información a otros sistemas en la red salvo lo que el usuario pide (su transmisión, la prueba de conexión) y lo que se explica en <a href="#privacidad">Privacidad</a>: buscar versiones nuevas en GitHub y la lista de servicios del motor de OBS.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- Privacidad -->
-  <section class="sp-sec" id="privacidad">
-    <div class="sp-wrap">
-      <p class="sp-label">Privacidad</p>
-      <h2 class="sp-h2">Qué datos toca Streamer Pro 4</h2>
-      <p class="sp-sub">Revisado en el código de la beta 6. Nada se manda a Corillo ni a terceros, salvo tu transmisión a la plataforma que escojas y lo que se explica aquí.</p>
-      <div class="sp-cards">
-        {privacidad.map(p => (
-          <div class="sp-card"><i class={`fa-solid ${p.i}`} aria-hidden="true"></i><h3>{p.t}</h3><p>{p.d}</p></div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Preguntas -->
-  <section class="sp-sec sp-faq" id="preguntas">
-    <div class="sp-wrap">
-      <p class="sp-label">Preguntas</p>
-      <h2 class="sp-h2">Lo que más preguntan</h2>
-      {preguntas.map(p => (
-        <details>
-          <summary>{p.q}</summary>
-          <p>{p.a}</p>
-        </details>
-      ))}
     </div>
   </section>
 
