@@ -120,6 +120,7 @@ const preguntas = [
   { q: 'Windows dice que es una app desconocida. ¿Es seguro?', a: 'Sale ese aviso porque el programa todavía no está firmado con un certificado. Bájalo solo de esta página o de GitHub; si quieres, compara su SHA-256 (está en la sección Código abierto). Estamos solicitando la firma de código gratuita para proyectos de código abierto.' },
   { q: '¿Funciona con juegos con anticheat?', a: 'Usa la misma captura de juego de OBS Studio, en su modo compatible con anticheat. Lo hemos usado en partidas de Battlefield 6 y Bodycam sin problemas.' },
   { q: '¿Puedo transmitir a TikTok?', a: 'Sí, como destino del vertical, si TikTok te da servidor y clave. TikTok no se los da a todas las cuentas; si la tuya no los tiene, todavía no se puede desde Streamer Pro.' },
+  { q: '¿Funciona con Stream Deck?', a: 'Sí. El plugin viene incluido desde la beta 12, con 14 botones. Se instala desde Ajustes → «Stream Deck y botoneras» → «Instalar en mi Stream Deck». Necesitas el programa de Stream Deck de Elgato. Si ya tenías el plugin, después de actualizar toca ese botón otra vez para ponerlo al día. Si no usas Stream Deck, no tienes que hacer nada.' },
   { q: '¿Dónde quedan mis grabaciones y clips?', a: 'En tu PC, en la carpeta Videos\\Streamer Pro (la puedes cambiar en Ajustes → Grabar en esta PC). Nunca se sube nada.' },
   { q: '¿Qué datos envía el programa?', a: 'Tu transmisión va solo a la plataforma que escojas. Además, al abrir consulta en GitHub si hay versión nueva y el motor de OBS baja su lista de servicios de obsproject.com. No tiene cuenta, analítica ni rastreo. El detalle está en la sección Privacidad de esta página.' },
   { q: 'Dice beta. ¿Es estable?', a: 'Sí. Es beta porque sigue creciendo, no porque falle. Cada cambio se prueba transmitiendo de verdad antes de salir, y mejora cada semana: te avisa para ponerte al día con un clic.' },
@@ -628,8 +629,6 @@ const ld = {
       <h2 class="sp-h2">Lo que viene</h2>
       <p class="sp-sub">Todavía no está, pero ya se está trabajando. Sale cuando esté listo y estable, sin fecha prometida.</p>
       <div class="sp-cards">
-        <div class="sp-card sp-soon"><i class="fa-solid fa-table-cells" aria-hidden="true"></i><h3>Stream Deck</h3><p>Un plugin para cambiar escenas, silenciar el micrófono, grabar o guardar un clip desde los botones.</p></div>
-        <div class="sp-card sp-soon"><i class="fa-solid fa-bookmark" aria-hidden="true"></i><h3>Marcadores</h3><p>Marca la jugada con una tecla y la encuentras fácil después.</p></div>
         <div class="sp-card sp-soon"><i class="fa-solid fa-microphone-lines" aria-hidden="true"></i><h3>Voz lista con un clic</h3><p>Tu micrófono claro y parejo, sin ruido, con un solo clic.</p></div>
       </div>
     </div>
