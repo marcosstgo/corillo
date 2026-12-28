@@ -8,6 +8,7 @@ Antes se llamaba corillo-telegram: el flujo de solicitudes por bot de Telegram, 
 Desde el 27-dic-2026 cada cuenta creada le llega a Marcos por DM (avisar.py), sin el correo ni la contraseña.
 """
 import asyncio, os, re, time, secrets
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import httpx
 from dotenv import load_dotenv
@@ -150,8 +151,11 @@ async def register(req: RegisterRequest, request: Request):
         params={"filter": f'key="{handle}" || email="{req.email.strip()}"'},
     )
     if dup.status_code == 200 and dup.json().get("items"):
+        items = [i for i in dup.json()["items"] if not await _liberar_si_abandonada(i, headers)]
+    else:
+        items = []
+    if items:
         # Si las dos cosas chocan (mismo canal y mismo correo), se dice lo del correo: esa persona ya tiene cuenta.
-        items = dup.json()["items"]
         if any((i.get("email") or "").lower() == req.email.strip().lower() for i in items):
             raise HTTPException(status_code=409, detail="Ya hay una cuenta con ese correo: entra o recupera tu contraseña.")
         raise HTTPException(status_code=409, detail="Ese nombre de canal ya está en uso, escoge otro.")
@@ -198,6 +202,33 @@ async def register(req: RegisterRequest, request: Request):
 
     asyncio.create_task(_avisar_cuenta_nueva(handle, req.nombre, req.contenido))
     return {"ok": True}
+
+
+LIBERAR_DIAS = 7
+
+
+async def _liberar_si_abandonada(rec: dict, headers: dict) -> bool:
+    """27-dic-2026 (decisión de Marcos, caso znstar): una cuenta que nunca confirmó el correo, nunca se activó ni
+    transmitió y tiene más de 7 días se borra para liberar su canal y su correo. Devuelve True si se borró.
+    Las cuentas de antes del campo «created» (vacío) cuentan como viejas: las únicas sin confirmar eran de noviembre."""
+    if rec.get("verified") or rec.get("active") or rec.get("first_live_at") or rec.get("last_login"):
+        return False
+    creado = (rec.get("created") or "").strip()
+    if creado:
+        try:
+            t = datetime.fromisoformat(creado.replace("Z", "+00:00").replace(" ", "T"))
+        except ValueError:
+            return False
+        if datetime.now(timezone.utc) - t < timedelta(days=LIBERAR_DIAS):
+            return False
+    try:
+        r = await _http.delete(f"{PB_URL}/api/collections/streamers/records/{rec['id']}", headers=headers)
+    except Exception:
+        return False
+    if r.status_code in (200, 204):
+        print(f"cuenta sin confirmar liberada: {rec.get('key')}", flush=True)
+        return True
+    return False
 
 
 def _una_linea(t: str, largo: int) -> str:
