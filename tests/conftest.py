@@ -16,3 +16,4 @@ os.environ["MERCADO_ADMINS"] = "admin_test"
 os.environ["MERCADO_MAX_ACTIVOS"] = "3"
 os.environ["MERCADO_MAX_CREA_HORA"] = "50"
 os.environ["MERCADO_REBUILD"] = ""          # las pruebas nunca recompilan el sitio
+os.environ["MERCADO_ACTIVO"] = "1"          # apagado en producción desde el 28-dic-2026; las pruebas lo siguen probando

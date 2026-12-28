@@ -5,12 +5,8 @@ import OfertaCard from '../../components/OfertaCard.astro';
 import GratisCard from '../../components/GratisCard.astro';
 import HwCard from '../../components/HwCard.astro';
 import { loadOfertas, allFree, LISTAS, fmtDay, fmtStamp, offersJsonLd, type Deal } from '../../data/ofertas';
-import { loadMercado } from '../../data/mercado';
-import { traductor } from '../../i18n';
 
 const D = loadOfertas();
-const M = await loadMercado();
-const tm = traductor('es');
 const free = allFree(D);
 const stamp = D.updatedAt ? fmtStamp(D.updatedAt) : null;
 const nAll = D.steam.length + D.gog.length + D.humble.length + D.fanatical.length + D.gmg.length + D.gamersgate.length;
@@ -100,7 +96,6 @@ const tileBlurb: Record<string, string> = {
         {D.equipo.length > 0 && <a class="of-tile" href="/ofertas/equipo/"><em>{D.equipo.length} ofertas</em><b>Equipo gamer</b><span>Monitores, gráficas, laptops y controles que llegan a PR.</span></a>}
         {D.consola.length > 0 && <a class="of-tile" href="/ofertas/consolas/"><em>{D.consola.length} ofertas</em><b>Juegos de consola</b><span>PlayStation, Xbox y Nintendo Switch.</span></a>}
         <a class="of-tile" href="/equipo/"><em>Guías de compra</em><b>Equipo recomendado</b><span>Webcams, micrófonos, capture cards y más para streaming.</span></a>
-        <a class="of-tile" href="/mercado/"><em>{M.total ? tm('mercado.tile_em', { n: M.total }) : tm('mercado.tile_em_cero')}</em><b>Mercado</b><span>{tm('mercado.tile')}</span></a>
       </div>
     </section>
 

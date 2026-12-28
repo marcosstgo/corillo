@@ -13,3 +13,9 @@
 /reels /vods/ 301
 /reels/ /vods/ 301
 /reels/* /vods/ 301
+
+# El Mercado salió del sitio el 28-dic-2026 (código guardado en la marca mercado-guardado-28dic)
+/mercado /  301
+/mercado/* /  301
+/en/mercado /  301
+/en/mercado/* /  301

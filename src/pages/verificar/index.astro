@@ -146,16 +146,8 @@ async function confirmar() {
   }
   if (res.ok) {
     mostrar(successState);
-    // Si la cuenta se creó desde el Mercado, llevarla a publicar (no al panel de streaming).
-    try {
-      const destino = localStorage.getItem('corillo-destino');
-      if (destino && /^\/(en\/)?mercado\/vender\/$/.test(destino)) {
-        localStorage.removeItem('corillo-destino');
-        document.getElementById('successText')!.textContent = 'Tu cuenta ya está activa. Entra con tu correo y tu contraseña para publicar en el Mercado.';
-        document.getElementById('successBtn')!.setAttribute('href', destino);
-        document.getElementById('successBtnText')!.textContent = 'Ir a vender';
-      }
-    } catch {}
+    // El Mercado salió del sitio el 28-dic-2026: limpiar un destino viejo que haya quedado guardado.
+    try { localStorage.removeItem('corillo-destino'); } catch {}
   } else if (res.status >= 500 || res.status === 429) {
     mostrar(netState);
   } else {
