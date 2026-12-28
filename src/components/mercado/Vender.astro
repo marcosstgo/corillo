@@ -32,7 +32,7 @@ const cats = CATEGORIAS.map(c => ({ slug: c.slug, nombre: c[lang], sub: c.sub.ma
         <label>{t('mercado.password')}<input name="password" type="password" required autocomplete="current-password" /></label>
         <p class="mk-out" role="status" hidden></p>
         <button class="of-go" type="submit">{t('comun.entrar')}</button>
-        <p class="of-meta">{t('mercado.sin_cuenta')} <a href={`/join/?para=mercado&lang=${lang}`} style="color:var(--h2-bone)">{t('comun.crear_cuenta')}</a> · <a href="/perfil/reset/" style="color:var(--h2-bone)">{t('mercado.olvide')}</a></p>
+        <p class="of-meta">{t('mercado.sin_cuenta')} <a href={`/join/?para=mercado&lang=${lang}`} style="color:var(--h2-bone)">{t('comun.crear_cuenta')}</a> · <a href="/perfil/?olvide=1" style="color:var(--h2-bone)">{t('mercado.olvide')}</a></p>
       </form>
     </section>
 

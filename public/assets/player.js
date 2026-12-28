@@ -16,11 +16,44 @@ const __inStaticList = __knownChannels.has(__rawChannel);
 if (!__validFormat) {
   location.replace('/_404/');
 } else if (!__inStaticList) {
-  // Canal no en la lista estática — verificar via API (streamers nuevos en PocketBase)
-  fetch('https://api.corillo.live/api/profile/' + encodeURIComponent(__rawChannel), { signal: AbortSignal.timeout(5000) })
-    .then(r => { if (!r.ok) { location.replace('/_404/'); return null; } return r.json(); })
-    .then(d => { if (d && d.nuevo) { window.__canalNuevo = d.name || d.display_name || __rawChannel; window.__marcarNuevo?.(); } })
-    .catch(() => {});
+  // Canal no en la lista estática — verificar via API (streamers nuevos en PocketBase).
+  // Solo un 404 de verdad manda a /_404/. Si la API falla (5xx, sin conexión, tarda), el canal NO se da por
+  // inexistente: se reintenta y se avisa con un botón (antes cualquier error mandaba a «no existe»; 27-dic-2026).
+  let __perfilIntentos = 0;
+  const __avisoPerfil = (mostrar) => {
+    let el = document.getElementById('canalAvisoRed');
+    if (!mostrar) { if (el) el.remove(); return; }
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'canalAvisoRed';
+      el.setAttribute('role', 'status');
+      el.style.cssText = 'position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:9999;max-width:calc(100vw - 24px);' +
+        'display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;background:#0b1d57;color:#f5f8ff;' +
+        'border:1px solid rgba(245,248,255,.18);box-shadow:0 8px 30px rgba(0,0,0,.35);font:500 .9rem/1.35 system-ui,sans-serif';
+      el.innerHTML = '<span>No pudimos cargar la información de este canal.</span>' +
+        '<button type="button" style="flex-shrink:0;padding:6px 12px;border-radius:8px;border:0;background:#ff6a3d;color:#06143f;font-weight:700;cursor:pointer">Reintentar</button>';
+      el.querySelector('button').addEventListener('click', () => { __perfilIntentos = 0; __verificarPerfil(); });
+      document.body.appendChild(el);
+    }
+  };
+  const __verificarPerfil = () => {
+    fetch('https://api.corillo.live/api/profile/' + encodeURIComponent(__rawChannel), { signal: AbortSignal.timeout(6000) })
+      .then(r => {
+        if (r.status === 404) { location.replace('/_404/'); return null; }
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      })
+      .then(d => {
+        __avisoPerfil(false);
+        if (d && d.nuevo) { window.__canalNuevo = d.name || d.display_name || __rawChannel; window.__marcarNuevo?.(); }
+      })
+      .catch(() => {
+        __perfilIntentos++;
+        if (__perfilIntentos < 3) setTimeout(__verificarPerfil, 1500 * __perfilIntentos);
+        else __avisoPerfil(true);
+      });
+  };
+  __verificarPerfil();
 }
 window.channel = __validFormat ? __rawChannel : '';
 

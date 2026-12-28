@@ -143,6 +143,7 @@ import { version } from '../../../version.json';
         <div class="canal-acciones">
           <div class="ch-links crl-player-links" id="chLinks"></div>
           <button type="button" class="canal-avisame" id="canalAvisame" hidden></button>
+          <p class="canal-avisame-msg" id="canalAvisameMsg" role="status" aria-live="polite" hidden></p>
         </div>
       </div>
     </div>
@@ -287,71 +288,141 @@ import { version } from '../../../version.json';
 })();
 </script>
 <script is:inline>
+// Avísame (push) — por canal (27-dic-2026). El estado sale de la API (¿este navegador tiene avisos de ESTE canal?),
+// y al quitarlo se borra solo el de este canal; la suscripción del navegador se cancela solo si no le queda ninguno.
 (async () => {
-  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
   const ch = location.pathname.split('/').filter(Boolean)[0] || '';
   if (!ch) return;
+  const API = 'https://api.corillo.live/api';
+  const btn = document.getElementById('notifyNavBtn');
+  const av  = document.getElementById('canalAvisame');
+  const msgEl = document.getElementById('canalAvisameMsg');
+  if (!btn) return;
+
+  let toastT = null;
+  function aviso(texto, tipo) {
+    if (msgEl) {
+      msgEl.textContent = texto || '';
+      msgEl.hidden = !texto;
+      msgEl.classList.toggle('err', tipo === 'err');
+    }
+    // Si el mensaje junto al botón no se ve (canal en vivo: el botón grande se esconde), sale como aviso flotante.
+    if (texto && (!msgEl || !msgEl.offsetParent)) {
+      let t = document.getElementById('avisoPushToast');
+      if (!t) {
+        t = document.createElement('div'); t.id = 'avisoPushToast'; t.setAttribute('role', 'status');
+        t.style.cssText = 'position:fixed;left:50%;top:72px;transform:translateX(-50%);z-index:9999;max-width:min(420px,calc(100vw - 24px));' +
+          'padding:10px 14px;border-radius:12px;background:#0b1d57;color:#f5f8ff;border:1px solid rgba(245,248,255,.18);' +
+          'box-shadow:0 8px 30px rgba(0,0,0,.35);font:500 .9rem/1.4 system-ui,sans-serif';
+        document.body.appendChild(t);
+      }
+      t.textContent = texto; t.style.display = '';
+      clearTimeout(toastT); toastT = setTimeout(() => { t.style.display = 'none'; }, 7000);
+    }
+  }
+
+  function pintar(activo) {
+    btn.innerHTML = activo ? '<i class="fa-solid fa-bell"></i>' : '<i class="fa-regular fa-bell"></i>';
+    btn.title = activo ? 'Quitar avisos de este canal' : 'Avísame cuando salga en vivo';
+    btn.classList.toggle('active', activo);
+    btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    if (av) {
+      av.hidden = false; av.classList.toggle('activo', activo);
+      av.innerHTML = activo ? '<i class="fa-solid fa-bell"></i> Te avisamos' : '<i class="fa-regular fa-bell"></i> Avísame cuando salga en vivo';
+      av.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    }
+  }
+
+  // ¿El navegador puede recibir avisos? En iPhone/iPad solo desde la app instalada en la pantalla de inicio.
+  const esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const instalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const soporta = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  if (!soporta) {
+    btn.style.display = ''; pintar(false);
+    const explicar = () => aviso(esIOS && !instalada
+      ? 'En iPhone, añade Corillo a tu pantalla de inicio para recibir avisos: toca Compartir y luego «Añadir a pantalla de inicio». Después abre Corillo desde ese ícono.'
+      : 'Este navegador no permite avisos. Prueba con Chrome, Edge, Firefox o Safari actualizados.', 'err');
+    btn.addEventListener('click', explicar);
+    av?.addEventListener('click', explicar);
+    return;
+  }
 
   function urlB64ToUint8Array(b64) {
     const pad = '='.repeat((4 - b64.length % 4) % 4);
     const raw = atob((b64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
     return Uint8Array.from([...raw].map(c => c.charCodeAt(0)));
   }
+  async function llamar(method, path, body) {
+    const r = await fetch(API + path, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(8000) });
+    let d = null; try { d = await r.json(); } catch {}
+    if (!r.ok) { const e = new Error('api'); e.status = r.status; e.detail = d && typeof d.detail === 'string' ? d.detail : ''; throw e; }
+    return d || {};
+  }
 
   let reg, vapidKey;
   try {
     reg = await navigator.serviceWorker.register('/sw.js');
-    const r = await fetch('https://api.corillo.live/api/push-config');
-    if (!r.ok) return;
-    vapidKey = (await r.json()).public_key;
-  } catch(e) { return; }
-  if (!vapidKey) return;
-
-  const btn = document.getElementById('notifyNavBtn');
-  if (!btn) return;
-  btn.style.display = '';
-
-  async function refreshBtn() {
-    const sub = await reg.pushManager.getSubscription();
-    const active = !!sub;
-    btn.innerHTML = active
-      ? '<i class="fa-solid fa-bell"></i>'
-      : '<i class="fa-regular fa-bell"></i>';
-    btn.title = active ? 'Desactivar notificaciones' : 'Notificarme cuando esté en vivo';
-    btn.classList.toggle('active', active);
-    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    const av = document.getElementById('canalAvisame');
-    if (av) { av.hidden = false; av.classList.toggle('activo', active); av.innerHTML = active ? '<i class="fa-solid fa-bell"></i> Te avisamos' : '<i class="fa-regular fa-bell"></i> Avísame cuando salga en vivo'; }
+    const r = await fetch(API + '/push-config', { signal: AbortSignal.timeout(6000) });
+    if (r.ok) vapidKey = (await r.json()).public_key;
+  } catch (e) {}
+  btn.style.display = ''; pintar(false);
+  if (!reg || !vapidKey) {
+    const fuera = () => aviso('Los avisos no están disponibles en este momento. Intenta otra vez más tarde.', 'err');
+    btn.addEventListener('click', fuera); av?.addEventListener('click', fuera);
+    return;
   }
-  await refreshBtn();
 
-  document.getElementById('canalAvisame')?.addEventListener('click', () => btn.click());
-  btn.addEventListener('click', async () => {
+  let activo = false;
+  async function estado() {
+    const sub = await reg.pushManager.getSubscription();
+    if (!sub || Notification.permission !== 'granted') { activo = false; pintar(false); return; }
+    try { activo = !!(await llamar('POST', '/subscribe/estado', { channel: ch, endpoint: sub.endpoint })).suscrito; }
+    catch (e) { activo = false; }
+    pintar(activo);
+  }
+  await estado();
+
+  let ocupado = false;
+  async function alternar() {
+    if (ocupado) return;
+    ocupado = true; btn.disabled = true; if (av) av.disabled = true;
+    aviso('');
     try {
-      const sub = await reg.pushManager.getSubscription();
-      if (sub) {
-        await sub.unsubscribe();
-        await fetch('https://api.corillo.live/api/subscribe', {
-          method: 'DELETE',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({ channel: ch, endpoint: sub.endpoint }),
-        });
+      let sub = await reg.pushManager.getSubscription();
+      if (activo && sub) {
+        const d = await llamar('DELETE', '/subscribe', { channel: ch, endpoint: sub.endpoint });
+        // Solo se cancela la suscripción del navegador si ya no tiene avisos de ningún canal.
+        if (!d.canales) { try { await sub.unsubscribe(); } catch (e) {} }
+        activo = false;
+        aviso('Listo, ya no te avisamos de este canal.');
       } else {
+        if (Notification.permission === 'denied') {
+          aviso('Bloqueaste los avisos de corillo.live en este navegador. Para activarlos, permítelos en la configuración del sitio (el candado junto a la dirección) y vuelve a intentar.', 'err');
+          return;
+        }
         const perm = await Notification.requestPermission();
-        if (perm !== 'granted') return;
-        const newSub = await reg.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: urlB64ToUint8Array(vapidKey),
-        });
-        await fetch('https://api.corillo.live/api/subscribe', {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({ channel: ch, subscription: newSub.toJSON() }),
-        });
+        if (perm !== 'granted') {
+          aviso(perm === 'denied'
+            ? 'No diste permiso para los avisos. Si cambias de idea, permítelos en la configuración del sitio (el candado junto a la dirección).'
+            : 'Para avisarte necesitamos tu permiso. Toca el botón otra vez y escoge «Permitir».', 'err');
+          return;
+        }
+        if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(vapidKey) });
+        await llamar('POST', '/subscribe', { channel: ch, subscription: sub.toJSON() });
+        activo = true;
+        aviso('Listo. Te avisamos cuando este canal salga en vivo.');
       }
-    } catch(e) {}
-    await refreshBtn();
-  });
+    } catch (e) {
+      aviso(e && e.detail ? e.detail
+        : e && e.status === 429 ? 'Hiciste muchos cambios seguidos. Espera unos minutos e intenta otra vez.'
+        : 'No pudimos guardar el cambio. Revisa tu conexión e intenta otra vez.', 'err');
+    } finally {
+      ocupado = false; btn.disabled = false; if (av) av.disabled = false;
+      pintar(activo);
+    }
+  }
+  btn.addEventListener('click', alternar);
+  av?.addEventListener('click', alternar);
 })();
 </script>
 <script is:inline src={`/assets/player.js?v=${version}`}></script>

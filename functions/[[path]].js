@@ -110,8 +110,8 @@ export async function onRequest({ request, env }) {
   const player = await env.ASSETS.fetch(new URL('/player/', url));
   const p = await perfil(m[1]);
   let html = conPerfil(await player.text(), p === 'no' ? null : p).replaceAll('__CHANNEL__', m[1]);
-  // Canal que no existe (/loquesea/): Google no la guarda. Sigue con 200 porque la API también da 404 si PocketBase falla un momento,
-  // y un canal real no debe salir como inexistente; el navegador ya manda a /_404/ cuando confirma que no existe (player.js).
+  // Canal que no existe (/loquesea/): Google no la guarda. Sigue con 200 por si acaso (antes la API también daba 404 cuando
+  // PocketBase fallaba; desde el 27-dic-2026 da 503); el navegador manda a /_404/ solo con un 404 de verdad (player.js).
   if (p === 'no') html = html.replace('</head>', '<meta name="robots" content="noindex"></head>');
   return new Response(html, { headers: conSeguridad(new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' })) });
 }

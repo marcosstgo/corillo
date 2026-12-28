@@ -3,7 +3,8 @@ corillo-auth — servicio minimalista de autenticación RTMP para MediaMTX.
 Solo hace una cosa: validar stream keys contra PocketBase.
 Puerto 3002. Sin dependencias del bot de chat.
 """
-import hmac, os, re, time
+import hmac, json, os, re, time
+from pathlib import Path
 from urllib.parse import parse_qs
 import httpx
 from dotenv import load_dotenv
@@ -43,6 +44,7 @@ LOCAL      = ("127.0.0.1", "::1")
 async def startup():
     global _http
     _http = httpx.AsyncClient(timeout=5.0)
+    _cargar_rechazos()
 
 
 @app.on_event("shutdown")
@@ -63,30 +65,128 @@ async def _admin_token() -> str:
     return token
 
 
-async def _validate(channel: str, secret: str) -> bool:
+async def _pb_get(url: str, **kw) -> httpx.Response:
+    """GET a PocketBase con el token de superusuario. Si contesta 401/403 (token vencido o revocado), se olvida el
+    token y se repite una vez con uno nuevo (igual que _pb() de api/mercado.py; auditoría de flujos, 27-dic-2026)."""
+    r = await _http.get(url, headers={"Authorization": await _admin_token()}, **kw)
+    if r.status_code in (401, 403):
+        _pb_token.update({"token": "", "ts": 0.0})
+        r = await _http.get(url, headers={"Authorization": await _admin_token()}, **kw)
+    return r
+
+
+# ── Último rechazo por canal (27-dic-2026) ──
+# Para que /perfil/ le diga al streamer por qué OBS no conecta. Se guarda el motivo y la hora, NUNCA la clave.
+# En memoria y copiado a un archivo pequeño (sobrevive un reinicio).
+RECHAZOS_FILE = Path(os.environ.get("RECHAZOS_FILE", Path(__file__).resolve().parent / "rechazos.json"))
+MOTIVOS = {
+    "sin_clave":      "no se envió ninguna clave",
+    "clave":          "clave incorrecta",
+    "inactiva":       "la cuenta no está activa",
+    "no_existe":      "ese canal no existe",
+    "duplicado":      "hay más de una cuenta con ese canal",
+    "sin_stream_key": "la cuenta no tiene clave de transmisión",
+    "error":          "no pudimos comprobar la clave (falla del servidor)",
+}
+_rechazos: dict = {}
+
+
+def _cargar_rechazos():
+    try:
+        datos = json.loads(RECHAZOS_FILE.read_text())
+        if isinstance(datos, dict):
+            _rechazos.update({k: v for k, v in datos.items() if isinstance(v, dict) and v.get("motivo") in MOTIVOS})
+    except Exception:
+        pass
+
+
+def _anotar_rechazo(channel: str, motivo: str, ip: str = ""):
+    print(f"[auth] publicación rechazada canal={channel} motivo={motivo} ip={ip}", flush=True)
+    if not CANAL_RE.match(channel):
+        return
+    _rechazos[channel] = {"motivo": motivo, "texto": MOTIVOS[motivo], "ts": time.time()}
+    if len(_rechazos) > 2000:   # acotado: se quedan los más recientes
+        for k, _ in sorted(_rechazos.items(), key=lambda kv: kv[1]["ts"])[:500]:
+            _rechazos.pop(k, None)
+    # A disco a lo más cada 10 s: una ráfaga de claves malas no escribe el archivo en cada intento (revisión de DeepSeek).
+    if time.time() - _rechazos_guardado[0] < 10:
+        return
+    _rechazos_guardado[0] = time.time()
+    try:
+        tmp = RECHAZOS_FILE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(_rechazos))
+        tmp.replace(RECHAZOS_FILE)
+    except Exception:
+        pass
+
+
+_rechazos_guardado = [0.0]
+
+
+async def _validate(channel: str, secret: str) -> tuple[bool, str]:
+    """(válida, motivo del rechazo). El motivo es una llave de MOTIVOS ('' si es válida)."""
     now = time.time()
     cached = _key_cache.get(channel)
     if cached and now - cached["ts"] < KEY_CACHE_TTL:
-        return hmac.compare_digest(cached["stream_key"], secret)
+        ok = bool(cached["stream_key"]) and hmac.compare_digest(cached["stream_key"], secret)
+        return ok, "" if ok else ("clave" if cached["stream_key"] else "sin_stream_key")
     try:
-        token = await _admin_token()
-        r = await _http.get(
+        # Sin filtrar por active: así se distingue «cuenta no activa» de «canal no existe» al explicarle al streamer.
+        r = await _pb_get(
             f"{PB_URL}/api/collections/streamers/records",
-            headers={"Authorization": token},
-            params={"filter": f'key="{channel}" && active=true', "fields": "key,stream_key"},
+            params={"filter": f'key="{channel}"', "fields": "key,stream_key,active"},
         )
+        if r.status_code != 200:
+            return False, "error"
         items = r.json().get("items", [])
         # 1-nov-2026 (auditoría): exactamente un canal con ese key. Si hubiera dos (antes se podía), no se adivina
         # cuál es el bueno: se rechaza y se avisa en el log.
+        if not items:
+            return False, "no_existe"
         if len(items) != 1:
-            if items:
-                print(f"[auth] {len(items)} registros con key={channel!r}: publicación rechazada", flush=True)
-            return False
+            print(f"[auth] {len(items)} registros con key={channel!r}: publicación rechazada", flush=True)
+            return False, "duplicado"
+        if not items[0].get("active"):
+            return False, "inactiva"
         sk = items[0].get("stream_key", "")
         _key_cache[channel] = {"stream_key": sk, "ts": now}
-        return bool(sk) and hmac.compare_digest(sk, secret)
+        if not sk:
+            return False, "sin_stream_key"
+        ok = hmac.compare_digest(sk, secret)
+        return ok, "" if ok else "clave"
     except Exception:
-        return False
+        return False, "error"
+
+
+def _interna(request: Request) -> bool:
+    """Solo corillo-api en el mismo VPS (sale por 10.77.0.1 o localhost). corillo-server (10.77.0.2) no entra."""
+    host = request.client.host if request.client else ""
+    return host in ("127.0.0.1", "::1", "10.77.0.1")
+
+
+@app.post("/internal/olvidar")
+async def internal_olvidar(request: Request):
+    """corillo-api lo llama al regenerar la clave: la vieja deja de valer ya y la nueva funciona sin esperar 60 s."""
+    if not _interna(request):
+        return Response(status_code=403)
+    try:
+        channel = str((await request.json()).get("channel", ""))
+    except Exception:
+        channel = ""
+    if not CANAL_RE.match(channel):
+        return Response(status_code=400)
+    _key_cache.pop(channel, None)
+    _rechazos.pop(channel, None)   # el rechazo viejo ya no explica nada con la clave nueva
+    return {"ok": True}
+
+
+@app.get("/internal/rechazo/{channel}")
+async def internal_rechazo(channel: str, request: Request):
+    if not _interna(request):
+        return Response(status_code=403)
+    if not CANAL_RE.match(channel):
+        return Response(status_code=400)
+    return {"rechazo": _rechazos.get(channel)}
 
 
 @app.post("/auth")
@@ -127,15 +227,19 @@ async def mtx_auth(request: Request):
     if action == "publish":
         params  = parse_qs(query.lstrip("?"))
         secret  = (params.get("secret") or params.get("pass") or [None])[0]
-        if not secret:
-            return Response(status_code=401)
         channel = path.removeprefix("live/").split("?")[0]
         vertical = VERTICAL_RE.match(path)
         if vertical:
             channel = vertical.group(1)   # la clave que vale es la del canal, no la de "<canal>_v"
         if not CANAL_RE.match(channel):
+            print(f"[auth] publicación rechazada: path inválido ip={ip}", flush=True)
             return Response(status_code=401)
-        valid   = await _validate(channel, secret)
+        if not secret:
+            _anotar_rechazo(channel, "sin_clave", ip)
+            return Response(status_code=401)
+        valid, motivo = await _validate(channel, secret)
+        if not valid:
+            _anotar_rechazo(channel, motivo or "clave", ip)
         return Response(status_code=200 if valid else 401)
 
     return Response(status_code=401)

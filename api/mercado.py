@@ -25,6 +25,8 @@ PB_PUBLIC_URL = os.environ.get("PB_PUBLIC_URL", PB_URL)  # links de archivos que
 REPO = Path(os.environ.get("CORILLO_REPO", "/var/www/stream"))
 ADMINS = {k.strip() for k in os.environ.get("MERCADO_ADMINS", "").split(",") if k.strip()}
 AVISO_EMAIL = os.environ.get("MERCADO_AVISO_EMAIL", "hello@marcossantiago.com")   # aviso de cada anuncio nuevo
+# DM a Marcos por cada reporte (27-dic-2026). Mismo avisar.py que corillo-cuentas (~/avisar.py en corillo-vps).
+AVISAR_PY = os.environ.get("AVISAR_PY", str(Path.home() / "avisar.py"))
 SITIO = os.environ.get("CORILLO_SITIO", "https://corillo.live")
 
 MAX_ACTIVOS = int(os.environ.get("MERCADO_MAX_ACTIVOS", "15"))   # anuncios no vendidos por vendedor
@@ -365,10 +367,17 @@ async def _recompilar():
         pass
 
 
+_token_desde = {"token": "", "ts": 0.0}
+
+
 async def _pb(method: str, url: str, **kw) -> httpx.Response:
     token = await _admin_token()
+    if token != _token_desde["token"]:
+        _token_desde.update({"token": token, "ts": time.time()})
     r = await _get_http().request(method, url, headers={"Authorization": token}, **kw)
-    if r.status_code in (401, 403):     # token de superusuario vencido o revocado (PB lo trata como invitado): uno nuevo y reintento
+    # Token de superusuario vencido o revocado (PB lo trata como invitado): uno nuevo y reintento. Las listas dan 401/403;
+    # ver/editar un registro da 404 (27-dic-2026): ese solo se reintenta si el token tiene más de 5 min.
+    if r.status_code in (401, 403) or (r.status_code == 404 and time.time() - _token_desde["ts"] > 300):
         _olvidar_token()
         token = await _admin_token()
         r = await _get_http().request(method, url, headers={"Authorization": token}, **kw)
@@ -776,9 +785,15 @@ async def contactar(aid: str, request: Request):
     email = body.email.lower()
     if await _bloqueado("ip", ip) or await _bloqueado("email", email):
         raise HTTPException(403, "No puedes enviar mensajes en el Mercado.")
-    if await _contar("mercado_mensajes", f'ip="{_esc(ip)}" && created>="{_ts(timedelta(hours=1))}"') >= MAX_MSG_IP_HORA:
+    # Solo cuentan los mensajes que sí salieron (enviado=true): si Mailgun falló, la persona puede volver a intentar
+    # sin que el intento fallido le gaste el límite (auditoría de flujos, 27-dic-2026).
+    # Techo de intentos totales (enviados o no): si Mailgun falla, contar solo los enviados dejaría el formulario sin
+    # límite (revisión de DeepSeek, PR #21).
+    if await _contar("mercado_mensajes", f'ip="{_esc(ip)}" && created>="{_ts(timedelta(hours=1))}"') >= MAX_MSG_IP_HORA * 3:
         raise HTTPException(429, "Enviaste varios mensajes seguidos. Espera un rato e intenta de nuevo.")
-    if await _contar("mercado_mensajes", f'ip="{_esc(ip)}" && anuncio="{aid}" && created>="{_ts(timedelta(days=1))}"') >= MAX_MSG_IP_ANUNCIO_DIA:
+    if await _contar("mercado_mensajes", f'ip="{_esc(ip)}" && enviado=true && created>="{_ts(timedelta(hours=1))}"') >= MAX_MSG_IP_HORA:
+        raise HTTPException(429, "Enviaste varios mensajes seguidos. Espera un rato e intenta de nuevo.")
+    if await _contar("mercado_mensajes", f'ip="{_esc(ip)}" && anuncio="{aid}" && enviado=true && created>="{_ts(timedelta(days=1))}"') >= MAX_MSG_IP_ANUNCIO_DIA:
         raise HTTPException(429, "Ya le escribiste a este vendedor. Dale tiempo para contestar.")
     hilo = secrets.token_hex(12)
     nombre = _nombre_limpio(body.nombre)
@@ -900,11 +915,72 @@ async def reportar(aid: str, body: ReporteIn, request: Request):
         raise HTTPException(409, "Ya reportaste este anuncio. Lo vamos a revisar.")
     n = await _contar("mercado_reportes", f'anuncio="{aid}" && resuelto=false')
     cambios: dict = {"reportes": n}
-    if n >= REPORTES_PARA_OCULTAR and a.get("moderacion") == "visible":
+    oculto = n >= REPORTES_PARA_OCULTAR and a.get("moderacion") == "visible"
+    if oculto:
         cambios |= {"moderacion": "oculto", "motivo_oculto": f"Oculto automáticamente: {n} reportes"}
     await _pb("PATCH", f"{COL}/mercado_anuncios/records/{aid}", json=cambios)
     _invalidar()
+    asyncio.create_task(_avisar_reporte(a, body.motivo, body.detalle.strip(), n, oculto))
     return {"ok": True, "mensaje": "Gracias. Vamos a revisar el anuncio."}
+
+
+MOTIVOS = {"prohibido": "artículo prohibido", "estafa": "posible estafa", "spam": "spam o repetido",
+           "ofensivo": "contenido ofensivo", "vendido": "ya se vendió", "otro": "otro motivo"}
+
+
+_dm_sem = asyncio.Semaphore(2)   # a lo más 2 avisar.py a la vez: una ráfaga de reportes no llena el VPS de procesos
+
+
+async def _dm_marcos(texto: str):
+    """DM a Marcos por avisar.py (mismo patrón que corillo-cuentas). Nunca lanza ni bloquea la petición."""
+    try:
+        if not os.path.isfile(AVISAR_PY):
+            return
+        async with _dm_sem:
+            await _dm_correr(texto)
+    except Exception:
+        pass
+
+
+async def _dm_correr(texto: str):
+    try:
+        p = await asyncio.create_subprocess_exec("python3", AVISAR_PY, "dm", stdin=asyncio.subprocess.PIPE,
+                                                 stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL)
+        await asyncio.wait_for(p.communicate(texto.encode()), timeout=30)
+    except Exception:
+        pass
+
+
+async def _avisar_reporte(a: dict, motivo: str, detalle: str, n: int, oculto: bool):
+    """Cada reporte le llega a Marcos por DM; si el anuncio se ocultó solo, también al vendedor por correo
+    (auditoría de flujos, 27-dic-2026: antes no se enteraba nadie). Sin la IP ni el correo de quien reporta."""
+    try:
+        url = f"{SITIO}/mercado/a/{a['id']}/"
+        titulo = " ".join((a.get("titulo") or "").split())[:80]
+        lineas = [f"Reporte en el Mercado ({n} sin resolver): {titulo}",
+                  f"Motivo: {MOTIVOS.get(motivo, motivo)}" + (f" — {' '.join(detalle.split())[:200]}" if detalle else ""),
+                  url, f"Revisar: {SITIO}/mercado/moderacion/"]
+        if oculto:
+            lineas.insert(1, f"Se ocultó automáticamente al llegar a {REPORTES_PARA_OCULTAR} reportes.")
+        await _dm_marcos("\n".join(lineas))
+        if not oculto:
+            return
+        vend = (a.get("expand") or {}).get("vendedor") or {}
+        para = (vend.get("email") or "").strip()
+        if not para or not correo.configurado():
+            return
+        parrafos = [
+            f"Tu anuncio «{titulo}» en el Mercado de CORILLO se ocultó temporalmente porque varias personas lo reportaron.",
+            "Mientras tanto no aparece en el Mercado ni en las búsquedas. Un administrador lo va a revisar: si todo está "
+            "en orden, vuelve a aparecer tal como estaba.",
+            "Si crees que es un error o quieres explicar algo, escríbenos a hello@marcossantiago.com con el enlace del anuncio:",
+            url,
+        ]
+        pie = "Recibiste este correo porque tienes un anuncio en el Mercado de CORILLO."
+        await correo.enviar(_get_http(), para, f"Tu anuncio se ocultó: \"{titulo[:60]}\"",
+                            "\n\n".join(parrafos) + "\n\n—\n" + pie, correo.html_simple(parrafos, pie))
+    except Exception:
+        pass
 
 
 # ── Moderación (solo MERCADO_ADMINS) ─────────────────────────────────────────

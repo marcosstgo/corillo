@@ -72,7 +72,7 @@ async def _get_reel(reel_id: str, token: str) -> dict:
     """Obtiene un reel por ID con token admin. Lanza 404 si no existe."""
     r = await _http.get(
         f"{PB_URL}/api/collections/reels/records/{reel_id}",
-        headers={"Authorization": token},
+        auth=_SU,
         params={"fields": "channel,filepath,filename,public"},
     )
     if r.status_code != 200:
@@ -103,6 +103,38 @@ async def _admin_token() -> str:
     return token
 
 
+def _olvidar_token():
+    _pb_token.update({"token": "", "ts": 0.0})
+
+
+def token_sospechoso(status: int, edad_token: float) -> bool:
+    """¿La respuesta de PocketBase puede venir de un token de superusuario que ya no vale? Con un token inválido PB
+    trata la llamada como de un invitado: las listas dan 403, pero ver/editar/borrar un registro da 404 (la regla
+    no deja y PB no dice que existe; medido con PB 0.36.7). Un 404 solo se trata como sospechoso si el token tiene
+    más de 5 minutos, para no pedir uno nuevo con cada 404 de verdad."""
+    return status in (401, 403) or (status == 404 and edad_token > 300)
+
+
+class _Superusuario(httpx.Auth):
+    """Pone el token de superusuario en cada llamada a PocketBase y, si la respuesta indica que el token ya no vale
+    (token_sospechoso), pide uno nuevo y repite la llamada UNA vez. Como _pb() de mercado.py.
+    Antes el token se guardaba 24 h sin revisar: si PocketBase lo invalidaba, la API fallaba hasta reiniciarla
+    (auditoría de flujos, 27-dic-2026). Uso: _http.get(url, auth=_SU)."""
+    requires_request_body = True   # para poder repetir un POST/PATCH con su cuerpo
+
+    async def async_auth_flow(self, request):
+        request.headers["Authorization"] = await _admin_token()
+        edad = time.time() - _pb_token["ts"]
+        response = yield request
+        if token_sospechoso(response.status_code, edad):
+            _olvidar_token()
+            request.headers["Authorization"] = await _admin_token()
+            yield request
+
+
+_SU = _Superusuario()
+
+
 @app.get("/streamers")
 async def get_streamers():
     if not PB_ADMIN_EMAIL or not PB_ADMIN_PASS:
@@ -114,7 +146,7 @@ async def get_streamers():
         token = await _admin_token()
         r = await _http.get(
             f"{PB_URL}/api/collections/streamers/records",
-            headers={"Authorization": token},
+            auth=_SU,
             params={
                 # Sin first_live_at = cuenta que nunca ha transmitido (p. ej. solo vende en el
                 # Mercado): no aparece como canal. Ver pb/migrations/1790300000_*.
@@ -140,12 +172,12 @@ async def get_streamers():
 @app.get("/profile/{key}")
 async def get_profile(key: str):
     if not PB_ADMIN_EMAIL or not PB_ADMIN_PASS:
-        raise HTTPException(status_code=404)
+        raise HTTPException(status_code=503)
     try:
         token = await _admin_token()
         r = await _http.get(
             f"{PB_URL}/api/collections/streamers/records",
-            headers={"Authorization": token},
+            auth=_SU,
             params={
                 # La LISTA de streamers sigue pidiendo first_live_at (ver /streamers); la página del canal no: así el
                 # enlace funciona desde el día uno y dice «todavía no ha transmitido» (1-nov-2026). Las cuentas de
@@ -154,6 +186,8 @@ async def get_profile(key: str):
                 "fields": "id,key,display_name,sub,bio,color,twitch,instagram,tiktok,avatar,panels,stream_title,first_live_at",
             },
         )
+        if r.status_code != 200:
+            raise HTTPException(status_code=503)   # PocketBase falló: el canal puede existir (no es un 404)
         items = r.json().get("items", [])
         if not items:
             raise HTTPException(status_code=404)
@@ -165,7 +199,7 @@ async def get_profile(key: str):
     except HTTPException:
         raise
     except Exception:
-        raise HTTPException(status_code=404)
+        raise HTTPException(status_code=503)   # sin conexión con PocketBase: el player reintenta, no manda a /_404/
 
 
 @app.post("/regen-stream-key")
@@ -189,16 +223,80 @@ async def regen_stream_key(request: Request):
         admin_token = await _admin_token()
         r2 = await _http.patch(
             f"{PB_URL}/api/collections/streamers/records/{record_id}",
-            headers={"Authorization": admin_token},
+            auth=_SU,
             json={"stream_key": new_key, "stream_key_full": f"{handle}?secret={new_key}"},
         )
         if r2.status_code != 200:
             raise HTTPException(status_code=500)
-        return {"stream_key": new_key}
+        # corillo-auth guarda la clave 60 s: se le pide que la olvide para que la vieja deje de valer y la nueva
+        # funcione ya (antes, durante ese minuto, la nueva se rechazaba). No corta el directo que ya está al aire:
+        # la API de MediaMTX solo deja leer desde el VPS (ver infra/nginx/corillo-server/mediamtx-api-tunel.conf).
+        cache_olvidada = await _auth_olvidar(handle)
+        return {"stream_key": new_key, "cache_olvidada": cache_olvidada}
     except HTTPException:
         raise
     except Exception:
         raise HTTPException(status_code=500)
+
+
+# ── corillo-auth (validación de claves, 10.77.0.1:3002 por WireGuard) ──
+AUTH_URL = os.environ.get("AUTH_URL", "http://10.77.0.1:3002")
+
+
+async def _auth_olvidar(channel: str) -> bool:
+    """Le dice a corillo-auth que olvide la clave en caché de ese canal. Nunca lanza."""
+    try:
+        r = await _http.post(f"{AUTH_URL}/internal/olvidar", json={"channel": channel}, timeout=3)
+        return r.status_code == 200
+    except Exception:
+        return False
+
+
+@app.get("/publicacion/rechazo")
+async def publicacion_rechazo(request: Request):
+    """Último intento de transmitir rechazado en el canal de quien pregunta (lo guarda corillo-auth, sin la clave).
+    Lo muestra /perfil/ para que el streamer sepa por qué OBS no conecta."""
+    auth = request.headers.get("Authorization", "")
+    if not auth:
+        raise HTTPException(status_code=401)
+    channel = await _streamer_from_token(auth)
+    try:
+        r = await _http.get(f"{AUTH_URL}/internal/rechazo/{channel}", timeout=3)
+        if r.status_code != 200:
+            return {"rechazo": None, "disponible": False}
+        return {"rechazo": r.json().get("rechazo"), "disponible": True}
+    except Exception:
+        return {"rechazo": None, "disponible": False}
+
+
+_nombres_cache: dict = {"data": None, "ts": 0.0}
+
+
+@app.get("/internal/nombres")
+async def internal_nombres(request: Request):
+    """Canales y nombres visibles de TODAS las cuentas (también las que nunca han transmitido), para que el chat
+    no deje que un anónimo use el nombre de un streamer. Solo llamadas internas (corillo-chat en el mismo VPS)."""
+    if not _es_llamada_interna(request):
+        raise HTTPException(status_code=403)
+    now = time.time()
+    if _nombres_cache["data"] is not None and now - _nombres_cache["ts"] < 120:
+        return _nombres_cache["data"]
+    nombres, pagina = [], 1
+    while pagina <= 20:
+        r = await _http.get(
+            f"{PB_URL}/api/collections/streamers/records",
+            auth=_SU,
+            params={"fields": "key,display_name", "perPage": 500, "page": pagina, "skipTotal": "true"},
+        )
+        if r.status_code != 200:
+            raise HTTPException(status_code=502)
+        items = r.json().get("items", [])
+        nombres += [{"key": i.get("key", ""), "nombre": i.get("display_name", "")} for i in items]
+        if len(items) < 500:
+            break
+        pagina += 1
+    _nombres_cache.update({"data": nombres, "ts": now})
+    return nombres
 
 
 # ── Push notifications ──────────────────────────────────────────────────────
@@ -210,28 +308,131 @@ def push_config():
     return {"public_key": VAPID_PUBLIC_KEY}
 
 
-@app.post("/subscribe")
-async def subscribe(request: Request):
+# Endurecido el 27-dic-2026 (auditoría de flujos): antes /subscribe aceptaba cualquier endpoint (incluso una dirección
+# interna, a la que el servidor después le hacía POST), cualquier canal y sin límite.
+# Solo los servicios de push de los navegadores: Chrome/Edge/Android (FCM), Firefox, Windows y Safari/iPhone.
+PUSH_HOSTS_EXACTOS = {"fcm.googleapis.com", "updates.push.services.mozilla.com", "web.push.apple.com"}
+PUSH_HOSTS_SUFIJOS = (".notify.windows.com", ".push.apple.com")
+MAX_CANALES_POR_ENDPOINT = 50     # un navegador suscrito a más de 50 canales no es una persona
+SUSC_POR_IP = 30                  # altas/bajas por IP en SUSC_VENTANA segundos
+SUSC_VENTANA = 600
+_susc_ip: dict = {}               # ip → [horas de las últimas llamadas]
+
+
+def endpoint_push_valido(endpoint: str) -> bool:
+    """https, puerto 443 y el host de un servicio de push conocido (nunca una IP ni un host interno)."""
+    from urllib.parse import urlsplit
+    if not isinstance(endpoint, str) or len(endpoint) > 1024:
+        return False
+    try:
+        u = urlsplit(endpoint)
+        host = (u.hostname or "").lower()
+        puerto = u.port
+    except ValueError:
+        return False
+    if u.scheme != "https" or u.username or u.password or puerto not in (None, 443):
+        return False
+    return host in PUSH_HOSTS_EXACTOS or any(host.endswith(suf) and len(host) > len(suf) for suf in PUSH_HOSTS_SUFIJOS)
+
+
+def _ip_cliente(request: Request) -> str:
+    """Igual que mercado.ip_cliente: X-Real-IP solo si viene de nginx (localhost)."""
+    h = request.client.host if request.client else ""
+    if h in ("127.0.0.1", "::1"):
+        return request.headers.get("x-real-ip", "").strip() or h
+    return h
+
+
+def _limite_susc(request: Request):
+    ip, ahora = _ip_cliente(request), time.time()
+    if len(_susc_ip) > 5000:   # memoria acotada: se olvidan las IPs viejas
+        for k in [k for k, v in _susc_ip.items() if not v or ahora - v[-1] > SUSC_VENTANA]:
+            _susc_ip.pop(k, None)
+    vistas = [t for t in _susc_ip.get(ip, []) if ahora - t < SUSC_VENTANA]
+    if len(vistas) >= SUSC_POR_IP:
+        raise HTTPException(status_code=429, detail="Demasiados cambios seguidos. Espera unos minutos e intenta otra vez.")
+    vistas.append(ahora)
+    _susc_ip[ip] = vistas
+
+
+async def _leer_susc(request: Request) -> tuple[str, str, dict]:
     try:
         data = await request.json()
-        channel      = data.get("channel", "")
-        subscription = data.get("subscription", {})
-        endpoint     = subscription.get("endpoint", "")
-        if not channel or not endpoint:
-            raise HTTPException(status_code=400)
-        token = await _admin_token()
-        r = await _http.get(
+    except Exception:
+        raise HTTPException(status_code=400)
+    if not isinstance(data, dict):
+        raise HTTPException(status_code=400)
+    channel = str(data.get("channel", "")).strip().lower()
+    sub = data.get("subscription") if isinstance(data.get("subscription"), dict) else {}
+    endpoint = str(data.get("endpoint") or sub.get("endpoint") or "")
+    if not CHANNEL_RE.match(channel) or len(channel) > 40:
+        raise HTTPException(status_code=400, detail="Canal inválido")
+    if not endpoint_push_valido(endpoint):
+        raise HTTPException(status_code=400, detail="Este navegador no tiene un servicio de avisos compatible.")
+    return channel, endpoint, sub
+
+
+async def _susc_de(endpoint: str) -> list[dict]:
+    r = await _http.get(
+        f"{PB_URL}/api/collections/push_subscriptions/records",
+        auth=_SU,
+        params={"filter": f"endpoint={_q(endpoint)}", "perPage": 200, "fields": "id,channel"},
+    )
+    if r.status_code != 200:
+        raise HTTPException(status_code=502)
+    return r.json().get("items", [])
+
+
+async def _canal_existe(channel: str) -> bool:
+    r = await _http.get(
+        f"{PB_URL}/api/collections/streamers/records",
+        auth=_SU,
+        params={"filter": f"key={_q(channel)} && active=true", "fields": "id", "perPage": 1},
+    )
+    if r.status_code != 200:
+        raise HTTPException(status_code=502)
+    return bool(r.json().get("items"))
+
+
+@app.post("/subscribe")
+async def subscribe(request: Request):
+    _limite_susc(request)
+    channel, endpoint, sub = await _leer_susc(request)
+    keys = sub.get("keys") if isinstance(sub.get("keys"), dict) else {}
+    if not keys.get("p256dh") or not keys.get("auth"):
+        raise HTTPException(status_code=400, detail="Suscripción incompleta")
+    try:
+        if not await _canal_existe(channel):
+            raise HTTPException(status_code=404, detail="Ese canal no existe")
+        actuales = await _susc_de(endpoint)
+        if any(i.get("channel") == channel for i in actuales):
+            return {"ok": True, "suscrito": True, "canales": len(actuales)}
+        if len(actuales) >= MAX_CANALES_POR_ENDPOINT:
+            raise HTTPException(status_code=429, detail="Llegaste al máximo de canales con avisos en este navegador.")
+        limpio = {"endpoint": endpoint, "keys": {"p256dh": str(keys["p256dh"])[:200], "auth": str(keys["auth"])[:100]}}
+        if sub.get("expirationTime") is not None:
+            limpio["expirationTime"] = sub.get("expirationTime")
+        r = await _http.post(
             f"{PB_URL}/api/collections/push_subscriptions/records",
-            headers={"Authorization": token},
-            params={"filter": f'endpoint={_q(endpoint)} && channel={_q(channel)}', "perPage": 1},
+            auth=_SU,
+            json={"channel": channel, "endpoint": endpoint, "subscription": json.dumps(limpio)},
         )
-        if not r.json().get("items"):
-            await _http.post(
-                f"{PB_URL}/api/collections/push_subscriptions/records",
-                headers={"Authorization": token},
-                json={"channel": channel, "endpoint": endpoint, "subscription": json.dumps(subscription)},
-            )
-        return {"ok": True}
+        if r.status_code != 200:
+            raise HTTPException(status_code=502)
+        return {"ok": True, "suscrito": True, "canales": len(actuales) + 1}
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=500)
+
+
+@app.post("/subscribe/estado")
+async def subscribe_estado(request: Request):
+    """¿Este navegador (endpoint) tiene avisos de ESTE canal? El botón «Avísame» es por canal, no por navegador."""
+    channel, endpoint, _ = await _leer_susc(request)
+    try:
+        actuales = await _susc_de(endpoint)
+        return {"suscrito": any(i.get("channel") == channel for i in actuales), "canales": len(actuales)}
     except HTTPException:
         raise
     except Exception:
@@ -240,25 +441,23 @@ async def subscribe(request: Request):
 
 @app.delete("/subscribe")
 async def unsubscribe(request: Request):
+    """Borra solo la suscripción de ese canal. Devuelve cuántos canales le quedan al navegador: el navegador solo
+    cancela su suscripción (sub.unsubscribe()) cuando ya no queda ninguno."""
+    _limite_susc(request)
+    channel, endpoint, _ = await _leer_susc(request)
     try:
-        data     = await request.json()
-        channel  = data.get("channel", "")
-        endpoint = data.get("endpoint", "")
-        if not channel or not endpoint:
-            raise HTTPException(status_code=400)
-        token = await _admin_token()
-        r = await _http.get(
-            f"{PB_URL}/api/collections/push_subscriptions/records",
-            headers={"Authorization": token},
-            params={"filter": f'endpoint={_q(endpoint)} && channel={_q(channel)}', "perPage": 1},
-        )
-        items = r.json().get("items", [])
-        if items:
-            await _http.delete(
-                f"{PB_URL}/api/collections/push_subscriptions/records/{items[0]['id']}",
-                headers={"Authorization": token},
-            )
-        return {"ok": True}
+        actuales = await _susc_de(endpoint)
+        quedan = 0
+        for it in actuales:
+            if it.get("channel") == channel:
+                r = await _http.delete(f"{PB_URL}/api/collections/push_subscriptions/records/{it['id']}", auth=_SU)
+                # 404 = ya no estaba. Cualquier otro fallo se informa: si no, el botón diría «cancelado» y los avisos
+                # de este canal seguirían llegando (revisión de Codex, PR #21).
+                if r.status_code not in (200, 204, 404):
+                    raise HTTPException(status_code=502, detail="No pudimos quitar el aviso. Intenta otra vez.")
+            else:
+                quedan += 1
+        return {"ok": True, "suscrito": False, "canales": quedan}
     except HTTPException:
         raise
     except Exception:
@@ -274,13 +473,13 @@ async def _marcar_primer_directo(channel: str):
         token = await _admin_token()
         r = await _http.get(
             f"{PB_URL}/api/collections/streamers/records",
-            headers={"Authorization": token},
+            auth=_SU,
             params={"filter": f'key={_q(channel)} && first_live_at=""', "fields": "id", "perPage": 1},
         )
         for rec in r.json().get("items", []):
             await _http.patch(
                 f"{PB_URL}/api/collections/streamers/records/{rec['id']}",
-                headers={"Authorization": token},
+                auth=_SU,
                 json={"first_live_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S.000Z")},
             )
             _streamers_cache["data"] = None
@@ -327,7 +526,7 @@ async def internal_notify(request: Request):
         # Suscripciones del canal
         r = await _http.get(
             f"{PB_URL}/api/collections/push_subscriptions/records",
-            headers={"Authorization": token},
+            auth=_SU,
             params={"filter": f'channel={_q(channel)}', "perPage": 500},
         )
         items = r.json().get("items", [])
@@ -337,7 +536,7 @@ async def internal_notify(request: Request):
         # Nombre del streamer
         sr = await _http.get(
             f"{PB_URL}/api/collections/streamers/records",
-            headers={"Authorization": token},
+            auth=_SU,
             params={"filter": f'key={_q(channel)}', "fields": "display_name", "perPage": 1},
         )
         name = (sr.json().get("items") or [{}])[0].get("display_name", channel.upper())
@@ -354,6 +553,10 @@ async def internal_notify(request: Request):
             try:
                 raw = item["subscription"]
                 sub = raw if isinstance(raw, dict) else json.loads(raw)
+                # Nunca un POST a una dirección interna: solo servicios de push conocidos (las suscripciones viejas,
+                # guardadas antes de validar el endpoint, se descartan aquí).
+                if not endpoint_push_valido(sub.get("endpoint", "")):
+                    return item["id"]
                 webpush(
                     subscription_info=sub,
                     data=payload,
@@ -375,7 +578,7 @@ async def internal_notify(request: Request):
         for rec_id in stale:
             await _http.delete(
                 f"{PB_URL}/api/collections/push_subscriptions/records/{rec_id}",
-                headers={"Authorization": token},
+                auth=_SU,
             )
 
         return {"sent": len(items) - len(stale), "stale": len(stale)}
@@ -434,7 +637,7 @@ async def get_vod_clip(vod_id: str, t: float = 0, dur: float = 30):
     token = await _admin_token()
     r = await _http.get(
         f"{PB_URL}/api/collections/vods/records/{vod_id}",
-        headers={"Authorization": token},
+        auth=_SU,
         params={"fields": "channel,filename,public"},
     )
     if r.status_code != 200:
@@ -560,7 +763,7 @@ async def create_reel(request: Request):
     token = await _admin_token()
     rv = await _http.get(
         f"{PB_URL}/api/collections/vods/records/{vod_id}",
-        headers={"Authorization": token},
+        auth=_SU,
         params={"fields": "channel,filename,filepath,duration"},
     )
     if rv.status_code != 200:
@@ -664,7 +867,7 @@ async def create_reel(request: Request):
     # Guardar en PocketBase
     rr = await _http.post(
         f"{PB_URL}/api/collections/reels/records",
-        headers={"Authorization": token},
+        auth=_SU,
         json={
             "channel":   channel,
             "vod_id":    vod_id,
@@ -814,7 +1017,7 @@ async def upload_reel(
 
     rr = await _http.post(
         f"{PB_URL}/api/collections/reels/records",
-        headers={"Authorization": token},
+        auth=_SU,
         json={
             "channel":   channel,
             "vod_id":    "",
@@ -865,7 +1068,7 @@ async def delete_reel(reel_id: str, request: Request):
     # Borrar registro en PocketBase
     await _http.delete(
         f"{PB_URL}/api/collections/reels/records/{reel_id}",
-        headers={"Authorization": token},
+        auth=_SU,
     )
     return {"ok": True}
 
@@ -883,7 +1086,7 @@ async def delete_vod(vod_id: str, request: Request):
     # Obtener el registro del VOD
     rv = await _http.get(
         f"{PB_URL}/api/collections/vods/records/{vod_id}",
-        headers={"Authorization": token},
+        auth=_SU,
         params={"fields": "channel,filepath,filename"},
     )
     if rv.status_code != 200:
@@ -905,7 +1108,7 @@ async def delete_vod(vod_id: str, request: Request):
     # Borrar registro en PocketBase
     await _http.delete(
         f"{PB_URL}/api/collections/vods/records/{vod_id}",
-        headers={"Authorization": token},
+        auth=_SU,
     )
     return {"ok": True}
 
@@ -925,7 +1128,7 @@ async def reel_visibility(reel_id: str, request: Request):
 
     pr = await _http.patch(
         f"{PB_URL}/api/collections/reels/records/{reel_id}",
-        headers={"Authorization": token},
+        auth=_SU,
         json={"public": public},
     )
     if pr.status_code != 200:
@@ -951,7 +1154,7 @@ async def upload_vod(
     # Verificar upload_enabled
     sr = await _http.get(
         f"{PB_URL}/api/collections/streamers/records",
-        headers={"Authorization": token},
+        auth=_SU,
         params={"filter": f'key={_q(channel)}', "fields": "upload_enabled,vod_plan", "perPage": 1},
     )
     items = sr.json().get("items", [])
@@ -1064,7 +1267,7 @@ async def upload_vod(
 
     vr = await _http.post(
         f"{PB_URL}/api/collections/vods/records",
-        headers={"Authorization": token},
+        auth=_SU,
         json={
             "channel":  channel,
             "filename": f"{ts}.mp4",
@@ -1088,7 +1291,7 @@ async def upload_vod(
     if keep < 9999:
         rv_list = await _http.get(
             f"{PB_URL}/api/collections/vods/records",
-            headers={"Authorization": token},
+            auth=_SU,
             params={"filter": f'channel={_q(channel)}', "sort": "-date", "perPage": 200, "fields": "id,filepath"},
         )
         all_vods = rv_list.json().get("items", [])
@@ -1101,7 +1304,7 @@ async def upload_vod(
                 Path(fp.parent / (fp.stem + "-preview.mp4")).unlink(missing_ok=True)
             await _http.delete(
                 f"{PB_URL}/api/collections/vods/records/{old['id']}",
-                headers={"Authorization": token},
+                auth=_SU,
             )
 
     return {
@@ -1166,7 +1369,7 @@ async def channel_stats(channel: str):
     token = await _admin_token()
     r = await _http.get(
         f"{PB_URL}/api/collections/vods/records",
-        headers={"Authorization": token},
+        auth=_SU,
         params={
             "filter": f'channel={_q(channel)}',
             "fields": "duration",
@@ -1191,7 +1394,7 @@ async def channel_stats(channel: str):
 
 # ── Mercado (/api/mercado/*) ──
 import mercado
-mercado.bind(lambda: _http, _admin_token, lambda: _pb_token.update({"token": "", "ts": 0.0}))
+mercado.bind(lambda: _http, _admin_token, _olvidar_token)
 app.include_router(mercado.router)
 
 # ── Avisos de overlays (/api/overlays/reporte) ──

@@ -138,6 +138,18 @@ const WS_URL  = `wss://api.corillo.live/chat-api/ws/${channel}${_savedUser ? '?u
 
 let ws = null, wsTimer = null, _wsRetries = 0, _lastMsgTs = 0;
 
+// Sesión de corillo.live (la guarda el SDK de PocketBase en localStorage): si hay, el chat entra verificado con el
+// nombre de la cuenta. El token va en un mensaje del WebSocket, nunca en la URL.
+function chatSesionToken() {
+  try {
+    const a = JSON.parse(localStorage.getItem('pocketbase_auth') || 'null');
+    if (!a || typeof a.token !== 'string' || !a.token) return '';
+    const exp = JSON.parse(atob(a.token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).exp;
+    return exp && exp * 1000 > Date.now() ? a.token : '';
+  } catch { return ''; }
+}
+const CHAT_BADGES = { streamer: 'Streamer', verificado: 'Cuenta verificada' };
+
 function escHtml(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
@@ -165,7 +177,13 @@ function addChatMsg(msg) {
   } else {
     const color = msg.bot ? '#5a7bff' : userColor(msg.user);
     el.className = 'chat-msg' + (msg.bot ? ' is-bot' : '');
-    el.innerHTML = `<span class="msg-user" style="color:${color}">${escHtml(msg.user)}:</span> <span class="msg-text">${escHtml(msg.text)}</span>${msg.bot ? '<button class="reply-btn" tabindex="-1">↩ responder</button>' : ''}`;
+    // Insignia que pone el servidor: «streamer» (dueño del canal) o cuenta verificada. Los anónimos no llevan.
+    const badge = !msg.bot && CHAT_BADGES[msg.badge]
+      ? (msg.badge === 'streamer'
+          ? `<span class="msg-badge is-streamer" title="${CHAT_BADGES.streamer}">streamer</span> `
+          : `<span class="msg-badge is-verified" title="${CHAT_BADGES.verificado}" aria-label="${CHAT_BADGES.verificado}">✓</span> `)
+      : '';
+    el.innerHTML = `${badge}<span class="msg-user" style="color:${color}">${escHtml(msg.user)}:</span> <span class="msg-text">${escHtml(msg.text)}</span>${msg.bot ? '<button class="reply-btn" tabindex="-1">↩ responder</button>' : ''}`;
   }
   box.appendChild(el);
   if (atBottom) box.scrollTop = box.scrollHeight;
@@ -189,15 +207,25 @@ $('#chatMsgs').addEventListener('click', e => {
 function connectWs() {
   if (ws && ws.readyState < 2) return;
   ws = new WebSocket(WS_URL);
-  ws.onopen = () => { clearTimeout(wsTimer); _wsRetries = 0; };
+  ws.onopen = () => {
+    clearTimeout(wsTimer); _wsRetries = 0;
+    const tok = chatSesionToken();
+    if (tok) ws.send(JSON.stringify({ type: 'auth', token: tok }));
+  };
   ws.onmessage = ({ data }) => {
     try {
       const msg = JSON.parse(data);
       if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'auth') return;   // sesión vencida o inválida: se sigue como anónimo
       if (msg.type === 'welcome') {
         if (typeof msg.user === 'string') {
-          localStorage.setItem('corillo_username', msg.user);
-          if ($('#chatYou')) $('#chatYou').textContent = msg.user;
+          // El nombre de la cuenta no se guarda como nombre de anónimo (si no, al cerrar sesión lo pediría y el
+          // servidor tendría que cambiarlo).
+          if (!msg.badge) localStorage.setItem('corillo_username', msg.user);
+          if ($('#chatYou')) {
+            $('#chatYou').textContent = msg.user + (msg.badge ? ' ✓' : '');
+            $('#chatYou').title = msg.badge === 'streamer' ? 'Tu canal: sales como streamer' : msg.badge ? 'Cuenta verificada' : '';
+          }
         }
         setTimeout(() => chatPlaceholder('Todavía no hay mensajes. ¡Rompe el hielo!'), 1500);
         return;
