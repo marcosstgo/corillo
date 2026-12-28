@@ -1086,7 +1086,7 @@ window.channel = __validFormat ? __rawChannel : '';
           return `<a href="/${s.key}/" class="other-row crl-player-rail-row">
             <div class="other-ava crl-player-rail-avatar" style="background:${c};color:#000">${i}</div>
             <div class="other-info crl-player-rail-meta">
-              <div class="other-name crl-player-rail-name">${s.name || s.key.toUpperCase()}</div>
+              <div class="other-name crl-player-rail-name">${String(s.name || s.key.toUpperCase()).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))}</div>
               <div class="other-status crl-player-rail-status">En vivo</div>
             </div>
             <div class="other-viewers crl-player-rail-viewers"><i class="fa-solid fa-eye" style="font-size:9px"></i> ${v}</div>

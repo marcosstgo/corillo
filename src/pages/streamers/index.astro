@@ -75,6 +75,7 @@ const VIDEOS = ultimoDeCada(vodsBuild?.items || []);
 </main>
 
 <script>
+const escH = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));   // escapar lo que escribe el streamer antes de meterlo en HTML
 import { ultimoDeCada, tarjetaVideo } from '../../data/videos-canal.js';
 (function () {
   const POLL_MS = 15000;
@@ -112,9 +113,9 @@ import { ultimoDeCada, tarjetaVideo } from '../../data/videos-canal.js';
     const viewers = viewersMap[s.key] || 0;
     const last    = lastVods[s.key];
     const face = s.avatar_url
-      ? `<img src="${s.avatar_url}" alt="" loading="lazy" onerror="this.remove()">`
-      : (s.ava || s.name[0]);
-    const social = (href, icon, label) => `<a href="${href}" class="sr-social" target="_blank" rel="noopener" aria-label="${label}" onclick="event.stopPropagation()"><i class="fa-brands fa-${icon}"></i></a>`;
+      ? `<img src="${escH(s.avatar_url)}" alt="" loading="lazy" onerror="this.remove()">`
+      : escH(s.ava || s.name[0]);
+    const social = (href, icon, label) => `<a href="${href}" class="sr-social" target="_blank" rel="noopener" aria-label="${escH(label)}" onclick="event.stopPropagation()"><i class="fa-brands fa-${icon}"></i></a>`;
     const socials = [
       s.twitch    ? social(`https://twitch.tv/${s.twitch}`, 'twitch', 'Twitch de ' + s.name) : '',
       s.instagram ? social(`https://instagram.com/${s.instagram}`, 'instagram', 'Instagram de ' + s.name) : '',
@@ -123,14 +124,14 @@ import { ultimoDeCada, tarjetaVideo } from '../../data/videos-canal.js';
     const vert = live && verticalSet.has(s.key)
       ? ' <span class="crl-vertical-badge" title="También en vertical (9:16)"><i class="fa-solid fa-mobile-screen-button"></i> Vertical</span>' : '';
     const meta = live
-      ? `En vivo · ${viewers} viendo${vert}${s.stream_title ? ` <span>— ${s.stream_title}</span>` : ''}`
+      ? `En vivo · ${viewers} viendo${vert}${s.stream_title ? ` <span>— ${escH(s.stream_title)}</span>` : ''}`
       : (last ? `Último video: ${last.toLowerCase()}` : '');
-    return `<article class="sr${live ? ' is-live' : ''}" data-href="/${s.key}/" data-key="${s.key}" role="link" tabindex="0" aria-label="${s.name}${live ? ', en vivo' : ''}">
+    return `<article class="sr${live ? ' is-live' : ''}" data-href="/${s.key}/" data-key="${s.key}" role="link" tabindex="0" aria-label="${escH(s.name)}${live ? ', en vivo' : ''}">
       <div class="sr-face" style="background:${s.color || '#1e3a4a'}">${face}</div>
       <div class="sr-main">
-        <h2 class="sr-name">${s.name}</h2>
-        ${s.sub || s.category ? `<p class="sr-sub">${s.sub || s.category}</p>` : ''}
-        ${s.bio && s.bio.trim() !== (s.sub || '').trim() ? `<p class="sr-bio">${s.bio}</p>` : ''}
+        <h2 class="sr-name">${escH(s.name)}</h2>
+        ${s.sub || s.category ? `<p class="sr-sub">${escH(s.sub || s.category)}</p>` : ''}
+        ${s.bio && s.bio.trim() !== (s.sub || '').trim() ? `<p class="sr-bio">${escH(s.bio)}</p>` : ''}
         ${meta ? `<p class="sr-meta">${meta}</p>` : ''}
       </div>
       <div class="sr-side">${socials}<span class="sr-go">${live ? 'Ver en vivo' : 'Ver canal'}</span></div>
@@ -217,7 +218,7 @@ import { ultimoDeCada, tarjetaVideo } from '../../data/videos-canal.js';
           <span class="sr-chip n">${viewers} viendo</span>
           ${verticalSet.has(s.key) ? '<span class="crl-vertical-badge is-abs" title="También en vertical (9:16)"><i class="fa-solid fa-mobile-screen-button"></i> Vertical</span>' : ''}
         </div>
-        <strong>${s.name}</strong>
+        <strong>${escH(s.name)}</strong>
       </a>`;
     }).join('');
     railWrap.classList.add('show');
@@ -321,7 +322,7 @@ import { ultimoDeCada, tarjetaVideo } from '../../data/videos-canal.js';
     render();
     await poll();
     loadLastVods();
-    setInterval(poll, POLL_MS);
+    setInterval(() => { if (!document.hidden) poll(); }, POLL_MS);   // nada con la pestaña escondida
     document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
   }
 

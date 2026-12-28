@@ -101,6 +101,7 @@
         '<p class="of-empty">' + esc(t('mercado.f_pagina_pronto')) + '</p></aside></div>';
       // Cuando el sitio se recompila, esta misma URL ya sirve la página completa (sin data-fallback).
       var intentos = 0, tick = setInterval(function () {
+        if (document.hidden) return;
         if (++intentos > 30) return clearInterval(tick);
         fetch(location.pathname, { cache: 'no-store' }).then(function (x) { return x.text(); }).then(function (html) {
           if (html.indexOf('data-fallback') === -1 && html.indexOf('data-anuncio') !== -1) location.reload();

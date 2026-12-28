@@ -74,8 +74,8 @@ const OFERTAS_HOME: Oferta[] = [
 ].slice(0, OFERTAS_MAX);
 ---
 <SiteShell
-  title="Corillo: plataforma de streaming de Puerto Rico"
-  description="Transmisiones en vivo, videos, noticias, cine y ofertas, hecho en Puerto Rico. Sin algoritmos y sin baneos arbitrarios."
+  title="Corillo: streams en vivo y comunidad gamer de Puerto Rico"
+  description="Corillo es la comunidad gamer de Puerto Rico: streams en vivo de boricuas, videos, noticias de videojuegos, ofertas, cine y Discord. Gratis y hecho aquí."
   canonical="https://corillo.live/"
   ogTitle="Corillo: plataforma de streaming de Puerto Rico"
   ogDescription="Transmisiones en vivo, videos, noticias, cine y ofertas, hecho en Puerto Rico."
@@ -328,6 +328,7 @@ const OFERTAS_HOME: Oferta[] = [
 </main>
 
 <script>
+const escH = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));   // escapar lo que escribe el streamer antes de meterlo en HTML
 import { ordenarVitrina, conservarVisible, cuando, vigente } from '../data/vitrina.js';
 const POLL_MS     = 15000;
 const API_TIMEOUT = 5000;
@@ -455,8 +456,8 @@ async function fetchRecentVods(limit) {
 /* Rostro redondo: foto si hay, inicial sobre el color del canal si no */
 function faceInner(s) {
   return s.avatar_url
-    ? `<img src="${s.avatar_url}" alt="" loading="lazy" onerror="this.remove()">`
-    : (s.ava || s.name[0]);
+    ? `<img src="${escH(s.avatar_url)}" alt="" loading="lazy" onerror="this.remove()">`
+    : escH(s.ava || s.name[0]);
 }
 function streamerOf(channel) {
   return STREAMERS.find(x => x.key === channel) || {
@@ -487,8 +488,8 @@ function renderTicker(liveChannels) {
   const items = [...liveChannels, ...liveChannels].map(s => {
     const v = s._viewers || 0;
     return `<span class="ticker-item">
-      <span class="chan">${s.name}</span>
-      <span>${s.sub?.split('·')[0]?.trim() || 'En vivo'}</span>
+      <span class="chan">${escH(s.name)}</span>
+      <span>${escH(s.sub?.split('·')[0]?.trim() || 'En vivo')}</span>
       ${v > 0 ? `<span class="stat">${v} viewers</span>` : ''}
       <span class="ticker-sep">//</span>
     </span>`;
@@ -569,12 +570,12 @@ function setFeaturedLive(key, paths) {
   const ava = document.getElementById('featuredAva');
   ava.style.background = s.color || '#1e3a4a';
   ava.innerHTML = s.avatar_url
-    ? `<img src="${s.avatar_url}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" alt="">`
-    : (s.ava || s.name[0]);
+    ? `<img src="${escH(s.avatar_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" alt="">`
+    : (escH(s.ava || s.name[0]));
 
   document.getElementById('featuredNameEl').textContent = s.name;
   const subEl = document.getElementById('featuredSubEl');
-  subEl.innerHTML = (s.host ? '<span class="host-tag">HOST</span>' : '') + (s.sub || 'corillo.live · Puerto Rico');
+  subEl.innerHTML = (s.host ? '<span class="host-tag">HOST</span>' : '') + escH(s.sub || 'corillo.live · Puerto Rico');
 
   document.getElementById('featuredActions').innerHTML = `
     <a href="/${key}/" class="play-btn">Ver en vivo</a>
@@ -807,11 +808,11 @@ function showFeaturedVod(vod) {
   const featAva = document.getElementById('featuredAva');
   featAva.style.background = s.color || '#1e3a4a';
   featAva.innerHTML = s.avatar_url
-    ? `<img src="${s.avatar_url}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" alt="">`
-    : (s.ava || s.name[0]);
+    ? `<img src="${escH(s.avatar_url)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%" alt="">`
+    : escH(s.ava || s.name[0]);
   document.getElementById('featuredNameEl').textContent = s.name;
   document.getElementById('featuredSubEl').innerHTML =
-    (s.host ? '<span class="host-tag">HOST</span>' : '') + (s.sub || 'corillo.live · Puerto Rico');
+    (s.host ? '<span class="host-tag">HOST</span>' : '') + escH(s.sub || 'corillo.live · Puerto Rico');
 
   document.getElementById('featuredActions').innerHTML = `
     <a href="/vods/v/?id=${vod.id}" class="play-btn">Ver VOD</a>
@@ -1028,7 +1029,7 @@ function renderLiveSection(live, paths) {
       </div>
       <div class="h2-live-meta">
         <span class="h2-mini-face" style="background:${s.color || '#1e3a4a'}">${faceInner(s)}</span>
-        <div><strong>${s.name}</strong><small>${s.stream_title || s.sub || 'corillo.live'}</small></div>
+        <div><strong>${escH(s.name)}</strong><small>${escH(s.stream_title || s.sub || 'corillo.live')}</small></div>
       </div>
     </a>`;
   }).join('');
@@ -1090,10 +1091,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   await poll();
 
-  setInterval(poll, POLL_MS);
+  setInterval(() => { if (!document.hidden) poll(); }, POLL_MS);   // nada con la pestaña escondida
 
   // Refresh live thumbnails every 60s without full re-render
   setInterval(() => {
+    if (document.hidden) return;
     const t = Math.floor(Date.now() / 60000);
     document.querySelectorAll('.h2-live-thumb img').forEach(img => {
       img.src = img.src.replace(/\?t=\d+/, `?t=${t}`);

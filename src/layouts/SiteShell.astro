@@ -214,7 +214,7 @@ const OG_IMAGE = ogImage ? new URL(ogImage, 'https://corillo.live/').href : 'htt
   </nav>
   <div class="nv-promo" id="nvPromo">
     <b>¿Tienes algo que transmitir?</b>
-    <span>Sin algoritmos ni baneos arbitrarios.</span>
+    <span>Tu canal gratis, con tu propia dirección: corillo.live/tú.</span>
     <a class="nv-signup" href="/join/">Crear canal</a>
   </div>
 </aside>
@@ -409,7 +409,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   try { const r = await fetch('https://api.corillo.live/api/streamers', { signal: AbortSignal.timeout(5000) }); if (r.ok) STREAMERS = (await r.json()).filter((s: any) => !s.soon); } catch {}
   await poll();
-  setInterval(poll, POLL_MS);
+  setInterval(() => { if (!document.hidden) poll(); }, POLL_MS);   // con la pestaña escondida no pregunta; al volver, sí (abajo)
   document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
 });
 </script>

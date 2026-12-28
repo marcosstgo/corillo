@@ -138,7 +138,7 @@ function buildFilters() {
     const btn = document.createElement('button');
     btn.className = 'va-pill';
     btn.dataset.channel = ch;
-    btn.innerHTML = `<i style="background:${s.color||'var(--crl-accent)'}"></i>${s.name}`;
+    btn.innerHTML = `<i style="background:${s.color||'var(--crl-accent)'}"></i>${escTitulo(String(s.name ?? ''))}`;
     container.appendChild(btn);
   });
   container.addEventListener('click', (e: Event) => {

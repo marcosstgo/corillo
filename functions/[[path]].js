@@ -10,12 +10,23 @@ const CHOCAN = new Set(['404']);
 
 // El nombre y la bio del canal salen en el HTML: los leen Google y las vistas previas de WhatsApp, que no corren JavaScript.
 // Si la API no contesta a tiempo, la página sale con el nombre del canal y el navegador lo vuelve a intentar.
+// Devuelve el perfil, 'no' si la API dice que el canal no existe (404), o null si no contestó a tiempo.
 async function perfil(canal) {
   try {
     const r = await fetch(`https://api.corillo.live/api/profile/${canal}`, { signal: AbortSignal.timeout(1500), cf: { cacheTtl: 60 } });
+    if (r.status === 404) return 'no';
     return r.ok ? await r.json() : null;
   } catch { return null; }
 }
+// Las respuestas de esta función no pasan por public/_headers: las cabeceras de seguridad van aquí también.
+const SEGURIDAD = {
+  'strict-transport-security': 'max-age=31536000',
+  'x-frame-options': 'SAMEORIGIN',
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+};
+const conSeguridad = (h) => { for (const [k, v] of Object.entries(SEGURIDAD)) h.set(k, v); return h; };
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
 function conPerfil(html, p) {
@@ -84,7 +95,7 @@ export async function onRequest({ request, env }) {
     const cabeceras = new Headers(pagina.headers);
     cabeceras.set('cache-control', 'public, max-age=60');
     cabeceras.delete('content-length'); cabeceras.delete('etag');
-    return new Response(conVideo(await pagina.text(), datos), { status: 200, headers: cabeceras });
+    return new Response(conVideo(await pagina.text(), datos), { status: 200, headers: conSeguridad(cabeceras) });
   }
   const directo = url.pathname.match(CANAL);
   const res = directo && CHOCAN.has(directo[1]) ? new Response(null, { status: 404 }) : await env.ASSETS.fetch(request);
@@ -97,6 +108,10 @@ export async function onRequest({ request, env }) {
   if (!m) return res;
   if (!url.pathname.endsWith('/')) return Response.redirect(`${url.origin}${url.pathname}/${url.search}`, 301);
   const player = await env.ASSETS.fetch(new URL('/player/', url));
-  const html = conPerfil(await player.text(), await perfil(m[1])).replaceAll('__CHANNEL__', m[1]);
-  return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' } });
+  const p = await perfil(m[1]);
+  let html = conPerfil(await player.text(), p === 'no' ? null : p).replaceAll('__CHANNEL__', m[1]);
+  // Canal que no existe (/loquesea/): Google no la guarda. Sigue con 200 porque la API también da 404 si PocketBase falla un momento,
+  // y un canal real no debe salir como inexistente; el navegador ya manda a /_404/ cuando confirma que no existe (player.js).
+  if (p === 'no') html = html.replace('</head>', '<meta name="robots" content="noindex"></head>');
+  return new Response(html, { headers: conSeguridad(new Headers({ 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' })) });
 }

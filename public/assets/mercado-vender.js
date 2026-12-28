@@ -53,7 +53,7 @@
   }
   function pintar() {
     thumbs.innerHTML = fotos.map(function (f, i) {
-      return '<li class="mk-th"><img src="' + f.url + '" alt="">' + (i === 0 ? '<span class="mk-th-cover">' + esc(t('mercado.f_portada')) + '</span>' : '') +
+      return '<li class="mk-th"><img src="' + esc(f.url) + '" alt="">' + (i === 0 ? '<span class="mk-th-cover">' + esc(t('mercado.f_portada')) + '</span>' : '') +
         '<div class="mk-th-b"><button type="button" data-m="-1" data-i="' + i + '" aria-label="' + esc(t('mercado.f_mover_izq')) + '"' + (i === 0 ? ' disabled' : '') + '>&larr;</button>' +
         '<button type="button" data-m="1" data-i="' + i + '" aria-label="' + esc(t('mercado.f_mover_der')) + '"' + (i === fotos.length - 1 ? ' disabled' : '') + '>&rarr;</button>' +
         '<button type="button" data-x="' + i + '" aria-label="' + esc(t('mercado.f_quitar')) + '">&times;</button></div></li>';
