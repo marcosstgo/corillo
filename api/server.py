@@ -1393,9 +1393,12 @@ async def channel_stats(channel: str):
 
 
 # ── Mercado (/api/mercado/*) ──
-import mercado
-mercado.bind(lambda: _http, _admin_token, _olvidar_token)
-app.include_router(mercado.router)
+# Salió del sitio el 28-dic-2026 (código del sitio en la marca mercado-guardado-28dic). La API queda apagada salvo
+# MERCADO_ACTIVO=1 (las pruebas lo prenden). Para traerlo de vuelta: MERCADO_ACTIVO=1 en corillo-api/.env y reiniciar.
+if os.environ.get("MERCADO_ACTIVO") == "1":
+    import mercado
+    mercado.bind(lambda: _http, _admin_token, _olvidar_token)
+    app.include_router(mercado.router)
 
 # ── Avisos de overlays (/api/overlays/reporte) ──
 import overlays

@@ -34,8 +34,3 @@ def test_diccionarios_es_en_tienen_las_mismas_claves():
     es = json.loads((ROOT / "src/i18n/es.json").read_text())
     en = json.loads((ROOT / "src/i18n/en.json").read_text())
     assert claves(es) == claves(en), claves(es) ^ claves(en)
-
-
-def test_ninguna_categoria_choca_con_rutas_del_mercado():
-    fijas = set(re.search(r"RUTAS_FIJAS = \[([^\]]+)\]", (ROOT / "src/data/mercado.ts").read_text()).group(1).replace("'", "").replace(" ", "").split(","))
-    assert fijas and not fijas & {c["slug"] for c in CATS}
