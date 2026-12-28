@@ -450,7 +450,11 @@ async def unsubscribe(request: Request):
         quedan = 0
         for it in actuales:
             if it.get("channel") == channel:
-                await _http.delete(f"{PB_URL}/api/collections/push_subscriptions/records/{it['id']}", auth=_SU)
+                r = await _http.delete(f"{PB_URL}/api/collections/push_subscriptions/records/{it['id']}", auth=_SU)
+                # 404 = ya no estaba. Cualquier otro fallo se informa: si no, el botón diría «cancelado» y los avisos
+                # de este canal seguirían llegando (revisión de Codex, PR #21).
+                if r.status_code not in (200, 204, 404):
+                    raise HTTPException(status_code=502, detail="No pudimos quitar el aviso. Intenta otra vez.")
             else:
                 quedan += 1
         return {"ok": True, "suscrito": False, "canales": quedan}
