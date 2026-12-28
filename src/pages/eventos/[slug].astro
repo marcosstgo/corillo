@@ -1,7 +1,7 @@
 ---
 /* Ficha de evento confirmado (1-nov-2026), con JSON-LD schema.org/Event. */
 import SiteShell from '../../layouts/SiteShell.astro';
-import { eventos, pasados, eventoLd, fechaEvento, dondeEvento, type Evento } from '../../data/eventos';
+import { eventos, pasados, eventoLd, fechaEvento, dondeEvento, tipoDe, type Evento } from '../../data/eventos';
 
 export async function getStaticPaths() {
   // Lo no confirmado no tiene ficha. Lo confirmado que ya pasó conserva la suya (8-dic-2026).
@@ -16,15 +16,15 @@ const ld = [eventoLd(e, canonical), { '@context': 'https://schema.org', '@type':
   { '@type': 'ListItem', position: 1, name: 'Eventos', item: 'https://corillo.live/eventos/' },
   { '@type': 'ListItem', position: 2, name: e.nombre, item: canonical }] }];
 ---
-<SiteShell title={`${e.nombre}: fecha y lugar | CORILLO Eventos`} description={yaPaso ? `${e.nombre} fue el ${fechaEvento(e)} en ${donde}, Puerto Rico. Mira los próximos eventos de videojuegos en la isla.` : `${e.nombre}, el ${fechaEvento(e)} en ${donde}, Puerto Rico.`} canonical={canonical}>
+<SiteShell title={`${e.nombre}: fecha y lugar | CORILLO Eventos`} description={yaPaso ? `${e.nombre} fue el ${fechaEvento(e)} en ${donde}, Puerto Rico. Mira los próximos eventos en la isla.` : `${e.nombre}, el ${fechaEvento(e)} en ${donde}, Puerto Rico.`} canonical={canonical}>
   <Fragment slot="head">
-    <link rel="stylesheet" href="/assets/eventos.css?v=2">
+    <link rel="stylesheet" href="/assets/eventos.css?v=3">
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </Fragment>
   <article class="ev">
-    <nav class="ev-migas" aria-label="Estás en"><a href="/eventos/">Eventos</a></nav>
+    <nav class="ev-migas" aria-label="Estás en"><a href="/eventos/">Eventos</a> · <span>{tipoDe(e).label}</span></nav>
     <header class="ev-hd"><h1>{e.nombre}</h1>{e.detalle && <p>{e.detalle}</p>}</header>
-    {yaPaso && <p class="ev-aviso">Este evento ya pasó: fue el {fechaEvento(e)}. Abajo tienes los próximos eventos de videojuegos en Puerto Rico.</p>}
+    {yaPaso && <p class="ev-aviso">Este evento ya pasó: fue el {fechaEvento(e)}. Abajo tienes los próximos eventos en Puerto Rico.</p>}
     <dl class="ev-datos">
       <dt>Cuándo</dt><dd><time datetime={e.inicio}>{fechaEvento(e)}</time></dd>
       <dt>Dónde</dt><dd>{donde}</dd>

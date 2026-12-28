@@ -1,44 +1,45 @@
 ---
-/* /eventos/ (1-nov-2026): eventos de videojuegos en Puerto Rico. Página estática para Google; ver scripts/update-eventos.py. */
+/* /eventos/ (1-nov-2026; lista ampliada el 28-dic-2026): eventos en Puerto Rico. Página estática para Google; ver scripts/update-eventos.py. */
 import SiteShell from '../../layouts/SiteShell.astro';
-import { eventos, pasados, fechaEvento, dondeEvento } from '../../data/eventos';
+import { eventos, pasados, fechaEvento, dondeEvento, tipoDe, TIPOS } from '../../data/eventos';
 
 const lista = eventos();
 const anteriores = pasados().slice(0, 12);
 const confirmados = lista.filter(e => e.confirmado), porConfirmar = lista.filter(e => !e.confirmado);
 const canonical = 'https://corillo.live/eventos/';
 const ld = {
-  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Eventos de videojuegos en Puerto Rico', url: canonical,
-  description: 'Torneos, convenciones y eventos de videojuegos y esports en Puerto Rico, con fecha y lugar.',
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Eventos en Puerto Rico', url: canonical,
+  description: 'Convenciones, torneos de eSports, festivales de cine, festivales de pueblo, música y tecnología en Puerto Rico, con fecha y lugar.',
   mainEntity: { '@type': 'ItemList', itemListElement: confirmados.map((e, i) => ({ '@type': 'ListItem', position: i + 1, url: `${canonical}${e.slug}/`, name: e.nombre })) },
 };
 ---
-<SiteShell title="Eventos de videojuegos y esports en Puerto Rico | CORILLO"
-           description="Torneos, convenciones y eventos de videojuegos y esports en Puerto Rico: qué viene, cuándo y dónde."
+<SiteShell title="Eventos en Puerto Rico: convenciones, eSports, cine y festivales | CORILLO"
+           description="Convenciones, torneos de eSports, festivales de cine y de pueblo, música y tecnología en Puerto Rico: qué viene, cuándo y dónde."
            canonical={canonical}>
   <Fragment slot="head">
-    <link rel="stylesheet" href="/assets/eventos.css?v=2">
+    <link rel="stylesheet" href="/assets/eventos.css?v=3">
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </Fragment>
   <div class="ev">
     <header class="ev-hd">
-      <h1>Eventos de videojuegos en Puerto Rico</h1>
-      <p>Torneos, convenciones y eventos gaming que vienen en la isla: cuándo son, dónde y cómo llegar.</p>
+      <h1>Eventos en Puerto Rico</h1>
+      <p>Convenciones, torneos de eSports, festivales de cine y de pueblo, música y tecnología: lo que viene en la isla, cuándo es y dónde.</p>
+      <ul class="ev-tipos" aria-label="Qué eventos incluimos">{TIPOS.map(t => <li><i class={`fa-solid ${t.icon}`} aria-hidden="true"></i>{t.label}</li>)}</ul>
     </header>
     {confirmados.length > 0 && <section><h2>Próximos</h2><ul class="ev-lista">
-      {confirmados.map(e => <li><a href={`/eventos/${e.slug}/`}><time datetime={e.inicio}>{fechaEvento(e)}</time><b>{e.nombre}</b><span>{dondeEvento(e)}{e.precio && ` · ${e.precio}`}</span></a></li>)}
+      {confirmados.map(e => <li><a href={`/eventos/${e.slug}/`}><em class="ev-tipo"><i class={`fa-solid ${tipoDe(e).icon}`} aria-hidden="true"></i>{tipoDe(e).label}</em><time datetime={e.inicio}>{fechaEvento(e)}</time><b>{e.nombre}</b><span>{dondeEvento(e)}{e.precio && ` · ${e.precio}`}</span></a></li>)}
     </ul></section>}
     {porConfirmar.length > 0 && <section><h2>En calendario, por confirmar</h2>
       <p class="ev-nota">Salen de un calendario público y todavía no las hemos confirmado con el organizador. Verifica antes de ir.</p>
       <ul class="ev-lista">
-      {porConfirmar.map(e => <li><a href={e.fuente_url} rel="noopener" target="_blank"><time datetime={e.inicio}>{fechaEvento(e)}</time><b>{e.nombre}</b><span>{dondeEvento(e)}</span></a></li>)}
+      {porConfirmar.map(e => <li><a href={e.fuente_url} rel="noopener" target="_blank"><em class="ev-tipo"><i class={`fa-solid ${tipoDe(e).icon}`} aria-hidden="true"></i>{tipoDe(e).label}</em><time datetime={e.inicio}>{fechaEvento(e)}</time><b>{e.nombre}</b><span>{dondeEvento(e)}</span></a></li>)}
     </ul></section>}
     {lista.length === 0 && <p class="ev-nota">No tenemos eventos próximos en este momento. Vuelve pronto.</p>}
     {anteriores.length > 0 && <section><h2>Eventos anteriores</h2><ul class="ev-lista ev-pasados">
       {anteriores.map(e => <li><a href={`/eventos/${e.slug}/`}><time datetime={e.inicio}>{fechaEvento(e)}</time><b>{e.nombre}</b><span>{dondeEvento(e)}</span></a></li>)}
     </ul></section>}
     <footer class="ev-pie">
-      <p>Calendario base: <a href="https://salonfamagamingpr.org/calendario-de-eventos-de-videojuegos-y-esports-en-puerto-rico/" rel="noopener" target="_blank">Salón de la Fama del Gaming en Puerto Rico</a>. Corillo no organiza estos eventos.</p>
+      <p>Calendario de videojuegos y eSports: <a href="https://salonfamagamingpr.org/calendario-de-eventos-de-videojuegos-y-esports-en-puerto-rico/" rel="noopener" target="_blank">Salón de la Fama del Gaming en Puerto Rico</a>. Cada evento lleva su fuente. Corillo no organiza estos eventos, y no incluye actividades políticas, religiosas ni privadas.</p>
       <p>¿Organizas un evento? <a href="/discord/">Escríbenos en el Discord</a> y lo añadimos.</p>
     </footer>
   </div>

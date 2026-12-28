@@ -11,7 +11,7 @@ pubDate: 2026-12-21T11:30:25Z
 heroTitle: "Skydance y Xbox anuncian película de Halo y serie de Warcraft"
 heroSub: "Dos franquicias icónicas de videojuegos se expanden al cine y la televisión."
 summary: "Skydance y Xbox anunciaron una película de Halo y una serie de Warcraft, con Kilter Films como productora ejecutiva."
-category: "geek"
+category: "cine"
 tags: ["Halo", "Warcraft", "Skydance", "Xbox", "adaptaciones"]
 game: ""
 ai: true

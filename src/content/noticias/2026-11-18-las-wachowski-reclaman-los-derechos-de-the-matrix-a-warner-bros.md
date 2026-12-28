@@ -11,7 +11,7 @@ pubDate: 2026-11-18T11:31:00Z
 heroTitle: "Las Wachowski reclaman los derechos de The Matrix a Warner Bros."
 heroSub: "La restitución de derechos podría ocurrir en febrero de 2029, justo cuando se prepara Matrix 5."
 summary: "Las Wachowski han notificado formalmente a Warner Bros. que ejercen sus derechos de terminación de copyright sobre The Matrix. La restitución podría ocurrir en febrero de 2029, mientras Matrix 5 sigue en desarrollo con Drew Goddard."
-category: "geek"
+category: "cine"
 tags: ["The Matrix", "Wachowski", "Warner Bros.", "derechos de autor", "Matrix 5"]
 game: ""
 ai: true

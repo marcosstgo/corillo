@@ -1,7 +1,7 @@
 ---
 import Sp4Banner from '../components/streamer-pro/Sp4Banner.astro';
 import SiteShell from './SiteShell.astro';
-import { catOf } from '../data/news';
+import { catOf, catHref } from '../data/news';
 import { DISCORD_PATH } from '../data/site';
 
 interface Related { id: string; title: string; date: string; catLabel: string; catIcon: string; catColor: string }
@@ -41,11 +41,17 @@ const ld = pubDate ? {
   publisher: { '@type': 'Organization', name: 'CORILLO', url: 'https://corillo.live/', logo: { '@type': 'ImageObject', url: 'https://corillo.live/assets/og-corillo-2.jpg' } },
   isBasedOn: sources.length ? sources.map(s => ({ '@type': 'CreativeWork', name: s.name, url: s.url })) : undefined,
 } : null;
+// Migas para Google: Noticias › sección › nota (28-dic-2026)
+const migas = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+  { '@type': 'ListItem', position: 1, name: 'Noticias', item: 'https://corillo.live/noticias/' },
+  { '@type': 'ListItem', position: 2, name: cat.label, item: `https://corillo.live${catHref(cat)}` },
+  { '@type': 'ListItem', position: 3, name: heroTitle.slice(0, 110), item: canonical }] };
 ---
 <SiteShell pageClass="p-legacy" title={title} description={description} canonical={canonical} ogType="article" ogTitle={ogTitle} ogDescription={ogDescription} ogImage={shareImage || image}>
   <Fragment slot="head">
     {pubDate && <meta property="article:published_time" content={pubDate} />}
     {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+    <script type="application/ld+json" set:html={JSON.stringify(migas)} />
     <style is:global>
       .art-sp4{max-width:1120px;margin:0 auto;padding:0 var(--h2-gutter) 80px}
       .art{--tc:var(--h2-cyan);max-width:1120px;margin:0 auto;padding:clamp(28px,5vw,64px) var(--h2-gutter) 80px}
@@ -107,6 +113,7 @@ const ld = pubDate ? {
       .more-card small{color:var(--tc);font:800 .8rem var(--h2-body)}
       .more-card b{font:800 1.12rem/1.2 var(--h2-display);letter-spacing:-.02em}
       .more-card span{color:var(--h2-mute);font:500 .85rem var(--h2-body)}
+          .more-sec{margin:18px 0 0;font:700 1rem var(--h2-body)} .more-sec a{color:var(--tc);text-decoration:none} .more-sec a:hover{text-decoration:underline}
     </style>
     <slot name="head" />
   </Fragment>
@@ -114,7 +121,7 @@ const ld = pubDate ? {
   <article class="art" style={`--tc:${cat.color}`}>
     <header class="art-hd">
       <div class="art-meta">
-        <a class="art-cat" href={`/noticias/?c=${cat.id}`}><i class={`fa-solid ${cat.icon}`} aria-hidden="true"></i>{cat.label}</a>
+        <a class="art-cat" href={catHref(cat)} title={`Más noticias de ${cat.label}`}><i class={`fa-solid ${cat.icon}`} aria-hidden="true"></i>{cat.label}</a>
         <time>{date}</time><span>·</span><span>{minutes} min de lectura</span>
       </div>
       <h1>{heroTitle}</h1>
@@ -153,6 +160,7 @@ const ld = pubDate ? {
         <div class="more-grid">{related.map(r => (
           <a class="more-card" href={`/noticias/${r.id}/`} style={`--tc:${r.catColor}`}><small><i class={`fa-solid ${r.catIcon}`} aria-hidden="true"></i> {r.catLabel}</small><b>{r.title}</b><span>{r.date}</span></a>
         ))}</div>
+        <p class="more-sec"><a href={catHref(cat)}>Todas las noticias de {cat.label} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
       </section>
     )}
   </article>

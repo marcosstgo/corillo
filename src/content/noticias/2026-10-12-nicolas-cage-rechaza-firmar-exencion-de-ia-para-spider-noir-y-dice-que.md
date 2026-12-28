@@ -11,7 +11,7 @@ pubDate: 2026-10-12T11:30:01Z
 heroTitle: "Nicolas Cage rechaza firmar exención de IA para Spider-Noir y dice que probablemente no volverá a trabajar con Amazon"
 heroSub: "La tensión entre actores y estudios por el uso de inteligencia artificial sigue creciendo en Hollywood y la industria del videojuego."
 summary: "Nicolas Cage afirmó en la New York Comic Con 2026 que probablemente no volverá a trabajar con Amazon tras negarse a firmar una exención para usar IA en Spider-Noir. Sus declaraciones se suman a las de otros actores y compositores que rechazan la IA generativa."
-category: "tech"
+category: "cine"
 tags: ["Nicolas Cage", "IA", "Amazon", "Spider-Noir", "actores"]
 ai: true
 sources:

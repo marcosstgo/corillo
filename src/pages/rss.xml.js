@@ -1,5 +1,6 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
+import { catOf } from '../data/news';
 
 export async function GET(context) {
   const posts = (await getCollection('noticias')).sort(
@@ -8,14 +9,14 @@ export async function GET(context) {
 
   return rss({
     title: 'CORILLO — Noticias',
-    description: 'Gaming y esports, tecnología e IA, streaming y creación de contenido, cultura geek y Puerto Rico. Por CORILLO.',
+    description: 'Juegos y eSports, cine y series, tecnología, cultura y entretenimiento, y Puerto Rico. Por CORILLO.',
     site: context.site,
     items: posts.map(post => ({
       title: post.data.heroTitle,
       description: post.data.summary,
       pubDate: post.data.pubDate,
       link: `/noticias/${post.id}/`,
-      categories: [post.data.category || 'corillo', ...(post.data.tags || [])],
+      categories: [catOf(post.data).label, ...(post.data.tags || [])],
     })),
     customData: `<language>es-pr</language>`,
   });

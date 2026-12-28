@@ -12,6 +12,11 @@ Uso:
   daily-news.py --unpublish SLUG # retira una nota (borra el .md, despliega, commit)
   daily-news.py --force ID           # decisión humana: publica ese candidato aunque el verificador lo rechace
   daily-news.py --force-query TEXTO  # igual, pero busca el candidato por texto en el título en vez del ID
+  daily-news.py --probar-fuentes     # prueba sin publicar ni gastar: lee los feeds, aplica los filtros y enseña qué llega al editor
+  daily-news.py --probar-fuentes --con-selector   # además corre UNA vez al editor (una llamada al modelo) y enseña lo que escogería
+
+Alcance (28-dic-2026): entretenimiento, tecnología, cultura y eSports, SIN política ni sucesos. excluir_regex de news_sources.json
+descarta esos titulares antes de llegar al modelo, y los prompts lo repiten.
 
 Nunca publica basura, pero tampoco se rinde: verifica que la noticia sea real ANTES de escribir, escribe solo con hechos verificados,
 y si un tema no se sostiene prueba con otro, bajando el umbral en cada intento (hasta MAX_STORIES). Si se agotan los temas normales,
@@ -61,13 +66,16 @@ REGLAS DE LA SECCIÓN BATTLEFIELD 6 (además de las de arriba):
   fuentes no coinciden, usa lo que dice el anuncio oficial; si no hay anuncio oficial, deja ese dato fuera.
 - Escribe para quien juega: qué cambia, cuándo y qué tiene que hacer. Nada de cifras de jugadores salvo que sean el tema."""
 BF6_KW = re.compile(r'battlefield|\bbf6\b|redsec', re.I)
-CATS = {  # espejo de src/data/news.ts
-    'gaming': ('Gaming y esports', 'fa-solid fa-gamepad', 'badge-confirm'),
-    'tech': ('Tecnología e IA', 'fa-solid fa-microchip', 'badge-accent'),
-    'streaming': ('Streaming y creadores', 'fa-solid fa-tower-broadcast', 'badge-confirm'),
-    'geek': ('Cultura geek', 'fa-solid fa-wand-magic-sparkles', 'badge-accent'),
+CATS = {  # espejo de src/data/news.ts (secciones desde el 28-dic-2026; 'corillo' no la escoge el redactor)
+    'gaming': ('Juegos y eSports', 'fa-solid fa-gamepad', 'badge-confirm'),
+    'cine': ('Cine y series', 'fa-solid fa-film', 'badge-accent'),
+    'tech': ('Tecnología', 'fa-solid fa-microchip', 'badge-accent'),
+    'cultura': ('Cultura y entretenimiento', 'fa-solid fa-masks-theater', 'badge-accent'),
     'pr': ('Puerto Rico', 'fa-solid fa-flag', 'badge-accent'),
+    'streaming': ('Streaming y creadores', 'fa-solid fa-tower-broadcast', 'badge-confirm'),
 }
+EXCLUIR = re.compile(CFG.get('excluir_regex') or r'(?!x)x', re.I)   # política y sucesos: fuera antes de llegar al modelo
+EXCLUIDAS = []   # (fuente, titular) descartados por EXCLUIR en la última lectura (para --probar-fuentes y el log)
 
 def log(*a):
     line = f"{dt.datetime.now():%Y-%m-%d %H:%M:%S} " + ' '.join(str(x) for x in a)
@@ -126,6 +134,7 @@ def discover(exclude_urls):
     cutoff = time.time() - (72 if bf6 else WINDOW_H) * 3600
     kw = BF6_KW if bf6 else re.compile(CFG['kw_regex'], re.I)
     items, seen_t = [], []
+    EXCLUIDAS.clear()
     for f in (BF6_FEEDS if bf6 else CFG['feeds']):
         try:
             r = httpx.get(f['url'], headers={'User-Agent': UA}, timeout=15, follow_redirects=True)
@@ -133,7 +142,7 @@ def discover(exclude_urls):
         except Exception as e:
             log('feed falló', f['name'], type(e).__name__); continue
         n = 0
-        for e in d.entries[:40]:
+        for e in d.entries[:f.get('max', 40)]:
             ts = e.get('published_parsed') or e.get('updated_parsed')
             if ts and time.mktime(ts) < cutoff - 3600 * 8: continue  # (mktime local vs UTC: margen de 8 h)
             title = html.unescape(e.get('title', '')).strip(); link = e.get('link', '')
@@ -145,6 +154,7 @@ def discover(exclude_urls):
             summ = completo[:400]
             if not title or not link or link in exclude_urls: continue
             if f.get('kw') and not kw.search(title + ' ' + summ): continue
+            if EXCLUIR.search(title): EXCLUIDAS.append((f['name'], title)); continue   # solo el titular: un resumen con trama no basta
             key = ' '.join(norm(title)[:8])
             if any(difflib.SequenceMatcher(None, key, s).ratio() > .85 for s in seen_t): continue
             seen_t.append(key); n += 1
@@ -157,6 +167,7 @@ def discover(exclude_urls):
             if f.get('steam') and len(completo) > 800: it['text'] = completo[:12000]   # el anuncio entero viene en el feed
             items.append(it)
         log(f"feed {f['name']}: {n}")
+    if EXCLUIDAS: log(f'{len(EXCLUIDAS)} titulares fuera del alcance (política o sucesos) descartados antes del editor')
     for i, it in enumerate(items): it['id'] = i
     return items
 
@@ -219,13 +230,24 @@ def claude_json(client, system, user, schema, max_tokens=8000):
             last = e; log(f'  {model} falló: {type(e).__name__}: {str(e)[:160]}')
     raise last
 
-SEL_SYS = """Eres el editor de CORILLO (corillo.live), una plataforma independiente de streaming de Puerto Rico con comunidad gamer.
-Línea editorial: gaming y esports; tecnología e IA que importa a gamers y creadores; streaming y creación de contenido;
-cultura geek y entretenimiento (cine, series, anime, cómics); y noticias de Puerto Rico en esas áreas.
+SEL_SYS = """Eres el editor de CORILLO (corillo.live), la comunidad boricua de juegos y entretenimiento: streaming en vivo, noticias,
+cine, juegos y eventos de Puerto Rico. Las noticias van por secciones (category):
+- gaming: videojuegos y eSports (lanzamientos, actualizaciones, torneos y equipos, industria).
+- cine: cine y series (estrenos, adaptaciones, Hollywood, plataformas de video, cine puertorriqueño).
+- tech: tecnología e IA que importa a quien juega, crea o se entretiene (consolas, PC, móviles, apps, IA).
+- cultura: cultura y entretenimiento (anime, manga, cómics, música, festivales, cultura pop).
+- pr: Puerto Rico: talento, estrenos, proyectos o eventos de la isla en esas áreas. Si la historia es de Puerto Rico, va aquí.
+- streaming: streaming y creadores (Twitch, YouTube, Kick, TikTok; herramientas y cambios para quien crea contenido).
+FUERA DEL ALCANCE, nunca se escoge aunque salga en la lista: POLÍTICA (elecciones, partidos, gobiernos y políticos, campañas,
+donaciones políticas, leyes como pleito político) y SUCESOS (crímenes, arrestos, juicios penales, accidentes, muertes, desastres,
+tragedias). Una ley o regulación solo vale si cambia algo concreto para jugadores, creadores o usuarios y la nota trata de ese
+cambio, no del debate político. Descarta también enfermedades o tragedias personales (sobre todo de menores), escándalos y chismes
+de famosos, ofertas/cupones, listas de "mejores X", reseñas de producto y notas que ya cubrimos.
 Tu trabajo: de la lista de titulares recientes, escoger LA noticia que de verdad valga la pena para esa audiencia hispana,
 o ninguna. Criterios: relevancia real para la comunidad, hecho concreto y verificable (no rumor ni clickbait), novedad,
-que se pueda explicar aportando contexto útil. Descarta ofertas/cupones, listas de "mejores X", reseñas de producto,
-política general, crónica roja y notas que ya cubrimos. Descarta también muertes, enfermedades o tragedias personales (sobre todo de menores), escándalos y chismes de famosos: no somos un medio de sucesos. Busca variedad: si las últimas notas fueron de videojuegos, prefiere cine/series, tecnología/IA, streaming o Puerto Rico cuando haya una historia igual de buena. Prefiere historias con varias fuentes independientes.
+que se pueda explicar aportando contexto útil. Busca variedad: si las últimas notas fueron de videojuegos, prefiere cine y series,
+tecnología, cultura, streaming o Puerto Rico cuando haya una historia igual de buena; una buena historia de Puerto Rico pesa más.
+Prefiere historias con varias fuentes independientes.
 Puntúa 1-10 (10 = imperdible). Si nada llega a {threshold}, devuelve choice_id null."""
 BF6_SEL_SYS = """Eres el editor de la sección de Battlefield 6 de CORILLO (corillo.live/bf6/), una comunidad gamer de Puerto Rico.
 Tu trabajo: de los titulares recientes sobre Battlefield 6, escoger LA noticia que de verdad le sirva a quien juega, o ninguna.
@@ -240,9 +262,11 @@ SEL_SCHEMA = {'type': 'object', 'additionalProperties': False,
         'category': {'type': 'string', 'enum': list(CATS)}, 'angle': {'type': 'string'},
         'related_ids': {'type': 'array', 'items': {'type': 'integer'}}, 'reason': {'type': 'string'}}}
 
-WRITE_SYS = """Eres redactor de CORILLO, una plataforma de streaming de Puerto Rico. Escribes en español natural y cercano (neutro con calidez
-boricua, sin jerga forzada), para gamers y creadores. Redactas una nota ORIGINAL a partir de las fuentes que te doy.
+WRITE_SYS = """Eres redactor de CORILLO, la comunidad boricua de juegos y entretenimiento. Escribes en español natural y cercano (neutro con
+calidez boricua, sin jerga forzada), para gente que juega, ve cine y series, crea contenido y sigue la cultura pop. Redactas una nota
+ORIGINAL a partir de las fuentes que te doy.
 Reglas estrictas:
+- Corillo no publica política ni sucesos: si la historia roza un tema político, quédate en lo que cambia para el lector y no tomes partido.
 - Usa SOLO hechos que aparezcan en las fuentes (cifras, fechas, nombres, citas). No inventes ni especules; si algo no está claro, dilo o déjalo fuera.
 - Redacta con tus propias palabras y tu propia estructura. Prohibido copiar o parafrasear de cerca frases de las fuentes; las citas textuales, máximo una y corta (<15 palabras), entre comillas y atribuida.
 - Aporta valor: qué pasó, por qué importa a la comunidad de CORILLO, qué sigue. Una sección 'Por qué importa' concreta.
@@ -523,6 +547,28 @@ def make_one(client, items, used_ids, pub, dry):
         if r: return r
     log(f'se agotaron los {MAX_STORIES} temas y tampoco se pudo redactar el último recurso: no se publica'); return None
 
+def probar_fuentes(con_selector):
+    """Prueba en seco (28-dic-2026): lee los feeds con los filtros de hoy y enseña qué llegaría al editor. No escribe, no publica,
+    no avisa y no toca el estado. Con --con-selector hace UNA llamada al modelo de siempre para ver qué escogería."""
+    from collections import Counter
+    pub = published()
+    items = discover({u for p in pub for u in p['urls']})
+    st = state(); items = [i for i in items if hashlib.md5(i['url'].encode()).hexdigest() not in st['seen']]
+    for i, it in enumerate(items): it['id'] = i
+    print(f"\n{len(items)} candidatos para el editor · por sección sugerida: " + ', '.join(f'{k} {v}' for k, v in Counter(i['cat'] for i in items).most_common()))
+    print(f"{len(EXCLUIDAS)} titulares descartados por política o sucesos:")
+    for fu, t in EXCLUIDAS: print(f"  x [{fu}] {t[:120]}")
+    if not con_selector: return
+    global PROVIDER
+    PROVIDER = os.environ.get('NEWS_PROVIDER') or ('deepseek' if os.environ.get('DEEPSEEK_API_KEY') else 'anthropic')
+    client = anthropic.Anthropic() if PROVIDER == 'anthropic' else None
+    recent = '\n'.join(f"- [{p['cat']}] {p['title']}" for p in pub[-20:])
+    lst = '\n'.join(f"[{i['id']}] ({i['source']}/{i['cat']}) {i['title']} — {i['summary'][:220]}" for i in items)
+    sel = llm_json(client, SEL_SYS.format(threshold=MIN_SCORE), f"Notas que CORILLO ya publicó (NO repetir estos temas ni sus variantes, aunque venga de otra fuente):\n{recent}\n\nTitulares de las últimas {WINDOW_H} horas:\n{lst}\n\nElige.", SEL_SCHEMA, 8000)
+    it = next((i for i in items if i['id'] == sel['choice_id']), None)
+    print(f"\nEl editor ({PROVIDER}) escogería: {it['title'] if it else 'nada'} [{it['source'] if it else '-'}] · sección {sel['category']} · puntos {sel['score']}")
+    print(f"  enfoque: {sel['angle']}\n  por qué: {sel['reason']}")
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--backfill', type=int, default=0)
@@ -530,10 +576,13 @@ def main():
     ap.add_argument('--tema', choices=['general', 'bf6'], default='general', help='bf6 = nota de Battlefield 6 (Sonnet; solo si hay algo bueno)')
     ap.add_argument('--force', type=int, help='id de candidato: publícalo aunque el verificador lo rechace (decisión humana)')
     ap.add_argument('--force-query', help='como --force pero busca el candidato por texto en el título/resumen')
+    ap.add_argument('--probar-fuentes', action='store_true', help='prueba en seco de los feeds y filtros: no escribe, no publica, no avisa')
+    ap.add_argument('--con-selector', action='store_true', help='con --probar-fuentes: una llamada al editor para ver qué escogería')
     a = ap.parse_args()
     global TEMA
     TEMA = a.tema
     load_env()
+    if a.probar_fuentes: return probar_fuentes(a.con_selector)
 
     if a.unpublish:
         f = POSTS / (a.unpublish if a.unpublish.endswith('.md') else a.unpublish + '.md')
