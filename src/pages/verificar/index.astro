@@ -30,11 +30,25 @@ import SiteShell from '../../layouts/SiteShell.astro';
         border-radius:50%;animation:spin .7s linear infinite;margin-bottom:16px;
       }
       @keyframes spin{to{transform:rotate(360deg)}}
-      #loadingState i, #invalidState i, #successState i{font-size:2rem;margin-bottom:16px;display:block}
+      #loadingState > i, #invalidState > i, #successState > i{font-size:2rem;margin-bottom:16px;display:block}
       #invalidState{display:none}
-      #invalidState i{color:var(--crl-hot)}
+      #invalidState > i{color:var(--crl-hot)}
       #successState{display:none}
-      #successState i{color:var(--crl-confirm)}
+      #successState > i{color:var(--crl-confirm)}
+      #netState{display:none}
+      #netState > i{color:var(--crl-hot);font-size:2rem;margin-bottom:16px;display:block}
+      .resend-form{text-align:left;margin:4px 0 16px}
+      .resend-form label{display:block;font-size:.72rem;font-family:var(--crl-mono);letter-spacing:2px;text-transform:uppercase;color:var(--crl-muted);margin-bottom:6px}
+      .resend-form input{
+        width:100%;background:var(--crl-surface);border:1px solid var(--crl-border);border-radius:8px;
+        padding:10px 14px;color:var(--crl-white);font-family:var(--crl-body);font-size:.95rem;margin-bottom:10px;
+      }
+      .resend-form input:focus{outline:none;border-color:var(--crl-accent)}
+      .resend-msg{min-height:1.2em;font-size:.85rem;color:var(--crl-muted);margin:10px 0 0;text-align:center}
+      .card .hint{font-size:.8rem;margin:0 0 18px}
+      .card .hint b{color:var(--crl-white)}
+      .alt-link{display:block;margin-top:14px;font-size:.85rem;color:var(--crl-muted)}
+      .alt-link a{color:var(--crl-accent);text-decoration:none}
     </style>
   </Fragment>
 
@@ -49,17 +63,35 @@ import SiteShell from '../../layouts/SiteShell.astro';
 
     <div id="invalidState">
       <i class="fa-solid fa-circle-xmark"></i>
-      <h2>Enlace inválido</h2>
-      <p>Este enlace ya expiró o no es válido. Puedes pedir uno nuevo desde el login con "¿Olvidaste tu verificación?", o contactarnos.</p>
-      <a href="/join/" class="btn btn-primary" style="width:100%;justify-content:center;padding:10px">Volver a intentar</a>
+      <h2>Este enlace ya no sirve</h2>
+      <p>El enlace venció (dura 3 días) o no está completo. Escribe tu correo y te enviamos uno nuevo.</p>
+      <form class="resend-form" id="resendForm">
+        <label for="resendEmail">Correo de tu cuenta</label>
+        <input type="email" id="resendEmail" placeholder="tu@email.com" autocomplete="email" required maxlength="120">
+        <button type="submit" class="btn btn-primary" id="resendBtn" style="width:100%;justify-content:center;padding:10px">
+          <i class="fa-solid fa-paper-plane"></i> Enviar enlace nuevo
+        </button>
+        <p class="resend-msg" id="resendMsg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="hint">Viene de <b>noreply@mg.corillo.live</b>. Si no lo ves, mira en <b>Spam</b> o <b>Promociones</b>.</p>
+      <span class="alt-link">¿Ya la confirmaste antes? <a href="/perfil/">Entra a tu cuenta</a></span>
+    </div>
+
+    <div id="netState">
+      <i class="fa-solid fa-wifi"></i>
+      <h2>No pudimos conectar</h2>
+      <p>Revisa tu conexión a internet e intenta otra vez. Tu enlace sigue siendo válido.</p>
+      <button type="button" class="btn btn-primary" id="retryBtn" style="width:100%;justify-content:center;padding:10px">
+        <i class="fa-solid fa-rotate-right"></i> Intentar otra vez
+      </button>
     </div>
 
     <div id="successState">
       <i class="fa-solid fa-circle-check"></i>
-      <h2>¡Cuenta activada!</h2>
-      <p>Tu email fue confirmado y tu canal ya está listo. Entra para conseguir tu stream key y empezar a transmitir.</p>
-      <a href="/perfil/" class="btn btn-primary" style="width:100%;justify-content:center;padding:10px">
-        <i class="fa-solid fa-arrow-right-to-bracket"></i> Ir a mi perfil
+      <h2>¡Correo confirmado!</h2>
+      <p id="successText">Tu canal ya está activo. Entra con tu correo y tu contraseña para buscar tu stream key y empezar a transmitir.</p>
+      <a href="/perfil/" class="btn btn-primary" id="successBtn" style="width:100%;justify-content:center;padding:10px">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> <span id="successBtnText">Entrar a mi cuenta</span>
       </a>
     </div>
 
@@ -67,48 +99,103 @@ import SiteShell from '../../layouts/SiteShell.astro';
 </div>
 
 <script>
+const PB = 'https://pb.corillo.live';
 const loadingState  = document.getElementById('loadingState')!;
 const invalidState  = document.getElementById('invalidState')!;
 const successState  = document.getElementById('successState')!;
+const netState      = document.getElementById('netState')!;
+const resendForm    = document.getElementById('resendForm') as HTMLFormElement;
+const resendEmail   = document.getElementById('resendEmail') as HTMLInputElement;
+const resendBtn     = document.getElementById('resendBtn') as HTMLButtonElement;
+const resendMsg     = document.getElementById('resendMsg')!;
 
 const params = new URLSearchParams(window.location.search);
 const token  = params.get('token');
 
-async function confirm() {
-  if (!token) {
-    loadingState.style.display = 'none';
-    invalidState.style.display = 'block';
-    return;
-  }
+function mostrar(el: HTMLElement) {
+  [loadingState, invalidState, successState, netState].forEach(x => { x.style.display = x === el ? 'block' : 'none'; });
+}
+
+// El enlace trae el correo dentro del token (JWT de PocketBase): se usa solo para llenar el campo de reenviar.
+function correoDelToken(t: string | null): string {
   try {
-    const res = await fetch('https://pb.corillo.live/api/collections/streamers/confirm-verification', {
+    const parte = (t || '').split('.')[1] || '';
+    const json = JSON.parse(decodeURIComponent(escape(atob(parte.replace(/-/g, '+').replace(/_/g, '/')))));
+    return typeof json.email === 'string' ? json.email : '';
+  } catch { return ''; }
+}
+
+function invalido() {
+  resendEmail.value = correoDelToken(token);
+  mostrar(invalidState);
+}
+
+async function confirmar() {
+  if (!token) { invalido(); return; }
+  mostrar(loadingState);
+  let res: Response;
+  try {
+    res = await fetch(PB + '/api/collections/streamers/confirm-verification', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ token }),
     });
-    loadingState.style.display = 'none';
-    if (res.ok) {
-      successState.style.display = 'block';
-      // Si la cuenta se creó desde el Mercado, llevarla a publicar (no al panel de streaming).
-      try {
-        const destino = localStorage.getItem('corillo-destino');
-        if (destino && /^\/(en\/)?mercado\/vender\/$/.test(destino)) {
-          localStorage.removeItem('corillo-destino');
-          successState.querySelector('p')!.textContent = 'Tu correo fue confirmado. Ya puedes entrar y publicar en el Mercado.';
-          const b = successState.querySelector('a')!;
-          b.setAttribute('href', destino);
-          b.lastChild!.textContent = ' Ir a vender';
-        }
-      } catch {}
-    } else {
-      invalidState.style.display = 'block';
-    }
   } catch {
-    loadingState.style.display = 'none';
-    invalidState.style.display = 'block';
+    mostrar(netState);
+    return;
+  }
+  if (res.ok) {
+    mostrar(successState);
+    // Si la cuenta se creó desde el Mercado, llevarla a publicar (no al panel de streaming).
+    try {
+      const destino = localStorage.getItem('corillo-destino');
+      if (destino && /^\/(en\/)?mercado\/vender\/$/.test(destino)) {
+        localStorage.removeItem('corillo-destino');
+        document.getElementById('successText')!.textContent = 'Tu cuenta ya está activa. Entra con tu correo y tu contraseña para publicar en el Mercado.';
+        document.getElementById('successBtn')!.setAttribute('href', destino);
+        document.getElementById('successBtnText')!.textContent = 'Ir a vender';
+      }
+    } catch {}
+  } else if (res.status >= 500 || res.status === 429) {
+    mostrar(netState);
+  } else {
+    invalido();
   }
 }
-confirm();
+
+document.getElementById('retryBtn')!.addEventListener('click', confirmar);
+
+let espera = 0, timer: any = null;
+function tick() {
+  if (espera > 0) {
+    resendBtn.disabled = true;
+    resendBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Enviar otra vez en ${espera}s`;
+    espera--; timer = setTimeout(tick, 1000);
+  } else {
+    resendBtn.disabled = false;
+    resendBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar enlace nuevo';
+  }
+}
+resendForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = resendEmail.value.trim();
+  if (!email || resendBtn.disabled) return;
+  resendBtn.disabled = true;
+  try {
+    const r = await fetch(PB + '/api/collections/streamers/request-verification', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }),
+    });
+    // PocketBase contesta igual exista o no la cuenta (no revela qué correos están registrados).
+    resendMsg.textContent = r.ok
+      ? 'Si hay una cuenta sin confirmar con ese correo, te llegará el enlace en unos minutos.'
+      : 'No pudimos enviarlo ahora. Espera un momento e intenta otra vez.';
+  } catch {
+    resendMsg.textContent = 'Sin conexión. Intenta otra vez en un momento.';
+  }
+  espera = 120; clearTimeout(timer); tick();
+});
+
+confirmar();
 </script>
 
 </SiteShell>

@@ -89,6 +89,20 @@ import SiteShell from '../../layouts/SiteShell.astro';
       .resend-btn:hover:not(:disabled){background:rgba(245,248,255,.16)}
       .resend-btn:disabled{opacity:.55;cursor:default}
       .resend-msg{min-height:1.2em;margin:10px 0 0;font-size:.85rem;color:var(--crl-muted)}
+      .sent-to{color:var(--crl-white,#f5f8ff);word-break:break-all}
+      .success-list{list-style:none;padding:0;margin:16px auto 0;max-width:420px;text-align:left;display:flex;flex-direction:column;gap:8px}
+      .success-list li{position:relative;padding-left:22px;font-size:.86rem;color:var(--crl-muted);line-height:1.55}
+      .success-list li::before{content:"";position:absolute;left:6px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--crl-accent)}
+      .success-list b{color:var(--crl-white,#f5f8ff)}
+      .wrong-email{max-width:420px;margin:18px auto 0;text-align:left;border-top:1px solid var(--crl-border);padding-top:14px}
+      .wrong-email summary{cursor:pointer;font-size:.88rem;font-weight:700;color:var(--crl-white,#f5f8ff);text-align:center;list-style:none}
+      .wrong-email summary::-webkit-details-marker{display:none}
+      .wrong-email summary::after{content:" ▾";color:var(--crl-muted)}
+      .wrong-email[open] summary::after{content:" ▴"}
+      .wrong-email p{font-size:.86rem;color:var(--crl-muted);line-height:1.55;margin:10px 0 0}
+      .wrong-email p a{color:var(--crl-accent)}
+      .wrong-email p b{color:var(--crl-white,#f5f8ff);word-break:break-all}
+      .wrong-email .resend-btn{display:flex;margin:12px auto 0}
       .success-pill{
         display:inline-flex;align-items:center;gap:8px;background:rgba(var(--crl-confirm-rgb),.06);
         border:1px solid rgba(var(--crl-confirm-rgb),.2);border-radius:var(--crl-r-md);padding:9px 16px;
@@ -159,9 +173,9 @@ import SiteShell from '../../layouts/SiteShell.astro';
           <input id="f-hp" type="text" name="website" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" />
           <div class="form-grid">
             <div class="field">
-              <label class="crl-label" for="f-handle">Handle del canal *</label>
+              <label class="crl-label" for="f-handle">Nombre de canal (handle) *</label>
               <input id="f-handle" class="input" type="text" placeholder="ej: kamikazepr" maxlength="24" required autocomplete="off" spellcheck="false" />
-              <span class="crl-hint">Solo: a-z, 0-9, _ · 3–24 caracteres</span>
+              <span class="crl-hint">Será tu dirección: corillo.live/tu-canal · Solo a-z, 0-9 y _ · 3–24 caracteres</span>
             </div>
             <div class="field">
               <label class="crl-label" for="f-nombre">Tu nombre *</label>
@@ -170,7 +184,7 @@ import SiteShell from '../../layouts/SiteShell.astro';
             <div class="field field-full">
               <label class="crl-label" for="f-email">Email *</label>
               <input id="f-email" class="input" type="email" placeholder="tu@email.com" maxlength="120" required />
-              <span class="crl-hint">Te enviamos ahí el enlace de confirmación — no se muestra públicamente</span>
+              <span class="crl-hint">Te enviamos ahí el enlace de confirmación. Revisa que esté bien escrito. No se muestra públicamente.</span>
             </div>
             <div class="field">
               <label class="crl-label" for="f-pass">Contraseña *</label>
@@ -185,13 +199,9 @@ import SiteShell from '../../layouts/SiteShell.astro';
               <label class="crl-label" for="f-contenido">Tipo de contenido *</label>
               <input id="f-contenido" class="input" type="text" placeholder="ej: Gaming FPS, Just chatting, Música en vivo..." maxlength="120" required />
             </div>
-            <div class="field">
+            <div class="field field-full">
               <label class="crl-label" for="f-plataforma">¿Dónde transmites ahora? <span style="opacity:.45">(opcional)</span></label>
               <input id="f-plataforma" class="input" type="text" placeholder="ej: Twitch, YouTube, ninguno" maxlength="60" />
-            </div>
-            <div class="field">
-              <label class="crl-label" for="f-mensaje">Algo más <span style="opacity:.45">(opcional)</span></label>
-              <textarea id="f-mensaje" rows="3" placeholder="Por qué quieres unirte, qué transmites, etc." maxlength="300"></textarea>
             </div>
           </div>
           <div class="form-err" id="formErr"></div>
@@ -204,12 +214,21 @@ import SiteShell from '../../layouts/SiteShell.astro';
 
         <div class="form-success" id="formSuccess">
           <div class="check"><i class="fa-solid fa-check"></i></div>
-          <div class="success-title">¡Casi listo!</div>
-          <p class="success-sub">Te enviamos un correo de confirmación. Haz click en el enlace y tu canal queda activo al instante.</p>
-          <div class="success-pill"><i class="fa-solid fa-envelope"></i> Revisa tu bandeja de entrada y tu spam</div>
-          <p class="success-help">A veces el primer correo cae en <b>spam o correo no deseado</b>. Si lo ves ahí, márcalo como "No es spam" y toca el enlace. Viene de <b>noreply@mg.corillo.live</b>.</p>
-          <button type="button" class="resend-btn" id="resendBtn"><i class="fa-solid fa-rotate-right"></i> Reenviar correo</button>
+          <div class="success-title">¡Casi listo! Revisa tu correo</div>
+          <p class="success-sub">Te enviamos un enlace de confirmación a <b class="sent-to" id="sentTo"></b>. <span id="successNext">Tócalo y tu canal queda activo al instante.</span></p>
+          <div class="success-pill"><i class="fa-solid fa-envelope"></i> Mira también en Spam y Promociones</div>
+          <ul class="success-list">
+            <li>El correo viene de <b>noreply@mg.corillo.live</b> con el asunto «Confirma tu email — CORILLO».</li>
+            <li>Si no está en tu bandeja de entrada, búscalo en <b>Spam</b>, <b>Correo no deseado</b> o <b>Promociones</b>. Si está ahí, márcalo como «No es spam» y toca el enlace.</li>
+            <li>Puede tardar unos minutos. El enlace vale por 3 días.</li>
+          </ul>
+          <button type="button" class="resend-btn" id="resendBtn" disabled><i class="fa-solid fa-rotate-right"></i> Reenviar correo</button>
           <p class="resend-msg" id="resendMsg" role="status" aria-live="polite"></p>
+          <details class="wrong-email">
+            <summary>¿Te equivocaste de correo?</summary>
+            <p>Si <b id="sentTo2"></b> no es tu correo, no te va a llegar el enlace y esa cuenta no se puede confirmar. Crea la cuenta otra vez con el correo correcto. Si el nombre de canal te sale ocupado, escoge otro o escríbenos en el <a href="/discord/">Discord</a> y lo liberamos.</p>
+            <button type="button" class="resend-btn" id="fixEmailBtn"><i class="fa-solid fa-pen"></i> Corregir el correo</button>
+          </details>
         </div>
       </div>
 
@@ -277,10 +296,10 @@ import SiteShell from '../../layouts/SiteShell.astro';
   var hint = $('#f-handle') && $('#f-handle').parentElement.querySelector('.crl-hint');
   if (hint) hint.textContent = 'Solo: a-z, 0-9, _ · 3–24 caracteres. Es la dirección de tu perfil.';
   // Los campos de streaming no aplican: se ocultan y "tipo de contenido" va fijo.
-  ['#f-contenido', '#f-plataforma', '#f-mensaje'].forEach(function (s) { var el = $(s); if (el) el.closest('.field').hidden = true; });
+  ['#f-contenido', '#f-plataforma'].forEach(function (s) { var el = $(s); if (el) el.closest('.field').hidden = true; });
   if ($('#f-contenido')) $('#f-contenido').value = 'Mercado';
   var grid = $('.panel-grid'); if (grid) { grid.style.gridTemplateColumns = '1fr'; [].forEach.call(grid.children, function (c) { if (!c.classList.contains('form-card')) c.hidden = true; }); }
-  txt('.success-sub', 'Te enviamos un correo de confirmación. Haz click en el enlace y ya puedes publicar en el Mercado.');
+  txt('#successNext', 'Tócalo y ya puedes publicar en el Mercado.');
   try { localStorage.setItem('corillo-destino', en ? '/en/mercado/vender/' : '/mercado/vender/'); } catch (e) {}
 })();
 </script>
@@ -307,11 +326,11 @@ function stableHash(s: string){ let h = 0; for (let i = 0; i < s.length; i++){ h
 
 function sanitizeH(v: string){ return (v||'').trim().toLowerCase().replace(/[^a-z0-9_]/g,''); }
 function validateH(h: string){
-  if (!h)            return 'Escribe un handle.';
+  if (!h)            return 'Escribe un nombre de canal.';
   if (h.length < 3)  return 'Mínimo 3 caracteres.';
   if (h.length > 24) return 'Máximo 24 caracteres.';
   if (/__/.test(h))  return 'Evita guiones bajos dobles.';
-  if (RESERVED_H.has(h)) return 'Este handle está reservado.';
+  if (RESERVED_H.has(h)) return 'Ese nombre de canal está reservado, escoge otro.';
   return '';
 }
 
@@ -322,7 +341,6 @@ const fPass      = document.getElementById('f-pass') as HTMLInputElement;
 const fPass2     = document.getElementById('f-pass2') as HTMLInputElement;
 const fContenido = document.getElementById('f-contenido') as HTMLInputElement;
 const fPlat      = document.getElementById('f-plataforma') as HTMLInputElement;
-const fMensaje   = document.getElementById('f-mensaje') as HTMLTextAreaElement;
 const formErr    = document.getElementById('formErr') as HTMLElement;
 const submitBtn  = document.getElementById('submitBtn') as HTMLButtonElement;
 const joinForm   = document.getElementById('joinForm') as HTMLElement;
@@ -385,7 +403,6 @@ joinForm.addEventListener('submit', async e => {
         password:  fPass.value,
         contenido: fContenido.value.trim(),
         plataforma: fPlat.value.trim(),
-        mensaje:   fMensaje.value.trim(),
         hp:        (document.getElementById('f-hp') as HTMLInputElement).value,
       }),
     });
@@ -393,8 +410,14 @@ joinForm.addEventListener('submit', async e => {
       const d = await res.json().catch(()=>({}));
       throw new Error((d as any).detail || 'Error al crear la cuenta.');
     }
+    const enviadoA = fEmail.value.trim();
+    (document.getElementById('sentTo') as HTMLElement).textContent = enviadoA;
+    (document.getElementById('sentTo2') as HTMLElement).textContent = enviadoA;
     joinForm.style.display = 'none';
     formSuccess.style.display = 'block';
+    if (resendMsg) resendMsg.textContent = '';
+    // El botón de reenviar se habilita a los 2 minutos: PocketBase ignora (sin error) otro pedido antes de eso.
+    resendLeft = 120; clearTimeout(resendTimer); tickResend();
     step1.classList.remove('is-active'); step1.classList.add('is-done');
     step2.classList.add('is-active');
     prevStatus.textContent = 'Esperando confirmación de email';
@@ -415,6 +438,18 @@ function tickResend() {
   if (resendLeft > 0) { resendBtn.disabled = true; resendBtn.innerHTML = `<i class="fa-solid fa-rotate-right"></i> Reenviar en ${resendLeft}s`; resendLeft--; resendTimer = setTimeout(tickResend, 1000); }
   else { resendBtn.disabled = false; resendBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Reenviar correo'; }
 }
+// Corregir el correo: vuelve al formulario con todo lo escrito, para cambiar el correo (y el canal si sale ocupado).
+document.getElementById('fixEmailBtn')?.addEventListener('click', () => {
+  formSuccess.style.display = 'none';
+  joinForm.style.display = 'block';
+  (formSuccess.querySelector('.wrong-email') as HTMLDetailsElement).open = false;
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Crear cuenta';
+  step2.classList.remove('is-active');
+  showErr('Escribe el correo correcto. Si el nombre de canal sale ocupado, escoge otro.');
+  fEmail.focus(); fEmail.select();
+});
+
 resendBtn?.addEventListener('click', async () => {
   if (!resendBtn || resendBtn.disabled) return;
   const email = fEmail.value.trim();
@@ -424,11 +459,11 @@ resendBtn?.addEventListener('click', async () => {
     const r = await fetch('https://pb.corillo.live/api/collections/streamers/request-verification', {
       method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ email }),
     });
-    if (resendMsg) resendMsg.textContent = r.ok ? 'Listo, te lo enviamos de nuevo. Puede tardar un minuto.' : 'No pudimos reenviarlo ahora. Espera un momento e intenta otra vez.';
+    if (resendMsg) resendMsg.textContent = r.ok ? 'Listo, te lo enviamos otra vez. Puede tardar unos minutos; mira también en Spam y Promociones.' : 'No pudimos reenviarlo ahora. Espera un momento e intenta otra vez.';
   } catch {
     if (resendMsg) resendMsg.textContent = 'Sin conexión. Intenta otra vez en un momento.';
   }
-  resendLeft = 60; clearTimeout(resendTimer); tickResend();
+  resendLeft = 120; clearTimeout(resendTimer); tickResend();
 });
 
 updatePreview();
