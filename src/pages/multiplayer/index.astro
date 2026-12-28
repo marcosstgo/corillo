@@ -8,11 +8,14 @@ import SiteShell from '../../layouts/SiteShell.astro';
   canonical="https://corillo.live/multiplayer/"
 >
   <Fragment slot="head">
+    <!-- 27-dic-2026: página vieja, fuera del menú; no se indexa -->
+    <meta name="robots" content="noindex, follow" />
     <script src="/assets/hls.min.js" is:inline></script>
     <meta name="theme-color" content="var(--crl-ink)" />
   </Fragment>
 
   <style is:global>
+    .mp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     :root { --crl-border-h: rgba(255,255,255,.18); }
     body {
       background: radial-gradient(700px 280px at 50% 0%, rgba(255,45,85,.055), transparent 60%), var(--crl-ink);
@@ -321,6 +324,7 @@ import SiteShell from '../../layouts/SiteShell.astro';
   </div>
 
   <main class="page">
+    <h1 class="mp-sr">Multiplayer: varios streams de Corillo a la vez</h1>
 
     <div class="filter-panel" id="filterPanel">
       <span class="filter-panel-label">Ver</span>

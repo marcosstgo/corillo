@@ -7,3 +7,9 @@
 /natcheck/* /streamer-pro/ 301
 /dev /streamer-pro/ 301
 /dev/* /streamer-pro/ 301
+# 27-dic-2026 (Etapa 1): páginas viejas con meta-refresh pasan a 301 de verdad.
+/roadmap /que-es-corillo/ 301
+/roadmap/ /que-es-corillo/ 301
+/reels /vods/ 301
+/reels/ /vods/ 301
+/reels/* /vods/ 301

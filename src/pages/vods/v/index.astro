@@ -4,8 +4,8 @@ import { version } from '../../../../version.json';
 ---
 <SiteShell
   pageClass="p-legacy"
-  title="VOD — CORILLO"
-  description="Transmisión grabada en CORILLO — plataforma independiente desde Puerto Rico."
+  title="Video — CORILLO"
+  description="Transmisión pasada en Corillo, la comunidad boricua de juegos y entretenimiento."
   canonical="https://corillo.live/vods/v/"
 >
   <Fragment slot="head">
@@ -31,6 +31,11 @@ import { version } from '../../../../version.json';
       .vd-acc button{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 18px;border:0;border-radius:999px;cursor:pointer;background:color-mix(in srgb,var(--h2-bone) 10%,transparent);color:var(--h2-bone);font:700 .95rem/1 var(--h2-body);transition:background .15s}
       .vd-acc button:hover{background:color-mix(in srgb,var(--h2-bone) 18%,transparent)}
       .vd-acc button:focus-visible{outline:2px solid var(--h2-bone);outline-offset:2px}
+      /* Compartir (27-dic-2026): con opción de empezar en el minuto que se está viendo */
+      .vd-share{display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px}
+      .vd-share-t{display:inline-flex;align-items:center;gap:8px;color:var(--h2-mute);font:600 .88rem/1 var(--h2-body);cursor:pointer;user-select:none}
+      .vd-share-t input{width:18px;height:18px;margin:0;accent-color:var(--h2-cyan);cursor:pointer}
+      .vd-share-t b{color:var(--h2-bone);font-variant-numeric:tabular-nums}
       .vd-main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-content:start}
       .player-wrap{position:relative;background:#000;aspect-ratio:16/9;border-radius:22px;overflow:hidden;box-shadow:0 30px 70px -30px rgb(0 0 0/.8),0 0 0 1px var(--h2-line)}
       .player-wrap video{width:100%;height:100%;display:block;object-fit:contain}
@@ -83,7 +88,7 @@ import { version } from '../../../../version.json';
 
       .not-found{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:50vh;gap:14px;text-align:center;padding:40px}
       .not-found-icon{font-size:3rem;color:var(--h2-mute)}
-      .not-found h2{margin:0;font:800 2.2rem/1 var(--h2-display);letter-spacing:-.03em}
+      .not-found h1{margin:0;font:800 2.2rem/1 var(--h2-display);letter-spacing:-.03em}
       .not-found p{margin:0;color:var(--h2-mute);font:500 1rem var(--h2-body)}
 
       /* ── columna lateral: más contenido ── */
@@ -129,6 +134,7 @@ import { version } from '../../../../version.json';
 </div>
 
 <script>
+import { tituloVod, cuandoVod } from '../../../data/vods-fmt';
 const PB = 'https://pb.corillo.live';
 
 function fmtDuration(s: number) {
@@ -159,12 +165,13 @@ function streamerInfo(channel: string) {
 
 function showNotFound() {
   document.getElementById('vdPlayer')!.innerHTML = '';
+  document.title = 'Video no encontrado — CORILLO';
   document.getElementById('content')!.innerHTML = `
     <div class="not-found">
       <div class="not-found-icon"><i class="fa-solid fa-film"></i></div>
-      <h2>VOD NO ENCONTRADO</h2>
-      <p>Este VOD no existe o fue eliminado</p>
-      <a href="/vods/" class="action-btn primary" style="margin-top:8px"><i class="fa-solid fa-arrow-left"></i> Ver todos los VODs</a>
+      <h1>Video no encontrado</h1>
+      <p>Este video no existe o lo borraron.</p>
+      <a href="/vods/" class="action-btn primary" style="margin-top:8px"><i class="fa-solid fa-arrow-left"></i> Ver todos los videos</a>
     </div>`;
 }
 
@@ -191,9 +198,9 @@ async function init() {
   const casaUrl    = `https://media.corillo.live/vods/${vod.channel}/${vod.filename}`;
   const posterAttr = vod.thumb ? `poster="${vod.thumb}?v=2"` : '';
 
-  const titleTxt = vod.title || `Video del ${new Date(String(vod.date).replace(' ', 'T')).toLocaleDateString('es-PR', { day: 'numeric', month: 'long' })}`;
+  const titleTxt = tituloVod(vod, s.name || vod.channel);   // mismo título de respaldo que en /vods/
   const pageTitle = `${titleTxt} — ${s.name}`;
-  document.title = `${pageTitle} — VOD — CORILLO`;
+  document.title = `${pageTitle} — Videos — CORILLO`;
 
   document.getElementById('vdPlayer')!.innerHTML = `
     <div class="player-wrap">
@@ -206,7 +213,7 @@ async function init() {
   document.getElementById('content')!.innerHTML = `
     <div class="vd-cab">
       <h1 class="vd-title">${esc(titleTxt)}</h1>
-      <p class="vd-meta">${new Date(String(vod.date).replace(' ', 'T')).toLocaleDateString('es-PR', { day: 'numeric', month: 'short', year: 'numeric' })} · ${fmtDuration(vod.duration)}</p>
+      <p class="vd-meta">${esc(cuandoVod(vod))}</p>
     </div>
     <div class="vd-barra">
       <div class="vd-ch" style="--tc:${s.color || 'var(--h2-cyan)'}">
@@ -215,7 +222,10 @@ async function init() {
         <a href="/${vod.channel}/" class="vd-go"><i class="fa-solid fa-tower-broadcast"></i> Ver canal</a>
       </div>
       <div class="vd-acc">
-        <button type="button" id="copyLinkBtn"><i class="fa-solid fa-link"></i> Copiar enlace</button>
+        <span class="vd-share">
+          <button type="button" id="shareBtn"><i class="fa-solid fa-share-nodes"></i> Compartir</button>
+          <label class="vd-share-t"><input type="checkbox" id="shareFromT"> desde este minuto <b id="shareTVal">0:00</b></label>
+        </span>
         <button type="button" id="clipVodBtn"><i class="fa-solid fa-scissors"></i> Descargar clip</button>
       </div>
     </div>
@@ -245,7 +255,7 @@ async function init() {
   const unmuteBtn = document.getElementById('unmuteBtn')!;
   (window as any).barraVideo?.(video);
 
-  // ?t=SEGUNDOS — permite enlazar un momento exacto (lo usan los Reels: "Ver la transmisión completa")
+  // ?t=SEGUNDOS — permite enlazar un momento exacto (lo usa «Compartir → desde este minuto»)
   const t0 = Number(new URLSearchParams(location.search).get('t'));
   if (t0 > 0) video.addEventListener('loadedmetadata', () => { video.currentTime = Math.min(t0, video.duration || t0); }, { once: true });
 
@@ -262,13 +272,29 @@ async function init() {
   });
   video.addEventListener('volumechange', () => { if (!video.muted) unmuteBtn.classList.add('hidden'); });
 
-  document.getElementById('copyLinkBtn')!.addEventListener('click', () => {
-    navigator.clipboard.writeText(location.href).then(() => {
-      const btn = document.getElementById('copyLinkBtn')!;
-      const orig = btn.innerHTML;
-      btn.innerHTML = '<i class="fa-solid fa-check"></i> ¡Copiado!';
-      setTimeout(() => { btn.innerHTML = orig; }, 2000);
-    });
+  /* Compartir: el menú del teléfono (navigator.share) o, si no hay, copiar el enlace. «Desde este minuto» añade ?t= */
+  const shareBtn = document.getElementById('shareBtn')!;
+  const shareFromT = document.getElementById('shareFromT') as HTMLInputElement;
+  const shareTVal = document.getElementById('shareTVal')!;
+  const fmtT = (sec: number) => { sec = Math.max(0, Math.floor(sec)); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), ss = sec % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(ss).padStart(2, '0')}` : `${m}:${String(ss).padStart(2, '0')}`; };
+  let ultimoT = -1;
+  video.addEventListener('timeupdate', () => { const t = Math.floor(video.currentTime || 0); if (t !== ultimoT) { ultimoT = t; shareTVal.textContent = fmtT(t); } });
+  const shareUrl = () => {
+    const u = new URL('/vods/v/', location.origin);
+    u.searchParams.set('id', vod.id);
+    const t = Math.floor(video.currentTime || 0);
+    if (shareFromT.checked && t > 0) u.searchParams.set('t', String(t));
+    return u.href;
+  };
+  const avisar = (html: string) => { const orig = shareBtn.innerHTML; shareBtn.innerHTML = html; setTimeout(() => { shareBtn.innerHTML = orig; }, 2000); };
+  shareBtn.addEventListener('click', async () => {
+    const url = shareUrl();
+    if (navigator.share) {
+      try { await navigator.share({ title: pageTitle, url }); return; }
+      catch (e: any) { if (e?.name === 'AbortError') return; }   // la persona cerró el menú: no hacer nada más
+    }
+    try { await navigator.clipboard.writeText(url); avisar('<i class="fa-solid fa-check"></i> ¡Enlace copiado!'); }
+    catch { window.prompt('Copia este enlace:', url); }
   });
 
   // Load related content async (non-blocking)
@@ -373,7 +399,7 @@ function relativeTime(dateStr: string) {
   return `Hace ${Math.floor(days / 7)} sem`;
 }
 
-const vodName = (v: any) => v.title || `Video del ${new Date(String(v.date).replace(' ', 'T')).toLocaleDateString('es-PR', { day: 'numeric', month: 'long' })}`;
+const vodName = (v: any) => tituloVod(v, streamerInfo(v.channel).name || v.channel);
 function relCard(vod: any) {
   const s = streamerInfo(vod.channel);
   const dur = vod.duration ? fmtDuration(vod.duration) : '';
@@ -433,7 +459,7 @@ async function loadRelated(channel: string, currentId: string) {
     }));
     if (liveStreamers.length) {
       const cards = liveStreamers.map((s: any) => liveCard(s, s._viewers)).join('');
-      sections.push(relSection('En vivo ahora', `${liveStreamers.length} streamers`, '/multiplayer/', 'Multiplayer', cards));
+      sections.push(relSection('En vivo ahora', `${liveStreamers.length} en vivo`, '/streamers/', 'Ver todos', cards));
     }
   } catch {}
 
@@ -446,7 +472,7 @@ async function loadRelated(channel: string, currentId: string) {
     if (vods.length) {
       const s = streamerInfo(channel);
       const cards = vods.map(relCard).join('');
-      sections.push(relSection(`Más de ${esc(s.name)}`, `${vods.length} VODs`, `/vods/?ch=${channel}`, 'Ver todos', cards));
+      sections.push(relSection(`Más de ${esc(s.name)}`, `${vods.length} videos`, `/vods/?ch=${channel}`, 'Ver todos', cards));
     }
   } catch {}
 

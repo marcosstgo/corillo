@@ -1,12 +1,13 @@
 ---
 import SiteShell from '../../layouts/SiteShell.astro';
 // Reescrita el 30-oct-2026 a pedido de Marcos: información seria y actual, sin repeticiones ni frases de relleno.
-// Si cambia lo que ofrece la plataforma (p. ej. vuelven los VODs), actualizar "Lo que ofrece".
+// 27-dic-2026 (Etapa 1): Corillo pasa de «comunidad gamer» a «comunidad boricua de juegos y entretenimiento».
+// Si cambia lo que ofrece la plataforma, actualizar "Lo que ofrece". No poner cifras que no se puedan comprobar.
 ---
 <SiteShell
   pageClass="p-legacy"
-  title="CORILLO — Sobre Corillo"
-  description="Corillo es una plataforma de streaming y comunidad gamer hecha en Aibonito, Puerto Rico: transmisiones en vivo, noticias, ofertas y mercado de equipo, en español."
+  title="Sobre Corillo: la comunidad boricua de juegos y entretenimiento"
+  description="Corillo es la comunidad boricua de juegos y entretenimiento, hecha en Aibonito, Puerto Rico: streams en vivo, videos, noticias, lanzamientos, cine, eventos, ofertas, mercado de equipo y Discord, en español."
   canonical="https://corillo.live/que-es-corillo/"
 >
 <Fragment slot="head">
@@ -21,10 +22,10 @@ import SiteShell from '../../layouts/SiteShell.astro';
   </div>
   <p class="crl-hero-eyebrow">Aibonito, Puerto Rico · Independiente</p>
   <h1 class="crl-hero-title">¿Qué es Corillo?</h1>
-  <p class="crl-hero-sub">Corillo es una plataforma de streaming y comunidad gamer hecha en Puerto Rico. Aquí puedes transmitir en vivo, ver a streamers boricuas, enterarte de las noticias del gaming y la tecnología, encontrar ofertas y comprar o vender equipo, todo en español.</p>
+  <p class="crl-hero-sub">Corillo es la comunidad boricua de juegos y entretenimiento, hecha en Aibonito, Puerto Rico. Los juegos y las transmisiones en vivo son el corazón: aquí ves a streamers de la isla y transmites desde tu propio canal. Alrededor de eso, te mantienes al día con noticias de entretenimiento, tecnología, cultura y eSports, los próximos lanzamientos, el cine en Puerto Rico, los eventos de la isla y las ofertas, y compras o vendes equipo en el Mercado. Todo en español, y el corillo se junta en el Discord.</p>
   <div class="crl-hero-actions">
-    <a class="btn btn-primary" href="/join/"><i class="fa-solid fa-arrow-right"></i> Crear mi canal</a>
-    <a class="btn" href="/streamers/"><i class="fa-solid fa-users"></i> Ver streamers</a>
+    <a class="btn btn-primary" href="/join/"><i class="fa-solid fa-arrow-right"></i> Crea tu canal</a>
+    <a class="btn" href="/streamers/"><i class="fa-solid fa-tower-broadcast"></i> Ver quién está en vivo</a>
   </div>
 </div>
 <hr class="crl-divider-fade crl-divider-flush">
@@ -34,18 +35,33 @@ import SiteShell from '../../layouts/SiteShell.astro';
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:40px" class="qec-features">
     <a href="/streamers/" class="card card-dim" style="padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
       <i class="fa-solid fa-tower-broadcast" style="font-size:1.6rem;color:var(--crl-accent)"></i>
-      <div style="font-family:var(--crl-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--crl-white)">Streaming en vivo</div>
-      <div style="font-size:var(--crl-xs);color:var(--crl-muted);line-height:1.5">Hasta 1080p a 60 fps desde OBS o Meld, con una versión más liviana para el celular</div>
+      <div style="font-family:var(--crl-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--crl-white)">En vivo</div>
+      <div style="font-size:var(--crl-xs);color:var(--crl-muted);line-height:1.5">Streams de Puerto Rico hasta 1080p a 60 fps desde OBS o Meld, con una versión más liviana para el celular</div>
     </a>
-    <a href="/join/" class="card card-dim" style="padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
-      <i class="fa-solid fa-user" style="font-size:1.6rem;color:var(--crl-accent)"></i>
-      <div style="font-family:var(--crl-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--crl-white)">Canal propio</div>
-      <div style="font-size:var(--crl-xs);color:var(--crl-muted);line-height:1.5">Perfil con tu bio y tus redes, chat, y aviso a tus seguidores cuando sales en vivo</div>
+    <a href="/vods/" class="card card-dim" style="padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
+      <i class="fa-solid fa-film" style="font-size:1.6rem;color:var(--crl-accent)"></i>
+      <div style="font-family:var(--crl-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--crl-white)">Videos</div>
+      <div style="font-size:var(--crl-xs);color:var(--crl-muted);line-height:1.5">Las transmisiones pasadas de cada canal, para verlas cuando quieras</div>
     </a>
     <a href="/noticias/" class="card card-dim" style="padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
       <i class="fa-solid fa-newspaper" style="font-size:1.6rem;color:var(--crl-accent)"></i>
       <div style="font-family:var(--crl-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--crl-white)">Noticias</div>
-      <div style="font-size:var(--crl-xs);color:var(--crl-muted);line-height:1.5">Una nota al día de gaming, tecnología y streaming, en español y con sus fuentes</div>
+      <div style="font-size:var(--crl-xs);color:var(--crl-muted);line-height:1.5">Entretenimiento, tecnología, cultura y eSports, en español y con sus fuentes</div>
+    </a>
+    <a href="/lanzamientos/" class="card card-dim" style="padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
+      <i class="fa-solid fa-rocket" style="font-size:1.6rem;color:var(--crl-accent)"></i>
+      <div style="font-family:var(--crl-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--crl-white)">Lanzamientos</div>
+      <div style="font-size:var(--crl-xs);color:var(--crl-muted);line-height:1.5">El calendario de los próximos juegos y en qué plataformas salen</div>
+    </a>
+    <a href="/cine/" class="card card-dim" style="padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
+      <i class="fa-solid fa-clapperboard" style="font-size:1.6rem;color:var(--crl-accent)"></i>
+      <div style="font-family:var(--crl-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--crl-white)">Cine</div>
+      <div style="font-size:var(--crl-xs);color:var(--crl-muted);line-height:1.5">Estrenos y cartelera en Puerto Rico, con el cine boricua al frente</div>
+    </a>
+    <a href="/eventos/" class="card card-dim" style="padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
+      <i class="fa-solid fa-calendar-days" style="font-size:1.6rem;color:var(--crl-accent)"></i>
+      <div style="font-family:var(--crl-mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--crl-white)">Eventos</div>
+      <div style="font-size:var(--crl-xs);color:var(--crl-muted);line-height:1.5">Convenciones y torneos en la isla: cuándo, dónde y cómo llegar</div>
     </a>
     <a href="/ofertas/" class="card card-dim" style="padding:20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">
       <i class="fa-solid fa-tags" style="font-size:1.6rem;color:var(--crl-accent)"></i>
@@ -69,7 +85,7 @@ import SiteShell from '../../layouts/SiteShell.astro';
     <div class="crl-card-head">
       <div>
         <div class="crl-card-title">Para ver no hace falta cuenta. Para transmitir, es gratis.</div>
-        <div class="crl-card-desc">Cualquier persona puede entrar y ver los canales. Abrir un canal toma unos minutos.</div>
+        <div class="crl-card-desc">Cualquier persona puede entrar, ver los canales y leer todo lo demás. Abrir un canal toma unos minutos: tu perfil con tu bio y tus redes, chat, y aviso a tus seguidores cuando sales en vivo.</div>
       </div>
       <span class="badge badge-accent"><i class="fa-solid fa-play"></i> Empezar</span>
     </div>
@@ -97,7 +113,7 @@ import SiteShell from '../../layouts/SiteShell.astro';
       <li><i class="fa-solid fa-circle-dot crl-feature-ico crl-text-confirm"></i> <span><strong>En desarrollo continuo:</strong> la plataforma crece con la comunidad; las novedades salen en <a href="/noticias/">Noticias</a>.</span></li>
     </ul>
     <div class="crl-flex crl-wrap crl-gap-sm" style="margin-top:24px">
-      <a class="btn btn-primary" href="/join/"><i class="fa-solid fa-plus"></i> Crear mi canal</a>
+      <a class="btn btn-primary" href="/join/"><i class="fa-solid fa-plus"></i> Crea tu canal</a>
       <a class="btn" href="/discord/"><i class="fa-brands fa-discord"></i> Entrar al Discord</a>
     </div>
   </div>

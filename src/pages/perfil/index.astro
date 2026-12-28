@@ -1171,7 +1171,6 @@ import { version } from '../../../version.json';
 
       <div class="ct-panel" id="ct-reels">
         <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
-          <a href="/reels/" class="btn" target="_blank" rel="noopener" style="font-size:.7rem"><i class="fa-solid fa-film"></i> Ver página de Reels</a>
           <button class="btn btn-primary" id="btnOpenUpload" style="font-size:.7rem"><i class="fa-solid fa-upload"></i> Subir Reel</button>
         </div>
 
@@ -1727,7 +1726,7 @@ async function loadMyVods(channel) {
 
             <div class="reel-public-row">
               <label class="vod-toggle"><input type="checkbox" id="rpub-${v.id}"><span class="vod-slider"></span></label>
-              <span>Publicar en <a href="/reels/" target="_blank" rel="noopener">corillo.live/reels/</a></span>
+              <span>Publicar en Reels</span>
             </div>
             <div class="reel-actions">
               <button class="btn primary" id="rgen-${v.id}" onclick="generateReel('${v.id}')"><i class="fa-solid fa-wand-magic-sparkles"></i> Generar Reel</button>
@@ -2195,7 +2194,6 @@ async function generateReel(vodId) {
       <div style="margin-bottom:8px"><strong style="color:#00b894">¡Reel creado!</strong> ${dur}s · 9:16</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a href="${data.download_url}" download class="btn" style="font-size:.72rem"><i class="fa-solid fa-download"></i> Descargar MP4</a>
-        ${pub ? `<a href="/reels/" target="_blank" class="btn" style="font-size:.72rem"><i class="fa-solid fa-film"></i> Ver en /reels/</a>` : ''}
       </div>`;
     result.className = 'reel-result show';
     showToast('¡Reel generado!');

@@ -76,7 +76,7 @@ const OG_IMAGE = ogImage ? new URL(ogImage, 'https://corillo.live/').href : 'htt
   <link rel="stylesheet" href="/assets/homepage.css?v=3" />
   <link rel="stylesheet" href={`/assets/senal-home.css?v=${version}`} />
   <link rel="stylesheet" href="/assets/site2.css?v=6" />
-  <link rel="stylesheet" href="/assets/shell.css?v=4" />
+  <link rel="stylesheet" href="/assets/shell.css?v=5" />
   <script is:inline>try{var m=localStorage.getItem('corillo-sb');if(m=='min'||(m!='open'&&innerWidth<1360))document.documentElement.classList.add('nv-min');}catch(e){}</script>
   <!-- Rediseño sep-2026: las páginas del shell son siempre oscuras (identidad negro + cian/magenta).
        Los temas claro y "Verano PR" siguen existiendo en el player; el selector se oculta aquí (site2.css). -->
@@ -101,8 +101,8 @@ const OG_IMAGE = ogImage ? new URL(ogImage, 'https://corillo.live/').href : 'htt
     /* Footer */
     .site-footer { border-top:1px solid var(--border); padding:36px 32px 20px; margin-top:0; background:var(--panel); position:relative; overflow:hidden; }
     .site-footer::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(var(--crl-accent-rgb),.06),transparent); pointer-events:none; }
-    .foot-top { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px; margin-bottom:28px; }
-    @media(max-width:900px){ .foot-top { grid-template-columns:1fr 1fr; gap:24px; margin-bottom:20px; } }
+    .foot-top { display:grid; grid-template-columns:1.3fr repeat(4,1fr); gap:28px; margin-bottom:28px; }
+    @media(max-width:1100px){ .foot-top { grid-template-columns:1fr 1fr; gap:24px; margin-bottom:20px; } }
     @media(max-width:520px){ .foot-top { grid-template-columns:1fr 1fr; gap:16px; } .site-footer { padding:24px 16px 16px; } }
     .foot-brand { display:flex; align-items:center; gap:8px; margin-bottom:14px; }
     .foot-brand-logo { height:28px; width:auto; opacity:.75; }
@@ -186,43 +186,47 @@ const OG_IMAGE = ogImage ? new URL(ogImage, 'https://corillo.live/').href : 'htt
 <div class="nv-scrim" id="nvScrim"></div>
 <aside class="nv-side" id="nvSide" aria-label="Menú principal">
   <div class="nv-side-auth" id="nvSideAuth"></div>
-  <!-- Menú reorganizado el 10-dic-2026: En vivo / Hoy / Comunidad / Herramientas (Multiplayer y Reels siguen fuera). -->
+  <!-- Menú reorganizado el 27-dic-2026 (Etapa 1): Corillo es la comunidad boricua de juegos y entretenimiento.
+       Mirar / Al día / Comunidad / Para streamers. Multiplayer y Reels siguen fuera. -->
   <nav aria-label="Secciones">
-    <h2 class="nv-h">En vivo</h2>
       <a href="/" class="nv-item" data-nav="/" style="--tc:var(--h2-cyan)"><span class="nv-tile"><i class="fa-solid fa-house" aria-hidden="true"></i></span><span class="nv-lbl">Inicio</span></a>
-      <a href="/streamers/" class="nv-item" data-nav="/streamers/" style="--tc:var(--h2-mag)"><span class="nv-tile"><i class="fa-solid fa-users" aria-hidden="true"></i></span><span class="nv-lbl">Streamers</span><b class="nv-badge" id="nvLiveN" hidden><i></i><span></span></b></a>
-      <a href="/vods/" class="nv-item" data-nav="/vods/" style="--tc:var(--h2-cyan)"><span class="nv-tile"><i class="fa-solid fa-film" aria-hidden="true"></i></span><span class="nv-lbl">VODs</span></a>
-    <h2 class="nv-h">Hoy</h2>
+    <h2 class="nv-h">Mirar</h2>
+      <a href="/streamers/" class="nv-item" data-nav="/streamers/" style="--tc:var(--h2-live)"><span class="nv-tile"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i></span><span class="nv-lbl">En vivo</span><b class="nv-badge" id="nvLiveN" hidden><i></i><span></span></b></a>
+      <a href="/vods/" class="nv-item" data-nav="/vods/" style="--tc:var(--h2-cyan)"><span class="nv-tile"><i class="fa-solid fa-film" aria-hidden="true"></i></span><span class="nv-lbl">Videos</span></a>
+    <h2 class="nv-h">Al día</h2>
       <a href="/noticias/" class="nv-item nv-sm" data-nav="/noticias/" style="--tc:var(--h2-live)"><span class="nv-tile"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></span><span class="nv-lbl">Noticias</span></a>
-      <a href="/ofertas/" class="nv-item nv-sm" data-nav="/ofertas/" style="--tc:var(--h2-mag)"><span class="nv-tile"><i class="fa-solid fa-tags" aria-hidden="true"></i></span><span class="nv-lbl">Ofertas</span></a>
       <a href="/lanzamientos/" class="nv-item nv-sm" data-nav="/lanzamientos/" style="--tc:var(--h2-cyan)"><span class="nv-tile"><i class="fa-solid fa-rocket" aria-hidden="true"></i></span><span class="nv-lbl">Lanzamientos</span></a>
-      <a href="/juegos/" class="nv-item nv-sm" data-nav="/juegos/" style="--tc:var(--h2-live)"><span class="nv-tile"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></span><span class="nv-lbl">Juegos</span></a>
       <a href="/cine/" class="nv-item nv-sm" data-nav="/cine/" style="--tc:var(--h2-mag)"><span class="nv-tile"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i></span><span class="nv-lbl">Cine</span></a>
-      <a href="/eventos/" class="nv-item nv-sm" data-nav="/eventos/" style="--tc:var(--h2-cyan)"><span class="nv-tile"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></span><span class="nv-lbl">Eventos</span></a>
+      <a href="/eventos/" class="nv-item nv-sm" data-nav="/eventos/" style="--tc:#ffb547"><span class="nv-tile"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i></span><span class="nv-lbl">Eventos</span></a>
+      <a href="/ofertas/" class="nv-item nv-sm" data-nav="/ofertas/" style="--tc:#ffd23f"><span class="nv-tile"><i class="fa-solid fa-tags" aria-hidden="true"></i></span><span class="nv-lbl">Ofertas</span></a>
+      <a href="/juegos/" class="nv-item nv-sm" data-nav="/juegos/" style="--tc:#6cb8ff"><span class="nv-tile"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></span><span class="nv-lbl">Más jugados</span></a>
   </nav>
-  <nav aria-label="Comunidad" class="nv-more-nav">
+  <nav aria-label="Comunidad y streamers" class="nv-more-nav">
     <h2 class="nv-h">Comunidad</h2>
       <a href="/discord/" class="nv-item nv-sm" data-nav="/discord/" style="--tc:#8b95ff"><span class="nv-tile"><i class="fa-brands fa-discord" aria-hidden="true"></i></span><span class="nv-lbl">Discord</span></a>
-      <a href="/mercado/" class="nv-item nv-sm" data-nav="/mercado/" style="--tc:var(--crl-confirm)"><span class="nv-tile"><i class="fa-solid fa-store" aria-hidden="true"></i></span><span class="nv-lbl">Mercado</span></a>
-      <a href="/bochinchero/" class="nv-item nv-sm" data-nav="/bochinchero/" style="--tc:#ff7ac6"><span class="nv-tile"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span><span class="nv-lbl">Bochinchero</span></a>
+      <a href="/bochinchero/" class="nv-item nv-sm" data-nav="/bochinchero/" style="--tc:#ff7ac6"><span class="nv-tile"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></span><span class="nv-lbl nv-lbl2">El Bochinchero<small>bot de Discord</small></span></a>
+      <a href="/mercado/" class="nv-item nv-sm" data-nav="/mercado/" style="--tc:var(--crl-confirm)"><span class="nv-tile"><i class="fa-solid fa-store" aria-hidden="true"></i></span><span class="nv-lbl nv-lbl2">Mercado<small>compra y vende equipo</small></span></a>
       <a href="/bf6/" class="nv-item nv-sm" data-nav="/bf6/" style="--tc:#ffb547"><span class="nv-tile"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i></span><span class="nv-lbl">Battlefield 6</span></a>
-      <a href="https://mesh.corillo.live/" class="nv-item nv-sm" style="--tc:#34d399"><span class="nv-tile"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i></span><span class="nv-lbl">MeshCore Aibonito</span></a>
-    <h2 class="nv-h">Herramientas</h2>
-      <a href="/overlay/" class="nv-item nv-sm" data-nav="/overlay/" style="--tc:#2ee6d6"><span class="nv-tile"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><span class="nv-lbl">Overlays</span></a>
+      <a href="https://mesh.corillo.live/" class="nv-item nv-sm" style="--tc:#34d399"><span class="nv-tile"><i class="fa-solid fa-tower-cell" aria-hidden="true"></i></span><span class="nv-lbl">Red mesh de Aibonito</span><i class="fa-solid fa-arrow-up-right-from-square nv-ext" aria-hidden="true"></i><span class="nv-sr"> (otro sitio)</span></a>
+    <h2 class="nv-h">Para streamers</h2>
+      <a href="/join/" class="nv-item nv-sm" data-nav="/join/" style="--tc:var(--h2-cyan)"><span class="nv-tile"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i></span><span class="nv-lbl">Crea tu canal</span></a>
       <a href="/streamer-pro/" class="nv-item nv-sm" data-nav="/streamer-pro/" style="--tc:#b8e986"><span class="nv-tile"><i class="fa-solid fa-cube" aria-hidden="true"></i></span><span class="nv-lbl">Streamer Pro</span></a>
-      <a href="/que-es-corillo/" class="nv-item nv-sm" data-nav="/que-es-corillo/" style="--tc:#6cb8ff"><span class="nv-tile"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><span class="nv-lbl">Sobre Corillo</span></a>
+      <a href="/configuracion/" class="nv-item nv-sm" data-nav="/configuracion/" style="--tc:#6cb8ff"><span class="nv-tile"><i class="fa-solid fa-sliders" aria-hidden="true"></i></span><span class="nv-lbl">Configura OBS</span></a>
+      <a href="/overlay/" class="nv-item nv-sm" data-nav="/overlay/" style="--tc:#2ee6d6"><span class="nv-tile"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><span class="nv-lbl">Overlays para OBS</span></a>
+      <a href="/equipo/" class="nv-item nv-sm" data-nav="/equipo/" style="--tc:#ff9f6b"><span class="nv-tile"><i class="fa-solid fa-headset" aria-hidden="true"></i></span><span class="nv-lbl">Equipo recomendado</span></a>
   </nav>
   <div class="nv-promo" id="nvPromo">
     <b>¿Tienes algo que transmitir?</b>
     <span>Tu canal gratis, con tu propia dirección: corillo.live/tú.</span>
-    <a class="nv-signup" href="/join/">Crear canal</a>
+    <a class="nv-signup" href="/join/">Crea tu canal</a>
   </div>
+  <p class="nv-foot"><a href="/que-es-corillo/" data-nav="/que-es-corillo/">Sobre Corillo</a><span aria-hidden="true">·</span><a href="/faq/" data-nav="/faq/">Preguntas frecuentes</a></p>
 </aside>
 
 <!-- BARRA INFERIOR (móvil) -->
 <nav class="nv-tabs" aria-label="Navegación">
   <a href="/" class="nv-tab" data-nav="/"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Inicio</span></a>
-  <a href="/streamers/" class="nv-tab" data-nav="/streamers/"><i class="fa-solid fa-users" aria-hidden="true"></i><span>Streamers</span></a>
+  <a href="/streamers/" class="nv-tab" data-nav="/streamers/"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i><span>En vivo</span><b class="nv-tab-live" id="nvLiveTab" hidden></b></a>
   <a href="/noticias/" class="nv-tab" data-nav="/noticias/"><i class="fa-solid fa-newspaper" aria-hidden="true"></i><span>Noticias</span></a>
   <a href="/ofertas/" class="nv-tab" data-nav="/ofertas/"><i class="fa-solid fa-tags" aria-hidden="true"></i><span>Ofertas</span></a>
   <button class="nv-tab" id="nvMoreTab" type="button" aria-controls="nvSide"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Más</span></button>
@@ -239,37 +243,50 @@ const OG_IMAGE = ogImage ? new URL(ogImage, 'https://corillo.live/').href : 'htt
       <div class="foot-brand">
         <svg class="foot-brand-logo"   xmlns="http://www.w3.org/2000/svg" viewBox="0 -726.0 3530.3 847.5" role="img" aria-label="Corillo"><circle cx="557.0" cy="19.0" r="102.5" style="fill:var(--logo-tinta,#f5f8ff)"></circle><circle cx="254.0" cy="19.0" r="102.5" style="fill:var(--logo-tinta,#f5f8ff)"></circle><circle cx="102.5" cy="-243.0" r="102.5" style="fill:var(--logo-tinta,#f5f8ff)"></circle><circle cx="254.0" cy="-505.0" r="102.5" style="fill:var(--logo-tinta,#f5f8ff)"></circle><circle cx="557.0" cy="-505.0" r="102.5" fill="#ff6a3d"></circle><path transform="translate(865.3 0)" style="fill:var(--logo-tinta,#f5f8ff)" d="M289 11Q213.5 11.0 152.75 -22.0Q92 -55 57.0 -112.75Q22.0 -170.5 22.0 -242.5Q22.0 -315.5 57.25 -373.0Q92.5 -430.5 153.5 -463.75Q214.5 -497.0 290.5 -497.0Q347.5 -497.0 395.0 -477.25Q442.5 -457.5 479.5 -419.0L382 -321Q365.0 -339.5 342.25 -348.75Q319.5 -358.0 290.5 -358.0Q258 -358 232.5 -343.5Q207 -329 192.25 -303.5Q177.5 -278.0 177.5 -243.5Q177.5 -209.5 192.25 -183.5Q207.0 -157.5 232.75 -142.75Q258.5 -128.0 290.5 -128.0Q321 -128 344.25 -138.25Q367.5 -148.5 384.5 -168.0L482 -70Q443.5 -30.0 395.75 -9.5Q348 11 289 11Z M742.0 11Q666.5 11.0 606.25 -22.5Q546.0 -56 511.0 -114.0Q476.0 -172 476.0 -244Q476.0 -316 510.75 -373.0Q545.5 -430.0 605.75 -463.5Q666.0 -497 741.5 -497.0Q817.5 -497.0 877.5 -463.75Q937.5 -430.5 972.5 -373.25Q1007.5 -316.0 1007.5 -244.0Q1007.5 -172.0 972.75 -114.0Q938.0 -56 878.0 -22.5Q818.0 11 742.0 11ZM741.5 -128.0Q774.5 -128.0 799.5 -142.5Q824.5 -157.0 838.25 -183.25Q852.0 -209.5 852.0 -243.5Q852.0 -277.5 837.75 -303.25Q823.5 -329.0 799.0 -343.5Q774.5 -358.0 741.5 -358.0Q709.5 -358.0 684.5 -343.25Q659.5 -328.5 645.5 -302.75Q631.5 -277.0 631.5 -243.0Q631.5 -209.5 645.5 -183.25Q659.5 -157.0 684.5 -142.5Q709.5 -128.0 741.5 -128.0Z M1054.0 0V-486H1207.0V0ZM1207.0 -266.5 1142.5 -316.5Q1161.5 -402.0 1206.9969325153374 -449.0Q1252.493865030675 -496.0 1331.5 -496.0Q1366.5 -496.0 1393.25 -485.5Q1420.0 -475 1440.0 -453L1349.0 -338Q1339.0 -349 1324.1944444444443 -354.75Q1309.388888888889 -360.5 1290.0 -360.5Q1252.0 -360.5 1229.5 -337.125786163522Q1207.0 -313.751572327044 1207.0 -266.5Z M1450.0 0V-486H1603.0V0ZM1526.5 -553.0Q1491.0 -553 1467.5 -577.25Q1444.0 -601.5 1444.0 -637Q1444.0 -672.5 1467.5 -696.75Q1491.0 -721 1526.5 -721.0Q1563.0 -721 1586.0 -696.75Q1609.0 -672.5 1609.0 -637Q1609.0 -601.5 1586.0 -577.25Q1563.0 -553 1526.5 -553.0Z M1681.0 0V-726H1834.0V0Z M1912.0 0V-726H2065.0V0Z M2377.0 11Q2301.5 11.0 2241.25 -22.5Q2181.0 -56 2146.0 -114.0Q2111.0 -172 2111.0 -244Q2111.0 -316 2145.75 -373.0Q2180.5 -430.0 2240.75 -463.5Q2301.0 -497 2376.5 -497.0Q2452.5 -497.0 2512.5 -463.75Q2572.5 -430.5 2607.5 -373.25Q2642.5 -316.0 2642.5 -244.0Q2642.5 -172.0 2607.75 -114.0Q2573.0 -56 2513.0 -22.5Q2453.0 11 2377.0 11ZM2376.5 -128.0Q2409.5 -128.0 2434.5 -142.5Q2459.5 -157.0 2473.25 -183.25Q2487.0 -209.5 2487.0 -243.5Q2487.0 -277.5 2472.75 -303.25Q2458.5 -329.0 2434.0 -343.5Q2409.5 -358.0 2376.5 -358.0Q2344.5 -358.0 2319.5 -343.25Q2294.5 -328.5 2280.5 -302.75Q2266.5 -277.0 2266.5 -243.0Q2266.5 -209.5 2280.5 -183.25Q2294.5 -157.0 2319.5 -142.5Q2344.5 -128.0 2376.5 -128.0Z"></path></svg>
       </div>
-      <div class="foot-tagline">Plataforma independiente<br>Puerto Rico</div>
+      <div class="foot-tagline">Juegos y entretenimiento<br>Hecho en Puerto Rico</div>
     </div>
     <div>
-      <div class="foot-col-title" data-foot-toggle><span class="rdot"></span>Plataforma<i class="fa-solid fa-chevron-down foot-chev"></i></div>
+      <div class="foot-col-title" data-foot-toggle><span class="rdot"></span>Mirar y leer<i class="fa-solid fa-chevron-down foot-chev"></i></div>
       <div class="foot-col-links"><div>
-        <a href="/">Inicio</a>
-        <a href="/streamers/">Streamers</a>
+        <a href="/streamers/">En vivo</a>
+        <a href="/vods/">Videos</a>
+        <a href="/noticias/">Noticias</a>
+        <a href="/lanzamientos/">Lanzamientos</a>
+        <a href="/cine/">Cine</a>
+        <a href="/eventos/">Eventos</a>
+        <a href="/ofertas/">Ofertas</a>
+        <a href="/juegos/">Más jugados</a>
+      </div></div>
+    </div>
+    <div>
+      <div class="foot-col-title" data-foot-toggle><span class="rdot"></span>Comunidad<i class="fa-solid fa-chevron-down foot-chev"></i></div>
+      <div class="foot-col-links"><div>
+        <a href="/discord/">Discord</a>
+        <a href="/bochinchero/">El Bochinchero</a>
+        <a href="/mercado/">Mercado</a>
         <a href="/bf6/">Battlefield 6</a>
-        <a href="/overlay/">Overlays</a>
-        <a href="/ofertas/">Ofertas de juegos</a>
-        <a href="/join/">Crear Canal</a>
-        <a href="/configuracion/">Configuración</a>
+        <a href="https://mesh.corillo.live/" target="_blank" rel="noopener">Red mesh de Aibonito</a>
       </div></div>
     </div>
     <div>
-      <div class="foot-col-title" data-foot-toggle><span class="rdot"></span>Software<i class="fa-solid fa-chevron-down foot-chev"></i></div>
+      <div class="foot-col-title" data-foot-toggle><span class="rdot"></span>Para streamers<i class="fa-solid fa-chevron-down foot-chev"></i></div>
       <div class="foot-col-links"><div>
+        <a href="/join/">Crea tu canal</a>
         <a href="/streamer-pro/">Streamer Pro</a>
-        <a href="https://github.com/marcosstgo/Streamer" target="_blank" rel="noopener">Código en GitHub</a>
+        <a href="/configuracion/">Configura OBS</a>
+        <a href="/overlay/">Overlays para OBS</a>
+        <a href="/equipo/">Equipo recomendado</a>
+        <a href="https://github.com/marcosstgo/Streamer" target="_blank" rel="noopener">Código de Streamer Pro</a>
       </div></div>
     </div>
     <div>
-      <div class="foot-col-title" data-foot-toggle><span class="rdot"></span>Info<i class="fa-solid fa-chevron-down foot-chev"></i></div>
+      <div class="foot-col-title" data-foot-toggle><span class="rdot"></span>Corillo<i class="fa-solid fa-chevron-down foot-chev"></i></div>
       <div class="foot-col-links"><div>
         <a href="/que-es-corillo/">Sobre Corillo</a>
-        <a href="/noticias/">Noticias</a>
-        <a href="https://mesh.corillo.live/" target="_blank" rel="noopener">MeshCore Aibonito</a>
-        <a href="/faq/">FAQ</a>
+        <a href="/faq/">Preguntas frecuentes</a>
         <a href="/legal/">Términos</a>
         <a href="/dmca/">DMCA</a>
-        <a href="https://status.corillo.live" target="_blank" rel="noopener">Status</a>
+        <a href="https://status.corillo.live" target="_blank" rel="noopener">Estado del servicio</a>
       </div></div>
     </div>
   </div>
@@ -278,7 +295,7 @@ const OG_IMAGE = ogImage ? new URL(ogImage, 'https://corillo.live/').href : 'htt
       <a class="foot-social" href="https://x.com/corillolive" target="_blank" rel="noopener" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
       <a class="foot-social" href="https://instagram.com/corillolive" target="_blank" rel="noopener" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
       <a class="foot-social" href="https://tiktok.com/@corillolive" target="_blank" rel="noopener" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-      <a class="foot-social" href="/discord/" target="_blank" rel="noopener" title="Discord"><i class="fa-brands fa-discord"></i></a>
+      <a class="foot-social" href="/discord/" title="Discord"><i class="fa-brands fa-discord"></i></a>
       <a class="foot-social" href="https://github.com/marcosstgo" target="_blank" rel="noopener" title="GitHub"><i class="fa-brands fa-github"></i></a>
     </div>
     <span class="foot-version" id="footVersion"></span>
@@ -327,12 +344,14 @@ function renderAuth() {
   }
 }
 
-/* ── "en vivo": solo un contador junto a Streamers (la lista de canales vive en /streamers/) ── */
+/* ── "en vivo": solo un contador junto a En vivo (y en la pestaña del teléfono) (la lista de canales vive en /streamers/) ── */
 function renderLive(n: number) {
   const el = $('nvLiveN');
   if (!el) return;
   el.hidden = n < 1;
   const t = el.querySelector('span'); if (t) t.textContent = String(n);
+  const tab = $('nvLiveTab');
+  if (tab) { tab.hidden = n < 1; tab.textContent = String(n); tab.setAttribute('aria-label', `${n} en vivo`); }
 }
 async function poll() {
   let paths: any[] = [];
@@ -383,7 +402,7 @@ async function loadVersion() {
 document.addEventListener('DOMContentLoaded', async () => {
   initFooter(); loadVersion(); markActive(); renderAuth();
 
-  document.querySelectorAll<HTMLElement>('.nv-side .nv-h, .nv-side .nv-item, .nv-promo').forEach((el, i) => el.style.setProperty('--i', String(i)));
+  document.querySelectorAll<HTMLElement>('.nv-side .nv-h, .nv-side .nv-item, .nv-promo, .nv-foot').forEach((el, i) => el.style.setProperty('--i', String(i)));
   $('nvBurger')?.addEventListener('click', () => {
     if (!desktop()) { setOpen(!document.body.classList.contains('nv-open')); return; }
     const min = document.documentElement.classList.toggle('nv-min');

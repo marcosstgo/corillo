@@ -14,6 +14,8 @@ import { catOf } from '../data/news';
 import PeliCard from '../components/cine/PeliCard.astro';
 import { hechoEnPR, pegao, cartelera, proximos } from '../data/cine';
 import { DISCORD_INVITE } from '../data/site';
+import { eventos as eventosProximos, fechaEvento, dondeEvento } from '../data/eventos';
+const EVENTOS = eventosProximos().slice(0, 3);   // 27-dic-2026: los eventos también salen en la portada (Corillo no los organiza)
 import Sp4Banner from '../components/streamer-pro/Sp4Banner.astro';
 import { proximosGrandes, diasEntre, plataformas as platsDe, PLATAFORMA, tono } from '../data/lanzamientos';
 const LZ = proximosGrandes(10);                    // «Lo que viene»: los próximos lanzamientos grandes (16-dic-2026)
@@ -85,7 +87,7 @@ const OFERTAS_HOME: Oferta[] = [
     <link rel="preload" href="/assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/home2.css?v=8">
     <link rel="stylesheet" href="/assets/cine.css?v=2">
-    <link rel="stylesheet" href="/assets/home3.css?v=1">
+    <link rel="stylesheet" href="/assets/home3.css?v=4">
     <link rel="stylesheet" href="/assets/lz-home.css?v=2">
     <script is:inline>document.documentElement.setAttribute('data-theme','dark');</script>
   </Fragment>
@@ -96,7 +98,7 @@ const OFERTAS_HOME: Oferta[] = [
   <div id="tickerContent"></div>
 </div>
 
-<h1 class="h2-sr">Corillo, plataforma de streaming independiente de Puerto Rico</h1>
+<h1 class="h2-sr">Corillo: juegos, noticias y entretenimiento de Puerto Rico</h1>
 
 <!-- HERO: a sangre, el nombre es el titular -->
 <section class="h2-stage" aria-label="Destacado">
@@ -147,7 +149,7 @@ const OFERTAS_HOME: Oferta[] = [
           </div>
           <div class="featured-actions" id="featuredActions">
             <a href="/streamers/" class="play-btn">Ver streamers</a>
-            <a href="/join/" class="icon-btn" title="Crear canal"><i class="fa-solid fa-plus"></i></a>
+            <a href="/join/" class="icon-btn" title="Crea tu canal" aria-label="Crea tu canal"><i class="fa-solid fa-plus"></i></a>
           </div>
         </div>
       </div>
@@ -158,15 +160,15 @@ const OFERTAS_HOME: Oferta[] = [
   </div>
 </section>
 
-<!-- ATAJOS (dic-2026): todo Corillo a un toque, sobre todo en el teléfono -->
+<!-- ATAJOS (dic-2026; mismos nombres y orden que el menú desde el 27-dic-2026): todo Corillo a un toque, sobre todo en el teléfono -->
 <nav class="h3-atajos" aria-label="Secciones de Corillo">
   <a href="/streamers/" style="--tc:#ff2d55"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i>En vivo</a>
+  <a href="/vods/" style="--tc:#2ee6d6"><i class="fa-solid fa-film" aria-hidden="true"></i>Videos</a>
   <a href="/noticias/" style="--tc:#ff6a3d"><i class="fa-solid fa-newspaper" aria-hidden="true"></i>Noticias</a>
-  <a href="/ofertas/" style="--tc:#ffd23f"><i class="fa-solid fa-tags" aria-hidden="true"></i>Ofertas</a>
-  <a href="/ofertas/gratis/" style="--tc:#35e0a1"><i class="fa-solid fa-gift" aria-hidden="true"></i>Gratis</a>
+  <a href="/lanzamientos/" style="--tc:#6cb8ff"><i class="fa-solid fa-rocket" aria-hidden="true"></i>Lanzamientos</a>
   <a href="/cine/" style="--tc:#ff7ac6"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i>Cine</a>
-  <a href="/juegos/" style="--tc:#6cb8ff"><i class="fa-solid fa-gamepad" aria-hidden="true"></i>Juegos</a>
   <a href="/eventos/" style="--tc:#ffb547"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Eventos</a>
+  <a href="/ofertas/" style="--tc:#ffd23f"><i class="fa-solid fa-tags" aria-hidden="true"></i>Ofertas</a>
   <a href="/mercado/" style="--tc:#35e0a1"><i class="fa-solid fa-store" aria-hidden="true"></i>Mercado</a>
   <a href="/discord/" style="--tc:#8b95ff"><i class="fa-brands fa-discord" aria-hidden="true"></i>Discord</a>
 </nav>
@@ -270,6 +272,41 @@ const OFERTAS_HOME: Oferta[] = [
   </section>
   )}
 
+  <!-- CINE -->
+  {PELIS.length > 0 && (
+  <section class="h2-sec" aria-labelledby="secCine">
+    <div class="h2-sec-hd">
+      <h2 id="secCine">Cine</h2>
+      <span class="h2-count">Estrenos y cartelera en Puerto Rico</span>
+      <a href="/cine/" class="h2-more-link">Ver la cartelera</a>
+    </div>
+    <div class="cn-fila">
+      {PELIS.map(p => <PeliCard p={p} />)}
+    </div>
+    <p class="h2-credito">Datos e imágenes de películas: <a href="/cine/">TMDB</a>.</p>
+  </section>
+  )}
+
+  <!-- EVENTOS (27-dic-2026): lo próximo en la isla; los no confirmados llevan a /eventos/, donde está el aviso -->
+  {EVENTOS.length > 0 && (
+  <section class="h2-sec" aria-labelledby="secEventos">
+    <div class="h2-sec-hd">
+      <h2 id="secEventos">Eventos</h2>
+      <span class="h2-count">Convenciones y torneos en Puerto Rico</span>
+      <a href="/eventos/" class="h2-more-link">Ver todos</a>
+    </div>
+    <ul class="hev">
+      {EVENTOS.map(e => (
+        <li><a href={e.confirmado ? `/eventos/${e.slug}/` : '/eventos/'}>
+          <time datetime={e.inicio}>{fechaEvento(e)}</time>
+          <b>{e.nombre}</b>
+          <span>{dondeEvento(e)}{!e.confirmado && <em> · Por confirmar</em>}</span>
+        </a></li>
+      ))}
+    </ul>
+  </section>
+  )}
+
   <!-- EL CORILLO AHORA (dic-2026): el Discord en vivo y el Bochinchero -->
   <section class="h2-sec h3-comu" aria-labelledby="secComu">
     <div class="h2-sec-hd">
@@ -296,21 +333,6 @@ const OFERTAS_HOME: Oferta[] = [
     </div>
   </section>
 
-  <!-- CINE -->
-  {PELIS.length > 0 && (
-  <section class="h2-sec" aria-labelledby="secCine">
-    <div class="h2-sec-hd">
-      <h2 id="secCine">Cine</h2>
-      <span class="h2-count">Estrenos y cartelera en Puerto Rico</span>
-      <a href="/cine/" class="h2-more-link">Ver la cartelera</a>
-    </div>
-    <div class="cn-fila">
-      {PELIS.map(p => <PeliCard p={p} />)}
-    </div>
-    <p class="h2-credito">Datos e imágenes de películas: <a href="/cine/">TMDB</a>.</p>
-  </section>
-  )}
-
   <!-- CIERRE (dic-2026): Mercado y Tu canal -->
   <section class="h2-sec h3-cierre">
     <a class="h3-tile" href="/mercado/">
@@ -330,6 +352,7 @@ const OFERTAS_HOME: Oferta[] = [
 <script>
 const escH = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));   // escapar lo que escribe el streamer antes de meterlo en HTML
 import { ordenarVitrina, conservarVisible, cuando, vigente } from '../data/vitrina.js';
+import { tituloVod } from '../data/vods-fmt';   // mismo título de respaldo que /vods/ (27-dic-2026)
 const POLL_MS     = 15000;
 const API_TIMEOUT = 5000;
 const CACHE_MS    = 8000;
@@ -712,7 +735,7 @@ async function vtVideos() {
         <div class="h2-status"><span class="live-badge offline">Video</span>
           <span class="featured-meta" data-cuando="${v.duration ? ` · ${e(fmtDuration(v.duration))}` : ''}">${e(cuando(fecha))}${v.duration ? ` · ${e(fmtDuration(v.duration))}` : ''}</span></div>
         <a class="h2-vt-who" href="/${e(v.channel)}/" tabindex="-1"><span class="h2-vt-face" style="background:${e(s.color || '#1e3a4a')}">${cara}</span><b>${e(nombre)}</b></a>
-        <h2 class="h2-vt-title"><a href="${href}" tabindex="-1">${e(v.title || `Video de ${nombre}`)}</a></h2>
+        <h2 class="h2-vt-title"><a href="${href}" tabindex="-1">${e(tituloVod(v, nombre))}</a></h2>
         <p class="h2-vt-sub">Lo nuevo de ${e(nombre)} en Corillo. Velo completo cuando quieras.</p>
         <div class="featured-actions">
           <a href="${href}" class="play-btn" tabindex="-1"><i class="fa-solid fa-play"></i> Ver el video</a>
@@ -815,7 +838,7 @@ function showFeaturedVod(vod) {
     (s.host ? '<span class="host-tag">HOST</span>' : '') + escH(s.sub || 'corillo.live · Puerto Rico');
 
   document.getElementById('featuredActions').innerHTML = `
-    <a href="/vods/v/?id=${vod.id}" class="play-btn">Ver VOD</a>
+    <a href="/vods/v/?id=${vod.id}" class="play-btn">Ver el video</a>
     <a href="/${vod.channel}/" class="icon-btn" title="Ir al canal"><i class="fa-solid fa-tower-broadcast"></i></a>
   `;
 }
@@ -837,7 +860,7 @@ function showFeaturedOfflineStatic() {
   document.getElementById('featuredActions').innerHTML = `
     <a href="/noticias/" class="play-btn">Noticias</a>
     <a href="/ofertas/" class="play-btn" style="background:transparent;color:inherit;box-shadow:inset 0 0 0 1px rgba(245,248,255,.35)">Ofertas</a>
-    <a href="/join/" class="icon-btn" title="Crear canal"><i class="fa-solid fa-plus"></i></a>
+    <a href="/join/" class="icon-btn" title="Crea tu canal" aria-label="Crea tu canal"><i class="fa-solid fa-plus"></i></a>
   `;
 }
 
@@ -1110,6 +1133,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 
 
+<style>
+  .hev { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  .hev a { display: grid; gap: 5px; height: 100%; box-sizing: border-box; padding: 16px 18px; border-radius: 18px; color: inherit; text-decoration: none; background: color-mix(in srgb, var(--h2-bone) 6%, transparent); box-shadow: inset 0 0 0 1px var(--h2-line); transition: box-shadow .15s, transform .15s; }
+  .hev a:hover, .hev a:focus-visible { box-shadow: inset 0 0 0 1px #ffb547; transform: translateY(-1px); }
+  .hev time { color: #ffb547; font: 700 .88rem/1.2 var(--h2-body); }
+  .hev b { font: 800 1.15rem/1.15 var(--h2-display); letter-spacing: -.02em; }
+  .hev span { color: var(--h2-mute); font: 500 .9rem/1.3 var(--h2-body); }
+  .hev em { font-style: normal; color: var(--h2-bone); opacity: .75; }
+</style>
 <style is:global>
   .h2-fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
   .h2-fr-card{display:flex;flex-direction:column;overflow:hidden;border-radius:24px;text-decoration:none;color:inherit;background:color-mix(in srgb,var(--h2-bone) 6%,transparent);box-shadow:inset 0 0 0 1px var(--h2-line);transition:transform .18s,background .18s}

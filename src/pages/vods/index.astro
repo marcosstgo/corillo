@@ -1,23 +1,25 @@
 ---
 import SiteShell from '../../layouts/SiteShell.astro';
 import Sp4Banner from '../../components/streamer-pro/Sp4Banner.astro';
+/* 27-dic-2026 (Etapa 1): «Videos» (la dirección sigue siendo /vods/). Cada tarjeta es un enlace de verdad, fecha + hora +
+   duración para distinguir títulos repetidos, archivo por periodo, destacados = lo más nuevo de cada canal. */
 ---
 <SiteShell
-  title="CORILLO — VODs y transmisiones pasadas"
-  description="Explora transmisiones pasadas y VODs de los streamers de CORILLO, una plataforma independiente desde Puerto Rico."
+  title="Videos: transmisiones pasadas del corillo | CORILLO"
+  description="Mira las transmisiones pasadas y los videos de los streamers de Corillo, la comunidad boricua de juegos y entretenimiento."
   canonical="https://corillo.live/vods/"
-  ogTitle="CORILLO — VODs y transmisiones pasadas"
-  ogDescription="Explora transmisiones pasadas y VODs de los streamers de CORILLO, una plataforma independiente desde Puerto Rico."
+  ogTitle="Videos de Corillo: transmisiones pasadas"
+  ogDescription="Las transmisiones pasadas y los videos del corillo, para verlos cuando quieras."
 >
   <Fragment slot="head">
     <meta name="theme-color" content="var(--crl-ink)" />
-    <link rel="stylesheet" href="/assets/vods2.css?v=2">
+    <link rel="stylesheet" href="/assets/vods2.css?v=3">
   </Fragment>
 
 <main class="h2-page va-page">
   <header class="h2-page-hd">
-    <h1>VODs</h1>
-    <p>Todas las transmisiones grabadas del corillo, para verlas cuando quieras.</p>
+    <h1>Videos</h1>
+    <p>Transmisiones pasadas y videos del corillo</p>
     <div class="va-stats" id="vaStats"><span class="sk-label" role="status">Cargando…</span><span class="sk sk-line" style="width:210px" aria-hidden="true"></span></div>
   </header>
 
@@ -27,12 +29,8 @@ import Sp4Banner from '../../components/streamer-pro/Sp4Banner.astro';
     </div>
     <label class="va-search">
       <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-      <input id="vodSearch" type="search" placeholder="Buscar transmisión" aria-label="Buscar transmisión" autocomplete="off" spellcheck="false">
+      <input id="vodSearch" type="search" placeholder="Buscar video" aria-label="Buscar video" autocomplete="off" spellcheck="false">
     </label>
-    <div class="va-view" role="group" aria-label="Distribución de la lista">
-      <button type="button" class="va-view-btn" data-cols="2" aria-pressed="true" title="Dos columnas" aria-label="Dos columnas"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i></button>
-      <button type="button" class="va-view-btn" data-cols="1" aria-pressed="false" title="Una columna" aria-label="Una columna"><i class="fa-solid fa-list" aria-hidden="true"></i></button>
-    </div>
   </div>
 
   <div class="va-featured" id="vaFeatured">
@@ -40,44 +38,39 @@ import Sp4Banner from '../../components/streamer-pro/Sp4Banner.astro';
     <div class="va-side"><div class="va-scard" aria-hidden="true"><div class="sk sk-thumb" style="border-radius:12px"></div><div class="va-scard-body sk-stack"><span class="sk sk-line" style="width:40%"></span><span class="sk sk-line" style="width:85%"></span><span class="sk sk-line" style="width:50%"></span></div></div><div class="va-scard" aria-hidden="true"><div class="sk sk-thumb" style="border-radius:12px"></div><div class="va-scard-body sk-stack"><span class="sk sk-line" style="width:40%"></span><span class="sk sk-line" style="width:85%"></span><span class="sk sk-line" style="width:50%"></span></div></div></div>
   </div>
 
-  <!-- Streamer Pro 4 (25-dic-2026): franja fija entre los destacados y el Archivo; fuera de lo que arma el JS -->
-  <div style="margin:clamp(28px,4vw,48px) 0"><Sp4Banner variante="B" sinMargen /></div>
-
-  <section>
+  <section aria-labelledby="vaArchivo">
     <div class="va-section-hd" id="vaSecHd">
-      <h2>Archivo</h2>
+      <h2 id="vaArchivo">Archivo</h2>
       <span class="va-section-count" id="vaSecCount"></span>
     </div>
-    <div class="va-grid" id="vodGrid" data-cols="2">
-      <div class="va-card" aria-hidden="true"><div class="sk sk-thumb" style="border-radius:16px"></div><div class="va-card-body"><span class="sk sk-line" style="width:82%"></span><span class="sk sk-line" style="width:46%"></span></div></div>
-      <div class="va-card" aria-hidden="true"><div class="sk sk-thumb" style="border-radius:16px"></div><div class="va-card-body"><span class="sk sk-line" style="width:82%"></span><span class="sk sk-line" style="width:46%"></span></div></div>
-      <div class="va-card" aria-hidden="true"><div class="sk sk-thumb" style="border-radius:16px"></div><div class="va-card-body"><span class="sk sk-line" style="width:82%"></span><span class="sk sk-line" style="width:46%"></span></div></div>
-      <div class="va-card" aria-hidden="true"><div class="sk sk-thumb" style="border-radius:16px"></div><div class="va-card-body"><span class="sk sk-line" style="width:82%"></span><span class="sk sk-line" style="width:46%"></span></div></div>
-      <div class="va-card" aria-hidden="true"><div class="sk sk-thumb" style="border-radius:16px"></div><div class="va-card-body"><span class="sk sk-line" style="width:82%"></span><span class="sk sk-line" style="width:46%"></span></div></div>
-      <div class="va-card" aria-hidden="true"><div class="sk sk-thumb" style="border-radius:16px"></div><div class="va-card-body"><span class="sk sk-line" style="width:82%"></span><span class="sk sk-line" style="width:46%"></span></div></div>
+    <div id="vodGrid">
+      <div class="va-grid">
+        <div class="va-card" aria-hidden="true"><div class="sk sk-thumb" style="border-radius:16px"></div><div class="va-card-body"><span class="sk sk-line" style="width:82%"></span><span class="sk sk-line" style="width:46%"></span></div></div>
+        <div class="va-card" aria-hidden="true"><div class="sk sk-thumb" style="border-radius:16px"></div><div class="va-card-body"><span class="sk sk-line" style="width:82%"></span><span class="sk sk-line" style="width:46%"></span></div></div>
+        <div class="va-card" aria-hidden="true"><div class="sk sk-thumb" style="border-radius:16px"></div><div class="va-card-body"><span class="sk sk-line" style="width:82%"></span><span class="sk sk-line" style="width:46%"></span></div></div>
+      </div>
     </div>
-    <script is:inline>try{if(localStorage.getItem('corillo-vods-cols')==='1')document.getElementById('vodGrid').dataset.cols='1';}catch(e){}</script>
   </section>
+
+  <!-- Streamer Pro 4 (25-dic-2026): al final de la lista, para no partir los destacados del Archivo (27-dic-2026) -->
+  <div style="margin:clamp(40px,6vw,72px) 0 0"><Sp4Banner variante="B" sinMargen /></div>
 </main>
 
 <script>
+import { tituloVod, cuandoVod, periodoVod } from '../../data/vods-fmt';
 const PB = 'https://pb.corillo.live';
 
 function fmtDuration(s: number) {
-  if (!s) return '—';
+  if (!s) return '';
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
   const ss = Math.floor(s % 60);
-  if (h > 0) return `${h}h ${m.toString().padStart(2,'0')}m`;
+  if (h > 0) return `${h}:${m.toString().padStart(2,'0')}:${ss.toString().padStart(2,'0')}`;
   return `${m}:${ss.toString().padStart(2,'0')}`;
 }
 
-function fmtDate(iso: string) {
-  if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('es-PR', { day: 'numeric', month: 'short', year: 'numeric' });
-}
-
 const streamerMap: Record<string, any> = {};
+const esc = (t: unknown) => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));   // el título lo escribe el streamer
 
 async function loadStreamers() {
   try {
@@ -96,38 +89,56 @@ function si(ch: string) {
 function avaHtml(s: any, size = 20) {
   const bg = s.color || 'var(--crl-accent)';
   const inner = s.avatar_url
-    ? `<img src="${s.avatar_url}" alt="" loading="lazy">`
-    : (s.ava || s.name?.[0] || '?').toUpperCase();
-  return `<span class="va-face" style="background:${bg};width:${size}px;height:${size}px;font-size:${Math.round(size*.42)}px">${inner}</span>`;
+    ? `<img src="${esc(s.avatar_url)}" alt="" loading="lazy" width="${size}" height="${size}">`
+    : esc((s.ava || s.name?.[0] || '?').toUpperCase());
+  return `<span class="va-face" style="background:${esc(bg)};width:${size}px;height:${size}px;font-size:${Math.round(size*.42)}px">${inner}</span>`;
 }
 
 let allVods: any[] = [];
 let activeFilter = 'all';
 let searchQ = '';
+let filtrosListos = false;
 const hasHover = window.matchMedia('(hover: hover)').matches;
 
 async function loadVods() {
+  const statsEl = document.getElementById('vaStats')!;
+  statsEl.innerHTML = '<span class="sk-label" role="status">Cargando…</span>';
   await loadStreamers();
   try {
-    const r = await fetch(`${PB}/api/collections/vods/records?sort=-date&perPage=200`);
-    const data = await r.json();
-    allVods = data.items || [];
-  } catch { allVods = []; }
+    const r = await fetch(`${PB}/api/collections/vods/records?sort=-date&perPage=200`, { signal: AbortSignal.timeout(10000) });
+    if (!r.ok) throw new Error(String(r.status));
+    allVods = (await r.json()).items || [];
+  } catch { showError(); return; }
 
-  buildFilters();
+  if (!filtrosListos) { buildFilters(); filtrosListos = true; }
   const initCh = new URLSearchParams(location.search).get('ch');
-  if (initCh && initCh !== 'all') setFilter(initCh);
+  if (initCh && initCh !== 'all' && activeFilter === 'all') setFilter(initCh);
   else renderAll();
 
-  const statsEl = document.getElementById('vaStats')!;
   if (!allVods.length) {
-    statsEl.innerHTML = `<span>Aún no hay transmisiones grabadas</span>`;
+    statsEl.innerHTML = `<span>Aún no hay videos</span>`;
   } else {
     const channels = new Set(allVods.map(v => v.channel)).size;
     statsEl.innerHTML =
-      `<span><strong>${allVods.length}</strong> ${allVods.length !== 1 ? 'transmisiones' : 'transmisión'}</span>` +
+      `<span><strong>${allVods.length}</strong> ${allVods.length !== 1 ? 'videos' : 'video'}</span>` +
       `<span><strong>${channels}</strong> canal${channels !== 1 ? 'es' : ''}</span>`;
   }
+}
+
+/* PocketBase no contestó: decirlo claro, con un botón para volver a intentar (no «Aún no hay videos») */
+function showError() {
+  document.getElementById('vaStats')!.innerHTML = '';
+  document.getElementById('vaFeatured')!.classList.add('hidden');
+  document.getElementById('vaSecHd')!.style.display = 'none';
+  document.getElementById('vodGrid')!.innerHTML = `<div class="va-error" role="alert">
+    <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+    <p>No pudimos cargar los videos.</p>
+    <button type="button" id="vaRetry"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Reintentar</button>
+  </div>`;
+  document.getElementById('vaRetry')!.addEventListener('click', () => {
+    document.getElementById('vodGrid')!.innerHTML = '<p class="va-empty" role="status">Cargando…</p>';
+    loadVods();
+  });
 }
 
 function buildFilters() {
@@ -138,7 +149,7 @@ function buildFilters() {
     const btn = document.createElement('button');
     btn.className = 'va-pill';
     btn.dataset.channel = ch;
-    btn.innerHTML = `<i style="background:${s.color||'var(--crl-accent)'}"></i>${escTitulo(String(s.name ?? ''))}`;
+    btn.innerHTML = `<i style="background:${esc(s.color||'var(--crl-accent)')}"></i>${esc(s.name ?? '')}`;
     container.appendChild(btn);
   });
   container.addEventListener('click', (e: Event) => {
@@ -150,62 +161,79 @@ function buildFilters() {
 function setFilter(ch: string) {
   activeFilter = ch;
   document.querySelectorAll('.va-pill').forEach(b => {
-    b.classList.toggle('active', (b as HTMLElement).dataset.channel === ch);
+    const on = (b as HTMLElement).dataset.channel === ch;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
   });
   renderAll();
 }
 
 /* ── Piezas comunes ── */
-function thumbHtml(vod: any, s: any, lazy: boolean, previewClass = '') {
+const href = (vod: any) => `/vods/v/?id=${encodeURIComponent(vod.id)}`;
+function thumbHtml(vod: any, s: any, lazy: boolean) {
   const bg = s.color || 'var(--crl-accent)';
   const preview = (vod.preview && hasHover)
-    ? `<video src="${vod.preview}?v=2" muted playsinline preload="none" loop></video>` : '';
+    ? `<video src="${esc(vod.preview)}?v=2" muted playsinline preload="none" loop></video>` : '';
   return `<div class="va-thumb">
-    <div class="va-thumb-fallback" style="background:${bg}">${(s.ava||s.name[0]).toUpperCase()}</div>
-    ${vod.thumb ? `<img src="${vod.thumb}?v=2" alt="" loading="${lazy ? 'lazy' : 'eager'}" onerror="this.style.display='none'">` : ''}
+    <div class="va-thumb-fallback" style="background:${esc(bg)}">${esc((s.ava||s.name[0]).toUpperCase())}</div>
+    ${vod.thumb ? `<img src="${esc(vod.thumb)}?v=2" alt="" width="640" height="360" loading="${lazy ? 'lazy' : 'eager'}" decoding="async" onerror="this.style.display='none'">` : ''}
     ${preview}
     ${vod.duration ? `<span class="va-dur">${fmtDuration(vod.duration)}</span>` : ''}
   </div>`;
 }
-const escTitulo = (t: string) => t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));   // el título lo escribe el streamer
-const vodLabel = (vod: any, _s: any) => (vod.title && escTitulo(vod.title)) || `Transmisión del ${new Date(vod.date).toLocaleDateString('es-PR', { day: 'numeric', month: 'long' })}`;
+const vodLabel = (vod: any) => esc(tituloVod(vod, si(vod.channel).name || vod.channel));
 
 /* ── Destacado grande ── */
 function renderFcard(vod: any) {
   const s = si(vod.channel);
-  return `<article class="va-fcard" data-id="${vod.id}" tabindex="0" role="link" aria-label="${vodLabel(vod, s)}">
+  return `<a class="va-fcard" href="${href(vod)}">
     ${thumbHtml(vod, s, false)}
     <div class="va-fcard-info">
-      <div class="va-fcard-ch">${avaHtml(s, 32)} ${s.name}</div>
-      <div class="va-fcard-title">${vodLabel(vod, s)}</div>
-      <div class="va-meta">${fmtDate(vod.date)}</div>
+      <div class="va-fcard-ch">${avaHtml(s, 32)} ${esc(s.name)}</div>
+      <div class="va-fcard-title">${vodLabel(vod)}</div>
+      <div class="va-meta">${cuandoVod(vod)}</div>
     </div>
-  </article>`;
+  </a>`;
 }
 
 /* ── Laterales ── */
 function renderScard(vod: any) {
   const s = si(vod.channel);
-  return `<article class="va-scard" data-id="${vod.id}" tabindex="0" role="link" aria-label="${vodLabel(vod, s)}">
+  return `<a class="va-scard" href="${href(vod)}">
     ${thumbHtml(vod, s, false)}
     <div class="va-scard-body">
-      <div class="va-scard-ch">${s.name}</div>
-      <div class="va-scard-title">${vodLabel(vod, s)}</div>
-      <div class="va-meta">${fmtDate(vod.date)}</div>
+      <div class="va-scard-ch">${esc(s.name)}</div>
+      <div class="va-scard-title">${vodLabel(vod)}</div>
+      <div class="va-meta">${cuandoVod(vod)}</div>
     </div>
-  </article>`;
+  </a>`;
 }
 
 /* ── Archivo ── */
 function renderCard(vod: any) {
   const s = si(vod.channel);
-  return `<article class="va-card" data-id="${vod.id}" tabindex="0" role="link" aria-label="${vodLabel(vod, s)}">
+  return `<a class="va-card" href="${href(vod)}">
     ${thumbHtml(vod, s, true)}
     <div class="va-card-body">
-      <div class="va-card-title">${vodLabel(vod, s)}</div>
-      <div class="va-card-by">${avaHtml(s, 20)} ${s.name} · ${fmtDate(vod.date)}</div>
+      <div class="va-card-title">${vodLabel(vod)}</div>
+      <div class="va-card-by">${avaHtml(s, 20)} <span>${esc(s.name)}</span></div>
+      <div class="va-meta">${cuandoVod(vod)}</div>
     </div>
-  </article>`;
+  </a>`;
+}
+
+/* Archivo agrupado: «Esta semana», «Este mes», y luego por mes (la lista ya viene de más nuevo a más viejo) */
+function renderGrupos(list: any[]) {
+  const grupos: { t: string; v: any[] }[] = [];
+  for (const v of list) {
+    const t = periodoVod(v.date);
+    const g = grupos[grupos.length - 1];
+    if (g && g.t === t) g.v.push(v); else grupos.push({ t, v: [v] });
+  }
+  return grupos.map(g => `<div class="va-grupo">
+    <h3 class="va-grupo-t">${g.t} <span>${g.v.length}</span></h3>
+    <div class="va-grid">${g.v.map(renderCard).join('')}</div>
+  </div>`).join('');
 }
 
 function renderAll() {
@@ -219,7 +247,7 @@ function renderAll() {
     const q = searchQ.toLowerCase();
     list = list.filter(v => {
       const s = si(v.channel);
-      return (v.title||'').toLowerCase().includes(q) ||
+      return tituloVod(v, s.name || v.channel).toLowerCase().includes(q) ||
              (s.name||'').toLowerCase().includes(q) ||
              (v.channel||'').toLowerCase().includes(q);
     });
@@ -228,47 +256,37 @@ function renderAll() {
   if (!list.length) {
     featEl.classList.add('hidden');
     secHd.style.display = 'none';
-    gridEl.innerHTML = `<p class="va-empty">No hay transmisiones que coincidan${activeFilter !== 'all' ? ' para este canal' : ''}.</p>`;
+    gridEl.innerHTML = `<p class="va-empty">No hay videos que coincidan${activeFilter !== 'all' ? ' para este canal' : ''}.</p>`;
     return;
   }
 
-  const useFeature = activeFilter === 'all' && !searchQ && list.length >= 3;
+  // Destacados: lo más nuevo de cada canal (no los 3 más nuevos de un mismo canal). Si hay menos de 3 canales, se completa con lo siguiente más nuevo.
+  let feat: any[] = [];
+  if (activeFilter === 'all' && !searchQ && list.length >= 3) {
+    const vistos = new Set<string>();
+    for (const v of list) { if (!vistos.has(v.channel)) { vistos.add(v.channel); feat.push(v); } if (feat.length === 3) break; }
+    for (const v of list) { if (feat.length === 3) break; if (!feat.includes(v)) feat.push(v); }
+  }
 
-  if (useFeature) {
-    const [feat, sc1, sc2, ...rest] = list;
+  if (feat.length) {
+    const [f1, f2, f3] = feat;
     featEl.classList.remove('hidden');
-    featEl.innerHTML =
-      renderFcard(feat) +
-      `<div class="va-side">${renderScard(sc1)}${sc2 ? renderScard(sc2) : ''}</div>`;
-
-    if (rest.length) {
-      secHd.style.display = 'flex';
-      secCount.textContent = `${rest.length} más`;
-      gridEl.innerHTML = rest.map(renderCard).join('');
-    } else {
-      secHd.style.display = 'none';
-      gridEl.innerHTML = '';
-    }
+    featEl.innerHTML = renderFcard(f1) + `<div class="va-side">${f2 ? renderScard(f2) : ''}${f3 ? renderScard(f3) : ''}</div>`;
+    const rest = list.filter(v => !feat.includes(v));
+    secHd.style.display = rest.length ? 'flex' : 'none';
+    secCount.textContent = rest.length ? `${rest.length} más` : '';
+    gridEl.innerHTML = renderGrupos(rest);
   } else {
     featEl.classList.add('hidden');
     secHd.style.display = 'flex';
-    secCount.textContent = `${list.length} ${list.length !== 1 ? 'transmisiones' : 'transmisión'}`;
-    gridEl.innerHTML = list.map(renderCard).join('');
+    secCount.textContent = `${list.length} ${list.length !== 1 ? 'videos' : 'video'}`;
+    gridEl.innerHTML = renderGrupos(list);
   }
 
-  /* ── Wire clicks ── */
-  [featEl, gridEl].forEach(wrap => {
-    wrap.querySelectorAll('[data-id]').forEach(el => {
-      const go = () => { location.href = `/vods/v/?id=${(el as HTMLElement).dataset.id}`; };
-      el.addEventListener('click', go);
-      el.addEventListener('keydown', (e: Event) => { const k = (e as KeyboardEvent).key; if (k === 'Enter' || k === ' ') { e.preventDefault(); go(); } });
-    });
-  });
-
-  /* ── Wire preview hovers ── */
+  /* ── Vista previa al pasar el ratón ── */
   if (hasHover) {
     [featEl, gridEl].forEach(wrap => {
-      wrap.querySelectorAll('[data-id]').forEach(el => {
+      wrap.querySelectorAll('a[href^="/vods/v/"]').forEach(el => {
         const vid = el.querySelector('video') as HTMLVideoElement | null;
         if (!vid) return;
         el.addEventListener('mouseenter', () => vid.play().catch(() => {}));
@@ -278,7 +296,7 @@ function renderAll() {
   }
 }
 
-/* ── Search ── */
+/* ── Búsqueda ── */
 const searchEl = document.getElementById('vodSearch') as HTMLInputElement | null;
 if (searchEl) {
   searchEl.addEventListener('input', (e: Event) => {
@@ -286,19 +304,6 @@ if (searchEl) {
     renderAll();
   });
 }
-
-/* ── Distribución: 2 columnas (por defecto) o 1; se recuerda la elección ── */
-(function () {
-  const grid = document.getElementById('vodGrid')!;
-  const btns = document.querySelectorAll<HTMLButtonElement>('.va-view-btn');
-  const set = (cols: string, save = false) => {
-    grid.dataset.cols = cols;
-    btns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cols === cols)));
-    if (save) { try { localStorage.setItem('corillo-vods-cols', cols); } catch {} }
-  };
-  set(grid.dataset.cols === '1' ? '1' : '2');
-  btns.forEach(b => b.addEventListener('click', () => set(b.dataset.cols === '1' ? '1' : '2', true)));
-})();
 
 loadVods();
 </script>

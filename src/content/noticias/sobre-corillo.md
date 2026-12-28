@@ -26,5 +26,5 @@ imageCredit: "Ilustración generada para Corillo"
 
 <div class="post-cta crl-flex crl-wrap crl-gap-sm">
   <a class="btn btn-primary" href="/noticias/">Volver a noticias</a>
-  <a class="btn" href="/roadmap/">Ver roadmap</a>
+  <a class="btn" href="/que-es-corillo/">Sobre Corillo</a>
 </div>
