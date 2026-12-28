@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27T05:22-04:00",
+ "actualizado": "2026-12-28T05:24-04:00",
  "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
   {
@@ -53,6 +53,26 @@
    "editora": "",
    "grande": false,
    "region": "JP"
+  },
+  {
+   "titulo": "Rhythm Doctor",
+   "slug": "rhythm-doctor",
+   "fecha": "2026-12-25",
+   "plataformas": [
+    "switch",
+    "switch2"
+   ],
+   "tipo": "Llega a otra consola",
+   "generos": [
+    "Cartas",
+    "Roguelike"
+   ],
+   "estudio": "Asobism",
+   "editora": "",
+   "grande": true,
+   "region": "JP",
+   "appid": 774181,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774181/header.jpg"
   },
   {
    "titulo": "Vivid World",
@@ -1915,7 +1935,9 @@
    "estudio": "Yarn Owl",
    "editora": "Annapurna Interactive",
    "grande": false,
-   "region": ""
+   "region": "",
+   "appid": 1725710,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1725710/e2d7133adcb26a70c9648cf7a83c67a0bfc2f4d1/header.jpg"
   },
   {
    "titulo": "Gunny Ascend",
@@ -1934,7 +1956,9 @@
    "estudio": "Sunna Entertainment",
    "editora": "Outersloth, Sunna Entertainment",
    "grande": false,
-   "region": ""
+   "region": "",
+   "appid": 2886300,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2886300/0e10dbf6a8367c7fc7b528c516436ef202f8dd8b/header.jpg"
   },
   {
    "titulo": "Spyder: Agent 8",
@@ -1955,7 +1979,9 @@
    "estudio": "Sumo Digital",
    "editora": "PQube",
    "grande": false,
-   "region": ""
+   "region": "",
+   "appid": 4265830,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4265830/b0eeebdf28357dc1ecae1bbe2242e24eea396c6e/header.jpg"
   },
   {
    "titulo": "Tomb Raider: Legacy of Atlantis",
@@ -3628,6 +3654,82 @@
    ],
    "estudio": "Tiny Kiwi Games",
    "editora": "Thermite Games",
+   "grande": false,
+   "region": ""
+  },
+  {
+   "titulo": "Injustice 3",
+   "slug": "injustice-3",
+   "fecha": "2027-04-27",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "switch2",
+    "xbox"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Peleas"
+   ],
+   "estudio": "NetherRealm Studios",
+   "editora": "Warner Bros. Games",
+   "grande": true,
+   "region": "",
+   "appid": 4266320,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4266320/27ed8ef8e5dd1aca73fd737a9f7f3a73d7d6b5b1/header.jpg"
+  },
+  {
+   "titulo": "Magical Girl Taboo Village",
+   "slug": "magical-girl-taboo-village",
+   "fecha": "2027-04-27",
+   "plataformas": [
+    "pc"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Novela visual"
+   ],
+   "estudio": "Acacia",
+   "editora": "Good Smile Company",
+   "grande": true,
+   "region": "",
+   "appid": 4717850,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4717850/38916be34fc20d80b3a533f869bc77595dea6ecb/header.jpg"
+  },
+  {
+   "titulo": "Pony Island 2: Panda Circus",
+   "slug": "pony-island-2-panda-circus",
+   "fecha": "2027-04-27",
+   "plataformas": [
+    "pc"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Acción y aventura"
+   ],
+   "estudio": "Daniel Mullins Games",
+   "editora": "",
+   "grande": true,
+   "region": "",
+   "appid": 2017940,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2017940/header.jpg"
+  },
+  {
+   "titulo": "Mariachi Legends",
+   "slug": "mariachi-legends",
+   "fecha": "2027-04-27",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "switch",
+    "xbox"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Metroidvania"
+   ],
+   "estudio": "Halberd Studios",
+   "editora": "",
    "grande": false,
    "region": ""
   }
