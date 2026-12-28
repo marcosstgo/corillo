@@ -108,12 +108,19 @@ def _anotar_rechazo(channel: str, motivo: str, ip: str = ""):
     if len(_rechazos) > 2000:   # acotado: se quedan los más recientes
         for k, _ in sorted(_rechazos.items(), key=lambda kv: kv[1]["ts"])[:500]:
             _rechazos.pop(k, None)
+    # A disco a lo más cada 10 s: una ráfaga de claves malas no escribe el archivo en cada intento (revisión de DeepSeek).
+    if time.time() - _rechazos_guardado[0] < 10:
+        return
+    _rechazos_guardado[0] = time.time()
     try:
         tmp = RECHAZOS_FILE.with_suffix(".tmp")
         tmp.write_text(json.dumps(_rechazos))
         tmp.replace(RECHAZOS_FILE)
     except Exception:
         pass
+
+
+_rechazos_guardado = [0.0]
 
 
 async def _validate(channel: str, secret: str) -> tuple[bool, str]:

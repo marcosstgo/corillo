@@ -787,6 +787,10 @@ async def contactar(aid: str, request: Request):
         raise HTTPException(403, "No puedes enviar mensajes en el Mercado.")
     # Solo cuentan los mensajes que sí salieron (enviado=true): si Mailgun falló, la persona puede volver a intentar
     # sin que el intento fallido le gaste el límite (auditoría de flujos, 27-dic-2026).
+    # Techo de intentos totales (enviados o no): si Mailgun falla, contar solo los enviados dejaría el formulario sin
+    # límite (revisión de DeepSeek, PR #21).
+    if await _contar("mercado_mensajes", f'ip="{_esc(ip)}" && created>="{_ts(timedelta(hours=1))}"') >= MAX_MSG_IP_HORA * 3:
+        raise HTTPException(429, "Enviaste varios mensajes seguidos. Espera un rato e intenta de nuevo.")
     if await _contar("mercado_mensajes", f'ip="{_esc(ip)}" && enviado=true && created>="{_ts(timedelta(hours=1))}"') >= MAX_MSG_IP_HORA:
         raise HTTPException(429, "Enviaste varios mensajes seguidos. Espera un rato e intenta de nuevo.")
     if await _contar("mercado_mensajes", f'ip="{_esc(ip)}" && anuncio="{aid}" && enviado=true && created>="{_ts(timedelta(days=1))}"') >= MAX_MSG_IP_ANUNCIO_DIA:
@@ -924,11 +928,22 @@ MOTIVOS = {"prohibido": "artículo prohibido", "estafa": "posible estafa", "spam
            "ofensivo": "contenido ofensivo", "vendido": "ya se vendió", "otro": "otro motivo"}
 
 
+_dm_sem = asyncio.Semaphore(2)   # a lo más 2 avisar.py a la vez: una ráfaga de reportes no llena el VPS de procesos
+
+
 async def _dm_marcos(texto: str):
     """DM a Marcos por avisar.py (mismo patrón que corillo-cuentas). Nunca lanza ni bloquea la petición."""
     try:
         if not os.path.isfile(AVISAR_PY):
             return
+        async with _dm_sem:
+            await _dm_correr(texto)
+    except Exception:
+        pass
+
+
+async def _dm_correr(texto: str):
+    try:
         p = await asyncio.create_subprocess_exec("python3", AVISAR_PY, "dm", stdin=asyncio.subprocess.PIPE,
                                                  stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL)
         await asyncio.wait_for(p.communicate(texto.encode()), timeout=30)
