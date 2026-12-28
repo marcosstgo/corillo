@@ -3,11 +3,11 @@ import SiteShell from '../../layouts/SiteShell.astro';
 ---
 <SiteShell
   pageClass="p-legacy"
-  title="CORILLO — Configuración OBS & Meld Studio"
-  description="Guía paso a paso para configurar OBS Studio o Meld Studio y hacer stream a CORILLO."
+  title="Configura Streamer Pro, OBS o Meld para transmitir en Corillo"
+  description="Guía paso a paso para transmitir en Corillo con Streamer Pro (gratis, hecho en Puerto Rico), OBS Studio o Meld Studio."
   canonical="https://corillo.live/configuracion/"
-  ogTitle="CORILLO — Configuración OBS & Meld"
-  ogDescription="Guía completa para configurar OBS Studio o Meld Studio y hacer stream a CORILLO desde Puerto Rico."
+  ogTitle="Configura Streamer Pro, OBS o Meld para Corillo"
+  ogDescription="Guía paso a paso para transmitir en Corillo con Streamer Pro, OBS Studio o Meld Studio."
 >
   <Fragment slot="head">
     <meta name="theme-color" content="#06143f" />
@@ -114,7 +114,7 @@ import SiteShell from '../../layouts/SiteShell.astro';
 <section class="hero">
   <div class="wrap">
     <h1 class="hero-title">Configuración</h1>
-    <p class="hero-sub">Configura OBS Studio o Meld Studio para hacer stream a CORILLO en minutos.</p>
+    <p class="hero-sub">Configura Streamer Pro, OBS Studio o Meld Studio para transmitir en Corillo en minutos.</p>
   </div>
 </section>
 
@@ -122,7 +122,10 @@ import SiteShell from '../../layouts/SiteShell.astro';
   <div class="wrap">
 
     <div class="tabs">
-      <button class="tab active" id="tabObs" type="button" data-tab="obs">
+      <button class="tab active" id="tabSp" type="button" data-tab="sp">
+        <i class="fa-solid fa-cube"></i> Streamer Pro
+      </button>
+      <button class="tab" id="tabObs" type="button" data-tab="obs">
         <i class="fa-solid fa-video"></i> OBS Studio
       </button>
       <button class="tab" id="tabMeld" type="button" data-tab="meld">
@@ -130,8 +133,68 @@ import SiteShell from '../../layouts/SiteShell.astro';
       </button>
     </div>
 
+    <!-- STREAMER PRO (27-dic-2026, pedido de Marcos: «Configura Streamer Pro» primero). Pasos iguales a «Cómo empezar» de /streamer-pro/. -->
+    <div id="tab-sp" class="steps">
+
+      <div class="card">
+        <div class="card-head">
+          <div class="step-num">01</div>
+          <div>
+            <div class="step-title">Bájalo y ábrelo</div>
+            <div class="step-path"><a href="/streamer-pro/">corillo.live/streamer-pro</a> → Descargar gratis</div>
+          </div>
+        </div>
+        <div class="field-note">
+          Descomprime el .zip en una carpeta suya, por ejemplo <code>C:\StreamerPro4</code>, y abre <code>StreamerPro4.exe</code>. No se instala nada y no toca tu OBS.
+          Si Windows avisa que es una app desconocida (todavía no está firmada), dale a «Más información» y «Ejecutar de todas formas».
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="step-num">02</div>
+          <div>
+            <div class="step-title">Escoge Corillo y pega tus datos</div>
+            <div class="step-path">Ajustes → Plataforma: Corillo</div>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label">Servidor</span>
+          <div class="code no-copy">Lo pone solo al escoger Corillo</div>
+        </div>
+        <div class="field">
+          <span class="field-label">Canal y clave</span>
+          <div class="code no-copy">Van separados: el canal en «Canal» y solo la clave en «Clave»</div>
+          <div class="field-note">Los dos están por aparte en <a href="/perfil/">tu perfil</a>. ¿No tienes canal? <a href="/join/">Créalo gratis</a>.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="step-num">03</div>
+          <div>
+            <div class="step-title">Prueba tu conexión</div>
+            <div class="step-path">Ajustes → Probar conexión</div>
+          </div>
+        </div>
+        <div class="field-note">Mide tu internet y te dice qué calidad aguanta sin que se trabe.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="step-num">04</div>
+          <div>
+            <div class="step-title">Arma tu escena y sal en vivo</div>
+            <div class="step-path">SALIR EN VIVO · o GRABAR para guardarla sin transmitir</div>
+          </div>
+        </div>
+        <div class="field-note">Pantalla, juego, cámara, video o música. Para guardar la jugada: <code>Ctrl+Alt+C</code>.</div>
+      </div>
+
+    </div><!-- /tab-sp -->
+
     <!-- OBS STUDIO -->
-    <div id="tab-obs" class="steps">
+    <div id="tab-obs" class="steps" style="display:none">
 
       <div class="card">
         <div class="card-head">
@@ -455,12 +518,18 @@ import SiteShell from '../../layouts/SiteShell.astro';
 </div>
 
 <script>
+const PESTANAS: Record<string, [string, string]> = { sp: ['tab-sp', 'tabSp'], obs: ['tab-obs', 'tabObs'], meld: ['tab-meld', 'tabMeld'] };
 function switchTab(name: string) {
-  (document.getElementById('tab-obs') as HTMLElement).style.display  = name === 'obs'  ? 'flex' : 'none';
-  (document.getElementById('tab-meld') as HTMLElement).style.display = name === 'meld' ? 'flex' : 'none';
-  document.getElementById('tabObs')!.classList.toggle('active',  name === 'obs');
-  document.getElementById('tabMeld')!.classList.toggle('active', name === 'meld');
+  if (!PESTANAS[name]) name = 'sp';
+  for (const [k, [panel, boton]] of Object.entries(PESTANAS)) {
+    (document.getElementById(panel) as HTMLElement).style.display = k === name ? 'flex' : 'none';
+    document.getElementById(boton)!.classList.toggle('active', k === name);
+  }
 }
+// El menú enlaza a /configuracion/#streamer-pro y /configuracion/#obs.
+const DESDE_HASH: Record<string, string> = { '#streamer-pro': 'sp', '#obs': 'obs', '#meld': 'meld' };
+const deHash = () => { if (DESDE_HASH[location.hash]) switchTab(DESDE_HASH[location.hash]); };
+deHash(); window.addEventListener('hashchange', deHash);
 // El <script> de Astro es un módulo: sus funciones no existen para un onclick.
 document.querySelectorAll<HTMLElement>('.tabs [data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab!)));
 
