@@ -5,8 +5,10 @@ el hook pb_hooks/activate_on_verify.pb.js la activa al confirmar. Puerto 3003.
 Antes se llamaba corillo-telegram: el flujo de solicitudes por bot de Telegram, los avisos
 "en vivo" por Telegram/Stoat/Discord y la escritura en GitHub se quitaron el 30-oct-2026
 (los avisos de Discord los dará el Corillo-Bot nuevo).
+Desde el 27-dic-2026 cada cuenta creada le llega a Marcos por DM (avisar.py), sin el correo ni la contraseña.
 """
-import os, re, time, secrets
+import asyncio, os, re, time, secrets
+from pathlib import Path
 import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
@@ -18,6 +20,9 @@ load_dotenv()
 PB_URL         = os.environ.get("PB_URL", "https://pb.corillo.live")
 PB_ADMIN_EMAIL = os.environ.get("PB_ADMIN_EMAIL", "")
 PB_ADMIN_PASS  = os.environ.get("PB_ADMIN_PASS", "")
+# Aviso a Marcos por DM de Discord en cada cuenta nueva (27-dic-2026). Es el mismo avisar.py que usan corillo-api
+# (overlays) y los vigilantes; vive en ~/avisar.py de corillo-vps (scripts/vps/avisar.py de corillo-server).
+AVISAR_PY      = os.environ.get("AVISAR_PY", str(Path.home() / "avisar.py"))
 
 STREAMER_COLORS = [
     "linear-gradient(135deg,#74b9ff,#0984e3)",
@@ -75,7 +80,7 @@ class RegisterRequest(BaseModel):
     password:  str
     contenido: str
     plataforma: str = ""
-    mensaje:   str = ""
+    mensaje:   str = ""   # el campo «Algo más» se quitó del formulario (27-dic-2026); se acepta y se ignora
     hp:        str = ""
 
 
@@ -117,26 +122,26 @@ async def register(req: RegisterRequest, request: Request):
 
     handle = req.handle.strip().lower()
     if not re.match(r'^[a-z0-9][a-z0-9_]{2,23}$', handle):   # empieza con letra o número (la página del canal lo exige)
-        raise HTTPException(status_code=400, detail="Handle inválido")
+        raise HTTPException(status_code=400, detail="El nombre de canal no es válido: usa de 3 a 24 letras (a-z), números o _, y empieza con letra o número.")
     if "__" in handle:
-        raise HTTPException(status_code=400, detail="Evita guiones bajos dobles en el handle")
+        raise HTTPException(status_code=400, detail="El nombre de canal no puede tener dos guiones bajos seguidos (__).")
     if handle in RESERVED_HANDLES:
-        raise HTTPException(status_code=400, detail="Este handle está reservado")
+        raise HTTPException(status_code=400, detail="Ese nombre de canal está reservado, escoge otro.")
     # live/<canal>_v (vertical), _low (720p) y _rtc (WebRTC) son variantes de un canal: un handle así chocaría con ellas.
     if re.search(r"_(v|low|rtc)$", handle):
-        raise HTTPException(status_code=400, detail="El handle no puede terminar en _v, _low ni _rtc")
+        raise HTTPException(status_code=400, detail="El nombre de canal no puede terminar en _v, _low ni _rtc.")
     if not req.nombre.strip() or not req.contenido.strip() or not req.email.strip():
-        raise HTTPException(status_code=400, detail="Faltan campos requeridos")
+        raise HTTPException(status_code=400, detail="Faltan campos obligatorios.")
     # El correo va dentro de un filtro de PocketBase: sin comillas ni nada raro
     if not EMAIL_RE.match(req.email.strip()):
-        raise HTTPException(status_code=400, detail="Correo inválido")
+        raise HTTPException(status_code=400, detail="Ese correo no parece válido. Revísalo e intenta otra vez.")
     if len(req.password) < 8:
-        raise HTTPException(status_code=400, detail="La contraseña debe tener al menos 8 caracteres")
+        raise HTTPException(status_code=400, detail="La contraseña debe tener al menos 8 caracteres.")
 
     try:
         token = await _pb_admin_token()
     except Exception:
-        raise HTTPException(status_code=503, detail="Servicio no disponible, intenta más tarde")
+        raise HTTPException(status_code=503, detail="El servicio no está disponible en este momento. Intenta otra vez en unos minutos.")
     headers = {"Authorization": token}
 
     dup = await _http.get(
@@ -145,10 +150,11 @@ async def register(req: RegisterRequest, request: Request):
         params={"filter": f'key="{handle}" || email="{req.email.strip()}"'},
     )
     if dup.status_code == 200 and dup.json().get("items"):
-        existing = dup.json()["items"][0]
-        if existing.get("key") == handle:
-            raise HTTPException(status_code=409, detail="Ese handle ya está en uso")
-        raise HTTPException(status_code=409, detail="Ya existe una cuenta con ese email")
+        # Si las dos cosas chocan (mismo canal y mismo correo), se dice lo del correo: esa persona ya tiene cuenta.
+        items = dup.json()["items"]
+        if any((i.get("email") or "").lower() == req.email.strip().lower() for i in items):
+            raise HTTPException(status_code=409, detail="Ya hay una cuenta con ese correo: entra o recupera tu contraseña.")
+        raise HTTPException(status_code=409, detail="Ese nombre de canal ya está en uso, escoge otro.")
 
     color = STREAMER_COLORS[hash(handle) % len(STREAMER_COLORS)]
     bio = req.contenido.strip()[:100]
@@ -190,7 +196,27 @@ async def register(req: RegisterRequest, request: Request):
     except Exception:
         pass
 
+    asyncio.create_task(_avisar_cuenta_nueva(handle, req.nombre, req.contenido))
     return {"ok": True}
+
+
+def _una_linea(t: str, largo: int) -> str:
+    return " ".join((t or "").split())[:largo]
+
+
+async def _avisar_cuenta_nueva(handle: str, nombre: str, contenido: str):
+    """DM a Marcos con avisar.py (sin correo ni contraseña). Nunca rompe el registro: si falla, se ignora."""
+    try:
+        if not os.path.isfile(AVISAR_PY):
+            return
+        tipo = "solo Mercado" if contenido.strip() == "Mercado" else _una_linea(contenido, 80)
+        texto = (f"Cuenta nueva en Corillo: {handle} ({_una_linea(nombre, 60)}) — sin verificar todavía\n"
+                 f"Contenido: {tipo}")
+        p = await asyncio.create_subprocess_exec("python3", AVISAR_PY, "dm", stdin=asyncio.subprocess.PIPE,
+                                                 stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL)
+        await asyncio.wait_for(p.communicate(texto.encode()), timeout=30)
+    except Exception:
+        pass
 
 
 @app.get("/health")

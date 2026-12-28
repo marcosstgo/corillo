@@ -1,0 +1,141 @@
+---
+import SiteShell from '../../../layouts/SiteShell.astro';
+---
+<SiteShell
+  pageClass="p-legacy"
+  title="Confirma tu correo nuevo — CORILLO"
+  description="Confirma el cambio de correo de tu cuenta de CORILLO."
+  canonical="https://corillo.live/perfil/correo/"
+>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+    <style>
+      .page {
+        display:flex;align-items:center;justify-content:center;
+        min-height:calc(100vh - 52px);padding:40px 20px;
+      }
+      .card {
+        width:100%;max-width:400px;
+        padding:36px 40px;
+      }
+      @media(max-width:480px){.card{padding:28px 24px}}
+      .card h2 {
+        font-family:var(--crl-display);font-size:1.8rem;
+        margin-bottom:6px;letter-spacing:1px;
+      }
+      .card p{color:var(--crl-muted);font-size:.85rem;margin-bottom:28px}
+
+      .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+      .field label{
+        font-size:.72rem;font-family:var(--crl-mono);
+        letter-spacing:2px;text-transform:uppercase;color:var(--crl-muted);
+      }
+      .field input{
+        background:var(--crl-surface);border:1px solid var(--crl-border);
+        border-radius:8px;padding:10px 14px;
+        color:var(--crl-white);font-family:var(--crl-body);font-size:.95rem;
+        transition:.15s;width:100%;
+      }
+      .field input:focus{outline:none;border-color:var(--crl-accent);box-shadow:0 0 0 3px rgba(var(--crl-live-rgb),.08)}
+
+      .msg{font-size:.88rem;font-family:var(--crl-mono);margin-bottom:12px;display:none;padding:8px 12px;border-radius:7px}
+      .msg.err{color:var(--crl-hot);border:1px dashed rgba(206,17,38,.3);background:rgba(206,17,38,.05)}
+      .msg.ok {color:var(--crl-confirm);border:1px solid rgba(var(--crl-confirm-rgb),.2);background:rgba(var(--crl-confirm-rgb),.05)}
+
+      .spinner{
+        display:inline-block;width:14px;height:14px;
+        border:2px solid rgba(255,255,255,.2);border-top-color:var(--crl-white);
+        border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;
+      }
+      @keyframes spin{to{transform:rotate(360deg)}}
+
+      #invalidState{display:none;text-align:center}
+      #invalidState > i{font-size:2rem;color:var(--crl-hot);margin-bottom:16px;display:block}
+      #invalidState p{margin-bottom:20px}
+
+      #successState{display:none;text-align:center}
+      #successState > i{font-size:2rem;color:var(--crl-confirm);margin-bottom:16px;display:block}
+      #successState p{margin-bottom:20px}
+    </style>
+  </Fragment>
+
+<div class="page">
+  <div class="card card-glass">
+
+    <div id="changeForm">
+      <h2>Confirma tu correo nuevo</h2>
+      <p>Para terminar el cambio de correo de tu cuenta de CORILLO, escribe tu contraseña.</p>
+      <div class="field">
+        <label for="pass">Contraseña</label>
+        <input type="password" id="pass" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <div class="msg err" id="errMsg"></div>
+      <button class="btn btn-primary" id="submitBtn" style="width:100%;justify-content:center;padding:10px;margin-top:8px">
+        <i class="fa-solid fa-envelope-circle-check"></i> Confirmar cambio
+      </button>
+    </div>
+
+    <div id="invalidState">
+      <i class="fa-solid fa-circle-xmark"></i>
+      <h2 style="font-family:var(--crl-display);font-size:1.6rem;margin-bottom:8px">Este enlace ya no sirve</h2>
+      <p>El enlace venció (dura 30 minutos) o no está completo. Entra a tu cuenta y pide el cambio de correo otra vez desde Configuración.</p>
+      <a href="/perfil/" class="btn btn-primary" style="width:100%;justify-content:center;padding:10px">Entrar a mi cuenta</a>
+    </div>
+
+    <div id="successState">
+      <i class="fa-solid fa-circle-check"></i>
+      <h2 style="font-family:var(--crl-display);font-size:1.6rem;margin-bottom:8px">¡Correo cambiado!</h2>
+      <p>Desde ahora entras con tu correo nuevo. Por seguridad, tienes que entrar otra vez.</p>
+      <a href="/perfil/" class="btn btn-primary" style="width:100%;justify-content:center;padding:10px">
+        <i class="fa-solid fa-arrow-right-to-bracket"></i> Entrar
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const changeForm   = document.getElementById('changeForm')!;
+const invalidState = document.getElementById('invalidState')!;
+const successState = document.getElementById('successState')!;
+const pass         = document.getElementById('pass') as HTMLInputElement;
+const errMsg       = document.getElementById('errMsg')!;
+const submitBtn    = document.getElementById('submitBtn') as HTMLButtonElement;
+
+const token = new URLSearchParams(window.location.search).get('token');
+if (!token) { changeForm.style.display = 'none'; invalidState.style.display = 'block'; }
+
+function error(t: string) { errMsg.textContent = t; errMsg.style.display = 'block'; }
+
+submitBtn.addEventListener('click', async () => {
+  errMsg.style.display = 'none';
+  if (!pass.value) { error('Escribe tu contraseña.'); return; }
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<span class="spinner"></span> Confirmando…';
+  try {
+    const res = await fetch('https://pb.corillo.live/api/collections/streamers/confirm-email-change', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token, password: pass.value }),
+    });
+    if (res.ok) {
+      try { localStorage.removeItem('pocketbase_auth'); } catch {}
+      changeForm.style.display = 'none';
+      successState.style.display = 'block';
+      return;
+    }
+    const d = await res.json().catch(() => ({}));
+    const data = (d as any).data || {};
+    if (data.password) error('La contraseña no es correcta.');
+    else if (data.token || res.status === 400) { changeForm.style.display = 'none'; invalidState.style.display = 'block'; }
+    else error('No pudimos confirmar el cambio. Intenta otra vez.');
+  } catch {
+    error('Sin conexión. Intenta otra vez en un momento.');
+  }
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = '<i class="fa-solid fa-envelope-circle-check"></i> Confirmar cambio';
+});
+pass.addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Enter') submitBtn.click(); });
+</script>
+
+</SiteShell>

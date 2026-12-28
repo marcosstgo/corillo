@@ -163,6 +163,18 @@ import { version } from '../../../version.json';
       text-align: center; transition: color .15s;
     }
     .forgot-link:hover { color: var(--white); }
+    /* Cuenta sin confirmar (27-dic-2026): en vez de «contraseña incorrecta», explica y ofrece reenviar el correo */
+    .unverified-box {
+      margin: 0 0 14px; padding: 14px 16px; border-radius: 10px; text-align: left;
+      border: 1px solid rgba(253,203,110,.35); background: rgba(253,203,110,.07);
+    }
+    .unverified-box[hidden] { display: none; }
+    .unverified-box .uv-title { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: .92rem; color: var(--white); margin-bottom: 6px; }
+    .unverified-box .uv-title i { color: #fdcb6e; }
+    .unverified-box p { font-size: .82rem; line-height: 1.55; color: var(--muted); margin: 0 0 10px; }
+    .unverified-box p b { color: var(--white); }
+    .unverified-box .uv-msg { margin: 8px 0 0; min-height: 1.2em; }
+    [data-theme="light"] .unverified-box .uv-title, [data-theme="light"] .unverified-box p b { color: #0c1a20; }
 
     /* ════════════════════════════════
        DASHBOARD
@@ -839,6 +851,14 @@ import { version } from '../../../version.json';
       <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
     </div>
     <div class="error-msg" id="loginErr"></div>
+    <div class="unverified-box" id="unverifiedBox" role="alert" hidden>
+      <div class="uv-title"><i class="fa-solid fa-envelope-circle-check"></i> Todavía no has confirmado tu correo</div>
+      <p>Cuando creaste la cuenta te enviamos un enlace para confirmarla. Búscalo en tu bandeja de entrada y también en <b>Spam</b> o <b>Promociones</b>. Viene de <b>noreply@mg.corillo.live</b>.</p>
+      <button type="button" class="btn" id="resendVerifBtn" style="width:100%;justify-content:center;padding:9px">
+        <i class="fa-solid fa-rotate-right"></i> Reenviar correo
+      </button>
+      <p class="uv-msg" id="resendVerifMsg" role="status" aria-live="polite"></p>
+    </div>
     <button class="btn primary" id="loginBtn" style="width:100%;justify-content:center;padding:10px;margin-top:4px">
       <i class="fa-solid fa-arrow-right-to-bracket"></i> Entrar
     </button>
@@ -2384,20 +2404,56 @@ async function doLogin() {
   loginBtn.disabled = true;
   loginBtn.innerHTML = '<span class="spinner"></span> Entrando…';
   loginErr.style.display = 'none';
+  unverifiedBox.hidden = true;
   try {
     await pb.collection('streamers').authWithPassword(email, pass);
     currentRecord = pb.authStore.record;
     showDashboard();
   } catch(e) {
     const apiMsg = (e && (e.response?.message || e.message)) || '';
-    // Mostrar el mensaje del servidor cuando es una expulsión/ban; si no, genérico.
-    loginErr.textContent = /expulsad|comunidad|banead/i.test(apiMsg) ? apiMsg : 'Email o contraseña incorrectos.';
-    loginErr.style.display = 'block';
+    // El hook last_login.pb.js solo dice «Confirma tu email…» si la contraseña era correcta y la cuenta no está
+    // confirmada: entonces se explica y se ofrece reenviar el correo (antes salía «contraseña incorrecta»).
+    if (/confirma tu email|verific/i.test(apiMsg)) {
+      uvEmail = email;
+      resendVerifMsg.textContent = '';
+      unverifiedBox.hidden = false;
+    } else {
+      // Mostrar el mensaje del servidor cuando es una expulsión/ban; si no, genérico.
+      loginErr.textContent = /expulsad|comunidad|banead/i.test(apiMsg) ? apiMsg : 'Email o contraseña incorrectos.';
+      loginErr.style.display = 'block';
+    }
   } finally {
     loginBtn.disabled = false;
     loginBtn.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket"></i> Entrar';
   }
 }
+
+// ── Reenviar el correo de confirmación (cuenta sin confirmar) ──
+const unverifiedBox  = document.getElementById('unverifiedBox');
+const resendVerifBtn = document.getElementById('resendVerifBtn');
+const resendVerifMsg = document.getElementById('resendVerifMsg');
+let uvEmail = '', uvLeft = 0, uvTimer = null;
+function uvTick() {
+  if (uvLeft > 0) {
+    resendVerifBtn.disabled = true;
+    resendVerifBtn.innerHTML = `<i class="fa-solid fa-rotate-right"></i> Reenviar en ${uvLeft}s`;
+    uvLeft--; uvTimer = setTimeout(uvTick, 1000);
+  } else {
+    resendVerifBtn.disabled = false;
+    resendVerifBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Reenviar correo';
+  }
+}
+resendVerifBtn.addEventListener('click', async () => {
+  if (resendVerifBtn.disabled || !uvEmail) return;
+  resendVerifBtn.disabled = true;
+  try {
+    await pb.collection('streamers').requestVerification(uvEmail);
+    resendVerifMsg.textContent = 'Listo, te lo enviamos otra vez. Puede tardar unos minutos; mira también en Spam y Promociones.';
+  } catch (e) {
+    resendVerifMsg.textContent = 'No pudimos reenviarlo ahora. Espera un momento e intenta otra vez.';
+  }
+  uvLeft = 120; clearTimeout(uvTimer); uvTick();
+});
 
 // ── Stream key ──
 toggleKey.addEventListener('click', () => {
@@ -2752,7 +2808,7 @@ resetBtn.addEventListener('click', async () => {
   resetBtn.disabled = true; resetBtn.innerHTML = '<span class="spinner"></span> Enviando…';
   try { await pb.collection('streamers').requestPasswordReset(email); } catch(e) {}
   finally {
-    resetOk.textContent = 'Si ese email existe, recibirás el link en unos momentos.';
+    resetOk.textContent = 'Si hay una cuenta con ese correo, te llegará el enlace en unos minutos (mira también en Spam y Promociones). El enlace vale por 30 minutos.';
     resetOk.style.display = 'block'; resetBtn.style.display = 'none';
     resetBtn.disabled = false; resetBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar link';
   }
