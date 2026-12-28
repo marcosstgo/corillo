@@ -11,7 +11,7 @@ pubDate: 2026-10-09T11:30:01Z
 heroTitle: "Paramount desarrolla película live-action de Cyberpunk 2077 con CD Projekt Red"
 heroSub: "El universo de Night City da el salto al cine con un equipo de peso."
 summary: "Paramount está desarrollando una película live-action de Cyberpunk 2077 con CD Projekt Red como productor. Lorenzo di Bonaventura está vinculado al proyecto y el actor Kyle Gallner expresó interés en interpretar a V."
-category: "geek"
+category: "cine"
 tags: ["Cyberpunk 2077", "Paramount", "CD Projekt Red", "película", "Kyle Gallner"]
 ai: true
 sources:

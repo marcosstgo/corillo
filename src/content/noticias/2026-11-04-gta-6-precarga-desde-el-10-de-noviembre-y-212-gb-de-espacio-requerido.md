@@ -11,7 +11,7 @@ pubDate: 2026-11-04T11:30:36Z
 heroTitle: "GTA 6: precarga desde el 10 de noviembre y 212 GB de espacio requerido"
 heroSub: "Rockstar revela detalles clave para preparar la consola antes del lanzamiento."
 summary: "Grand Theft Auto VI se lanza el 19 de noviembre en PS5 y Xbox Series X/S. La precarga inicia el 10 de noviembre y requiere hasta 212 GB de almacenamiento."
-category: "pr"
+category: "gaming"
 tags: ["GTA 6", "Rockstar", "precarga", "PS5", "Xbox Series X"]
 game: "Grand Theft Auto VI"
 ai: true

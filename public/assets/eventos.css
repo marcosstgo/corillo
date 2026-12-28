@@ -21,3 +21,9 @@
 .ev-migas a{text-decoration:none}
 .ev-pasados a{opacity:.8}
 .ev-aviso{margin:0 0 8px}
+/* Tipos de evento (lista ampliada, 28-dic-2026) */
+.ev-tipos{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0}
+.ev-tipos li{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--h2-bone);font:700 .85rem var(--h2-body)}
+.ev-tipos i,.ev-tipo i{color:var(--h2-cyan);font-size:.8em}
+.ev-lista em.ev-tipo{display:inline-flex;align-items:center;gap:7px;color:var(--h2-mute);font:700 .78rem var(--h2-body);font-style:normal;text-transform:uppercase;letter-spacing:.04em}
+.ev-migas span{color:var(--h2-mute)}

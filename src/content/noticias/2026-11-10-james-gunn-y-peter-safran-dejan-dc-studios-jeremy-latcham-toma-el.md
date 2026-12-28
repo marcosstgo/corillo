@@ -11,7 +11,7 @@ pubDate: 2026-11-10T11:30:01Z
 heroTitle: "James Gunn y Peter Safran dejan DC Studios; Jeremy Latcham toma el mando"
 heroSub: "El cambio llega tras la fusión de Paramount y Warner Bros. bajo Skydance."
 summary: "James Gunn y Peter Safran dejan sus cargos como co-CEOs de DC Studios. Jeremy Latcham, veterano de Marvel, asumirá el liderazgo a partir del 1 de diciembre de 2026."
-category: "geek"
+category: "cine"
 tags: ["DC Studios", "James Gunn", "Peter Safran", "Jeremy Latcham", "Warner Bros"]
 game: ""
 ai: true

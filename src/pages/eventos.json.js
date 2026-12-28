@@ -2,7 +2,7 @@
 import { eventos, actualizado } from '../data/eventos';
 
 export async function GET() {
-  const lista = eventos().filter(e => e.confirmado).map(({ slug, nombre, inicio, fin, lugar, municipio, web, voz_extra }) =>
-    ({ slug, nombre, inicio, fin, lugar, municipio, web, voz_extra }));
+  const lista = eventos().filter(e => e.confirmado).map(({ slug, nombre, inicio, fin, lugar, municipio, web, voz_extra, tipo }) =>
+    ({ slug, nombre, inicio, fin, lugar, municipio, web, voz_extra, tipo: tipo || "convenciones" }));
   return new Response(JSON.stringify({ actualizado, eventos: lista }), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 }

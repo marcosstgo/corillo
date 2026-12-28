@@ -1,32 +1,44 @@
 ---
+/* /noticias/<slug>/: una nota, o una sección (/noticias/juegos/, /noticias/cine-y-series/…; 28-dic-2026).
+   Las dos comparten nivel de URL, así que salen de la misma ruta. Una sección solo existe si tiene al menos una nota. */
 import fs from 'node:fs';
-import { getCollection, render } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import NoticiasPostLayout from '../../layouts/NoticiasPostLayout.astro';
-import { catOf, readMinutes } from '../../data/news';
+import NoticiasListado from '../../components/noticias/NoticiasListado.astro';
+import { CATEGORIES, catOf, readMinutes, type Cat } from '../../data/news';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('noticias')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-  return posts.map(post => ({
-    params: { slug: post.id },
-    props: {
-      post,
-      related: posts.filter(p => p.id !== post.id).slice(0, 3).map(p => {
-        const c = catOf(p.data);
-        return { id: p.id, title: p.data.cardTitle || p.data.heroTitle, date: p.data.date, catLabel: c.label, catIcon: c.icon, catColor: c.color };
-      }),
-    },
-  }));
+  const rel = (p: CollectionEntry<'noticias'>) => {
+    const c = catOf(p.data);
+    return { id: p.id, title: p.data.cardTitle || p.data.heroTitle, date: p.data.date, catLabel: c.label, catIcon: c.icon, catColor: c.color };
+  };
+  const secciones = CATEGORIES.filter(c => posts.some(p => catOf(p.data).id === c.id));
+  const choque = posts.find(p => secciones.some(c => c.slug === p.id));
+  if (choque) throw new Error(`La nota «${choque.id}» tiene la misma dirección que una sección de noticias: cámbiale el nombre al archivo.`);
+  return [
+    ...posts.map(post => {
+      // Relacionadas: primero de su misma sección, luego lo más reciente.
+      const otras = posts.filter(p => p.id !== post.id);
+      const misma = otras.filter(p => catOf(p.data).id === catOf(post.data).id);
+      const related = [...misma, ...otras.filter(p => !misma.includes(p))].slice(0, 3).map(rel);
+      return { params: { slug: post.id }, props: { post, related } };
+    }),
+    ...secciones.map(c => ({ params: { slug: c.slug }, props: { seccion: c, todas: posts } })),
+  ];
 }
 
-const { post, related } = Astro.props;
-const { Content } = await render(post);
-const canonical = `https://corillo.live/noticias/${post.id}/`;
-const d = post.data;
-const compartir = `/noticias/compartir/${post.id}.jpg`;
-const shareImage = fs.existsSync(`public${compartir}`) ? compartir : undefined;
+const props = Astro.props as { post?: CollectionEntry<'noticias'>; related?: any[]; seccion?: Cat; todas?: CollectionEntry<'noticias'>[] };
+const post = props.post;
+const Content = post ? (await render(post)).Content : null;
+const d = post?.data;
+const canonical = post ? `https://corillo.live/noticias/${post.id}/` : '';
+const compartir = post ? `/noticias/compartir/${post.id}.jpg` : '';
+const shareImage = post && fs.existsSync(`public${compartir}`) ? compartir : undefined;
 // Titular primero, marca al final (Google corta ~60 caracteres): "CORILLO — Noticias · X" -> "X | CORILLO"
-const seoTitle = d.title.startsWith('CORILLO — Noticias · ') ? `${d.title.slice('CORILLO — Noticias · '.length)} | CORILLO` : d.title;
+const seoTitle = d ? (d.title.startsWith('CORILLO — Noticias · ') ? `${d.title.slice('CORILLO — Noticias · '.length)} | CORILLO` : d.title) : '';
 ---
+{props.seccion ? <NoticiasListado todas={props.todas!} seccion={props.seccion} /> : d && Content && (
 <NoticiasPostLayout
   title={seoTitle}
   description={d.description}
@@ -42,11 +54,12 @@ const seoTitle = d.title.startsWith('CORILLO — Noticias · ') ? `${d.title.sli
   image={d.image}
   shareImage={shareImage}
   imageCredit={d.imageCredit}
-  minutes={readMinutes(post.body)}
+  minutes={readMinutes(post!.body)}
   tags={d.tags}
   sources={d.sources}
   ai={d.ai}
-  related={related}
+  related={props.related}
 >
   <Content />
 </NoticiasPostLayout>
+)}

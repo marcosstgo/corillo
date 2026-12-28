@@ -19,7 +19,7 @@ const noticias = defineCollection({
     cardTitle: z.string().optional(), // título alterno para la tarjeta en /noticias/ (default: heroTitle)
     summary: z.string(),    // teaser corto para la tarjeta en /noticias/
     // — línea editorial (opcionales: las notas viejas no los tienen) —
-    category: z.enum(['gaming', 'tech', 'streaming', 'geek', 'pr', 'corillo']).optional(),
+    category: z.enum(['gaming', 'cine', 'tech', 'cultura', 'pr', 'streaming', 'corillo', 'geek']).optional(),   // secciones: src/data/news.ts ('geek' es viejo)
     tags: z.array(z.string()).optional(),
     game: z.string().optional(),        // juego del que trata la nota (para buscar su arte oficial)
     image: z.string().optional(),       // portada 16:9 (scripts/news_cover.py): /noticias/portadas/<slug>.jpg

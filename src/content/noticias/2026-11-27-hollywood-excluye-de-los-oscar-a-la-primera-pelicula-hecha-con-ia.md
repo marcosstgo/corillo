@@ -11,7 +11,7 @@ pubDate: 2026-11-27T11:31:00Z
 heroTitle: "Hollywood excluye de los Oscar a la primera película hecha con IA"
 heroSub: "La decisión llega mientras la industria del entretenimiento debate el papel de la IA en la creación."
 summary: "La Academia de Hollywood no incluyó en su lista de aspirantes al Oscar de animación a 'Gods Don't Give Gifts', película hecha con IA generativa. El productor Edward Saatchi anunció que recurrirá la decisión."
-category: "tech"
+category: "cine"
 tags: ["IA", "Oscar", "cine", "animación", "Hollywood"]
 game: ""
 ai: true

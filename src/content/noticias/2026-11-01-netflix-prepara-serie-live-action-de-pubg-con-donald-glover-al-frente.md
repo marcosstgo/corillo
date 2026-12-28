@@ -11,7 +11,7 @@ pubDate: 2026-11-01T11:30:36Z
 heroTitle: "Netflix prepara serie live-action de PUBG con Donald Glover al frente"
 heroSub: "El ganador de dos Emmy y un Globo de Oro lidera la adaptación del battle royale de Krafton."
 summary: "Netflix desarrolla una serie live-action de PUBG con Donald Glover como director, guionista, productor ejecutivo y protagonista."
-category: "streaming"
+category: "cine"
 tags: ["PUBG", "Netflix", "Donald Glover", "Krafton", "live-action"]
 game: "PlayerUnknown's Battlegrounds"
 ai: true
