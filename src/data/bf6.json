@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27T23:24:48+00:00",
+ "actualizado": "2026-12-28T00:06:03+00:00",
  "noticias": [
   {
    "gid": "1852363463748298",
@@ -172,12 +172,19 @@
    "id": "UCkMIq70Im_rSUo8KXMVDlXQ",
    "pr": true,
    "url": "https://www.youtube.com/@CaptMatojo07",
-   "en_vivo": null,
+   "en_vivo": "rAaB4H7U0ec",
    "videos": [
+    {
+     "id": "rAaB4H7U0ec",
+     "titulo": "🎮 BF6 | 💀 ¡EL COMBATE NO SE DETIENE! 🔥 ¡LET'S GO, CHANCLETEROS! 🎮🔫🔥 ¡LET’S GO!",
+     "detalle": "9 lo están viendo",
+     "vivo": true,
+     "directo": true
+    },
     {
      "id": "7t3sUXx8LLs",
      "titulo": "🎮 BF6 | 💀 ¡EL COMBATE NO SE DETIENE! 🔥 ¡LET'S GO, CHANCLETEROS! 🎮🔫🔥 ¡LET’S GO!",
-     "detalle": "598 · Transmitido hace 17 h",
+     "detalle": "598 · Transmitido hace 18 h",
      "vivo": false,
      "directo": true
     },
@@ -220,13 +227,6 @@
      "id": "3fyfHNaCUVc",
      "titulo": "🎮 BF6 | 🔥 ¡HABLEMOS Y JUGUEMOS! HOY SE ACTIVA LA ZONA DE COMBATE ⚔️",
      "detalle": "1.1 K · Transmitido hace 2 sem.",
-     "vivo": false,
-     "directo": true
-    },
-    {
-     "id": "0i1Ag-QvT60",
-     "titulo": "💀 BF6 | ¡HOY VAMOS CON TODO! ⚔️ LET'S GO! 🔥",
-     "detalle": "842 · Transmitido hace 2 sem.",
      "vivo": false,
      "directo": true
     }
