@@ -18,6 +18,15 @@ migrate((app) => {
       { name: "active", type: "bool" },
       { name: "color", type: "text" },
       { name: "avatar", type: "file", maxSelect: 1 },
+      // Campos que lee /api/profile y /api/streamers (27-dic-2026: sin ellos el filtro fallaba y la prueba
+      // test_canal_oculto_hasta_el_primer_directo daba falso).
+      { name: "sub", type: "text" },
+      { name: "bio", type: "text" },
+      { name: "stream_title", type: "text" },
+      { name: "twitch", type: "text" },
+      { name: "instagram", type: "text" },
+      { name: "tiktok", type: "text" },
+      { name: "panels", type: "json" },
     ],
   })
   app.save(c)

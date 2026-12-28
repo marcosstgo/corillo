@@ -106,11 +106,14 @@ Los canales (`/katatonia/`, `/tea/`, etc.) los captura la regex
 |---|---|---|
 | GET | `/api/streamers` | Roster completo activo con `avatar_url` desde PocketBase |
 | GET | `/api/profile/{key}` | Perfil individual de un streamer |
-| POST | `/api/regen-stream-key` | Regenerar stream key (autenticado) |
+| POST | `/api/regen-stream-key` | Regenerar stream key (autenticado); le pide a corillo-auth que olvide la caché del canal |
+| GET | `/api/publicacion/rechazo` | Último intento de transmitir rechazado en el canal del que pregunta (autenticado; lo guarda corillo-auth) |
 | GET | `/api/push-config` | Config VAPID para notificaciones push |
-| POST | `/api/subscribe` | Suscribirse a notificaciones push de un canal |
-| DELETE | `/api/subscribe` | Cancelar suscripción push |
+| POST | `/api/subscribe` | Suscribirse a notificaciones push de un canal (solo servicios de push conocidos, canal existente, 30 cambios/10 min por IP, máx. 50 canales por navegador) |
+| POST | `/api/subscribe/estado` | ¿Este navegador (endpoint) tiene avisos de este canal? |
+| DELETE | `/api/subscribe` | Cancelar la suscripción de UN canal; devuelve cuántos le quedan al navegador |
 | POST | `/api/internal/notify` | Disparar notificación push (uso interno) |
+| GET | `/api/internal/nombres` | Canales y nombres visibles de todas las cuentas, para el chat (uso interno) |
 | GET | `/api/clip/{channel}` | Crear clip de 30s del live actual |
 | GET | `/api/clip/vod/{vod_id}` | Crear clip de un VOD |
 | POST | `/api/reel` | Crear reel (autenticado) |
@@ -225,6 +228,9 @@ Servicio minimalista de autenticación RTMP para MediaMTX.
 - Una sola función: valida stream keys de publishers contra PocketBase
 - MediaMTX llama a este endpoint antes de aceptar un stream entrante
 - Cache de 60s por canal para no saturar PocketBase
+- Cada publicación rechazada queda en el log y como «último rechazo» por canal (motivo y hora, nunca la clave) en
+  `rechazos.json` (variable `RECHAZOS_FILE`). Internos, solo desde el VPS: `POST /internal/olvidar` (lo llama la API al
+  regenerar la clave) y `GET /internal/rechazo/{canal}` (lo muestra /perfil/ por `GET /api/publicacion/rechazo`).
 
 ### corillo-reel (`reel/bot.py`)
 Bot de Telegram que descarga videos de redes sociales y los sube al servidor.

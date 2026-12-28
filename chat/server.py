@@ -41,6 +41,74 @@ def _bot_puede() -> bool:
     _bot_uso["n"] += 1
     return True
 
+# ── Nombres reservados e identidad (27-dic-2026, auditoría de flujos) ──
+# Antes cualquiera podía entrar con ?user=Katatonia y escribir como el streamer. Ahora:
+#  - un anónimo no puede usar el canal ni el nombre visible de ninguna cuenta (sin importar mayúsculas, tildes ni
+#    guiones): se le pone un sufijo (Katatonia → Katatonia_visitante_42);
+#  - quien manda el token de su sesión de corillo.live (mensaje {"type":"auth"}) entra verificado con su nombre, y el
+#    dueño del canal sale con la insignia «streamer» en su propio chat.
+PB_URL       = os.environ.get("PB_URL", "https://pb.corillo.live")
+API_INTERNA  = os.environ.get("API_INTERNA", "http://127.0.0.1:3004")   # corillo-api: GET /internal/nombres
+NOMBRES_TTL  = 300
+_nombres: dict = {"planos": set(), "ts": 0.0}
+
+
+def _plano(nombre: str) -> str:
+    """Forma para comparar nombres: sin mayúsculas, tildes, espacios ni signos (KATATONIA = kata_tonia = Katatoniá)."""
+    import unicodedata
+    t = unicodedata.normalize("NFKD", nombre or "").lower()
+    return "".join(c for c in t if c.isalnum() and not unicodedata.combining(c))
+
+
+async def _nombres_reservados() -> set:
+    now = time.time()
+    if now - _nombres["ts"] < NOMBRES_TTL and _nombres["planos"]:
+        return _nombres["planos"]
+    planos = {_plano(k) for k in STREAMER_NAMES} | {_plano(v) for v in STREAMER_NAMES.values()}
+    try:
+        r = await _http.get(f"{API_INTERNA}/internal/nombres", timeout=5)
+        if r.status_code == 200:
+            for it in r.json():
+                planos.add(_plano(it.get("key", "")))
+                planos.add(_plano(it.get("nombre", "")))
+            _nombres["ts"] = now
+        else:
+            _nombres["ts"] = now - NOMBRES_TTL + 30   # reintenta en 30 s
+    except Exception:
+        _nombres["ts"] = now - NOMBRES_TTL + 30
+    planos.discard("")
+    _nombres["planos"] = planos | _nombres["planos"]
+    return _nombres["planos"]
+
+
+async def _verificar_token(token: str) -> dict | None:
+    """Cuenta de corillo.live dueña del token (auth-refresh de PocketBase), o None. No hace falta superusuario."""
+    if not token or len(token) > 2000:
+        return None
+    try:
+        r = await _http.post(f"{PB_URL}/api/collections/streamers/auth-refresh",
+                             headers={"Authorization": token}, timeout=6)
+        if r.status_code != 200:
+            return None
+        rec = r.json().get("record") or {}
+        return rec if rec.get("key") else None
+    except Exception:
+        return None
+
+
+def _nombre_verificado(rec: dict) -> str:
+    """El nombre visible de la cuenta, en una línea y corto (el cliente lo escapa al pintarlo)."""
+    n = " ".join(str(rec.get("display_name") or "").split())[:24]
+    if not n or _es_nombre_del_bot(n):
+        n = str(rec.get("key", ""))[:24]
+    return n
+
+
+def puede_escribir(room: "Room", ws) -> tuple[bool, str]:
+    """Punto de enganche para moderación (expulsar/silenciar). Hoy no bloquea a nadie: la decisión de cómo moderar
+    está pendiente con Marcos. Debe devolver (False, "motivo para la persona") para impedir que alguien escriba."""
+    return True, ""
+
 DISCORD_URL   = os.environ.get("DISCORD_URL",   "")
 INSTAGRAM_URL = os.environ.get("INSTAGRAM_URL", "")
 
@@ -200,8 +268,8 @@ async def db_save(channel: str, msg: dict):
     if msg.get("type") != "message" or not _db:
         return
     await _db.execute(
-        "INSERT INTO messages (channel, user, text, ts, bot) VALUES (?, ?, ?, ?, ?)",
-        (channel, msg["user"], msg["text"], msg["ts"], 1 if msg.get("bot") else 0),
+        "INSERT INTO messages (channel, user, text, ts, bot, badge) VALUES (?, ?, ?, ?, ?, ?)",
+        (channel, msg["user"], msg["text"], msg["ts"], 1 if msg.get("bot") else 0, msg.get("badge", "")),
     )
     await _db.commit()
 
@@ -211,15 +279,17 @@ async def db_history(channel: str, limit: int = 50) -> list:
         return []
     _db.row_factory = aiosqlite.Row
     async with _db.execute(
-        "SELECT user, text, ts, bot FROM messages WHERE channel=? ORDER BY ts DESC LIMIT ?",
+        "SELECT user, text, ts, bot, badge FROM messages WHERE channel=? ORDER BY ts DESC LIMIT ?",
         (channel, limit),
     ) as cur:
         rows = await cur.fetchall()
-    return [
-        {"type": "message", "user": r["user"], "text": r["text"],
-         "ts": r["ts"], "bot": bool(r["bot"])}
-        for r in reversed(rows)
-    ]
+    out = []
+    for r in reversed(rows):
+        m = {"type": "message", "user": r["user"], "text": r["text"], "ts": r["ts"], "bot": bool(r["bot"])}
+        if r["badge"]:
+            m["badge"] = r["badge"]
+        out.append(m)
+    return out
 
 
 @app.get("/health")
@@ -235,6 +305,7 @@ class Room:
     def __init__(self, channel: str):
         self.channel = channel
         self.clients: dict = {}
+        self.badges: dict = {}       # ws → "" (anónimo), "verificado" o "streamer" (dueño del canal)
         self.history: list = []
         self.last_msg: dict = {}
         self._vision_task = None
@@ -242,18 +313,21 @@ class Room:
 
     async def join(self, ws: WebSocket, requested: str = "") -> str:
         await ws.accept()
-        if USUARIO_RE.match(requested) and not _es_nombre_del_bot(requested):
-            username = requested
-        else:
-            username = random.choice(NAMES) + "_" + str(random.randint(10, 99))
+        username = await nombre_anonimo(requested)
         self.clients[ws] = username
+        self.badges[ws] = ""
         self.last_msg[ws] = 0.0
         if not self.history:
             self.history = await db_history(self.channel)
         return username
 
+    def nombre_en_uso(self, nombre: str, menos=None) -> bool:
+        p = _plano(nombre)
+        return any(_plano(n) == p for w, n in self.clients.items() if w is not menos)
+
     def leave(self, ws: WebSocket):
         self.clients.pop(ws, None)
+        self.badges.pop(ws, None)
         self.last_msg.pop(ws, None)
 
     def check_rate(self, ws: WebSocket) -> bool:
@@ -276,6 +350,17 @@ class Room:
 
 
 rooms: dict = {}
+
+
+async def nombre_anonimo(requested: str) -> str:
+    """Nombre para alguien sin sesión: el que pidió si es válido y no es de una cuenta; si es de una cuenta, con un
+    sufijo que deja claro que no es esa persona; si no sirve, uno al azar."""
+    if USUARIO_RE.match(requested) and not _es_nombre_del_bot(requested):
+        if _plano(requested) not in await _nombres_reservados():
+            return requested
+        base = requested[:11]   # 11 + "_visitante_" + 2 cifras = 24 (cabe en USUARIO_RE)
+        return f"{base}_visitante_{random.randint(10, 99)}"
+    return random.choice(NAMES) + "_" + str(random.randint(10, 99))
 
 
 def get_room(channel: str) -> Room:
@@ -314,13 +399,32 @@ async def ws_chat(ws: WebSocket, channel: str):
                 payload = json.loads(data)
             except:
                 continue
+            if not isinstance(payload, dict):
+                continue
+            if payload.get("type") == "auth":
+                # Sesión de corillo.live: el token va en un mensaje (no en la URL, que queda en los logs de nginx).
+                rec = await _verificar_token(str(payload.get("token", "")))
+                if rec:
+                    username = _nombre_verificado(rec)
+                    room.clients[ws] = username
+                    room.badges[ws] = "streamer" if rec.get("key") == channel else "verificado"
+                    await ws.send_json({"type": "welcome", "user": username, "badge": room.badges[ws]})
+                else:
+                    await ws.send_json({"type": "auth", "ok": False})
+                continue
             text = str(payload.get("text", "")).strip()[:280]
             if not text:
+                continue
+            permitido, motivo = puede_escribir(room, ws)
+            if not permitido:
+                await ws.send_json({"type": "system", "text": motivo or "No puedes escribir en este chat."})
                 continue
             if not room.check_rate(ws):
                 await ws.send_json({"type": "system", "text": "Tranquilo, no tan rápido. 🐢"})
                 continue
             msg = {"type": "message", "user": username, "text": text, "ts": time.time(), "bot": False}
+            if room.badges.get(ws):
+                msg["badge"] = room.badges[ws]
             await room.broadcast(msg)
             if text.startswith("!"):
                 asyncio.create_task(handle_command(room, channel, text))
@@ -490,6 +594,11 @@ async def startup():
         )
     """)
     await _db.execute("CREATE INDEX IF NOT EXISTS idx_channel_ts ON messages(channel, ts)")
+    # 27-dic-2026: insignia del mensaje ("", "verificado", "streamer"). Columna nueva; la versión anterior la ignora.
+    async with _db.execute("PRAGMA table_info(messages)") as cur:
+        columnas = {r[1] for r in await cur.fetchall()}
+    if "badge" not in columnas:
+        await _db.execute("ALTER TABLE messages ADD COLUMN badge TEXT NOT NULL DEFAULT ''")
     await _db.commit()
     asyncio.create_task(live_monitor())
 

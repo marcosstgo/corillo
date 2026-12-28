@@ -112,6 +112,19 @@ body .card-title::before { content: ''; width: 5px; height: 20px; border-radius:
 .key-warning i { color: var(--p-live) !important; }
 .key-warning.neutral { background: var(--p-tint) !important; color: var(--p-mute); box-shadow: inset 0 0 0 1px var(--p-line); }
 .key-warning.neutral i { color: var(--p-mute) !important; }
+.key-warning.rechazo { background: color-mix(in srgb, var(--p-sun) 14%, transparent) !important; color: var(--p-bone); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-sun) 40%, transparent); }
+.key-warning.rechazo i { color: var(--p-sun) !important; }
+.key-warning[hidden], .first-steps[hidden] { display: none !important; }
+/* Primeros pasos (27-dic-2026) */
+.first-steps { padding: 18px 20px; border-radius: 20px; background: color-mix(in srgb, var(--p-mint) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-mint) 35%, transparent); color: var(--p-bone); margin-bottom: 14px; }
+.first-steps .fs-title { font: 800 1.05rem var(--crl-display); margin-bottom: 10px; display: flex; gap: 10px; align-items: center; }
+.first-steps .fs-title i { color: var(--p-mint); }
+.first-steps .fs-list { margin: 0; padding-left: 1.3em; display: grid; gap: 12px; font: 500 .92rem/1.5 var(--crl-body); }
+.first-steps .fs-list a:not(.btn) { color: var(--p-mint); font-weight: 700; word-break: break-all; }
+.first-steps .fs-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.first-steps .fs-actions .btn { text-decoration: none; }
+/* Recuperar contraseña: aviso de enviado y reenviar (27-dic-2026) */
+.login-card .success-msg { line-height: 1.5; }
 .key-hero {
   padding: 24px !important; border: 0 !important; border-radius: 28px !important;
   background: radial-gradient(90% 100% at 100% 0%, rgba(255, 106, 61, .28), transparent 60%), linear-gradient(160deg, #173383, #0a1c52) !important;
@@ -188,8 +201,10 @@ body .btn[style*="font-size:.7rem"], body .btn[style*="font-size:.78rem"] { font
   .pf-panels { grid-column: 2; grid-row: 1 / 3; padding: 30px clamp(24px, 3vw, 56px) 100px !important; }
   .pf-panel.active { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   /* Stream: llave a la izquierda; regenerar y OBS a la derecha */
-  #t-stream.active { grid-template-areas: "warn warn" "key regen" "key obs" "lbl lbl" "cover cover"; }
-  #t-stream > .key-warning:not(.neutral) { grid-area: warn; }
+  #t-stream.active { grid-template-areas: "steps steps" "warn warn" "rej rej" "key regen" "key obs" "lbl lbl" "cover cover"; }
+  #t-stream > .key-warning:not(.neutral):not(.rechazo) { grid-area: warn; }
+  #t-stream > .first-steps { grid-area: steps; }
+  #t-stream > .key-warning.rechazo { grid-area: rej; }
   #t-stream > .key-hero { grid-area: key; }
   #t-stream > .key-warning.neutral { grid-area: regen; }
   #t-stream > .obs-hint { grid-area: obs; }
@@ -218,5 +233,13 @@ body .btn[style*="font-size:.7rem"], body .btn[style*="font-size:.78rem"] { font
   .vod-row, .reel-row { flex-wrap: wrap; }
   .vod-row-actions { width: 100%; justify-content: flex-end; }
   .pf-hero-ava { width: 76px; height: 76px; }
+}
+/* Teléfono (27-dic-2026): las 4 pestañas caben siempre (antes «Cuenta» quedaba fuera de la pantalla sin pista y con
+   ella «Cerrar sesión»). Cuatro columnas iguales, ícono arriba y nombre abajo. */
+@media (max-width: 560px) {
+  .pf-tabbar { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; overflow: visible !important; padding: 8px 10px !important; }
+  .pf-tb { flex-direction: column; justify-content: center; height: auto !important; min-height: 62px; padding: 6px 2px !important; gap: 4px !important;
+    font-size: .76rem !important; white-space: nowrap; border-radius: 14px; }
+  .pf-tb i { width: 32px; height: 32px; border-radius: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .pf-panel.active { animation: none; } }

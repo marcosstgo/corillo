@@ -185,6 +185,9 @@ def test_pocketbase_directo_esta_cerrado():
 def test_canal_oculto_hasta_el_primer_directo(c):
     import server
     vendedor, streamer = cuenta(), cuenta(streamer=True)
+    # Cuenta de solo Mercado (se registró con contenido «Mercado»): sin canal hasta su primer directo. Desde el 1-nov-2026
+    # /profile sí muestra a quien no ha transmitido si NO es de solo Mercado («todavía no ha transmitido»).
+    httpx.patch(f"{PB}/api/collections/streamers/records/{vendedor['id']}", json={"bio": "Mercado"}, headers={"Authorization": _su()})
     server._streamers_cache["data"] = None
     keys = {s["key"] for s in c.get("/streamers").json()}
     assert streamer["key"] in keys and vendedor["key"] not in keys

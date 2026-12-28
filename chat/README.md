@@ -89,3 +89,13 @@ sudo systemctl stop corillo-bot
 - El servicio arranca automáticamente al reiniciar el Pi.
 - No hace falta tener Putty abierto para que funcione.
 - Si se modifica `server.py`, hay que correr `sudo systemctl restart corillo-bot`.
+
+## Nombres e insignias (27-dic-2026)
+
+- Un anónimo (`?user=`) no puede usar el canal ni el nombre visible de ninguna cuenta (sin importar mayúsculas, tildes
+  ni signos): se le pone `_visitante_NN`. La lista sale de `GET /api/internal/nombres` de corillo-api (`API_INTERNA`,
+  por defecto `http://127.0.0.1:3004`), con caché de 5 minutos.
+- Quien tiene sesión en corillo.live manda `{"type":"auth","token":"<token de PocketBase>"}` al conectar (el token no va
+  en la URL). Si PocketBase lo acepta (`PB_URL`), entra con el nombre de su cuenta y sus mensajes llevan `badge`:
+  `"streamer"` en su propio canal y `"verificado"` en los demás. La columna `badge` de `messages` se crea sola al arrancar.
+- `puede_escribir(room, ws)` es el punto para moderar (expulsar/silenciar); hoy no bloquea a nadie.

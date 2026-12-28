@@ -814,7 +814,7 @@ import { version } from '../../../version.json';
       .card { padding: 16px; }
     }
   </style>
-  <link rel="stylesheet" href="/assets/perfil2.css?v=3" />
+  <link rel="stylesheet" href="/assets/perfil2.css?v=4" />
 </head>
 <body class="crl-body">
 
@@ -867,9 +867,17 @@ import { version } from '../../../version.json';
       ¿No tienes cuenta? <a href="/join/" style="color:var(--accent);text-decoration:none">Crea tu canal →</a>
     </p>
   </div>
+  <div class="login-card" id="netErrCard" style="display:none" role="alert">
+    <h2>No pudimos conectar</h2>
+    <p id="netErrMsg">No pudimos conectar con Corillo para cargar tu perfil. Tu sesión sigue abierta: revisa tu conexión y reintenta.</p>
+    <button class="btn primary" id="netErrRetry" style="width:100%;justify-content:center;padding:10px;margin-top:4px">
+      <i class="fa-solid fa-rotate-right"></i> Reintentar
+    </button>
+    <button class="forgot-link" id="netErrLogout">Cerrar sesión</button>
+  </div>
   <div class="login-card" id="resetCard" style="display:none">
     <h2>Recuperar contraseña</h2>
-    <p>Ingresa tu email y te enviaremos un link para crear una nueva contraseña.</p>
+    <p>Escribe el correo de tu cuenta y te enviamos un enlace para crear una contraseña nueva.</p>
     <div class="field">
       <label>Email</label>
       <input type="email" id="resetEmail" placeholder="tu@email.com" autocomplete="email">
@@ -877,7 +885,7 @@ import { version } from '../../../version.json';
     <div class="error-msg" id="resetErr"></div>
     <div class="success-msg" id="resetOk" style="display:none"></div>
     <button class="btn primary" id="resetBtn" style="width:100%;justify-content:center;padding:10px;margin-top:4px">
-      <i class="fa-solid fa-paper-plane"></i> Enviar link
+      <i class="fa-solid fa-paper-plane"></i> Enviar enlace
     </button>
     <button class="forgot-link" id="backToLogin">← Volver al login</button>
   </div>
@@ -943,6 +951,28 @@ import { version } from '../../../version.json';
     <!-- ════ STREAM ════ -->
     <div class="pf-panel active" id="t-stream">
 
+      <!-- Primeros pasos: solo para quien nunca ha salido en vivo (first_live_at vacío), 27-dic-2026 -->
+      <div class="first-steps" id="primerosPasos" hidden>
+        <div class="fs-title"><i class="fa-solid fa-flag-checkered"></i> Primeros pasos</div>
+        <ol class="fs-list">
+          <li>
+            <b>Copia el servidor y tu clave.</b> Los vas a pegar en tu programa de transmitir. No compartas la clave con nadie.
+            <div class="fs-actions">
+              <button type="button" class="btn sm" id="fsCopyServer"><i class="fa-regular fa-copy"></i> Copiar servidor</button>
+              <button type="button" class="btn sm" id="fsCopyKey"><i class="fa-regular fa-copy"></i> Copiar clave</button>
+            </div>
+          </li>
+          <li>
+            <b>Configura tu programa.</b>
+            <div class="fs-actions">
+              <a class="btn sm" href="/configuracion/#streamer-pro"><i class="fa-solid fa-wand-magic-sparkles"></i> Configura Streamer Pro</a>
+              <a class="btn sm" href="/configuracion/#obs"><i class="fa-solid fa-circle-dot"></i> Configura OBS</a>
+            </div>
+          </li>
+          <li><b>Sal en vivo.</b> Cuando transmitas, tu canal está en <a id="fsCanalLink" href="#">corillo.live/<span id="fsCanal">tu-canal</span></a>.</li>
+        </ol>
+      </div>
+
       <div class="key-warning">
         <i class="fa-solid fa-triangle-exclamation"></i>
         <span>No compartas tu stream key con nadie. Quien la tenga puede transmitir en tu canal.</span>
@@ -988,9 +1018,15 @@ import { version } from '../../../version.json';
         </div>
       </div>
 
+      <!-- Último intento rechazado (lo guarda corillo-auth, sin la clave), 27-dic-2026 -->
+      <div class="key-warning rechazo" id="rechazoBox" role="status" hidden>
+        <i class="fa-solid fa-circle-exclamation"></i>
+        <div style="flex:1;font-size:.85rem"><b id="rechazoTxt"></b><div id="rechazoAyuda" style="margin-top:4px;opacity:.85"></div></div>
+      </div>
+
       <div class="key-warning neutral" style="margin-bottom:14px">
         <i class="fa-solid fa-rotate"></i>
-        <div style="flex:1;font-size:.85rem">¿Tu stream key fue comprometida? Genera una nueva — los streams activos se cortarán.</div>
+        <div style="flex:1;font-size:.85rem">¿Alguien más tiene tu clave? Genera una nueva: la anterior deja de servir enseguida. Si estás en vivo, la transmisión actual sigue hasta que la detengas; después usa la nueva.</div>
         <button class="btn danger sm" id="regenKeyBtn" style="flex-shrink:0"><i class="fa-solid fa-rotate"></i> Regenerar</button>
       </div>
 
@@ -1055,8 +1091,8 @@ import { version } from '../../../version.json';
             </div>
             <div class="avatar-actions">
               <button class="btn" id="avatarBtn"><i class="fa-solid fa-image"></i> Cambiar foto</button>
-              <input type="file" id="avatarFile" class="file-input" accept="image/jpeg,image/png,image/webp">
-              <span style="font-size:.72rem;color:var(--muted)">JPG, PNG o WebP · máx 5MB</span>
+              <input type="file" id="avatarFile" class="file-input" accept="image/jpeg,image/png,image/webp,image/gif">
+              <span style="font-size:.72rem;color:var(--muted)">JPG, PNG, WebP o GIF · máx 5 MB</span>
             </div>
           </div>
           <div class="field" style="margin:0">
@@ -1107,13 +1143,15 @@ import { version } from '../../../version.json';
         <label style="display:flex;align-items:center;justify-content:space-between;cursor:default;gap:16px">
           <div>
             <div style="font-size:.9rem;margin-bottom:4px"><i class="fa-solid fa-film" style="color:var(--accent)"></i> Guardar transmisiones</div>
-            <div class="field-hint" style="margin:0">Tus streams se guardan y quedan disponibles para ver después.</div>
+            <div class="field-hint" style="margin:0">Tus próximos directos se guardan como videos para verlos después. Se guarda al tocar el interruptor.</div>
           </div>
           <label class="vod-toggle">
-            <input type="checkbox" id="fVodEnabled">
+            <input type="checkbox" id="fVodEnabled" aria-describedby="vodPlanTxt vodStatus">
             <span class="vod-slider"></span>
           </label>
         </label>
+        <div class="field-hint" id="vodPlanTxt" style="margin:10px 0 0"></div>
+        <div class="save-status" id="vodStatus" role="status" aria-live="polite" style="margin-top:8px"></div>
       </div>
 
       <div class="form-actions" style="margin-bottom:40px">
@@ -1186,7 +1224,7 @@ import { version } from '../../../version.json';
           <div class="vod-rows" id="vodsList"></div>
           <p id="vodsEmpty" style="display:none;font-size:.85rem;color:var(--muted);font-family:var(--mono);padding:8px 0">No tienes transmisiones guardadas aún.</p>
         </div>
-        <p id="vodsDisabled" style="font-size:.85rem;color:var(--muted);font-family:var(--mono);padding:8px 0">Activa la opción de guardar transmisiones en la sección Perfil para ver tus VODs aquí.</p>
+        <p id="vodsDisabled" style="font-size:.85rem;color:var(--muted);font-family:var(--mono);padding:8px 0">«Guardar transmisiones» está apagado: tus próximos directos no se guardan. Puedes prenderlo en la pestaña Perfil.</p>
       </div>
 
       <div class="ct-panel" id="ct-reels">
@@ -1257,9 +1295,10 @@ import { version } from '../../../version.json';
             <div class="field" style="margin:0">
               <label>Contraseña actual</label>
               <input type="password" id="fEmailPass" placeholder="••••••••" autocomplete="current-password">
+              <div class="field-hint" style="margin:6px 0 0">Te enviamos un enlace al correo nuevo; al abrirlo confirmas con tu contraseña. Hasta entonces sigues entrando con el correo de ahora.</div>
             </div>
             <div class="form-actions" style="margin:0">
-              <span class="save-status" id="emailStatus"></span>
+              <span class="save-status" id="emailStatus" role="status" aria-live="polite"></span>
               <button class="btn primary" id="changeEmailBtn"><i class="fa-solid fa-envelope"></i> Cambiar email</button>
             </div>
           </div>
@@ -1283,7 +1322,7 @@ import { version } from '../../../version.json';
               <input type="password" id="fNewPassConfirm" placeholder="••••••••" autocomplete="new-password">
             </div>
             <div class="form-actions" style="margin:0">
-              <span class="save-status" id="passStatus"></span>
+              <span class="save-status" id="passStatus" role="status" aria-live="polite"></span>
               <button class="btn primary" id="changePassBtn"><i class="fa-solid fa-lock"></i> Cambiar contraseña</button>
             </div>
           </div>
@@ -1388,27 +1427,86 @@ function showToast(msg, type = 'ok') {
   toastTimer = setTimeout(() => toast.className = '', 2800);
 }
 
+// ── Mensajes de error de PocketBase (27-dic-2026) ──
+// Antes casi todo decía «Error al guardar». PocketBase dice qué pasó: sin conexión (status 0), sesión vencida,
+// demasiados intentos, falla del servidor, o qué campo no pasó (e.response.data) con el mensaje del hook.
+const NO_CONECTA = 'No pudimos conectar con Corillo. Revisa tu conexión e intenta otra vez.';
+const ETIQUETAS = { display_name:'Nombre visible', sub:'Estado', stream_title:'Juego / Título', bio:'Bio', twitch:'Twitch',
+  instagram:'Instagram', tiktok:'TikTok', panels:'Paneles', avatar:'Foto', password:'Nueva contraseña',
+  passwordConfirm:'Confirmar contraseña', oldPassword:'Contraseña actual', newEmail:'Nuevo email', email:'Email' };
+function pbFallo(e, generico) {
+  const st = e && typeof e.status === 'number' ? e.status : 0;
+  if (!st || e?.isAbort) return NO_CONECTA;
+  if (st === 401 || st === 403) return 'Tu sesión venció. Cierra sesión y vuelve a entrar.';
+  if (st === 413) return 'El archivo es demasiado grande.';
+  if (st === 429) return 'Demasiados intentos seguidos. Espera un minuto e intenta otra vez.';
+  if (st >= 500) return 'Corillo tuvo un problema del servidor. Intenta otra vez en unos minutos.';
+  const data = e?.response?.data || {};
+  const campo = Object.keys(data)[0];
+  if (campo) {
+    const f = data[campo] || {}, et = ETIQUETAS[campo] || campo, c = f.code || '';
+    if (/max|too_long|length_out_of_range/.test(c) && campo === 'password') return 'La nueva contraseña debe tener de 8 a 71 caracteres.';
+    if (/max|too_long|length/.test(c)) return `${et}: es demasiado largo.`;
+    if (/required|blank/.test(c)) return `${et}: no puede quedar vacío.`;
+    if (/mime|file_type|invalid_mime/.test(c)) return 'Ese tipo de archivo no se acepta. Usa JPG, PNG, WebP o GIF.';
+    if (/file_size|size/.test(c)) return 'El archivo es demasiado grande (máximo 5 MB).';
+    return `${et}: valor no válido.`;
+  }
+  const m = e?.response?.message || '';
+  // El hook de validación contesta en español; los mensajes genéricos de PocketBase vienen en inglés.
+  if (m && !/^(failed|something went wrong|an error|the request|invalid|missing|only )/i.test(m)) return m;
+  return generico;
+}
+
 // ── Init ──
 function init() {
   if (pb.authStore.isValid) showDashboard();
   else showLogin();
+  // /perfil/?olvide=1 (enlace «Olvidé mi contraseña» del Mercado y del enlace vencido): abre la recuperación.
+  if (!pb.authStore.isValid && new URLSearchParams(location.search).get('olvide') === '1') abrirRecuperar();
 }
 function showLogin() {
   loginScreen.style.display = 'flex';
   dashboard.style.display = 'none';
+  document.getElementById('netErrCard').style.display = 'none';
+  if (resetCard.style.display !== 'block') loginCard.style.display = 'block';
 }
 async function showDashboard() {
   loginScreen.style.display = 'none';
   dashboard.style.display = 'block';
+  document.getElementById('netErrCard').style.display = 'none';
   try {
     await pb.collection('streamers').authRefresh();
     currentRecord = pb.authStore.record;
     populateDashboard(currentRecord);
   } catch(e) {
-    pb.authStore.clear();
-    showLogin();
+    const st = e && typeof e.status === 'number' ? e.status : 0;
+    // Solo se cierra la sesión si PocketBase la rechaza (vencida, cuenta borrada, sin confirmar o expulsada).
+    // Sin conexión, 5xx o 429: la sesión se queda y se ofrece reintentar (antes se cerraba con cualquier falla).
+    if ([400, 401, 403, 404].includes(st)) {
+      const apiMsg = e?.response?.message || '';
+      pb.authStore.clear();
+      showLogin();
+      if (/expulsad|comunidad|banead|confirma tu email/i.test(apiMsg)) { loginErr.textContent = apiMsg; loginErr.style.display = 'block'; }
+      else if (st === 401 || st === 403) { loginErr.textContent = 'Tu sesión venció. Entra otra vez.'; loginErr.style.display = 'block'; }
+    } else {
+      dashboard.style.display = 'none';
+      loginScreen.style.display = 'flex';
+      loginCard.style.display = 'none'; resetCard.style.display = 'none';
+      document.getElementById('netErrMsg').textContent = st === 429
+        ? 'Demasiados intentos seguidos. Espera un minuto y reintenta; tu sesión sigue abierta.'
+        : st >= 500 ? 'Corillo tiene un problema en este momento. Tu sesión sigue abierta: reintenta en unos minutos.'
+        : 'No pudimos conectar con Corillo para cargar tu perfil. Tu sesión sigue abierta: revisa tu conexión y reintenta.';
+      document.getElementById('netErrCard').style.display = 'block';
+    }
   }
 }
+document.getElementById('netErrRetry').addEventListener('click', async e => {
+  const b = e.currentTarget; b.disabled = true; b.innerHTML = '<span class="spinner"></span> Conectando…';
+  await showDashboard();
+  b.disabled = false; b.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Reintentar';
+});
+document.getElementById('netErrLogout').addEventListener('click', () => doLogout());
 
 function populateDashboard(rec) {
   // Hero
@@ -1464,6 +1562,7 @@ function populateDashboard(rec) {
   fInstagram.value = rec.instagram || '';
   fTiktok.value = rec.tiktok || '';
   document.getElementById('fVodEnabled').checked = !!rec.vod_enabled;
+  pintarVodPlan(rec);
 
   // Avatar
   updateAvatarPreview(rec);
@@ -1472,12 +1571,18 @@ function populateDashboard(rec) {
   panels = (rec.panels || []).map(p => ({ title: p.title||'', text: p.text||'', url: p.url||'' }));
   renderPanels();
 
-  // Contenido
-  if (rec.vod_enabled) {
-    document.getElementById('vodsDisabled').style.display = 'none';
-    document.getElementById('vodsCard').style.display = '';
-    loadMyVods(rec.key);
+  // Contenido: los videos guardados se ven siempre (apagar «Guardar transmisiones» no borra los que ya hay).
+  pintarContenidoVods(rec);
+  loadMyVods(rec.key);
+
+  // Primeros pasos (nunca ha salido en vivo) y último intento rechazado
+  const pasos = document.getElementById('primerosPasos');
+  if (pasos) {
+    pasos.hidden = !!rec.first_live_at || rec.bio === 'Mercado';
+    document.getElementById('fsCanal').textContent = rec.key || 'tu-canal';
+    document.getElementById('fsCanalLink').href = `/${rec.key}/`;
   }
+  cargarRechazo();
   if (rec.upload_enabled) {
     document.getElementById('vodUploadBtnWrap').style.display = '';
     initVodUpload();
@@ -1629,7 +1734,8 @@ async function loadMyVods(channel) {
     if (pfStatVods) pfStatVods.textContent = items.length;
     if (items.length) { const btn = document.getElementById('thumbFromVodBtn'); if (btn) btn.style.display = ''; }
 
-    if (!items.length) { empty.style.display = ''; return; }
+    if (!items.length) { empty.style.display = ''; list.innerHTML = ''; return; }
+    empty.style.display = 'none';
 
     items.forEach(v => vodTitulos.set(v.id, v.title || ''));
     list.innerHTML = items.map(v => {
@@ -2418,8 +2524,14 @@ async function doLogin() {
       resendVerifMsg.textContent = '';
       unverifiedBox.hidden = false;
     } else {
-      // Mostrar el mensaje del servidor cuando es una expulsión/ban; si no, genérico.
-      loginErr.textContent = /expulsad|comunidad|banead/i.test(apiMsg) ? apiMsg : 'Email o contraseña incorrectos.';
+      // Mostrar el mensaje del servidor cuando es una expulsión/ban. Si PocketBase no contesta (sin conexión o 5xx)
+      // se dice eso, no «contraseña incorrecta» (27-dic-2026).
+      const st = e && typeof e.status === 'number' ? e.status : 0;
+      loginErr.textContent = /expulsad|comunidad|banead/i.test(apiMsg) ? apiMsg
+        : (!st || e?.isAbort) ? NO_CONECTA
+        : st >= 500 ? 'Corillo tiene un problema en este momento. Intenta otra vez en unos minutos.'
+        : st === 429 ? 'Demasiados intentos seguidos. Espera un minuto e intenta otra vez.'
+        : 'Email o contraseña incorrectos.';
       loginErr.style.display = 'block';
     }
   } finally {
@@ -2487,7 +2599,13 @@ avatarBtn.addEventListener('click', () => avatarFile.click());
 avatarFile.addEventListener('change', async () => {
   const file = avatarFile.files[0];
   if (!file) return;
-  if (file.size > 5*1024*1024) { showToast('La imagen es demasiado grande (máx 5MB)', 'err'); return; }
+  // Mismos límites que el campo avatar de PocketBase (migración de flujos-p1): JPG, PNG, WebP o GIF y 5 MB.
+  const AVATAR_TIPOS = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+  if (/\.hei[cf]$/i.test(file.name) || /heic|heif/i.test(file.type)) {
+    showToast('Las fotos HEIC del iPhone no se aceptan. Guárdala como JPG o PNG y súbela otra vez.', 'err'); avatarFile.value = ''; return;
+  }
+  if (!AVATAR_TIPOS.includes(file.type)) { showToast('Ese archivo no es una imagen aceptada. Usa JPG, PNG, WebP o GIF.', 'err'); avatarFile.value = ''; return; }
+  if (file.size > 5*1024*1024) { showToast('La imagen es demasiado grande (máximo 5 MB).', 'err'); avatarFile.value = ''; return; }
   avatarBtn.disabled = true;
   avatarBtn.innerHTML = '<span class="spinner"></span> Subiendo…';
   try {
@@ -2496,7 +2614,7 @@ avatarFile.addEventListener('change', async () => {
     currentRecord = await pb.collection('streamers').update(currentRecord.id, fd);
     updateAvatarPreview(currentRecord);
     showToast('Foto actualizada');
-  } catch(e) { showToast('Error subiendo la foto', 'err'); }
+  } catch(e) { showToast(pbFallo(e, 'No pudimos subir la foto. Intenta otra vez.'), 'err'); }
   finally {
     avatarBtn.disabled = false;
     avatarBtn.innerHTML = '<i class="fa-solid fa-image"></i> Cambiar foto';
@@ -2645,7 +2763,6 @@ saveBtn.addEventListener('click', async () => {
       twitch:       fTwitch.value.trim(),
       instagram:    fInstagram.value.trim(),
       tiktok:       fTiktok.value.trim(),
-      vod_enabled:  document.getElementById('fVodEnabled').checked,
     });
     saveStatus.textContent = 'Cambios guardados'; saveStatus.className = 'save-status ok';
     showToast('Perfil actualizado');
@@ -2654,8 +2771,9 @@ saveBtn.addEventListener('click', async () => {
     const pfHeroSub = document.getElementById('pfHeroSub');
     if (pfHeroSub) pfHeroSub.textContent = currentRecord.sub || '';
   } catch(e) {
-    saveStatus.textContent = 'Error al guardar'; saveStatus.className = 'save-status err';
-    showToast('Error al guardar los cambios', 'err');
+    const m = pbFallo(e, 'No pudimos guardar los cambios. Intenta otra vez.');
+    saveStatus.textContent = m; saveStatus.className = 'save-status err';
+    showToast(m, 'err');
   } finally {
     saveBtn.disabled = false;
     saveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Guardar cambios';
@@ -2715,17 +2833,87 @@ savePanelsBtn.addEventListener('click', async () => {
     panelsStatus.textContent = 'Paneles guardados'; panelsStatus.className = 'save-status ok';
     showToast('Paneles actualizados');
   } catch(e) {
-    panelsStatus.textContent = 'Error al guardar'; panelsStatus.className = 'save-status err';
-    showToast('Error al guardar los paneles', 'err');
+    const m = pbFallo(e, 'No pudimos guardar los paneles. Intenta otra vez.');
+    panelsStatus.textContent = m; panelsStatus.className = 'save-status err';
+    showToast(m, 'err');
   } finally {
     savePanelsBtn.disabled = false;
     savePanelsBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Guardar paneles';
   }
 });
 
+// ── VODs: el interruptor guarda solo (27-dic-2026) ──
+// Antes el interruptor no hacía nada hasta «Guardar cambios», y Contenido no se enteraba. Los límites son los de
+// corillo-media (vod/media_api.py): plan gratis se queda con los 5 más nuevos y lo de menos de 3 minutos no se guarda.
+function pintarVodPlan(rec) {
+  const el = document.getElementById('vodPlanTxt');
+  if (!el) return;
+  el.textContent = (rec.vod_plan || 'free') === 'free'
+    ? 'Plan gratis: se quedan tus 5 transmisiones más recientes (cuando se guarda una nueva, se borra la más vieja). Los directos de menos de 3 minutos no se guardan.'
+    : 'Tu plan guarda todas tus transmisiones, sin límite. Los directos de menos de 3 minutos no se guardan.';
+}
+function pintarContenidoVods(rec) {
+  document.getElementById('vodsDisabled').style.display = rec.vod_enabled ? 'none' : '';
+  document.getElementById('vodsCard').style.display = '';
+}
+document.getElementById('fVodEnabled').addEventListener('change', async e => {
+  const chk = e.currentTarget, quiere = chk.checked;
+  const st = document.getElementById('vodStatus');
+  chk.disabled = true;
+  st.textContent = 'Guardando…'; st.className = 'save-status';
+  try {
+    currentRecord = await pb.collection('streamers').update(currentRecord.id, { vod_enabled: quiere });
+    chk.checked = !!currentRecord.vod_enabled;
+    st.textContent = currentRecord.vod_enabled
+      ? 'Guardado. Tus próximos directos se van a guardar.'
+      : 'Guardado. Tus próximos directos ya no se guardan; los videos que ya tienes no se borran.';
+    st.className = 'save-status ok';
+    pintarContenidoVods(currentRecord);
+    loadMyVods(currentRecord.key);
+  } catch (err) {
+    chk.checked = !quiere;
+    st.textContent = pbFallo(err, 'No pudimos guardar el cambio. Intenta otra vez.'); st.className = 'save-status err';
+  } finally { chk.disabled = false; }
+});
+
+// ── Último intento de transmitir rechazado (corillo-auth, 27-dic-2026) ──
+const RECHAZO_AYUDA = {
+  clave: 'Copia la clave otra vez desde aquí y pégala completa en OBS o Streamer Pro. Si la regeneraste, la vieja ya no sirve.',
+  sin_clave: 'En OBS la clave va completa (canal?secret=…). En Streamer Pro va solo la clave, sin «?secret=».',
+  inactiva: 'Tu cuenta no está activa. Si ya confirmaste tu correo, escríbenos.',
+  no_existe: 'El nombre del canal no coincide con el tuyo. Revisa la parte antes de «?secret=».',
+  sin_stream_key: 'Tu cuenta no tiene clave. Usa «Regenerar» para crear una.',
+  duplicado: 'Hay un problema con tu canal. Escríbenos para arreglarlo.',
+  error: 'Fue una falla de nuestro lado. Intenta otra vez en unos minutos.',
+};
+function haceCuanto(ts) {
+  const s = Math.max(0, Math.round(Date.now() / 1000 - ts));
+  if (s < 60) return 'hace unos segundos';
+  const m = Math.round(s / 60); if (m < 60) return `hace ${m} min`;
+  const h = Math.round(m / 60); if (h < 48) return `hace ${h} h`;
+  return `hace ${Math.round(h / 24)} días`;
+}
+async function cargarRechazo() {
+  const box = document.getElementById('rechazoBox');
+  if (!box || !pb.authStore.token) return;
+  try {
+    const r = await fetch('https://api.corillo.live/api/publicacion/rechazo', { headers: { 'Authorization': pb.authStore.token }, signal: AbortSignal.timeout(6000) });
+    if (!r.ok) return;
+    const d = (await r.json()).rechazo;
+    // Solo si es reciente (7 días): uno viejo ya no explica nada.
+    if (!d || !d.ts || Date.now() / 1000 - d.ts > 7 * 86400) { box.hidden = true; return; }
+    document.getElementById('rechazoTxt').textContent = `Último intento de transmitir rechazado: ${d.texto}, ${haceCuanto(d.ts)}.`;
+    document.getElementById('rechazoAyuda').textContent = RECHAZO_AYUDA[d.motivo] || '';
+    box.hidden = false;
+  } catch (e) {}
+}
+document.querySelector('[data-tab="t-stream"]')?.addEventListener('click', cargarRechazo);
+document.getElementById('fsCopyServer')?.addEventListener('click', e => copyText('rtmp://media.corillo.live/live', e.currentTarget));
+document.getElementById('fsCopyKey')?.addEventListener('click', e => copyText(currentRecord?.stream_key ? `${currentRecord.key}?secret=${currentRecord.stream_key}` : '', e.currentTarget));
+
 // ── Regenerar key ──
 document.getElementById('regenKeyBtn').addEventListener('click', async () => {
-  if (!confirm('¿Seguro? Esto invalidará tu stream key actual. Si estás en vivo, el stream se cortará.')) return;
+  if (!confirm('¿Generar una clave nueva? La de ahora deja de funcionar enseguida para conexiones nuevas. Si estás en vivo, esa transmisión sigue hasta que la detengas; después tendrás que poner la clave nueva en OBS o Streamer Pro.')) return;
   const btn = document.getElementById('regenKeyBtn');
   btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>';
   try {
@@ -2744,8 +2932,9 @@ document.getElementById('regenKeyBtn').addEventListener('click', async () => {
       obsKeyHint.textContent = full;
       document.getElementById('obsKeyFormat').textContent = full;
     }
-    showToast('Stream key regenerada');
-  } catch(e) { showToast('Error al regenerar. Intenta de nuevo.', 'err'); }
+    document.getElementById('rechazoBox').hidden = true;
+    showToast('Clave nueva lista. Ponla en OBS o Streamer Pro.');
+  } catch(e) { showToast('No pudimos generar la clave nueva. Intenta otra vez.', 'err'); }
   finally { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-rotate"></i> Regenerar'; }
 });
 
@@ -2758,59 +2947,121 @@ document.getElementById('changePassBtn').addEventListener('click', async () => {
   status.className = 'save-status'; status.textContent = '';
   if (!oldPass||!newPass||!confirm) { status.textContent='Completa todos los campos'; status.className='save-status err'; return; }
   if (newPass.length < 8) { status.textContent='Mínimo 8 caracteres'; status.className='save-status err'; return; }
+  if (newPass.length > 71) { status.textContent='Máximo 71 caracteres'; status.className='save-status err'; return; }
   if (newPass !== confirm) { status.textContent='Las contraseñas no coinciden'; status.className='save-status err'; return; }
   const btn = document.getElementById('changePassBtn');
   btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Guardando…';
   try {
+    const email = currentRecord.email || pb.authStore.record?.email || '';
     await pb.collection('streamers').update(currentRecord.id, { oldPassword: oldPass, password: newPass, passwordConfirm: confirm });
     document.getElementById('fOldPass').value = '';
     document.getElementById('fNewPass').value = '';
     document.getElementById('fNewPassConfirm').value = '';
-    status.textContent = 'Contraseña actualizada'; status.className = 'save-status ok';
-    showToast('Contraseña actualizada');
+    // PocketBase invalida todas las sesiones al cambiar la contraseña (también esta): se vuelve a entrar con la
+    // nueva para que la persona siga trabajando (antes el próximo «Guardar» fallaba y la sacaba).
+    try {
+      await pb.collection('streamers').authWithPassword(email, newPass);
+      currentRecord = pb.authStore.record;
+      status.textContent = 'Contraseña actualizada'; status.className = 'save-status ok';
+      showToast('Contraseña actualizada');
+    } catch (e2) {
+      pb.authStore.clear(); showLogin();
+      loginErr.textContent = 'Tu contraseña se cambió. Entra otra vez con la nueva.'; loginErr.style.display = 'block';
+    }
   } catch(e) {
-    status.textContent = 'Contraseña actual incorrecta'; status.className = 'save-status err';
-    showToast('Error al cambiar la contraseña', 'err');
+    const d = e?.response?.data || {};
+    const m = d.oldPassword ? 'La contraseña actual no es correcta.' : pbFallo(e, 'No pudimos cambiar la contraseña. Intenta otra vez.');
+    status.textContent = m; status.className = 'save-status err';
+    showToast(m, 'err');
   } finally { btn.disabled=false; btn.innerHTML='<i class="fa-solid fa-lock"></i> Cambiar contraseña'; }
 });
 
 // ── Cambiar email ──
 document.getElementById('changeEmailBtn').addEventListener('click', async () => {
   const newEmail = document.getElementById('fNewEmail').value.trim();
+  const pass     = document.getElementById('fEmailPass').value;
   const status   = document.getElementById('emailStatus');
   status.textContent = ''; status.className = 'save-status';
   if (!newEmail) { status.textContent='Ingresa el nuevo email.'; status.className='save-status err'; return; }
+  if (!pass) { status.textContent='Escribe tu contraseña actual.'; status.className='save-status err'; return; }
+  if (newEmail.toLowerCase() === (currentRecord.email || '').toLowerCase()) { status.textContent='Ese ya es tu email.'; status.className='save-status err'; return; }
   const btn = document.getElementById('changeEmailBtn');
   btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Enviando…';
   try {
+    // La contraseña se comprueba antes de pedir el cambio (antes se pedía y no se usaba).
+    try {
+      await pb.collection('streamers').authWithPassword(currentRecord.email, pass);
+      currentRecord = pb.authStore.record;
+    } catch (e1) {
+      const st = e1 && typeof e1.status === 'number' ? e1.status : 0;
+      throw Object.assign(new Error('pass'), { paso: 'pass', status: st, response: e1?.response });
+    }
     await pb.collection('streamers').requestEmailChange(newEmail);
-    status.textContent = 'Revisa tu nuevo email para confirmar el cambio.'; status.className = 'save-status ok';
+    status.textContent = `Te enviamos un enlace a ${newEmail}. Ábrelo y confirma con tu contraseña (vence en 30 minutos). Mira también en Spam y Promociones.`;
+    status.className = 'save-status ok';
     document.getElementById('fNewEmail').value = '';
     document.getElementById('fEmailPass').value = '';
-    showToast('Email de confirmación enviado');
+    showToast('Te enviamos el enlace al correo nuevo');
   } catch(e) {
-    status.textContent = 'Error. Verifica el email.'; status.className = 'save-status err';
-    showToast('Error al cambiar el email', 'err');
+    let m;
+    if (e.paso === 'pass') m = e.status === 400 ? 'La contraseña actual no es correcta.' : pbFallo(e, 'No pudimos comprobar tu contraseña. Intenta otra vez.');
+    else {
+      const c = e?.response?.data?.newEmail?.code || '';
+      m = /exists|taken|unique|invalid_new_email/.test(c) ? 'Ese email no se puede usar: ya tiene una cuenta o no es válido.'
+        : c ? 'Ese email no parece válido. Revísalo.' : pbFallo(e, 'No pudimos pedir el cambio de email. Intenta otra vez.');
+    }
+    status.textContent = m; status.className = 'save-status err';
+    showToast(m, 'err');
   } finally { btn.disabled=false; btn.innerHTML='<i class="fa-solid fa-envelope"></i> Cambiar email'; }
 });
 
 // ── Forgot password ──
-forgotBtn.addEventListener('click', () => {
+function abrirRecuperar() {
   loginCard.style.display = 'none'; resetCard.style.display = 'block';
-  resetEmail.value = loginEmail.value;
-  resetErr.style.display = 'none'; resetOk.style.display = 'none';
-});
+  if (!resetEmail.value) resetEmail.value = loginEmail.value;
+  resetErr.style.display = 'none';
+  setTimeout(() => resetEmail.focus(), 50);
+}
+forgotBtn.addEventListener('click', abrirRecuperar);
 backToLogin.addEventListener('click', () => { resetCard.style.display = 'none'; loginCard.style.display = 'block'; });
+// Solo se dice «enviado» si PocketBase lo aceptó (204). PocketBase ignora sin avisar otro pedido para el mismo correo
+// antes de 2 minutos: por eso «Reenviar» se habilita a los 120 s (27-dic-2026).
+const RESET_ESPERA = 120;
+let resetLeft = 0, resetTimer = null;
+const RESET_BTN_TXT = '<i class="fa-solid fa-paper-plane"></i> Enviar enlace';
+function resetTick() {
+  clearTimeout(resetTimer);
+  if (resetLeft > 0) {
+    resetBtn.disabled = true;
+    resetBtn.innerHTML = `<i class="fa-solid fa-rotate-right"></i> Reenviar en ${resetLeft} s`;
+    resetLeft--; resetTimer = setTimeout(resetTick, 1000);
+  } else {
+    resetBtn.disabled = false;
+    resetBtn.innerHTML = resetOk.style.display === 'block' ? '<i class="fa-solid fa-rotate-right"></i> Reenviar enlace' : RESET_BTN_TXT;
+  }
+}
+resetEmail.addEventListener('keydown', e => { if (e.key === 'Enter' && !resetBtn.disabled) resetBtn.click(); });
 resetBtn.addEventListener('click', async () => {
   const email = resetEmail.value.trim();
-  resetErr.style.display = 'none'; resetOk.style.display = 'none';
+  resetErr.style.display = 'none';
   if (!email) { resetErr.textContent='Ingresa tu email.'; resetErr.style.display='block'; return; }
+  if (resetLeft > 0) return;
   resetBtn.disabled = true; resetBtn.innerHTML = '<span class="spinner"></span> Enviando…';
-  try { await pb.collection('streamers').requestPasswordReset(email); } catch(e) {}
-  finally {
-    resetOk.textContent = 'Si hay una cuenta con ese correo, te llegará el enlace en unos minutos (mira también en Spam y Promociones). El enlace vale por 30 minutos.';
-    resetOk.style.display = 'block'; resetBtn.style.display = 'none';
-    resetBtn.disabled = false; resetBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar link';
+  try {
+    await pb.collection('streamers').requestPasswordReset(email);
+    resetOk.innerHTML = '';
+    resetOk.append(`Listo. Si hay una cuenta con ${email}, te llega un enlace en unos minutos. Viene de noreply@mg.corillo.live; mira también en Spam y Promociones. El enlace vence en 30 minutos.`);
+    resetOk.style.display = 'block';
+    resetLeft = RESET_ESPERA; resetTick();
+  } catch (e) {
+    const st = e && typeof e.status === 'number' ? e.status : 0;
+    resetOk.style.display = 'none';
+    resetErr.textContent = st === 400 ? 'Ese correo no parece válido. Revísalo e intenta otra vez.'
+      : st === 429 ? 'Demasiados intentos seguidos. Espera un minuto e intenta otra vez.'
+      : (!st || e?.isAbort) ? 'No pudimos enviar el enlace: no hay conexión con Corillo. Revisa tu conexión e intenta otra vez.'
+      : 'No pudimos enviar el enlace por un problema del servidor. Intenta otra vez en unos minutos.';
+    resetErr.style.display = 'block';
+    resetBtn.disabled = false; resetBtn.innerHTML = RESET_BTN_TXT;
   }
 });
 

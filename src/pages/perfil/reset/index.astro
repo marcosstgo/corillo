@@ -82,8 +82,8 @@ import SiteShell from '../../../layouts/SiteShell.astro';
     <div id="invalidState">
       <i class="fa-solid fa-circle-xmark"></i>
       <h2 style="font-family:var(--crl-display);font-size:1.6rem;margin-bottom:8px">Enlace inválido</h2>
-      <p>Este link ya expiró o no es válido. Solicita uno nuevo desde el login.</p>
-      <a href="/perfil/" class="btn btn-primary" style="width:100%;justify-content:center;padding:10px">Volver al login</a>
+      <p>Este enlace ya venció (dura 30 minutos), ya se usó o no está completo. Pide uno nuevo y usa el más reciente que te llegue.</p>
+      <a href="/perfil/?olvide=1" class="btn btn-primary" style="width:100%;justify-content:center;padding:10px">Pedir un enlace nuevo</a>
     </div>
 
     <div id="successState">
@@ -131,6 +131,11 @@ submitBtn.addEventListener('click', async () => {
     errMsg.style.display = 'block';
     return;
   }
+  if (pass.length > 71) {
+    errMsg.textContent = 'Máximo 71 caracteres.';
+    errMsg.style.display = 'block';
+    return;
+  }
   if (pass !== confirm) {
     errMsg.textContent = 'Las contraseñas no coinciden.';
     errMsg.style.display = 'block';
@@ -149,17 +154,40 @@ submitBtn.addEventListener('click', async () => {
     if (res.ok) {
       resetForm.style.display = 'none';
       successState.style.display = 'block';
-    } else if (res.status === 400) {
+      return;
+    }
+    // PocketBase dice qué campo falló (data.token, data.password…). Solo un problema del token es «enlace inválido»;
+    // si es la contraseña, se queda en el formulario con el motivo (antes todo 400 decía «enlace inválido»).
+    let data: Record<string, { code?: string; message?: string }> = {};
+    try { data = (await res.json())?.data || {}; } catch {}
+    if (res.status === 400 && data.token) {
       resetForm.style.display = 'none';
       invalidState.style.display = 'block';
-    } else {
-      throw new Error('server');
+      return;
     }
-  } catch {
-    errMsg.textContent = 'Error al guardar. Intenta de nuevo.';
+    if (res.status === 400 && (data.password || data.passwordConfirm)) {
+      const f = data.password || data.passwordConfirm;
+      errMsg.textContent = f.code === 'validation_length_out_of_range' ? 'La contraseña debe tener de 8 a 71 caracteres.'
+        : f.code === 'validation_values_mismatch' ? 'Las contraseñas no coinciden.'
+        : 'Esa contraseña no se puede usar. Prueba con otra.';
+    } else if (res.status === 400 || res.status === 404) {
+      resetForm.style.display = 'none';
+      invalidState.style.display = 'block';
+      return;
+    } else if (res.status === 429) {
+      errMsg.textContent = 'Demasiados intentos seguidos. Espera un minuto e intenta otra vez.';
+    } else {
+      errMsg.textContent = 'No pudimos guardar la contraseña por un problema del servidor. Intenta otra vez en unos minutos.';
+    }
     errMsg.style.display = 'block';
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = '<i class="fa-solid fa-lock"></i> Guardar contraseña';
+  } catch {
+    errMsg.textContent = 'No pudimos conectar. Revisa tu conexión e intenta otra vez.';
+    errMsg.style.display = 'block';
+  } finally {
+    if (successState.style.display !== 'block') {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i class="fa-solid fa-lock"></i> Guardar contraseña';
+    }
   }
 });
 
