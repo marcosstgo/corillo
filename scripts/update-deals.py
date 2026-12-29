@@ -96,9 +96,11 @@ def epic():
         pr = e.get('promotions') or {}
         cur = ((pr.get('promotionalOffers') or [{}])[0].get('promotionalOffers') or [None])[0]
         up = ((pr.get('upcomingPromotionalOffers') or [{}])[0].get('promotionalOffers') or [None])[0]
-        if cur and cur.get('discountSetting', {}).get('discountPercentage') == 0 and disc == 0 and orig:
+        # Los regalos de las fiestas («juego misterioso» ya revelado, p. ej. Alien: Isolation 28-dic-2026) llegan con precio original 0:
+        # cuentan igual si la promoción es de 100 % (discountPercentage 0) con fechas. Sin promoción, nunca es «gratis por tiempo limitado».
+        if cur and cur.get('discountSetting', {}).get('discountPercentage') == 0 and disc == 0 and cur.get('endDate'):
             now.append({**base, 'ends': cur['endDate'], 'starts': cur['startDate']})
-        elif up and up.get('discountSetting', {}).get('discountPercentage') == 0 and orig:
+        elif up and up.get('discountSetting', {}).get('discountPercentage') == 0 and up.get('startDate'):
             soon.append({**base, 'ends': up['endDate'], 'starts': up['startDate']})
         # (los descuentos parciales de Epic no se muestran aquí: no son gratis)
     now.sort(key=lambda x: x['ends']); soon.sort(key=lambda x: x['starts'])
@@ -612,7 +614,7 @@ def whatsapp_free(g):
         when = f" hasta el {end.day} de {MESES[end.month - 1]}"
     hours = max(1, (dt.datetime.fromisoformat(g['ends'].replace('Z', '+00:00')) - dt.datetime.now(dt.timezone.utc)).total_seconds() / 3600 - 2) if g.get('ends') else 48
     label = 'Epic' if g['store'] == 'epic' else 'Steam'
-    wa_queue.enqueue('gratis', g['id'], f"🎁 *Gratis en {label}{when}:* {g['title']} (normalmente {g['original']})\nCómo reclamarlo: https://corillo.live/ofertas/gratis/",
+    wa_queue.enqueue('gratis', g['id'], f"🎁 *Gratis en {label}{when}:* {g['title']}" + (f" (normalmente {g['original']})" if g.get('original') else '') + "\nCómo reclamarlo: https://corillo.live/ofertas/gratis/",
                      media=g.get('image'), hours=min(hours, 72))
 
 def whatsapp_epic_week(free, soon, state):
@@ -676,7 +678,7 @@ def discord_new_free(free, state):
             discord_post('ofertas', {'content': f'<@&{role}>' if role else '',
                                            'allowed_mentions': {'roles': [role] if role else []}, 'embeds': [{
                 'title': f"Gratis ahora en {label}: {g['title']}", 'url': g['url'], 'color': 0xFFD23F,
-                'description': f"Normalmente {g['original']}. {when}\nMás ofertas: https://corillo.live/ofertas/gratis/",
+                'description': (f"Normalmente {g['original']}. " if g.get('original') else '') + f"{when}\nMás ofertas: https://corillo.live/ofertas/gratis/",
                 'image': {'url': g['image']} if g.get('image') else {}}]})   # solo cuenta como avisado si Discord lo aceptó
             log('Discord: avisado', g['title'])
             try: whatsapp_free(g)
