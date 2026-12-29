@@ -8,7 +8,7 @@ export type StoreKey = 'steam' | 'gog' | 'epic' | 'humble' | 'fanatical' | 'gmg'
 export interface Deal {
   id: string; title: string; store: StoreKey; url: string; image: string | null;
   price?: string; priceNum?: number; original?: string | null; pct?: number; rating?: number | null; reviews?: number; lowest?: boolean;
-  starts?: string; ends?: string;
+  starts?: string; ends?: string; endedAt?: string;
 }
 /** Equipo y juegos de consola (vienen de dealnews; ver scripts/update-deals.py). */
 export interface HwDeal {
@@ -16,10 +16,10 @@ export interface HwDeal {
   retailer: string; url: string; image: string | null; price: string; priceNum: number; save: string | null;
   prime: boolean; freeShip: boolean; staff: boolean; hot?: boolean; score?: number; pct?: number; brandStore?: boolean; shipPR?: number | null; lowest30?: boolean; expires: string | null; posted: string; summary: string | null; endedAt?: string;
 }
-export interface Ofertas { updatedAt: string | null; free: Deal[]; freeSteam: Deal[]; soon: Deal[]; steam: Deal[]; gog: Deal[]; humble: Deal[]; fanatical: Deal[]; gmg: Deal[]; gamersgate: Deal[]; equipo: HwDeal[]; consola: HwDeal[]; archivo: HwDeal[]; asOf: Record<string, string>; }
+export interface Ofertas { updatedAt: string | null; free: Deal[]; freeSteam: Deal[]; soon: Deal[]; steam: Deal[]; gog: Deal[]; humble: Deal[]; fanatical: Deal[]; gmg: Deal[]; gamersgate: Deal[]; equipo: HwDeal[]; consola: HwDeal[]; archivo: HwDeal[]; archivoJuegos: Deal[]; asOf: Record<string, string>; }
 
 export function loadOfertas(): Ofertas {
-  const empty: Ofertas = { updatedAt: null, free: [], freeSteam: [], soon: [], steam: [], gog: [], humble: [], fanatical: [], gmg: [], gamersgate: [], equipo: [], consola: [], archivo: [], asOf: {} };
+  const empty: Ofertas = { updatedAt: null, free: [], freeSteam: [], soon: [], steam: [], gog: [], humble: [], fanatical: [], gmg: [], gamersgate: [], equipo: [], consola: [], archivo: [], archivoJuegos: [], asOf: {} };
   try { return { ...empty, ...JSON.parse(fs.readFileSync(FILE, 'utf8')) }; } catch { return empty; }
 }
 
@@ -35,6 +35,19 @@ export const STORES: Record<StoreKey, { label: string; color: string }> = {
 
 /** Todo lo que hoy es gratis (Epic y Steam). */
 export const allFree = (D: Ofertas): Deal[] => [...D.free, ...D.freeSteam];
+/** Todas las ofertas de juegos vigentes (gratis y de las tiendas de PC); cada una tiene su página para compartir. */
+export const allGames = (D: Ofertas): Deal[] => [...D.free, ...D.freeSteam, ...D.steam, ...D.gog, ...D.humble, ...D.fanatical, ...D.gmg, ...D.gamersgate];
+/** Página para compartir de un juego: /ofertas/j/steam-hades-ii/ (la tienda va en el nombre: el mismo juego puede estar en varias). */
+export const gameSlug = (g: Deal) => `${g.store}-${gratisSlug(g.title).slice(0, 80) || gratisSlug(g.id.split(':').pop() || g.id)}`;   // título sin letras latinas (p. ej. en chino): el id de la tienda
+export const gamePage = (g: Deal) => `https://corillo.live/ofertas/j/${gameSlug(g)}/`;
+export const isFree = (g: Deal) => !g.price;
+/** Texto que acompaña el enlace al compartir (WhatsApp, Telegram, menú del teléfono). */
+export const gameShareText = (g: Deal) => {
+  const store = g.store === 'epic' ? 'Epic' : STORES[g.store].label;
+  return isFree(g)
+    ? `🎁 ${g.title} está GRATIS en ${store}${g.ends ? ` hasta el ${fmtDay(g.ends)}` : ' por tiempo limitado'}. Reclámalo y se queda tuyo:`
+    : `🔥 ${g.title} a ${g.price}${g.pct ? ` (-${g.pct} %)` : ''} en ${store}:`;
+};
 /** Todas las ofertas con precio, de todas las tiendas. */
 export const allPriced = (D: Ofertas): Deal[] => [...D.steam, ...D.gog, ...D.humble, ...D.fanatical, ...D.gmg, ...D.gamersgate];
 const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -71,6 +84,8 @@ export const LISTAS: Lista[] = [
 export const lista = (slug: string) => LISTAS.find(l => l.slug === slug)!;
 
 const TZ = 'America/Puerto_Rico';
+/** Ancla de un juego en /ofertas/gratis/ (#alien-isolation): la usa el botón Compartir. */
+export const gratisSlug = (t: string) => t.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const fmtDay = (iso: string) => new Date(iso).toLocaleDateString('es-PR', { day: 'numeric', month: 'long', timeZone: TZ });
 export const fmtStamp = (iso: string) => new Date(iso).toLocaleString('es-PR', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZone: TZ });
 

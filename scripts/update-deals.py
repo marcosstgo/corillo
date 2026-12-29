@@ -534,6 +534,17 @@ def update_archive(prev, live):
     keep = [x for x in arch.values() if dt.datetime.fromisoformat(x['endedAt']) > now - dt.timedelta(days=ARCHIVE_DAYS)]
     return sorted(keep, key=lambda x: x['endedAt'], reverse=True)
 
+GAME_LISTS = ('free', 'freeSteam', 'steam', 'gog', 'humble', 'fanatical', 'gmg', 'gamersgate')
+def update_game_archive(prev, new):
+    """Igual que update_archive, para los juegos (29-dic-2026): cada oferta de juego tiene página para compartir (/ofertas/j/…),
+    y cuando sale de la lista esa página sigue ARCHIVE_DAYS días como «terminada», con su imagen, para que el enlace no dé 404."""
+    now = dt.datetime.now(dt.timezone.utc)
+    live_ids = {x['id'] for k in GAME_LISTS for x in new.get(k, [])}
+    gone = [dict(x, endedAt=now.isoformat(timespec='seconds')) for k in GAME_LISTS for x in prev.get(k, []) if x['id'] not in live_ids]
+    arch = {x['id']: x for x in prev.get('archivoJuegos', []) + gone if x['id'] not in live_ids}
+    keep = [x for x in arch.values() if dt.datetime.fromisoformat(x['endedAt']) > now - dt.timedelta(days=ARCHIVE_DAYS)]
+    return sorted(keep, key=lambda x: x['endedAt'], reverse=True)[:1500]
+
 # ───────────────────── avisos de equipo y consolas en Discord (Corillo-Bot, con botones) ─────────────────────
 DISCORD_API = 'https://discord.com/api/v10'
 DAILY_MAX = {'equipo': 5, 'consola': 3}          # para que el canal no se vuelva spam
@@ -749,7 +760,7 @@ def main():
     archivo = update_archive(prev, hw)
     if not a.dry_run:
         og_cards(hw + archivo, state); prune_og({x['slug'] for x in hw + archivo})
-    out = {**new, 'archivo': archivo, 'updatedAt': now, 'asOf': asof}
+    out = {**new, 'archivo': archivo, 'archivoJuegos': update_game_archive(prev, new), 'updatedAt': now, 'asOf': asof}
     changed = canon(out) != canon(prev)
     log('cambios:', 'sí' if changed else 'no', '|', ' '.join(f'{k}={len(out[k])}' for k in LISTS))
     if a.dry_run:

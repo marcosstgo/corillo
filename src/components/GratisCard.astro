@@ -1,5 +1,6 @@
 ---
 import { STORES, fmtDay, type Deal } from '../data/ofertas';
+import CompartirOferta from './CompartirOferta.astro';
 interface Props { g: Deal; }
 const { g } = Astro.props;
 const label = STORES[g.store].label;
@@ -14,6 +15,9 @@ const short = g.store === 'epic' ? 'Epic' : label;
     <h3><a href={g.url} target="_blank" rel="nofollow noopener">{g.title}</a></h3>
     <div class="of-price"><b>Gratis</b>{g.original && <s>{g.original}</s>}</div>
     <div class="of-meta">{g.ends ? <>Hasta el {fmtDay(g.ends)} · <span class="of-cd" data-cd></span></> : 'Gratis por tiempo limitado'}</div>
-    <a class="of-go" href={g.url} target="_blank" rel="nofollow noopener">Reclamar en {short}</a>
+    <div class="of-acts">
+      <a class="of-go" href={g.url} target="_blank" rel="nofollow noopener">Reclamar en {short}</a>
+      <CompartirOferta g={g} />
+    </div>
   </div>
 </article>

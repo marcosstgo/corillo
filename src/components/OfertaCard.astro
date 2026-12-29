@@ -1,5 +1,6 @@
 ---
 import { STORES, type Deal } from '../data/ofertas';
+import CompartirOferta from './CompartirOferta.astro';
 interface Props { g: Deal; }
 const { g } = Astro.props;
 const label = STORES[g.store].label;
@@ -14,6 +15,9 @@ const label = STORES[g.store].label;
     <h3><a href={g.url} target="_blank" rel="nofollow noopener">{g.title}</a></h3>
     <div class="of-price"><b>{g.price}</b><s>{g.original}</s><em>-{g.pct}%</em></div>
     {g.rating && g.rating >= 75 && <div class="of-meta">{g.rating}% de reseñas positivas{g.reviews ? ` (${g.reviews.toLocaleString('en-US')})` : ''}</div>}
-    <a class="of-go" href={g.url} target="_blank" rel="nofollow noopener">Ver en {label}</a>
+    <div class="of-acts">
+      <a class="of-go" href={g.url} target="_blank" rel="nofollow noopener">Ver en {label}</a>
+      <CompartirOferta g={g} compact />
+    </div>
   </div>
 </article>

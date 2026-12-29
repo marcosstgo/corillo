@@ -1,0 +1,112 @@
+---
+// Página de una oferta de juego (gratis o con descuento en Epic, Steam, GOG, Humble, Fanatical, Green Man Gaming o GamersGate).
+// Es la que se comparte (29-dic-2026, pedido de Marcos): en WhatsApp, Telegram, X o Discord sale con la imagen del juego.
+// Cuando la oferta termina, la página sigue ~30 días marcada como terminada (archivoJuegos), para que el enlace no dé 404.
+import SiteShell from '../../../layouts/SiteShell.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import OfertaCard from '../../../components/OfertaCard.astro';
+import GratisCard from '../../../components/GratisCard.astro';
+import { loadOfertas, allGames, allFree, gameSlug, gamePage, gameShareText, isFree, offersJsonLd, STORES, LISTAS, fmtDay, fmtStamp, type Deal } from '../../../data/ofertas';
+
+export function getStaticPaths() {
+  const D = loadOfertas();
+  const seen = new Set<string>(), out: { params: { slug: string }; props: { g: Deal; live: boolean } }[] = [];
+  for (const g of allGames(D)) { const s = gameSlug(g); if (!seen.has(s)) { seen.add(s); out.push({ params: { slug: s }, props: { g, live: true } }); } }
+  for (const g of D.archivoJuegos || []) { const s = gameSlug(g); if (!seen.has(s)) { seen.add(s); out.push({ params: { slug: s }, props: { g, live: false } }); } }
+  return out;
+}
+interface Props { g: Deal; live: boolean; }
+const { g, live } = Astro.props;
+const D = loadOfertas();
+const url = gamePage(g), free = isFree(g);
+const store = STORES[g.store].label, short = g.store === 'epic' ? 'Epic' : store;
+const lista = LISTAS.find(l => l.store === g.store);
+const backHref = free ? '/ofertas/gratis/' : lista ? `/ofertas/${lista.slug}/` : '/ofertas/';
+const backName = free ? 'juegos gratis' : `ofertas en ${short}`;
+const pool = free ? allFree(D) : (lista ? lista.items(D) : allGames(D));
+const more = pool.filter(x => x.id !== g.id).slice(0, 4);
+const title = live
+  ? (free ? `${g.title} gratis en ${store}${g.ends ? ` hasta el ${fmtDay(g.ends)}` : ''}` : `${g.title} a ${g.price} en ${store} (-${g.pct} %)`)
+  : `${g.title} (oferta terminada)`;
+const desc = live
+  ? (free ? `Reclama ${g.title} gratis en ${store}${g.ends ? ` antes del ${fmtDay(g.ends)}` : ''} y se queda en tu biblioteca para siempre.`
+          : `${g.title} está a ${g.price} en ${store}${g.original ? `, antes ${g.original}` : ''}${g.lowest ? '. Es su precio más bajo de la historia' : ''}.`)
+  : `La oferta de ${g.title} en ${store} ya terminó. Mira las ${backName} que siguen vigentes en CORILLO.`;
+const ld = live ? offersJsonLd([g], g.title, url) : null;
+---
+<SiteShell title={`${title} — CORILLO`} description={desc} canonical={url} ogImage={g.image || undefined}>
+  <Fragment slot="head">
+    {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
+    {!live && <meta name="robots" content="noindex" />}
+    <link rel="stylesheet" href="/assets/ofertas.css?v=7" />
+    <style is:global>
+      .jg-pic{aspect-ratio:460/215;background:#0a1c52}
+      .jg-pic img{width:100%;height:100%;object-fit:cover}
+      .jg .hw-one-price b{color:var(--tc,var(--h2-mag))}
+      .jg.free{--tc:var(--crl-confirm,#35e0a1)}
+      .jg.free .hw-one-go{background:var(--tc)}
+      .jg .of-price s{color:var(--h2-mute);font:600 1.2rem var(--h2-body)}
+      .jg-cd{color:var(--h2-bone);font-weight:800}
+    </style>
+  </Fragment>
+
+  <main class="of">
+    <nav class="of-crumb" aria-label="Ruta"><a href="/ofertas/">Ofertas</a> / <a href={backHref}>{free ? 'Juegos gratis' : `Ofertas en ${short}`}</a> / {g.title}</nav>
+
+    <article class:list={['hw-one', 'jg', { free }]}>
+      <div class="hw-one-pic jg-pic">
+        {g.image && <img src={g.image} alt={`Portada de ${g.title}`} width="920" height="430" />}
+      </div>
+      <div class="hw-one-body">
+        <span class="hw-one-cat">{free ? `Gratis en ${short}` : `Oferta en ${short}`}{g.lowest ? ' · Mínimo histórico' : ''}</span>
+        <h1>{g.title}</h1>
+        {live ? (
+          <>
+            <div class="of-price hw-one-price">
+              <b>{free ? 'Gratis' : g.price}</b>{g.original && <s>{g.original}</s>}{!free && g.pct && <em>-{g.pct}%</em>}
+            </div>
+            <p class="hw-one-meta" data-end={g.ends ? new Date(g.ends).getTime() : ''}>
+              {g.ends ? <>Hasta el <strong>{fmtDay(g.ends)}</strong> · <span class="jg-cd" data-cd></span></> : free ? 'Por tiempo limitado: reclámalo cuanto antes.' : <>en <strong>{store}</strong></>}
+              {!free && g.rating && g.rating >= 75 ? <> · {g.rating}% de reseñas positivas</> : ''}
+            </p>
+            <a class="of-go hw-one-go" href={g.url} target="_blank" rel="nofollow noopener">{free ? `Reclamar en ${short}` : `Ver en ${store}`} <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <p class="hw-one-fine">{free ? <>Entra con tu cuenta de {short} y pulsa {g.store === 'epic' ? 'Obtener' : 'Añadir a mi cuenta'}: el total es $0.00 y el juego se queda en tu biblioteca. <a href="/ofertas/gratis/">Cómo reclamarlo, paso a paso</a>.</> : <>Precio en dólares de EE. UU. Las ofertas cambian: confirma el precio en {store} antes de comprar.</>} Actualizado el {fmtStamp(D.updatedAt || new Date().toISOString())}.</p>
+          </>
+        ) : (
+          <>
+            <div class="hw-one-ended">Esta oferta ya terminó.{g.price ? ` Era ${g.price} en ${store}.` : ` Estuvo gratis en ${store}.`}</div>
+            <a class="of-go hw-one-go" href={backHref}>Ver {backName} vigentes</a>
+          </>
+        )}
+        <div class="hw-one-share">
+          <p>Compártela con tu corillo</p>
+          <ShareBar url={url} text={live ? gameShareText(g) : `${g.title}: mira las ${backName} en CORILLO`} />
+        </div>
+      </div>
+    </article>
+
+    {more.length > 0 && (
+      <section class="of-sec">
+        <h2>{free ? 'Otros juegos gratis' : `Más ofertas en ${short}`}</h2>
+        <div class="of-grid">{more.map(x => isFree(x) ? <GratisCard g={x} /> : <OfertaCard g={x} />)}</div>
+        <a class="of-more" href={backHref}>Ver todas</a>
+      </section>
+    )}
+
+    <p class="of-note">CORILLO no vende juegos ni tiene relación comercial con las tiendas: tomamos la información de ellas y te enviamos allí. En el <a href="/discord/">Discord del Corillo</a> puedes activar el aviso de juegos gratis.</p>
+  </main>
+
+  <script is:inline>
+    (function(){
+      function tick(){
+        document.querySelectorAll('[data-end]').forEach(function(c){
+          var end=+c.dataset.end; if(!end) return; var ms=end-Date.now(), el=c.querySelector('[data-cd]'); if(!el) return;
+          if(ms<=0){el.textContent='Ya terminó';return;}
+          var d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4);
+          el.textContent='Termina en '+(d?d+' d ':'')+(h||d?h+' h ':'')+(d?'':m+' min');
+        });
+      }
+      tick(); setInterval(tick,60000);
+    })();
+  </script>
+</SiteShell>

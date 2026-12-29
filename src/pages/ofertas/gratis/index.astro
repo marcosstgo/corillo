@@ -1,6 +1,7 @@
 ---
 import SiteShell from '../../../layouts/SiteShell.astro';
-import { loadOfertas, allFree, STORES, fmtDay, fmtStamp, offersJsonLd, type Deal } from '../../../data/ofertas';
+import { loadOfertas, allFree, STORES, fmtDay, fmtStamp, offersJsonLd, gratisSlug, type Deal } from '../../../data/ofertas';
+import CompartirOferta from '../../../components/CompartirOferta.astro';
 
 const D = loadOfertas();
 const free = allFree(D);
@@ -18,7 +19,7 @@ const desc = free.length
   : 'Los juegos gratis de la semana en Epic Games Store y Steam, con fecha de vencimiento y cómo reclamarlos.';
 const ld = free.length ? offersJsonLd(free, 'Juegos gratis', 'https://corillo.live/ofertas/gratis/') : null;
 ---
-<SiteShell title={title} description={desc} canonical="https://corillo.live/ofertas/gratis/">
+<SiteShell title={title} description={desc} canonical="https://corillo.live/ofertas/gratis/" ogImage={free.find((g: Deal) => g.image)?.image}>
   <Fragment slot="head">
     {ld && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
     <style is:global>
@@ -38,6 +39,8 @@ const ld = free.length ? offersJsonLd(free, 'Juegos gratis', 'https://corillo.li
       .fr-card .p b{color:var(--tc);font:800 2.2rem/1 var(--h2-display);letter-spacing:-.03em}
       .fr-card .p s{color:var(--h2-mute);font:600 1rem var(--h2-body)}
       .fr-card .m{color:var(--h2-mute);font:600 .92rem var(--h2-body)} .fr-card .m b{color:var(--h2-bone)}
+      .fr-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+      .fr-card{scroll-margin-top:90px} .fr-card:target{box-shadow:inset 0 0 0 2px var(--tc)}
       .fr-go{display:inline-flex;align-items:center;justify-content:center;justify-self:start;height:48px;padding:0 26px;border-radius:14px;background:var(--tc);color:var(--h2-ink);text-decoration:none;font:800 1rem var(--h2-body)}
       .fr h2.s{margin:clamp(38px,6vw,64px) 0 0;font:800 clamp(1.6rem,3.2vw,2.3rem)/1.05 var(--h2-display);letter-spacing:-.035em;text-transform:none}
       .fr ol{margin:16px 0 0;padding:0;display:grid;gap:10px;max-width:70ch;counter-reset:s}
@@ -67,13 +70,16 @@ const ld = free.length ? offersJsonLd(free, 'Juegos gratis', 'https://corillo.li
     {free.length > 0 && (
       <div class="fr-list">
         {free.map((g: Deal) => (
-          <article class="fr-card" data-end={g.ends ? new Date(g.ends).getTime() : ''}>
+          <article class="fr-card" id={gratisSlug(g.title)} data-end={g.ends ? new Date(g.ends).getTime() : ''}>
             {g.image && <img src={g.image} alt={`Portada de ${g.title}`} width="640" height="360" loading="lazy" />}
             <div class="b">
               <h2>{g.title}</h2>
               <div class="p"><b>Gratis</b>{g.original && <s>{g.original}</s>}</div>
               <div class="m">{STORES[g.store].label} · {g.ends ? <>hasta el <b>{fmtDay(g.ends)}</b> · <span data-cd></span></> : <b>por tiempo limitado</b>}</div>
-              <a class="fr-go" href={g.url} target="_blank" rel="nofollow noopener">{g.store === 'epic' ? 'Reclamar en Epic Games Store' : 'Reclamar en Steam'}</a>
+              <div class="fr-acts">
+                <a class="fr-go" href={g.url} target="_blank" rel="nofollow noopener">{g.store === 'epic' ? 'Reclamar en Epic Games Store' : 'Reclamar en Steam'}</a>
+                <CompartirOferta g={g} />
+              </div>
             </div>
           </article>
         ))}

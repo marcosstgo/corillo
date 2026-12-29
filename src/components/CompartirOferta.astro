@@ -1,0 +1,60 @@
+---
+// Botón «Compartir» de una oferta de juego (29-dic-2026, pedido de Marcos: «Reclamar» o «Ver en Steam» solo llevan a la tienda
+// y no había nada que compartir). En el teléfono abre el menú de compartir del sistema (WhatsApp, Instagram, mensajes…);
+// en la computadora, un menú con WhatsApp, Telegram, Facebook y copiar enlace. El enlace es la página de la oferta en
+// CORILLO (/ofertas/j/…), que sale con la imagen del juego en la vista previa.
+import { gamePage, gameShareText, type Deal } from '../data/ofertas';
+interface Props { g: Deal; compact?: boolean; }
+const { g, compact = false } = Astro.props;
+const url = gamePage(g), text = gameShareText(g);
+const u = encodeURIComponent(url), t = encodeURIComponent(text);
+---
+<div class:list={["cg", { "cg-compact": compact }]} data-url={url} data-text={text}>
+  <button class="cg-btn" type="button" aria-label={`Compartir ${g.title}`} aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i><span class="cg-t">Compartir</span></button>
+  <div class="cg-menu" hidden>
+    <a href={`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`} target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
+    <a href={`https://t.me/share/url?url=${u}&text=${t}`} target="_blank" rel="noopener"><i class="fa-brands fa-telegram" aria-hidden="true"></i>Telegram</a>
+    <a href={`https://www.facebook.com/sharer/sharer.php?u=${u}`} target="_blank" rel="noopener"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i>Facebook</a>
+    <button type="button" data-copy><i class="fa-solid fa-link" aria-hidden="true"></i><span>Copiar enlace</span></button>
+  </div>
+</div>
+
+<style is:global>
+  .cg{position:relative;display:inline-flex}
+  .cg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:14px;cursor:pointer;
+    background:color-mix(in srgb,var(--h2-bone) 12%,transparent);color:var(--h2-bone);font:800 .95rem var(--h2-body);box-shadow:inset 0 0 0 1px var(--h2-line)}
+  .cg-btn:hover,.cg-btn[aria-expanded=true]{background:color-mix(in srgb,var(--h2-bone) 20%,transparent)}
+  .cg-compact .cg-btn{width:44px;padding:0} .cg-compact .cg-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .cg-menu{position:absolute;z-index:20;bottom:calc(100% + 8px);right:0;display:grid;min-width:200px;padding:6px;border-radius:16px;
+    background:var(--h2-ink,#0b0b10);box-shadow:0 0 0 1px var(--h2-line),0 18px 40px rgba(0,0,0,.45)}
+  .cg-menu[hidden]{display:none}
+  .cg-menu a,.cg-menu button{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border:0;border-radius:11px;background:none;
+    color:var(--h2-bone);text-decoration:none;text-align:left;cursor:pointer;font:700 .95rem var(--h2-body)}
+  .cg-menu a:hover,.cg-menu button:hover{background:color-mix(in srgb,var(--h2-bone) 10%,transparent)}
+  .cg-menu i{width:18px;text-align:center}
+</style>
+
+<script is:inline>
+  (function(){
+    document.querySelectorAll('.cg').forEach(function(box){
+      if (box.dataset.ready) return; box.dataset.ready = '1';
+      var url = box.dataset.url, text = box.dataset.text, btn = box.querySelector('.cg-btn'), menu = box.querySelector('.cg-menu');
+      function close(){ menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        if (navigator.share && matchMedia('(pointer:coarse)').matches) { navigator.share({ text: text, url: url }).catch(function(){}); return; }
+        var open = menu.hidden; document.querySelectorAll('.cg-menu').forEach(function(m){ m.hidden = true; });
+        menu.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', function(e){ if (!box.contains(e.target)) close(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+      var cp = menu.querySelector('[data-copy]');
+      cp.addEventListener('click', function(){
+        var s = cp.querySelector('span');
+        var done = function(){ s.textContent = 'Copiado'; setTimeout(function(){ s.textContent = 'Copiar enlace'; close(); }, 1400); };
+        if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(done, function(){ prompt('Copia el enlace:', url); });
+        else prompt('Copia el enlace:', url);
+      });
+    });
+  })();
+</script>
