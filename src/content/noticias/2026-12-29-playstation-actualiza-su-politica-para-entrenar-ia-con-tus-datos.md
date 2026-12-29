@@ -25,7 +25,7 @@ sources:
   - name: "Hobby Consolas"
     url: "https://www.hobbyconsolas.com/videojuegos/sony-actualiza-las-politicas-privacidad-playstation-para-entrenar-ia-con-los-datos-los-usuarios-no-hay-forma-rechazar-sus-terminos_7078595_0.html"
 image: "/noticias/portadas/2026-12-29-playstation-actualiza-su-politica-para-entrenar-ia-con-tus-datos.jpg"
-imageCredit: "Portada de Corillo"
+imageCredit: "Ilustración generada para Corillo"
 ---
 
 Sony envió correos electrónicos a finales de diciembre de 2026 informando sobre una actualización de la política de privacidad de PlayStation. El cambio permite a la compañía usar información personal de los usuarios para "desarrollar y entrenar inteligencia artificial y modelos de aprendizaje automático".
