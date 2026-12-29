@@ -1,23 +1,7 @@
 {
- "actualizado": "2026-12-28T05:24-04:00",
+ "actualizado": "2026-12-29T05:22-04:00",
  "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
-  {
-   "titulo": "ReStory",
-   "slug": "restory",
-   "fecha": "2026-12-21",
-   "plataformas": [
-    "movil"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Simulación"
-   ],
-   "estudio": "Mandragora",
-   "editora": "tinyBuild",
-   "grande": true,
-   "region": ""
-  },
   {
    "titulo": "Dungeon Artifact",
    "slug": "dungeon-artifact",
@@ -136,6 +120,25 @@
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4051470/d32c6ea036f2ecaa3fa3d6991c8df7f59ec49bf0/header.jpg"
   },
   {
+   "titulo": "Everholm",
+   "slug": "everholm",
+   "fecha": "2027-01-07",
+   "plataformas": [
+    "ps5",
+    "switch",
+    "xbox"
+   ],
+   "tipo": "Llega a otra consola",
+   "generos": [
+    "Tranquilo",
+    "Simulación de vida"
+   ],
+   "estudio": "Chonky Loaf",
+   "editora": "indie.io",
+   "grande": false,
+   "region": ""
+  },
+  {
    "titulo": "Ember & Blade",
    "slug": "ember-blade",
    "fecha": "2027-01-08",
@@ -170,6 +173,25 @@
    "region": "",
    "appid": 3557870,
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3557870/c90401aa5161b781abd2974924357c8cb8d91d3a/header.jpg"
+  },
+  {
+   "titulo": "The End of History",
+   "slug": "the-end-of-history",
+   "fecha": "2027-01-11",
+   "plataformas": [
+    "pc",
+    "ps5"
+   ],
+   "tipo": "Versión final",
+   "generos": [
+    "RPG"
+   ],
+   "estudio": "Tatamebiya",
+   "editora": "WorldMap",
+   "grande": false,
+   "region": "",
+   "appid": 2953520,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2953520/726bba7d0c9f69354c3167fa4464fb6a4b2f45cf/header.jpg"
   },
   {
    "titulo": "The Hambagu Shop",
@@ -1488,25 +1510,6 @@
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3003760/2699476b6003ad634578f99478d62d3423a97599/header.jpg"
   },
   {
-   "titulo": "Everholm",
-   "slug": "everholm",
-   "fecha": "2027-01-28",
-   "plataformas": [
-    "ps5",
-    "switch",
-    "xbox"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Tranquilo",
-    "Simulación de vida"
-   ],
-   "estudio": "Chonky Loaf",
-   "editora": "indie.io",
-   "grande": false,
-   "region": ""
-  },
-  {
    "titulo": "Kimiiro Patra IF",
    "slug": "kimiiro-patra-if",
    "fecha": "2027-01-28",
@@ -2516,6 +2519,26 @@
    "region": "",
    "appid": 1340720,
    "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1340720/45dc128cbf1d0498c8ca15663d60aafbf33690e6/header.jpg"
+  },
+  {
+   "titulo": "Matcho",
+   "slug": "matcho",
+   "fecha": "2027-03-03",
+   "plataformas": [
+    "pc",
+    "ps5"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "Disparos (FPS)",
+    "Rompecabezas"
+   ],
+   "estudio": "FiolaSoft Studio",
+   "editora": "",
+   "grande": true,
+   "region": "",
+   "appid": 878210,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/878210/e86bc17ab2caecdb5864f9d91d3727f2b2065db6/header.jpg"
   },
   {
    "titulo": "Cassette Beasts 2002",
@@ -3729,6 +3752,22 @@
     "Metroidvania"
    ],
    "estudio": "Halberd Studios",
+   "editora": "",
+   "grande": false,
+   "region": ""
+  },
+  {
+   "titulo": "Sugar Lies",
+   "slug": "sugar-lies",
+   "fecha": "2027-04-28",
+   "plataformas": [
+    "switch"
+   ],
+   "tipo": "Llega a otra consola",
+   "generos": [
+    "Novela visual"
+   ],
+   "estudio": "Kogado Studio",
    "editora": "",
    "grande": false,
    "region": ""
