@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T06:13:25",
+ "actualizado": "2026-12-30T18:11:45",
  "pegao": [
   {
    "tmdb": 1003596,
@@ -134,33 +134,34 @@
    "pr": false
   },
   {
-   "tmdb": 1457866,
-   "title": "Las Nuevas Desventuras de Cliff Booth",
-   "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
-   "estreno": "2026-11-25",
-   "clasificacion": null,
-   "duracion": 141,
-   "resumen": "Ocho años después de los sucesos de Érase una vez en... Hollywood, Cliff Booth regresa a un Los Ángeles en plena transformación. Ahora, trabajando como intermediario en las sombras del sistema de estudios de Hollywood, Cliff se ve envuelto en una peligrosa red de secretos, crímenes y traiciones que pondrá a prueba todo lo que sabe sobre lealtad y supervivencia.",
+   "tmdb": 969681,
+   "title": "Spider-Man: Un nuevo día",
+   "original": "Spider-Man: Brand New Day",
+   "estreno": "2026-07-30",
+   "clasificacion": "PG-13",
+   "duracion": 145,
+   "resumen": "A medida qué Spider-Man está en la cima de su carrera protegiendo la ciudad de Nueva York, una serie de crímenes inusuales lo arrastran a una red de misterios más grande de lo que jamás haya enfrentado.",
    "generos": [
-    "Comedia",
-    "Crimen"
+    "Ciencia ficción",
+    "Acción",
+    "Aventura"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/ecpgaSBL6rfCmkMN9346OShItZ8.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/fBFjaDWfNslvrs6bJjknmG27wOS.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
    "direccion": [
-    "David Fincher"
+    "Destin Daniel Cretton"
    ],
    "reparto": [
-    "Brad Pitt",
-    "Elizabeth Debicki",
-    "Scott Caan",
-    "Yahya Abdul-Mateen II",
-    "Carla Gugino",
-    "Peter Weller",
-    "Matt Groove",
-    "JB Tadena"
+    "Tom Holland",
+    "Sadie Sink",
+    "Tramell Tillman",
+    "Zendaya",
+    "Jacob Batalon",
+    "Jon Bernthal",
+    "Mark Ruffalo",
+    "Florence Pugh"
    ],
-   "trailer": "RjEZaUBbUvU",
+   "trailer": "owfWVJoxXR4",
    "dondeVer": [
     {
      "name": "Netflix"
@@ -169,7 +170,7 @@
      "name": "Netflix Standard with Ads"
     }
    ],
-   "popularidad": 232.1,
+   "popularidad": 254.0,
    "pr": false
   },
   {
@@ -238,36 +239,42 @@
    "pr": false
   },
   {
-   "tmdb": 969681,
-   "title": "Spider-Man: Un nuevo día",
-   "original": "Spider-Man: Brand New Day",
-   "estreno": "2026-07-30",
-   "clasificacion": "PG-13",
-   "duracion": 145,
-   "resumen": "A medida qué Spider-Man está en la cima de su carrera protegiendo la ciudad de Nueva York, una serie de crímenes inusuales lo arrastran a una red de misterios más grande de lo que jamás haya enfrentado.",
+   "tmdb": 1457866,
+   "title": "Las Nuevas Desventuras de Cliff Booth",
+   "original": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+   "estreno": "2026-11-25",
+   "clasificacion": null,
+   "duracion": 141,
+   "resumen": "Ocho años después de los sucesos de Érase una vez en... Hollywood, Cliff Booth regresa a un Los Ángeles en plena transformación. Ahora, trabajando como intermediario en las sombras del sistema de estudios de Hollywood, Cliff se ve envuelto en una peligrosa red de secretos, crímenes y traiciones que pondrá a prueba todo lo que sabe sobre lealtad y supervivencia.",
    "generos": [
-    "Ciencia ficción",
-    "Acción",
-    "Aventura"
+    "Comedia",
+    "Crimen"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/fBFjaDWfNslvrs6bJjknmG27wOS.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/ecpgaSBL6rfCmkMN9346OShItZ8.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/mvq0BxiAkkoYo1lLJ5rS6rssqll.jpg",
    "direccion": [
-    "Destin Daniel Cretton"
+    "David Fincher"
    ],
    "reparto": [
-    "Tom Holland",
-    "Sadie Sink",
-    "Tramell Tillman",
-    "Zendaya",
-    "Jacob Batalon",
-    "Jon Bernthal",
-    "Mark Ruffalo",
-    "Florence Pugh"
+    "Brad Pitt",
+    "Elizabeth Debicki",
+    "Scott Caan",
+    "Yahya Abdul-Mateen II",
+    "Carla Gugino",
+    "Peter Weller",
+    "Matt Groove",
+    "JB Tadena"
    ],
-   "trailer": "owfWVJoxXR4",
-   "dondeVer": [],
-   "popularidad": 254.0,
+   "trailer": "udYbVIzQMy0",
+   "dondeVer": [
+    {
+     "name": "Netflix"
+    },
+    {
+     "name": "Netflix Standard with Ads"
+    }
+   ],
+   "popularidad": 232.1,
    "pr": false
   },
   {
@@ -300,6 +307,37 @@
    "trailer": "l0pTZqZWs-c",
    "dondeVer": [],
    "popularidad": 195.9,
+   "pr": false
+  },
+  {
+   "tmdb": 1421903,
+   "title": "Werwulf",
+   "original": "Werwulf",
+   "estreno": "2026-12-24",
+   "clasificacion": "R",
+   "duracion": 120,
+   "resumen": "Un relato estremecedor sobre la devoción, la condenación y el diablo que habita en nuestro interior.",
+   "generos": [
+    "Terror"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/7EzkEMmXhS0w6F4yxiQjnzKqPxK.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/1FJ1T657TcQFqavlf4blZayajOr.jpg",
+   "direccion": [
+    "Robert Eggers"
+   ],
+   "reparto": [
+    "Aaron Taylor-Johnson",
+    "Willem Dafoe",
+    "Lily-Rose Depp",
+    "Vidal Arzoni",
+    "Ralph Ineson",
+    "Jack Morris",
+    "Ned Dennehy",
+    "Bodhi Rae Breathnach"
+   ],
+   "trailer": "m7oRH0jExvI",
+   "dondeVer": [],
+   "popularidad": 130.2,
    "pr": false
   },
   {
@@ -376,66 +414,42 @@
    "pr": false
   },
   {
-   "tmdb": 1145110,
-   "title": "King",
-   "original": "किंग",
-   "estreno": "2026-12-23",
-   "clasificacion": "NR",
-   "duracion": 197,
-   "resumen": "",
+   "tmdb": 1339713,
+   "title": "Obsesión",
+   "original": "Obsession",
+   "estreno": "2026-05-14",
+   "clasificacion": "R",
+   "duracion": 109,
+   "resumen": "Tras romper el misterioso \"Sauce de un Deseo\" para conquistar el corazón de la chica que le gusta, un romántico empedernido consigue exactamente lo que pedía, pero pronto descubre que algunos deseos tienen un precio oscuro y siniestro.",
    "generos": [
-    "Acción",
+    "Terror",
     "Suspense"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/tInyP783MTHruydmJMSo7mfag1U.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/rmCkNtzYR2xTOO3ZXmIqB5zgYdE.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg",
    "direccion": [
-    "सिद्धार्थ आनंद"
+    "Curry Barker"
    ],
    "reparto": [
-    "Shah Rukh Khan",
-    "Suhana Khan",
-    "Deepika Padukone",
-    "अनिल कपूर",
-    "जय किशन श्राफ",
-    "करीना कपूर खान",
-    "अभिषेक बच्चन",
-    "रानी मुखर्जी"
+    "Michael Johnston",
+    "Inde Navarrette",
+    "Cooper Tomlinson",
+    "Megan Lawless",
+    "Andy Richter",
+    "Haley Fitzgerald",
+    "Darin Toonder",
+    "Anthony Pavone"
    ],
-   "trailer": "6AEju7_sZxg",
-   "dondeVer": [],
-   "popularidad": 200.1,
-   "pr": false
-  },
-  {
-   "tmdb": 1421903,
-   "title": "Werwulf",
-   "original": "Werwulf",
-   "estreno": "2026-12-24",
-   "clasificacion": "R",
-   "duracion": 120,
-   "resumen": "Un relato estremecedor sobre la devoción, la condenación y el diablo que habita en nuestro interior.",
-   "generos": [
-    "Terror"
+   "trailer": "WbziExW1-i4",
+   "dondeVer": [
+    {
+     "name": "Netflix"
+    },
+    {
+     "name": "Netflix Standard with Ads"
+    }
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/7EzkEMmXhS0w6F4yxiQjnzKqPxK.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/1FJ1T657TcQFqavlf4blZayajOr.jpg",
-   "direccion": [
-    "Robert Eggers"
-   ],
-   "reparto": [
-    "Aaron Taylor-Johnson",
-    "Willem Dafoe",
-    "Lily-Rose Depp",
-    "Vidal Arzoni",
-    "Ralph Ineson",
-    "Ned Dennehy",
-    "Jack Morris",
-    "Bodhi Rae Breathnach"
-   ],
-   "trailer": "m7oRH0jExvI",
-   "dondeVer": [],
-   "popularidad": 130.2,
+   "popularidad": 86.0,
    "pr": false
   },
   {
@@ -470,45 +484,6 @@
    "trailer": "ynYeK7nVE3U",
    "dondeVer": [],
    "popularidad": 215.5,
-   "pr": false
-  },
-  {
-   "tmdb": 1579433,
-   "title": "Misiones Cruzadas 2",
-   "original": "크로스 2",
-   "estreno": "2026-12-25",
-   "clasificacion": null,
-   "duracion": 113,
-   "resumen": "Kang-mu y Mi-seon compiten contra el tiempo para impedir que un misterioso grupo trafique ilegalmente con los inestimables tesoros culturales de Corea a través de las fronteras internacionales.",
-   "generos": [
-    "Acción",
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/5c414htW0Cwhib9ORqZn7x9brHB.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/2L9USMyzeNsSNY3wjyBhrpYZOPS.jpg",
-   "direccion": [
-    "이명훈"
-   ],
-   "reparto": [
-    "황정민",
-    "염정아",
-    "정만식",
-    "윤경호",
-    "임성재",
-    "차인표",
-    "김국희",
-    "차래형"
-   ],
-   "trailer": "aDrr_NnPoAY",
-   "dondeVer": [
-    {
-     "name": "Netflix"
-    },
-    {
-     "name": "Netflix Standard with Ads"
-    }
-   ],
-   "popularidad": 58.1,
    "pr": false
   },
   {
@@ -577,6 +552,104 @@
    "pr": false
   },
   {
+   "tmdb": 1375441,
+   "title": "Primetime",
+   "original": "Primetime",
+   "estreno": "2026-09-24",
+   "clasificacion": "R",
+   "duracion": 110,
+   "resumen": "En 2006, el presentador Chris Hansen de NBC se propuso hacer historia en la televisión con el programa To Catch a Predator, convirtiendo una investigación encubierta de horario estelar en uno de los fenómenos culturales más controvertidos de la década.",
+   "generos": [
+    "Suspense",
+    "Drama",
+    "Crimen"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/lmrulvLbmaejTix1YaMxo1oGhH1.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/4E5RVsSUG1A4Adwbqupu5w6kofZ.jpg",
+   "direccion": [
+    "Lance Oppenheim"
+   ],
+   "reparto": [
+    "Robert Pattinson",
+    "Merritt Wever",
+    "Skyler Gisondo",
+    "Matthew Maher",
+    "Phoebe Bridgers",
+    "Victor Brunette",
+    "Bokeem Woodbine",
+    "Michael Chachere"
+   ],
+   "trailer": "5fHXyqQOKL8",
+   "dondeVer": [],
+   "popularidad": 42.1,
+   "pr": false
+  },
+  {
+   "tmdb": 1145110,
+   "title": "King",
+   "original": "किंग",
+   "estreno": "2026-12-23",
+   "clasificacion": "NR",
+   "duracion": 197,
+   "resumen": "",
+   "generos": [
+    "Acción",
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/mCeqj456ZX9ylpdgOfUAdffF8xM.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/tInyP783MTHruydmJMSo7mfag1U.jpg",
+   "direccion": [
+    "सिद्धार्थ आनंद"
+   ],
+   "reparto": [
+    "Shah Rukh Khan",
+    "Suhana Khan",
+    "Deepika Padukone",
+    "अनिल कपूर",
+    "जय किशन श्राफ",
+    "अभिषेक बच्चन",
+    "रानी मुखर्जी",
+    "Jaideep Ahlawat"
+   ],
+   "trailer": "6AEju7_sZxg",
+   "dondeVer": [],
+   "popularidad": 200.1,
+   "pr": false
+  },
+  {
+   "tmdb": 1400940,
+   "title": "Clayface",
+   "original": "Clayface",
+   "estreno": "2026-10-22",
+   "clasificacion": "R",
+   "duracion": 109,
+   "resumen": "Para mantener su relevancia como actor de películas clase B, Matt Hagen se inyecta una sustancia solo para descubrir que puede remodelar su rostro y su forma.",
+   "generos": [
+    "Terror",
+    "Suspense",
+    "Ciencia ficción"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/avCm6vJzdIz9SCIZJ2CuBupGWDQ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/egKlexikp6Gty2xgd7TacPnS3oF.jpg",
+   "direccion": [
+    "James Watkins"
+   ],
+   "reparto": [
+    "Tom Rhys Harries",
+    "Naomi Ackie",
+    "Eddie Marsan",
+    "Max Minghella",
+    "David Dencik",
+    "Tim Faraday",
+    "Naomi Joy Todd",
+    "Melanie-Joyce Bermudez"
+   ],
+   "trailer": "WGOv9Pzh9cE",
+   "dondeVer": [],
+   "popularidad": 72.2,
+   "pr": false
+  },
+  {
    "tmdb": 791523,
    "title": "Wildwood: El bosque salvaje",
    "original": "Wildwood",
@@ -590,7 +663,7 @@
     "Aventura",
     "Familia"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/a9VUx5xsjfOiha3mO8gn5Ok2yT7.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/s1LNLz3bdDfdjt67YdXXmTPtcp2.jpg",
    "fondo": "https://image.tmdb.org/t/p/w1280/cf7cL3raEGYTGa3qT8LOas7QWgN.jpg",
    "direccion": [
     "Travis Knight"
@@ -608,95 +681,6 @@
    "trailer": "qWX1ba0f-Qg",
    "dondeVer": [],
    "popularidad": 70.2,
-   "pr": false
-  },
-  {
-   "tmdb": 1339713,
-   "title": "Obsesión",
-   "original": "Obsession",
-   "estreno": "2026-05-14",
-   "clasificacion": "R",
-   "duracion": 109,
-   "resumen": "Tras romper el misterioso \"Sauce de un Deseo\" para conquistar el corazón de la chica que le gusta, un romántico empedernido consigue exactamente lo que pedía, pero pronto descubre que algunos deseos tienen un precio oscuro y siniestro.",
-   "generos": [
-    "Terror",
-    "Suspense"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/rmCkNtzYR2xTOO3ZXmIqB5zgYdE.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/5lTZyuBTNOfawsfPT8Q0cIg6qAF.jpg",
-   "direccion": [
-    "Curry Barker"
-   ],
-   "reparto": [
-    "Michael Johnston",
-    "Inde Navarrette",
-    "Cooper Tomlinson",
-    "Megan Lawless",
-    "Andy Richter",
-    "Haley Fitzgerald",
-    "Darin Toonder",
-    "Anthony Pavone"
-   ],
-   "trailer": "WbziExW1-i4",
-   "dondeVer": [
-    {
-     "name": "Netflix"
-    },
-    {
-     "name": "Netflix Standard with Ads"
-    }
-   ],
-   "popularidad": 86.0,
-   "pr": false
-  },
-  {
-   "tmdb": 687163,
-   "title": "Proyecto Fin del Mundo",
-   "original": "Project Hail Mary",
-   "estreno": "2026-03-19",
-   "clasificacion": "PG-13",
-   "duracion": 156,
-   "resumen": "El profesor de ciencias Ryland Grace despierta en una nave espacial a años luz de su hogar sin recordar quién es ni cómo llegó allí. A medida que recupera la memoria, comienza a descubrir su misión: resolver el enigma de la misteriosa sustancia que está causando la extinción del sol.",
-   "generos": [
-    "Ciencia ficción",
-    "Aventura",
-    "Comedia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/zpDlbF2dvGKoOQ4aibUa8Z25k1f.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/xNJZ4LdQlKpkWFBaV4kEZhn9nJ6.jpg",
-   "direccion": [
-    "Phil Lord",
-    "Christopher Miller"
-   ],
-   "reparto": [
-    "Ryan Gosling",
-    "Sandra Hüller",
-    "James Ortiz",
-    "Lionel Boyce",
-    "Milana Vayntrub",
-    "Ken Leung",
-    "Priya Kansara",
-    "Mia Soteriou"
-   ],
-   "trailer": "jz6JB0LCNRs",
-   "dondeVer": [
-    {
-     "name": "Amazon Prime Video"
-    },
-    {
-     "name": "fuboTV"
-    },
-    {
-     "name": "MGM+ Amazon Channel"
-    },
-    {
-     "name": "Philo"
-    },
-    {
-     "name": "MGM Plus Roku Premium Channel"
-    }
-   ],
-   "popularidad": 105.9,
    "pr": false
   }
  ],
@@ -797,7 +781,14 @@
     "Florence Pugh"
    ],
    "trailer": "owfWVJoxXR4",
-   "dondeVer": [],
+   "dondeVer": [
+    {
+     "name": "Netflix"
+    },
+    {
+     "name": "Netflix Standard with Ads"
+    }
+   ],
    "popularidad": 254.0,
    "pr": false
   },
@@ -828,7 +819,7 @@
     "Matt Groove",
     "JB Tadena"
    ],
-   "trailer": "RjEZaUBbUvU",
+   "trailer": "udYbVIzQMy0",
    "dondeVer": [
     {
      "name": "Netflix"
@@ -838,6 +829,37 @@
     }
    ],
    "popularidad": 232.1,
+   "pr": false
+  },
+  {
+   "tmdb": 1421903,
+   "title": "Werwulf",
+   "original": "Werwulf",
+   "estreno": "2026-12-24",
+   "clasificacion": "R",
+   "duracion": 120,
+   "resumen": "Un relato estremecedor sobre la devoción, la condenación y el diablo que habita en nuestro interior.",
+   "generos": [
+    "Terror"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/7EzkEMmXhS0w6F4yxiQjnzKqPxK.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/1FJ1T657TcQFqavlf4blZayajOr.jpg",
+   "direccion": [
+    "Robert Eggers"
+   ],
+   "reparto": [
+    "Aaron Taylor-Johnson",
+    "Willem Dafoe",
+    "Lily-Rose Depp",
+    "Vidal Arzoni",
+    "Ralph Ineson",
+    "Jack Morris",
+    "Ned Dennehy",
+    "Bodhi Rae Breathnach"
+   ],
+   "trailer": "m7oRH0jExvI",
+   "dondeVer": [],
+   "popularidad": 130.2,
    "pr": false
   },
   {
@@ -882,34 +904,35 @@
    "pr": false
   },
   {
-   "tmdb": 1421903,
-   "title": "Werwulf",
-   "original": "Werwulf",
-   "estreno": "2026-12-24",
-   "clasificacion": "R",
-   "duracion": 120,
-   "resumen": "Un relato estremecedor sobre la devoción, la condenación y el diablo que habita en nuestro interior.",
+   "tmdb": 1400336,
+   "title": "La nueva Focker",
+   "original": "Focker In-Law",
+   "estreno": "2026-11-25",
+   "clasificacion": "PG-13",
+   "duracion": 105,
+   "resumen": "Henry, el hijo de Greg y Pam Focker, se enfrenta al caos familiar cuando decide casarse con una mujer de carácter fuerte que parece ser totalmente incompatible con él.",
    "generos": [
-    "Terror"
+    "Comedia",
+    "Romance"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/7EzkEMmXhS0w6F4yxiQjnzKqPxK.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/1FJ1T657TcQFqavlf4blZayajOr.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/rRLgL8QjT864c7BjvXFpcwTWBOI.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/nubnNXuMArUhiDW1nUevGsG65x9.jpg",
    "direccion": [
-    "Robert Eggers"
+    "John Hamburg"
    ],
    "reparto": [
-    "Aaron Taylor-Johnson",
-    "Willem Dafoe",
-    "Lily-Rose Depp",
-    "Vidal Arzoni",
-    "Ralph Ineson",
-    "Ned Dennehy",
-    "Jack Morris",
-    "Bodhi Rae Breathnach"
+    "Ben Stiller",
+    "Ariana Grande",
+    "Robert De Niro",
+    "Skyler Gisondo",
+    "Teri Polo",
+    "Beanie Feldstein",
+    "Eduardo Franco",
+    "Owen Wilson"
    ],
-   "trailer": "m7oRH0jExvI",
+   "trailer": "j0MROuSV-pA",
    "dondeVer": [],
-   "popularidad": 130.2,
+   "popularidad": 80.5,
    "pr": false
   },
   {
@@ -981,35 +1004,36 @@
    "pr": false
   },
   {
-   "tmdb": 1400336,
-   "title": "La nueva Focker",
-   "original": "Focker In-Law",
-   "estreno": "2026-11-25",
-   "clasificacion": "PG-13",
+   "tmdb": 1391239,
+   "title": "El Gran Debut",
+   "original": "The Debut",
+   "estreno": "2026-12-24",
+   "clasificacion": "R",
    "duracion": 105,
-   "resumen": "Henry, el hijo de Greg y Pam Focker, se enfrenta al caos familiar cuando decide casarse con una mujer de carácter fuerte que parece ser totalmente incompatible con él.",
+   "resumen": "Cuando Mona Friedman es elegida para un pequeño papel en un teatro comunitario, se transforma de una ama de casa tímida y modesta en una actriz de método celosa, dispuesta a hacer cualquier cosa para proteger la integridad artística de su papel marginal, incluso si eso significa hacerle la guerra al director del programa.",
    "generos": [
+    "Música",
     "Comedia",
-    "Romance"
+    "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/rRLgL8QjT864c7BjvXFpcwTWBOI.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/nubnNXuMArUhiDW1nUevGsG65x9.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/n1JWZlpOZmNMF2mCoRbatRfHMXT.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/7Isf0F9S7wilM37jOB51g5DHEjz.jpg",
    "direccion": [
-    "John Hamburg"
+    "Jesse Eisenberg"
    ],
    "reparto": [
-    "Ben Stiller",
-    "Ariana Grande",
-    "Robert De Niro",
-    "Skyler Gisondo",
-    "Teri Polo",
-    "Beanie Feldstein",
-    "Eduardo Franco",
-    "Owen Wilson"
+    "Julianne Moore",
+    "Paul Giamatti",
+    "Halle Bailey",
+    "Colton Ryan",
+    "Eldar İsgəndərov",
+    "K. Todd Freeman",
+    "Susan Blommaert",
+    "Jesse Eisenberg"
    ],
-   "trailer": "j0MROuSV-pA",
+   "trailer": "clyzHmBx43E",
    "dondeVer": [],
-   "popularidad": 80.5,
+   "popularidad": 36.5,
    "pr": false
   },
   {
@@ -1046,39 +1070,6 @@
    "pr": false
   },
   {
-   "tmdb": 1391239,
-   "title": "El Gran Debut",
-   "original": "The Debut",
-   "estreno": "2026-12-24",
-   "clasificacion": "R",
-   "duracion": 105,
-   "resumen": "Cuando Mona Friedman es elegida para un pequeño papel en un teatro comunitario, se transforma de una ama de casa tímida y modesta en una actriz de método celosa, dispuesta a hacer cualquier cosa para proteger la integridad artística de su papel marginal, incluso si eso significa hacerle la guerra al director del programa.",
-   "generos": [
-    "Música",
-    "Comedia",
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/n1JWZlpOZmNMF2mCoRbatRfHMXT.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/7Isf0F9S7wilM37jOB51g5DHEjz.jpg",
-   "direccion": [
-    "Jesse Eisenberg"
-   ],
-   "reparto": [
-    "Julianne Moore",
-    "Paul Giamatti",
-    "Halle Bailey",
-    "Colton Ryan",
-    "Eldar İsgəndərov",
-    "K. Todd Freeman",
-    "Susan Blommaert",
-    "Jesse Eisenberg"
-   ],
-   "trailer": "clyzHmBx43E",
-   "dondeVer": [],
-   "popularidad": 36.5,
-   "pr": false
-  },
-  {
    "tmdb": 1372443,
    "title": "Corazón de gigante",
    "original": "Mr. Irrelevant",
@@ -1107,38 +1098,6 @@
    "trailer": "cwVE1qf6Ixs",
    "dondeVer": [],
    "popularidad": 31.5,
-   "pr": false
-  },
-  {
-   "tmdb": 1379537,
-   "title": "La galerista",
-   "original": "The Gallerist",
-   "estreno": "2026-12-17",
-   "clasificacion": "R",
-   "duracion": 94,
-   "resumen": "Una marchante de arte guiada por la ambición se enfrentará a rivalidades y escándalos durante el Miami Art Basel.",
-   "generos": [
-    "Comedia",
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/lcN6FRm3AXaUEj4FDiZ9z1HTd7p.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/wGhCtIvzi9GSV6v2WymX7GQfxuT.jpg",
-   "direccion": [
-    "Cathy Yan"
-   ],
-   "reparto": [
-    "Natalie Portman",
-    "Jenna Ortega",
-    "Catherine Zeta-Jones",
-    "Zach Galifianakis",
-    "Charli xcx",
-    "Sterling K. Brown",
-    "Daniel Brühl",
-    "Da'Vine Joy Randolph"
-   ],
-   "trailer": "2ZW9QDB_PHA",
-   "dondeVer": [],
-   "popularidad": 15.2,
    "pr": false
   },
   {
@@ -1174,34 +1133,35 @@
    "pr": false
   },
   {
-   "tmdb": 1599230,
-   "title": "Elsinore",
-   "original": "Elsinore",
-   "estreno": "2026-12-03",
+   "tmdb": 1379537,
+   "title": "La galerista",
+   "original": "The Gallerist",
+   "estreno": "2026-12-17",
    "clasificacion": "R",
-   "duracion": 111,
-   "resumen": "La historia real, profundamente emotiva e inspiradora, de Ian Charleson: un actor dotado para quien su mayor desafío se convierte en su mayor triunfo. Al enfrentarse a su propia mortalidad con una honestidad inquebrantable, ingenio y elegancia, Charleson ofrece una interpretación valiente que se transforma en una fuente de sanación e inspiración para quienes lo rodean.",
+   "duracion": 94,
+   "resumen": "Una marchante de arte guiada por la ambición se enfrentará a rivalidades y escándalos durante el Miami Art Basel.",
    "generos": [
+    "Comedia",
     "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/7Oi1d06eEZs3JOLOdWGkaqn2oeE.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/AlUUcnCiPbZUcAKoiS7GyXN7y6Z.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/lcN6FRm3AXaUEj4FDiZ9z1HTd7p.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/wGhCtIvzi9GSV6v2WymX7GQfxuT.jpg",
    "direccion": [
-    "Simon Stone"
+    "Cathy Yan"
    ],
    "reparto": [
-    "Andrew Scott",
-    "Olivia Colman",
-    "Billie Piper",
-    "Johnny Flynn",
-    "Luke Thompson",
-    "David Dawson",
-    "Matthew Beard",
-    "Joe Locke"
+    "Natalie Portman",
+    "Jenna Ortega",
+    "Catherine Zeta-Jones",
+    "Zach Galifianakis",
+    "Charli xcx",
+    "Sterling K. Brown",
+    "Daniel Brühl",
+    "Da'Vine Joy Randolph"
    ],
-   "trailer": "SzopCeFAWF0",
+   "trailer": "2ZW9QDB_PHA",
    "dondeVer": [],
-   "popularidad": 9.9,
+   "popularidad": 15.2,
    "pr": false
   },
   {
@@ -1239,6 +1199,37 @@
     }
    ],
    "popularidad": 10.2,
+   "pr": false
+  },
+  {
+   "tmdb": 1599230,
+   "title": "Elsinore",
+   "original": "Elsinore",
+   "estreno": "2026-12-03",
+   "clasificacion": "R",
+   "duracion": 111,
+   "resumen": "La historia real, profundamente emotiva e inspiradora, de Ian Charleson: un actor dotado para quien su mayor desafío se convierte en su mayor triunfo. Al enfrentarse a su propia mortalidad con una honestidad inquebrantable, ingenio y elegancia, Charleson ofrece una interpretación valiente que se transforma en una fuente de sanación e inspiración para quienes lo rodean.",
+   "generos": [
+    "Drama"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/7Oi1d06eEZs3JOLOdWGkaqn2oeE.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/AlUUcnCiPbZUcAKoiS7GyXN7y6Z.jpg",
+   "direccion": [
+    "Simon Stone"
+   ],
+   "reparto": [
+    "Andrew Scott",
+    "Olivia Colman",
+    "Billie Piper",
+    "Johnny Flynn",
+    "Luke Thompson",
+    "David Dawson",
+    "Matthew Beard",
+    "Joe Locke"
+   ],
+   "trailer": "SzopCeFAWF0",
+   "dondeVer": [],
+   "popularidad": 9.9,
    "pr": false
   },
   {
@@ -1349,7 +1340,7 @@
     "Comedia",
     "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/6mkvrIjJ7913uXrUuTpaER7cijQ.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/g8JgLE6obZIf57O8nfBTSHHEQ27.jpg",
    "fondo": "https://image.tmdb.org/t/p/w1280/dnnMzLIaKJYzhHArwZSDEHQ4qrN.jpg",
    "direccion": [
     "Roberto Bueso"
@@ -1391,38 +1382,6 @@
    "trailer": null,
    "dondeVer": [],
    "popularidad": 0.8,
-   "pr": false
-  },
-  {
-   "tmdb": 1480608,
-   "title": "Lapönia",
-   "original": "Lapönia",
-   "estreno": "2026-12-24",
-   "clasificacion": "NR",
-   "duracion": 89,
-   "resumen": "Después de varios años sin celebrar las fiestas juntas, Nuria (Ángela Cervantes), asentada en Laponia junto a su marido Olavi (Vebjørn Enger) y su hija, decide invitar a su hermana Mónica (Natalia Verbeke), a su marido (Julián López) y al hijo de ambos a celebrar una Navidad de ensueño en su casa de Romanievi. El plan se presenta perfecto hasta que la hija de Nuria le cuenta a su primo pequeño la verdad sobre la existencia de Papá Noel. La que estaba destinada a ser la más especial de las navidades, se convierte de golpe en una batalla campal entre hermanas, cuñados y primos. Una noche que sacará a relucir secretos inconfesables en medio de un debate sobre qué es más adecuado, si contar la verdad a toda costa o mantener la ilusión, aunque sea a base de mentiras.",
-   "generos": [
-    "Comedia",
-    "Familia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/WyzzRMZDCRtBhbNwN0inFACvhd.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/lCXaE2kVO08cVlMbfl6kVwotzM.jpg",
-   "direccion": [
-    "David Serrano"
-   ],
-   "reparto": [
-    "Ángela Cervantes",
-    "Vebjørn Enger",
-    "Natalia Verbeke",
-    "Julián López",
-    "Blanca Ramírez",
-    "Adrián Gámiz Lara",
-    "José Luis Cartes",
-    "Ander Aldekoa"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 0.6,
    "pr": false
   },
   {
@@ -1482,6 +1441,38 @@
    "dondeVer": [],
    "popularidad": 0.6,
    "pr": true
+  },
+  {
+   "tmdb": 1480608,
+   "title": "Lapönia",
+   "original": "Lapönia",
+   "estreno": "2026-12-24",
+   "clasificacion": "NR",
+   "duracion": 89,
+   "resumen": "Después de varios años sin celebrar las fiestas juntas, Nuria (Ángela Cervantes), asentada en Laponia junto a su marido Olavi (Vebjørn Enger) y su hija, decide invitar a su hermana Mónica (Natalia Verbeke), a su marido (Julián López) y al hijo de ambos a celebrar una Navidad de ensueño en su casa de Romanievi. El plan se presenta perfecto hasta que la hija de Nuria le cuenta a su primo pequeño la verdad sobre la existencia de Papá Noel. La que estaba destinada a ser la más especial de las navidades, se convierte de golpe en una batalla campal entre hermanas, cuñados y primos. Una noche que sacará a relucir secretos inconfesables en medio de un debate sobre qué es más adecuado, si contar la verdad a toda costa o mantener la ilusión, aunque sea a base de mentiras.",
+   "generos": [
+    "Comedia",
+    "Familia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/WyzzRMZDCRtBhbNwN0inFACvhd.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/lCXaE2kVO08cVlMbfl6kVwotzM.jpg",
+   "direccion": [
+    "David Serrano"
+   ],
+   "reparto": [
+    "Ángela Cervantes",
+    "Vebjørn Enger",
+    "Natalia Verbeke",
+    "Julián López",
+    "Blanca Ramírez",
+    "Adrián Gámiz Lara",
+    "José Luis Cartes",
+    "Ander Aldekoa"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 0.6,
+   "pr": false
   }
  ],
  "proximos": [
@@ -1519,6 +1510,30 @@
    "pr": false
   },
   {
+   "tmdb": 1804914,
+   "title": "Sending Spree",
+   "original": "Sending Spree",
+   "estreno": "2027-01-15",
+   "clasificacion": null,
+   "duracion": 20,
+   "resumen": "",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/9ChBYzOgK7lkKZ8WJbOv0KFCqYy.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/eRcnZm52TnCLTUdAxmr2giBGlEn.jpg",
+   "direccion": [
+    "Brett Lowell"
+   ],
+   "reparto": [
+    "Michaela Kiersch"
+   ],
+   "trailer": "KJ345dGPHJk",
+   "dondeVer": [],
+   "popularidad": 12.4,
+   "pr": false
+  },
+  {
    "tmdb": 621304,
    "title": "Hijos de sangre y hueso",
    "original": "Children of Blood and Bone",
@@ -1552,30 +1567,6 @@
    "pr": false
   },
   {
-   "tmdb": 1804914,
-   "title": "Sending Spree",
-   "original": "Sending Spree",
-   "estreno": "2027-01-15",
-   "clasificacion": null,
-   "duracion": 20,
-   "resumen": "",
-   "generos": [
-    "Documental"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/9ChBYzOgK7lkKZ8WJbOv0KFCqYy.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/eRcnZm52TnCLTUdAxmr2giBGlEn.jpg",
-   "direccion": [
-    "Brett Lowell"
-   ],
-   "reparto": [
-    "Michaela Kiersch"
-   ],
-   "trailer": "KJ345dGPHJk",
-   "dondeVer": [],
-   "popularidad": 12.4,
-   "pr": false
-  },
-  {
    "tmdb": 1520592,
    "title": "Río: Nadie escuchará tus gritos",
    "original": "River",
@@ -1588,7 +1579,7 @@
     "Suspense"
    ],
    "afiche": "https://image.tmdb.org/t/p/w342/hmTVQAVZsW0rgvpEroWVsnU8dFD.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/6wg1yoSjhPZCTuTCJDYg97aB5Ar.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/jc99hPAJ5hykOwMwg9J5yDbFHxN.jpg",
    "direccion": [
     "Joshua Giuliano"
    ],
@@ -1643,36 +1634,32 @@
    "pr": false
   },
   {
-   "tmdb": 1214368,
-   "title": "Golmaal 5",
-   "original": "गोलमाल ५",
-   "estreno": "2027-01-08",
-   "clasificacion": "NR",
-   "duracion": 150,
+   "tmdb": 1890369,
+   "title": "Gay Guy Straight Guy Situation",
+   "original": "Gay Guy Straight Guy Situation",
+   "estreno": "2027-01-09",
+   "clasificacion": null,
+   "duracion": 125,
    "resumen": "",
    "generos": [
-    "Acción",
-    "Comedia",
-    "Terror"
+    "Comedia"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/1fNetrLm7U0gGqa7ywQhCAk6erv.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/k21oEgk3GzlqU8g8i1JYP46Zjf.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/tm3CsFvR4oMqTL8GFpEENNlINs9.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/xDExcri9kLkNTBsxbrt5S3OGs3A.jpg",
    "direccion": [
-    "Rohit Shetty"
+    "Brian Jordan Alvarez"
    ],
    "reparto": [
-    "Ajay Devgan",
-    "अक्षय कुमार",
-    "Arshad Warsi",
-    "कुणाल खेमू",
-    "Shreyas Talpade",
-    "Tusshar Kapoor",
-    "Sharman Joshi",
-    "ప్రియమణి"
+    "Brian Jordan Alvarez",
+    "Peter Vack",
+    "Lila Jung",
+    "Elliot Norris",
+    "Laura Bayonas",
+    "James Crawford"
    ],
-   "trailer": "lb8FebGKTIg",
+   "trailer": null,
    "dondeVer": [],
-   "popularidad": 7.1,
+   "popularidad": 8.4,
    "pr": false
   },
   {
@@ -1708,32 +1695,36 @@
    "pr": false
   },
   {
-   "tmdb": 1890369,
-   "title": "Gay Guy Straight Guy Situation",
-   "original": "Gay Guy Straight Guy Situation",
-   "estreno": "2027-01-09",
-   "clasificacion": null,
-   "duracion": 125,
+   "tmdb": 1214368,
+   "title": "Golmaal 5",
+   "original": "गोलमाल ५",
+   "estreno": "2027-01-08",
+   "clasificacion": "NR",
+   "duracion": 150,
    "resumen": "",
    "generos": [
-    "Comedia"
+    "Acción",
+    "Comedia",
+    "Terror"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/tm3CsFvR4oMqTL8GFpEENNlINs9.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/xDExcri9kLkNTBsxbrt5S3OGs3A.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/1fNetrLm7U0gGqa7ywQhCAk6erv.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/k21oEgk3GzlqU8g8i1JYP46Zjf.jpg",
    "direccion": [
-    "Brian Jordan Alvarez"
+    "Rohit Shetty"
    ],
    "reparto": [
-    "Brian Jordan Alvarez",
-    "Peter Vack",
-    "Lila Jung",
-    "Elliot Norris",
-    "Laura Bayonas",
-    "James Crawford"
+    "Ajay Devgan",
+    "अक्षय कुमार",
+    "Arshad Warsi",
+    "कुणाल खेमू",
+    "Shreyas Talpade",
+    "Tusshar Kapoor",
+    "Sharman Joshi",
+    "ప్రియమణి"
    ],
-   "trailer": null,
+   "trailer": "lb8FebGKTIg",
    "dondeVer": [],
-   "popularidad": 8.4,
+   "popularidad": 7.1,
    "pr": false
   },
   {
@@ -1767,6 +1758,40 @@
    "trailer": "Bk4i7i-HsVk",
    "dondeVer": [],
    "popularidad": 6.6,
+   "pr": false
+  },
+  {
+   "tmdb": 1439881,
+   "title": "Imposters",
+   "original": "Imposters",
+   "estreno": "2027-01-22",
+   "clasificacion": null,
+   "duracion": 102,
+   "resumen": "",
+   "generos": [
+    "Drama",
+    "Terror",
+    "Ciencia ficción",
+    "Suspense"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/hELYsbzIFP5ECm0RXxMrcz2ZcIc.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/ekUqspB5SSRXF4Sy2ZC8eSLhMxt.jpg",
+   "direccion": [
+    "Caleb J. Phillips"
+   ],
+   "reparto": [
+    "Jessica Rothe",
+    "Charlie Barnett",
+    "Yul Vazquez",
+    "Bates Wilder",
+    "Thomas Parobek",
+    "Luisina Quarleri",
+    "Taylor Karin",
+    "Ian Lyons"
+   ],
+   "trailer": "vX5AkAPxO8k",
+   "dondeVer": [],
+   "popularidad": 5.5,
    "pr": false
   },
   {
@@ -1805,39 +1830,6 @@
    "pr": false
   },
   {
-   "tmdb": 947493,
-   "title": "Iron Boy",
-   "original": "Le Corset",
-   "estreno": "2027-01-22",
-   "clasificacion": "PG",
-   "duracion": 90,
-   "resumen": "Christophe, un chico de 11 años, intenta seguir los pasos de su padre ayudando en la granja familiar en la que viven. Pero todo cambia el día que tiene que llevar un corsé metálico por prescripción médica, que le obliga a desatender las tareas cotidianas de la granja. Este cambio repentino, sin embargo, dará a Christophe la oportunidad de descubrir nuevas pasiones como la natación o la música y hacer amistades que marcarán su vida para siempre.",
-   "generos": [
-    "Animación",
-    "Drama",
-    "Familia"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/u1pOihB5pQVKDltJI4SponBvbd0.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/15xJ819H4W6bBt5buS9wHJ86HTp.jpg",
-   "direccion": [
-    "Louis Clichy"
-   ],
-   "reparto": [
-    "Gary Clichy",
-    "Rod Paradot",
-    "Dimitri Colas",
-    "Aurélie Vassort",
-    "Brune Moulin",
-    "Alexandre Astier",
-    "Jean-Pascal Zadi",
-    "Antoine Philippe"
-   ],
-   "trailer": "b0wfPCB5XY8",
-   "dondeVer": [],
-   "popularidad": 5.1,
-   "pr": false
-  },
-  {
    "tmdb": 1365598,
    "title": "Arnie og Barney",
    "original": "Arnie og Barney",
@@ -1873,62 +1865,58 @@
    "pr": false
   },
   {
-   "tmdb": 1439881,
-   "title": "Imposters",
-   "original": "Imposters",
+   "tmdb": 947493,
+   "title": "Iron Boy",
+   "original": "Le Corset",
    "estreno": "2027-01-22",
-   "clasificacion": null,
-   "duracion": 102,
-   "resumen": "",
+   "clasificacion": "PG",
+   "duracion": 90,
+   "resumen": "Christophe, un chico de 11 años, intenta seguir los pasos de su padre ayudando en la granja familiar en la que viven. Pero todo cambia el día que tiene que llevar un corsé metálico por prescripción médica, que le obliga a desatender las tareas cotidianas de la granja. Este cambio repentino, sin embargo, dará a Christophe la oportunidad de descubrir nuevas pasiones como la natación o la música y hacer amistades que marcarán su vida para siempre.",
    "generos": [
+    "Animación",
     "Drama",
-    "Terror",
-    "Ciencia ficción",
-    "Suspense"
+    "Familia"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/hELYsbzIFP5ECm0RXxMrcz2ZcIc.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/ekUqspB5SSRXF4Sy2ZC8eSLhMxt.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/u1pOihB5pQVKDltJI4SponBvbd0.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/15xJ819H4W6bBt5buS9wHJ86HTp.jpg",
    "direccion": [
-    "Caleb J. Phillips"
+    "Louis Clichy"
    ],
    "reparto": [
-    "Jessica Rothe",
-    "Charlie Barnett",
-    "Yul Vazquez",
-    "Bates Wilder",
-    "Thomas Parobek",
-    "Luisina Quarleri",
-    "Taylor Karin",
-    "Ian Lyons"
+    "Gary Clichy",
+    "Rod Paradot",
+    "Dimitri Colas",
+    "Aurélie Vassort",
+    "Brune Moulin",
+    "Alexandre Astier",
+    "Jean-Pascal Zadi",
+    "Antoine Philippe"
    ],
-   "trailer": "vX5AkAPxO8k",
+   "trailer": "b0wfPCB5XY8",
    "dondeVer": [],
-   "popularidad": 5.5,
+   "popularidad": 5.1,
    "pr": false
   },
   {
-   "tmdb": 1804909,
-   "title": "Alone on the Torre",
-   "original": "Alone on the Torre",
-   "estreno": "2027-01-15",
+   "tmdb": 1874718,
+   "title": "What Remains",
+   "original": "What Remains",
+   "estreno": "2027-01-16",
    "clasificacion": null,
-   "duracion": null,
+   "duracion": 14,
    "resumen": "",
    "generos": [
-    "Documental",
-    "Aventura"
+    "Documental"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/d3RtDRYa5YIpBKvTCSwe1gmZIBm.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/qO9hdKAxtwQ80cJraFL9LgZi0kE.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/5PjeZ3TawgA6dvqFyutyUlDy1Te.jpg",
+   "fondo": null,
    "direccion": [
-    "Ty Lekki"
+    "Kassidy Thacker"
    ],
-   "reparto": [
-    "Colin Haley"
-   ],
-   "trailer": "KJ345dGPHJk",
+   "reparto": [],
+   "trailer": "tJj82cjIauA",
    "dondeVer": [],
-   "popularidad": 4.5,
+   "popularidad": 4.8,
    "pr": false
   },
   {
@@ -1962,6 +1950,31 @@
    "trailer": "UdLKENyhjKM",
    "dondeVer": [],
    "popularidad": 4.8,
+   "pr": false
+  },
+  {
+   "tmdb": 1804909,
+   "title": "Alone on the Torre",
+   "original": "Alone on the Torre",
+   "estreno": "2027-01-15",
+   "clasificacion": null,
+   "duracion": null,
+   "resumen": "",
+   "generos": [
+    "Documental",
+    "Aventura"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/d3RtDRYa5YIpBKvTCSwe1gmZIBm.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/qO9hdKAxtwQ80cJraFL9LgZi0kE.jpg",
+   "direccion": [
+    "Ty Lekki"
+   ],
+   "reparto": [
+    "Colin Haley"
+   ],
+   "trailer": "KJ345dGPHJk",
+   "dondeVer": [],
+   "popularidad": 4.5,
    "pr": false
   },
   {
@@ -2008,7 +2021,7 @@
    "generos": [
     "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/5EeJHzHLFbj7YwWpF48IrwLyzFK.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/aiva43A64GM59u2rUYc9HK02NP7.jpg",
    "fondo": "https://image.tmdb.org/t/p/w1280/94w7oop5Dp6Q1NSqRad7lS1O283.jpg",
    "direccion": [
     "Alec Griffen Roth"
@@ -2029,25 +2042,27 @@
    "pr": false
   },
   {
-   "tmdb": 1874718,
-   "title": "What Remains",
-   "original": "What Remains",
-   "estreno": "2027-01-16",
+   "tmdb": 1806775,
+   "title": "Janja Garnbret vs Bibliographie",
+   "original": "Janja Garnbret vs Bibliographie",
+   "estreno": "2027-01-15",
    "clasificacion": null,
-   "duracion": 14,
+   "duracion": 25,
    "resumen": "",
    "generos": [
     "Documental"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/5PjeZ3TawgA6dvqFyutyUlDy1Te.jpg",
-   "fondo": null,
+   "afiche": "https://image.tmdb.org/t/p/w342/31KJiIHaaz3eJptHvd9n9eJBQFQ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/lC3HktRwUfJHzharuAwXsOHeHvZ.jpg",
    "direccion": [
-    "Kassidy Thacker"
+    "Jon Glassberg"
    ],
-   "reparto": [],
-   "trailer": "tJj82cjIauA",
+   "reparto": [
+    "Janja Garnbret"
+   ],
+   "trailer": "KJ345dGPHJk",
    "dondeVer": [],
-   "popularidad": 4.8,
+   "popularidad": 3.9,
    "pr": false
   },
   {
@@ -2106,27 +2121,35 @@
    "pr": false
   },
   {
-   "tmdb": 1806775,
-   "title": "Janja Garnbret vs Bibliographie",
-   "original": "Janja Garnbret vs Bibliographie",
-   "estreno": "2027-01-15",
-   "clasificacion": null,
-   "duracion": 25,
-   "resumen": "",
+   "tmdb": 1518403,
+   "title": "Air Bud Returns",
+   "original": "Air Bud Returns",
+   "estreno": "2027-01-22",
+   "clasificacion": "PG",
+   "duracion": null,
+   "resumen": "Tras la muerte de su padre, Jacob, de 14 años, y su madre se mudan a la casa donde su padre pasó su infancia, en Fernfield, un lugar donde todo es posible. Jacob sueña con convertirse en una estrella del baloncesto, algo que parece más lejano que nunca, hasta que descubre una vieja cinta VHS con la etiqueta «Air Bud». Jacob tiene entonces un encuentro fortuito y milagroso con un golden retriever que juega al baloncesto llamado Buddy. El dúo se embarca en un nuevo viaje de superación, forma un equipo de baloncesto con un grupo de inadaptados y lucha por el campeonato como los nuevos Timberwolves.",
    "generos": [
-    "Documental"
+    "Familia",
+    "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/31KJiIHaaz3eJptHvd9n9eJBQFQ.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/lC3HktRwUfJHzharuAwXsOHeHvZ.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/jn9IycsqyLsLluBPVkcHDyWHdGb.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/datpCoCjLKrqhRDRrLbu2T6fgMH.jpg",
    "direccion": [
-    "Jon Glassberg"
+    "Robert Vince"
    ],
    "reparto": [
-    "Janja Garnbret"
+    "Roscoe",
+    "Aydin Artis",
+    "Tracy Ifeachor",
+    "Edwin Lee Gibson",
+    "Tyler Labine",
+    "Erik Gow",
+    "Maxim Swinton",
+    "Elijah Fox"
    ],
-   "trailer": "KJ345dGPHJk",
+   "trailer": null,
    "dondeVer": [],
-   "popularidad": 3.9,
+   "popularidad": 3.2,
    "pr": false
   },
   {
@@ -2153,6 +2176,88 @@
    "trailer": "kSVJUYeyvnA",
    "dondeVer": [],
    "popularidad": 3.1,
+   "pr": false
+  },
+  {
+   "tmdb": 1632665,
+   "title": "January 12 Vidudala",
+   "original": "జనవరి 12 విడుదల",
+   "estreno": "2027-01-12",
+   "clasificacion": "NR",
+   "duracion": 150,
+   "resumen": "",
+   "generos": [
+    "Acción",
+    "Comedia",
+    "Familia"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/m6QQ7RcgG0Hw8jyvBDFfVmIx5Qd.jpg",
+   "fondo": null,
+   "direccion": [
+    "Anil Ravipudi"
+   ],
+   "reparto": [
+    "Venkatesh",
+    "Kalyan Ram",
+    "Abbas",
+    "கீர்த்தி சுரேஷ்",
+    "కృతి శెట్టి",
+    "சிறீமன்"
+   ],
+   "trailer": null,
+   "dondeVer": [],
+   "popularidad": 2.9,
+   "pr": false
+  },
+  {
+   "tmdb": 1809664,
+   "title": "Grade A Bullsh*t",
+   "original": "Grade A Bullsh*t",
+   "estreno": "2027-01-15",
+   "clasificacion": null,
+   "duracion": 13,
+   "resumen": "",
+   "generos": [
+    "Documental"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/71BDH5sltr171uptf6PNqf8DdWg.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/trPZFTBUr0Uf0ReCyZjTNWTdYI3.jpg",
+   "direccion": [
+    "Gareth Leah"
+   ],
+   "reparto": [
+    "Maureen Beck"
+   ],
+   "trailer": "eu2OwPdLIo4",
+   "dondeVer": [],
+   "popularidad": 2.8,
+   "pr": false
+  },
+  {
+   "tmdb": 1601885,
+   "title": "Light Pillar",
+   "original": "寒夜灯柱",
+   "estreno": "2027-01-08",
+   "clasificacion": null,
+   "duracion": 90,
+   "resumen": "En el futuro, los viajes espaciales ya no son un sueño. Un conserje solitario cuida los terrenos de un estudio cinematográfico en ruinas y en bancarrota, hasta que se embarca en un viaje romántico con una jugadora en un hermoso mundo virtual.",
+   "generos": [
+    "Animación",
+    "Drama",
+    "Romance"
+   ],
+   "afiche": "https://image.tmdb.org/t/p/w342/lJMJeXibeMaX46aBTVvdYPJNKWA.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/5rYinUJlxGzEzrIZxxdYrY4dfeX.jpg",
+   "direccion": [
+    "Jingwei Xu"
+   ],
+   "reparto": [
+    "董成鹏",
+    "卿衣"
+   ],
+   "trailer": "vtJ1mgsXNZI",
+   "dondeVer": [],
+   "popularidad": 2.8,
    "pr": false
   },
   {
@@ -2188,89 +2293,6 @@
    "pr": false
   },
   {
-   "tmdb": 1518403,
-   "title": "Air Bud Returns",
-   "original": "Air Bud Returns",
-   "estreno": "2027-01-22",
-   "clasificacion": "PG",
-   "duracion": null,
-   "resumen": "Tras la muerte de su padre, Jacob, de 14 años, y su madre se mudan a la casa donde su padre pasó su infancia, en Fernfield, un lugar donde todo es posible. Jacob sueña con convertirse en una estrella del baloncesto, algo que parece más lejano que nunca, hasta que descubre una vieja cinta VHS con la etiqueta «Air Bud». Jacob tiene entonces un encuentro fortuito y milagroso con un golden retriever que juega al baloncesto llamado Buddy. El dúo se embarca en un nuevo viaje de superación, forma un equipo de baloncesto con un grupo de inadaptados y lucha por el campeonato como los nuevos Timberwolves.",
-   "generos": [
-    "Familia",
-    "Drama"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/jn9IycsqyLsLluBPVkcHDyWHdGb.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/datpCoCjLKrqhRDRrLbu2T6fgMH.jpg",
-   "direccion": [
-    "Robert Vince"
-   ],
-   "reparto": [
-    "Roscoe",
-    "Aydin Artis",
-    "Tracy Ifeachor",
-    "Edwin Lee Gibson",
-    "Tyler Labine",
-    "Erik Gow",
-    "Maxim Swinton",
-    "Elijah Fox"
-   ],
-   "trailer": null,
-   "dondeVer": [],
-   "popularidad": 3.2,
-   "pr": false
-  },
-  {
-   "tmdb": 1601885,
-   "title": "Light Pillar",
-   "original": "寒夜灯柱",
-   "estreno": "2027-01-08",
-   "clasificacion": null,
-   "duracion": 90,
-   "resumen": "En el futuro, los viajes espaciales ya no son un sueño. Un conserje solitario cuida los terrenos de un estudio cinematográfico en ruinas y en bancarrota, hasta que se embarca en un viaje romántico con una jugadora en un hermoso mundo virtual.",
-   "generos": [
-    "Animación",
-    "Drama",
-    "Romance"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/lJMJeXibeMaX46aBTVvdYPJNKWA.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/5rYinUJlxGzEzrIZxxdYrY4dfeX.jpg",
-   "direccion": [
-    "Jingwei Xu"
-   ],
-   "reparto": [
-    "董成鹏",
-    "卿衣"
-   ],
-   "trailer": "vtJ1mgsXNZI",
-   "dondeVer": [],
-   "popularidad": 2.8,
-   "pr": false
-  },
-  {
-   "tmdb": 1809664,
-   "title": "Grade A Bullsh*t",
-   "original": "Grade A Bullsh*t",
-   "estreno": "2027-01-15",
-   "clasificacion": null,
-   "duracion": 13,
-   "resumen": "",
-   "generos": [
-    "Documental"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/71BDH5sltr171uptf6PNqf8DdWg.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/trPZFTBUr0Uf0ReCyZjTNWTdYI3.jpg",
-   "direccion": [
-    "Gareth Leah"
-   ],
-   "reparto": [
-    "Maureen Beck"
-   ],
-   "trailer": "eu2OwPdLIo4",
-   "dondeVer": [],
-   "popularidad": 2.8,
-   "pr": false
-  },
-  {
    "tmdb": 1206628,
    "title": "The Third Parent",
    "original": "The Third Parent",
@@ -2303,60 +2325,28 @@
    "pr": false
   },
   {
-   "tmdb": 1625783,
-   "title": "Relentless",
-   "original": "Relentless",
-   "estreno": "2027-01-22",
+   "tmdb": 1712229,
+   "title": "Palimpseste",
+   "original": "Palimpseste",
+   "estreno": "2027-01-15",
    "clasificacion": "NR",
-   "duracion": 119,
+   "duracion": 17,
    "resumen": "",
    "generos": [
-    "Acción",
     "Drama"
    ],
-   "afiche": "https://image.tmdb.org/t/p/w342/ayRUGgLpbUSx8FAniLRyFP7iQEU.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/uxtNaARyQO6O5JjPSc7RoNmsU7w.jpg",
+   "afiche": "https://image.tmdb.org/t/p/w342/1yic1SUnj5xIQ1Bbqs7a3tcOeOQ.jpg",
+   "fondo": "https://image.tmdb.org/t/p/w1280/ff12NbMkYgJpVpLh56UUO6EOjsN.jpg",
    "direccion": [
-    "Bren Foster"
+    "Loris Marseille"
    ],
    "reparto": [
-    "Bren Foster",
-    "Amanda Righetti",
-    "Matt Passmore",
-    "Aaron Glenane",
-    "Callan Mulvey"
+    "Noémie Boplé",
+    "Loris Marseille"
    ],
-   "trailer": "K-0F4mtGjY8",
+   "trailer": null,
    "dondeVer": [],
-   "popularidad": 2.1,
-   "pr": false
-  },
-  {
-   "tmdb": 1544948,
-   "title": "Holy Father",
-   "original": "Holy Father",
-   "estreno": "2027-01-16",
-   "clasificacion": null,
-   "duracion": null,
-   "resumen": "",
-   "generos": [
-    "Terror"
-   ],
-   "afiche": "https://image.tmdb.org/t/p/w342/y8vwsMGUm7Bcur2wnAwXmZ5UV1I.jpg",
-   "fondo": "https://image.tmdb.org/t/p/w1280/kGsXLFBwFC8URDVDZ2t0Wjydzx.jpg",
-   "direccion": [
-    "Shravan Tiwari"
-   ],
-   "reparto": [
-    "Eric Roberts",
-    "Mario Lirette",
-    "Robert Gunton",
-    "Austin Lampe",
-    "Bryan Easley"
-   ],
-   "trailer": "qZQBUop20QA",
-   "dondeVer": [],
-   "popularidad": 2.1,
+   "popularidad": 2.4,
    "pr": false
   }
  ]
