@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T05:22-04:00",
+ "actualizado": "2026-12-30T05:24-04:00",
  "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
   {
@@ -184,7 +184,8 @@
    ],
    "tipo": "Versión final",
    "generos": [
-    "RPG"
+    "Sandbox",
+    "RPG táctico"
    ],
    "estudio": "Tatamebiya",
    "editora": "WorldMap",
@@ -2377,6 +2378,26 @@
    "region": "JP"
   },
   {
+   "titulo": "Warhammer 40,000: Dark Heresy",
+   "slug": "warhammer-40-000-dark-heresy",
+   "fecha": "2027-02-25",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "xbox"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "RPG"
+   ],
+   "estudio": "Owlcat Games",
+   "editora": "",
+   "grande": true,
+   "region": "",
+   "appid": 3710600,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3710600/c9cff4a2e091c0590909762a6d4296eeee5859a1/header.jpg"
+  },
+  {
    "titulo": "Ys VIII: Lacrimosa of Dana",
    "slug": "ys-viii-lacrimosa-of-dana",
    "fecha": "2027-02-25",
@@ -3771,6 +3792,27 @@
    "editora": "",
    "grande": false,
    "region": ""
+  },
+  {
+   "titulo": "Lords of the Fallen II",
+   "slug": "lords-of-the-fallen-ii",
+   "fecha": "2027-04-29",
+   "plataformas": [
+    "pc",
+    "ps5",
+    "switch2",
+    "xbox"
+   ],
+   "tipo": "Nuevo",
+   "generos": [
+    "RPG de acción"
+   ],
+   "estudio": "Hexworks",
+   "editora": "CI Games",
+   "grande": true,
+   "region": "",
+   "appid": 4767480,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4767480/a34e3c4d4088e71c7d2cdc5445dc950abd2521db/header.jpg"
   }
  ]
 }
