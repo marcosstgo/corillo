@@ -21,6 +21,14 @@ CANAL_RE     = re.compile(r"^[a-z0-9][a-z0-9_-]{0,39}$")
 USUARIO_RE   = re.compile(r"^\w{3,24}$")   # \w acepta tildes y ñ (Lechón_81)
 MAX_SALAS    = 200          # salas en memoria (antes cualquier nombre de canal creaba una)
 MAX_EN_SALA  = 500
+# Entrada de solo lectura (/ver/{canal}): Streamer Pro 4 y overlays. No escribe, no tiene nombre, no cuenta como persona
+# en la sala y no despierta al bot.
+VER_MAX_TOTAL   = 300       # conexiones de solo lectura en todo el servidor
+VER_MAX_POR_IP  = 4
+VER_HISTORIAL   = 20        # mensajes que recibe al entrar
+VER_PING        = 30        # segundos entre {"type":"ping"}
+_ver_por_ip: dict = {}
+_ver_total = 0
 BOT_PAUSA    = 8.0          # segundos mínimos entre respuestas del bot en una sala
 BOT_MAX_DIA  = 400          # tope diario de llamadas a la IA por @bot (gasta DeepSeek/Groq)
 _bot_uso     = {"dia": "", "n": 0}
@@ -118,6 +126,10 @@ DEEPSEEK_API_KEY    = os.environ.get("DEEPSEEK_API_KEY", "")
 DEEPSEEK_MODEL      = os.environ.get("DEEPSEEK_MODEL", "deepseek-v4-pro")
 GEMINI_API_KEY      = os.environ.get("GEMINI_API_KEY", "")
 GEMINI_VISION_MODEL = os.environ.get("GEMINI_VISION_MODEL", "gemini-2.5-flash")
+
+
+def msg_id(ts: float) -> str:
+    return f"{ts:.6f}"
 
 
 def _clean(t: str) -> str:
@@ -285,7 +297,7 @@ async def db_history(channel: str, limit: int = 50) -> list:
         rows = await cur.fetchall()
     out = []
     for r in reversed(rows):
-        m = {"type": "message", "user": r["user"], "text": r["text"], "ts": r["ts"], "bot": bool(r["bot"])}
+        m = {"type": "message", "id": msg_id(r["ts"]), "user": r["user"], "text": r["text"], "ts": r["ts"], "bot": bool(r["bot"])}
         if r["badge"]:
             m["badge"] = r["badge"]
         out.append(m)
@@ -305,6 +317,7 @@ class Room:
     def __init__(self, channel: str):
         self.channel = channel
         self.clients: dict = {}
+        self.viewers: set = set()    # solo lectura (/ver): no cuentan como personas ni despiertan vision_loop
         self.badges: dict = {}       # ws → "" (anónimo), "verificado" o "streamer" (dueño del canal)
         self.history: list = []
         self.last_msg: dict = {}
@@ -338,6 +351,8 @@ class Room:
         return True
 
     async def broadcast(self, msg: dict):
+        if msg.get("type") == "message" and "id" not in msg:
+            msg["id"] = msg_id(msg["ts"])
         self.history.append(msg)
         if len(self.history) > 50:
             self.history = self.history[-50:]
@@ -347,6 +362,11 @@ class Room:
                 await ws.send_json(msg)
             except:
                 self.clients.pop(ws, None)
+        for ws in list(self.viewers):
+            try:
+                await ws.send_json(msg)
+            except:
+                self.viewers.discard(ws)
 
 
 rooms: dict = {}
@@ -479,6 +499,54 @@ async def bot_vision_comment(room: Room, channel: str):
             await room.broadcast({"type": "message", "user": "CORILLO BOT", "text": comment, "ts": time.time(), "bot": True})
     except:
         pass
+
+
+@app.websocket("/ver/{channel}")
+async def ws_ver(ws: WebSocket, channel: str):
+    """Solo lectura: manda el historial corto y cada mensaje nuevo. Lo que el cliente envíe se ignora."""
+    global _ver_total
+    if not CANAL_RE.match(channel):
+        await ws.close(code=1008)
+        return
+    ip = ws.headers.get("x-real-ip") or (ws.client.host if ws.client else "?")
+    if _ver_total >= VER_MAX_TOTAL or _ver_por_ip.get(ip, 0) >= VER_MAX_POR_IP:
+        await ws.close(code=1013)
+        return
+    if channel not in rooms and len(rooms) >= MAX_SALAS:
+        await ws.close(code=1013)
+        return
+    _ver_total += 1
+    _ver_por_ip[ip] = _ver_por_ip.get(ip, 0) + 1
+    room = get_room(channel)
+    pinger = None
+    try:
+        await ws.accept()
+        if not room.history:
+            room.history = await db_history(room.channel)
+        await ws.send_json({"type": "hello", "channel": channel, "readonly": True})
+        for msg in [m for m in room.history if m.get("type") == "message"][-VER_HISTORIAL:]:
+            await ws.send_json(msg)
+        room.viewers.add(ws)
+
+        async def _ping():
+            while True:
+                await asyncio.sleep(VER_PING)
+                await ws.send_json({"type": "ping", "ts": time.time()})
+        pinger = asyncio.create_task(_ping())
+        while True:
+            await ws.receive_text()      # se ignora; solo sirve para enterarse del cierre
+    except Exception:
+        pass
+    finally:
+        if pinger:
+            pinger.cancel()
+        room.viewers.discard(ws)
+        _ver_total -= 1
+        n = _ver_por_ip.get(ip, 1) - 1
+        if n > 0:
+            _ver_por_ip[ip] = n
+        else:
+            _ver_por_ip.pop(ip, None)
 
 
 async def vision_loop(room: Room, channel: str):
