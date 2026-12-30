@@ -4,8 +4,10 @@ import SiteShell from '../../layouts/SiteShell.astro';
 // 20-dic-2026, decisión de Marcos: Streamer Pro 4 es la versión única. Streamer Pro 3 ya no se ofrece aquí (solo queda en /historial/).
 // Meta de Marcos: «un programa confiable, estable, seguro y nítido». Sirve también para la solicitud a SignPath Foundation:
 // código abierto, cómo se construye y publica, política de firma (borrador) y privacidad.
-// REGLA: todo lo que dice esta página está comprobado en el código de la etiqueta v4.0.0-beta.6 del repo marcosstgo/Streamer
-// (rama streamer-pro-4) o en las pruebas medidas. Lo que no está hecho va solo como «en camino».
+// REGLA: todo lo que dice esta página está comprobado en el código de la beta más nueva del repo marcosstgo/Streamer
+// (revisado en v4.0.0-beta.17). Lo que no está hecho va solo como «en camino».
+// Marcos (30-dic): nada de números de pruebas («1 hora de BF6», «0 cuadros perdidos»): son vagos y no dicen nada al visitante.
+// Se dice qué hace el programa y para qué le sirve a quien lo baja.
 // Video: promo de 76 s (interfaz real grabada en el CI de GitHub + partidas de Battlefield 6 de Marcos en la vista previa;
 // música «Orbit 404» de PØW, Epidemic Sound, con el plan de Marcos). Las fotos de la interfaz salen del mismo material.
 const REPO = 'https://github.com/marcosstgo/Streamer';
@@ -50,7 +52,7 @@ const version4Txt = version4.replace('-beta.', ' beta ');
 // reconexión de rtmp_output (ObsStream), NVENC si hay NVIDIA, clave con DPAPI y una por plataforma, 1080p de fábrica y vertical 1080×1920.
 const meta = [
   { i: 'fa-shield-heart', t: 'Confiable', d: 'No te deja a mitad del stream: si se cae tu internet, vuelve a conectar solo.' },
-  { i: 'fa-gauge-high', t: 'Estable', d: 'Tu juego sigue fluido: con tarjeta NVIDIA, la tarjeta hace el trabajo del stream y el procesador queda para jugar.' },
+  { i: 'fa-gauge-high', t: 'Estable', d: 'Tu juego sigue fluido: la tarjeta de video (NVIDIA, AMD o Intel) hace el trabajo del stream y el procesador queda para jugar.' },
   { i: 'fa-lock', t: 'Seguro', d: 'Tus claves se guardan cifradas en tu PC y nunca se mandan a otra plataforma. Sin anuncios ni rastreo.' },
   { i: 'fa-gem', t: 'Nítido', d: 'La calidad del motor de OBS, en horizontal y vertical, a 1080p de fábrica.' },
 ];
@@ -101,7 +103,7 @@ const pipeline = [
   { t: 'Pruebas de la lógica', d: 'dotnet test: ajustes, clave cifrada, direcciones de cada plataforma, actualizaciones.' },
   { t: 'Motor de OBS oficial', d: 'Baja el paquete oficial de OBS Studio 33.0.3 desde el GitHub de OBS y deja solo lo que usa la app, sin modificarlo.' },
   { t: 'Compila la app', d: 'dotnet publish para Windows de 64 bits, autocontenida: no hace falta instalar .NET ni OBS.' },
-  { t: 'La app transmite de verdad', d: 'Abre StreamerPro4.exe, sale en vivo al canal de pruebas de Corillo 150 s y exige bytes enviados, vista previa, medidores moviéndose y 0 cuadros perdidos. Guarda capturas de cada pantalla.' },
+  { t: 'La app transmite de verdad', d: 'Abre el programa y hace una transmisión de prueba a Corillo. Si no envía video, la vista previa no se ve o el audio no se mueve, la versión no sale.' },
   { t: 'Prueba el actualizador', d: 'Simula una versión nueva: con un hash malo no cambia nada; si la nueva falla, vuelve atrás; si está bien, actualiza.' },
   { t: 'Publica la versión', d: 'Solo con una etiqueta v4…: comprime el paquete, calcula su SHA-256 y crea la versión en GitHub con el .zip y su .sha256.' },
 ];
@@ -112,20 +114,24 @@ const privacidad = [
   { i: 'fa-hard-drive', t: 'Tus grabaciones y ajustes', d: 'Se quedan en tu PC: grabaciones en Videos\\Streamer Pro; escenas, ajustes y registro en %APPDATA%\\StreamerPro4.' },
   { i: 'fa-code-branch', t: 'Al abrir', d: 'Consulta la lista de versiones en GitHub para avisarte si hay una nueva. El motor de OBS, igual que en OBS Studio, baja de obsproject.com la lista de servicios y los datos de compatibilidad de la captura de juego. No se manda nada tuyo.' },
   { i: 'fa-wifi', t: 'Solo si tú lo pides', d: 'La prueba de conexión sube datos de relleno al punto de medición de Cloudflare (speed.cloudflare.com) y mide la latencia a tu servidor; con Twitch hace una transmisión de prueba que no sale en vivo.' },
-  { i: 'fa-user-slash', t: 'Lo que no hace', d: 'No tiene cuenta, ni anuncios, ni analítica, ni rastreo. No manda informes de errores.' },
+  { i: 'fa-bug', t: 'Informes de errores, solo si tú quieres', d: 'Si algo falla, puedes tocar «Enviar informe»: ves lo que lleva y no se manda nada hasta que le das a Enviar.' },
+  { i: 'fa-user-slash', t: 'Lo que no hace', d: 'No tiene cuenta, ni anuncios, ni analítica, ni rastreo.' },
 ];
 
 const preguntas = [
   { q: '¿Cuánto cuesta?', a: 'Nada. Streamer Pro es gratis y de código abierto (GPL-3.0 o posterior). El código está en GitHub para quien lo quiera revisar o compilar.' },
+  { q: '¿Cómo empiezo a hacer streaming?', a: 'Baja Streamer Pro, descomprímelo y ábrelo. Escoge la plataforma (Twitch, YouTube, Kick, TikTok o Corillo), pega tu clave de transmisión, añade tu juego y tu cámara, y dale a SALIR EN VIVO. Antes de salir, «Probar conexión» te dice qué calidad aguanta tu internet.' },
+  { q: '¿En qué se diferencia de OBS Studio o Streamlabs?', a: 'Streamer Pro usa por dentro el motor de OBS Studio, la base de mucho de lo que se usa para transmitir. La diferencia está en la forma: viene listo para gamers y en español, con horizontal y vertical a la vez, clips con una tecla y una prueba de internet que te recomienda la calidad. Si ya usas OBS o Streamlabs, lo puedes tener al lado: no toca tu OBS.' },
+  { q: '¿Sirve para transmitir desde PS5, Xbox o Switch?', a: 'Sí, con una capturadora conectada a la PC. La añades como fuente y tiene un modo consola y ajuste del retraso del audio.' },
   { q: '¿Necesito OBS?', a: 'No. Streamer Pro 4 trae el motor de OBS Studio por dentro, ya listo. No hace falta tener OBS y no toca el OBS que ya tengas.' },
-  { q: '¿Qué necesito para usarlo?', a: 'Windows 10 u 11 de 64 bits. La tarjeta NVIDIA es opcional: si la tienes, ella hace el trabajo del stream (NVENC); si no, lo hace el procesador.' },
+  { q: '¿Qué necesito para usarlo?', a: 'Windows 10 u 11 de 64 bits. Una tarjeta de video NVIDIA (NVENC), AMD (AMF) o Intel (Quick Sync) ayuda: la app escoge sola la que tienes y ella hace el trabajo del stream. Si no hay, lo hace el procesador.' },
   { q: 'Windows dice que es una app desconocida. ¿Es seguro?', a: 'Sale ese aviso porque el programa todavía no está firmado con un certificado. Bájalo solo de esta página o de GitHub; si quieres, compara su SHA-256 (está en la sección Código abierto). Estamos solicitando la firma de código gratuita para proyectos de código abierto.' },
-  { q: '¿Funciona con juegos con anticheat?', a: 'Usa la misma captura de juego de OBS Studio, en su modo compatible con anticheat. Lo hemos usado en partidas de Battlefield 6 y Bodycam sin problemas.' },
+  { q: '¿Funciona con juegos con anticheat?', a: 'Sí. Captura el juego con la misma captura de OBS Studio, la que se usa para transmitir juegos con anticheat. Si un juego no deja capturarlo así, como Roblox, el programa te avisa y te ofrece capturar la ventana.' },
   { q: '¿Puedo transmitir a TikTok?', a: 'Sí, como destino del vertical, si TikTok te da servidor y clave. TikTok no se los da a todas las cuentas; si la tuya no los tiene, todavía no se puede desde Streamer Pro.' },
   { q: '¿Funciona con Stream Deck?', a: 'Sí. El plugin viene incluido desde la beta 12, con 14 botones. Se instala desde Ajustes → «Stream Deck y botoneras» → «Instalar en mi Stream Deck». Necesitas el programa de Stream Deck de Elgato. Si ya tenías el plugin, después de actualizar toca ese botón otra vez para ponerlo al día. Si no usas Stream Deck, no tienes que hacer nada.' },
   { q: '¿Dónde quedan mis grabaciones y clips?', a: 'En tu PC, en la carpeta Videos\\Streamer Pro (la puedes cambiar en Ajustes → Grabar en esta PC). Nunca se sube nada.' },
-  { q: '¿Qué datos envía el programa?', a: 'Tu transmisión va solo a la plataforma que escojas. Además, al abrir consulta en GitHub si hay versión nueva y el motor de OBS baja su lista de servicios de obsproject.com. No tiene cuenta, analítica ni rastreo. El detalle está en la sección Privacidad de esta página.' },
-  { q: 'Dice beta. ¿Es estable?', a: 'Sí. Es beta porque sigue creciendo, no porque falle. Cada cambio se prueba transmitiendo de verdad antes de salir, y mejora cada semana: te avisa para ponerte al día con un clic.' },
+  { q: '¿Qué datos envía el programa?', a: 'Tu transmisión va solo a la plataforma que escojas. Además, al abrir consulta en GitHub si hay versión nueva y el motor de OBS baja su lista de servicios de obsproject.com. Si algo falla, solo manda un informe si tú le das a «Enviar informe». No tiene cuenta, analítica ni rastreo. El detalle está en la sección Privacidad de esta página.' },
+  { q: 'Dice beta. ¿Es estable?', a: 'Sí. Se llama beta porque cada semana trae cosas nuevas, no porque falle. Cuando sale una versión nueva te avisa y se pone al día con un clic, sin tocar tus escenas.' },
   { q: '¿Y Streamer Pro 3?', a: 'Ya no se desarrolla. Streamer Pro 4 es la versión que recomendamos y la única que recibe mejoras. Las versiones viejas siguen en el historial.' },
 ];
 
@@ -141,10 +147,11 @@ const softwareLd = {
   downloadUrl: DESCARGA4,
   installUrl: 'https://corillo.live/streamer-pro/',
   url: 'https://corillo.live/streamer-pro/',
-  image: 'https://corillo.live/streamer-pro/v4/og-streamer-pro-4.jpg',
+  image: 'https://corillo.live/streamer-pro/v4/og-sp4-es.jpg',
   screenshot: 'https://corillo.live/streamer-pro/v4/ui-en-vivo.webp',
-  description: 'App gratis y de código abierto para Windows que transmite y graba con el motor de OBS Studio: horizontal y vertical a la vez, clips con una tecla, prueba de conexión y destinos Corillo, Twitch, YouTube, Kick, Facebook y TikTok.',
-  featureList: ['Horizontal y vertical a la vez', 'Grabar sin transmitir', 'Clips con Ctrl+Alt+C', 'Prueba de conexión con bitrate recomendado', 'En español e inglés', 'Corillo, Twitch, YouTube, Kick, Facebook, TikTok y personalizado', 'Se actualiza con un clic'],
+  description: 'Programa gratis y de código abierto para hacer streaming y grabar en Windows, con el motor de OBS Studio: horizontal y vertical a la vez, clips con una tecla, títulos y fondos animados, prueba de internet y destinos Corillo, Twitch, YouTube, Kick, Facebook y TikTok.',
+  keywords: 'programa para hacer streaming, programa para transmitir en vivo, hacer stream, transmitir juegos, streaming gratis, alternativa a OBS, Twitch, YouTube, TikTok Live, Kick, vertical, Windows',
+  featureList: ['Horizontal y vertical a la vez', 'Grabar sin transmitir', 'Clips con Ctrl+Alt+C', 'Prueba de conexión con bitrate recomendado', 'En español e inglés', 'Corillo, Twitch, YouTube, Kick, Facebook, TikTok y personalizado', 'Varias plataformas a la vez', 'Títulos y fondos animados', 'Plugin de Stream Deck', 'Se actualiza con un clic'],
   license: 'https://www.gnu.org/licenses/gpl-3.0.html',
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -167,10 +174,12 @@ const ld = {
 };
 ---
 <SiteShell
-  title="Streamer Pro 4 — transmite y graba gratis, horizontal y vertical | CORILLO"
-  description="Streamer Pro 4: app gratis y de código abierto para Windows con el motor de OBS. Transmite a Corillo, Twitch, YouTube, Kick, Facebook o TikTok, horizontal y vertical a la vez, graba y guarda clips con Ctrl+Alt+C. Hecho en Puerto Rico."
+  title="Streamer Pro 4: programa gratis para hacer streaming en Windows | CORILLO"
+  description="Programa gratis para hacer streaming y grabar tus partidas en Windows: Twitch, YouTube, TikTok, Kick y Corillo, horizontal y vertical a la vez. Con el motor de OBS y en español."
   canonical="https://corillo.live/streamer-pro/"
-  ogImage="/streamer-pro/v4/og-streamer-pro-4.jpg"
+  ogImage="/streamer-pro/v4/og-sp4-es.jpg"
+  ogTitle="Streamer Pro 4: programa gratis para hacer streaming"
+  alternates={[{ lang: 'es', href: 'https://corillo.live/streamer-pro/' }, { lang: 'en', href: 'https://corillo.live/en/streamer-pro/' }, { lang: 'x-default', href: 'https://corillo.live/streamer-pro/' }]}
 >
 <Fragment slot="head">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
@@ -400,7 +409,7 @@ const ld = {
           <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b2a8a"/><circle cx="38" cy="26" r="7.5" fill="#f5f8ff"/><circle cx="64" cy="26" r="7.5" fill="#ff6a3d"/><circle cx="24" cy="50" r="7.5" fill="#f5f8ff"/><circle cx="38" cy="74" r="7.5" fill="#f5f8ff"/><circle cx="64" cy="74" r="7.5" fill="#f5f8ff"/><path d="M47 37.5v25l22-12.5z" fill="#ff6a3d"/></svg>
           <h1 class="sp-title">Streamer Pro&nbsp;<span>4</span><em>BETA</em></h1>
         </div>
-        <p class="sp-lead sp-que"><strong>Streamer Pro es un programa gratis para transmitir tus partidas en vivo a Twitch, YouTube, TikTok o Corillo, o para grabarlas en tu PC y editarlas después. Tú escoges: en vivo, grabado o las dos cosas a la vez.</strong></p>
+        <p class="sp-lead sp-que"><strong>Streamer Pro es un programa gratis para hacer streaming: transmite tus partidas en vivo a Twitch, YouTube, TikTok o Corillo, o grábalas en tu PC para editarlas después. Tú escoges: en vivo, grabado o las dos cosas a la vez.</strong></p>
         <p class="sp-lead">Sales en horizontal y vertical a la vez, guardas la mejor jugada con una tecla y te dice qué calidad aguanta tu internet. Hecho con cariño para gamers, desde Puerto Rico.</p>
         <div class="sp-cta">
           <a class="sp-btn sp-btn-main" href={DESCARGA4}><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar gratis <small>v{version4Txt}{rel && ` · ${rel.mb} MB`} · .zip</small></a>
@@ -455,7 +464,7 @@ const ld = {
       <h2 class="sp-h2">Confiable, estable, seguro y nítido</h2>
       <div class="sp-cpu">
         <b>~7&nbsp;%</b>
-        <div><strong>Casi no usa tu computadora.</strong> Alrededor de 7 % de CPU transmitiendo en 1080p con una tarjeta NVIDIA (NVENC). Lo demás queda para tu juego.</div>
+        <div><strong>Deja la computadora para tu juego.</strong> El stream lo codifica tu tarjeta de video, NVIDIA, AMD o Intel, y el procesador queda libre para jugar.</div>
       </div>
       <div class="sp-promesas sp-meta">
         {meta.map(p => (
@@ -587,7 +596,7 @@ const ld = {
   <section class="sp-sec" id="empezar">
     <div class="sp-wrap">
       <p class="sp-label">Cómo empezar</p>
-      <h2 class="sp-h2">De la descarga a en vivo</h2>
+      <h2 class="sp-h2">Cómo hacer streaming en 4 pasos</h2>
       <div class="sp-steps">
         <ol>
           <li><h3>Descomprime el .zip</h3><p>En una carpeta suya, por ejemplo <code>C:\StreamerPro4</code>. No se instala nada y no toca tu OBS.</p></li>
@@ -640,7 +649,7 @@ const ld = {
     <div class="sp-wrap">
       <p class="sp-label">Privacidad</p>
       <h2 class="sp-h2">Qué datos toca Streamer Pro 4</h2>
-      <p class="sp-sub">Revisado en el código de la beta 6. Nada se manda a Corillo ni a terceros, salvo tu transmisión a la plataforma que escojas y lo que se explica aquí.</p>
+      <p class="sp-sub">Así funciona hoy. Nada se manda a Corillo ni a terceros, salvo tu transmisión a la plataforma que escojas y lo que se explica aquí.</p>
       <div class="sp-cards">
         {privacidad.map(p => (
           <div class="sp-card"><i class={`fa-solid ${p.i}`} aria-hidden="true"></i><h3>{p.t}</h3><p>{p.d}</p></div>
@@ -689,7 +698,6 @@ const ld = {
           <ol class="sp-pipe">
             {pipeline.map(p => <li><h3>{p.t}</h3><p>{p.d}</p></li>)}
           </ol>
-          <p class="sp-dl" style="margin:0 0 16px">En la PC de Marcos: una hora de Battlefield 6 en vivo sin perder un cuadro.</p>
           <p class="sp-cta"><a class="sp-btn" href={WORKFLOW} target="_blank" rel="noopener"><i class="fa-solid fa-file-code" aria-hidden="true"></i> El workflow</a> <a class="sp-btn" href={ACCIONES} target="_blank" rel="noopener"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Corridas en GitHub Actions</a></p>
         </div>
       </div>

@@ -1,0 +1,178 @@
+---
+// /en/streamer-pro/ (30-dic-2026): Streamer Pro in English, for people who search in English
+// («free streaming software», «how to start streaming», «OBS alternative»). Same rule as the Spanish page:
+// only what the app already does (checked against v4.0.0-beta.17), no test numbers. Hreflang ↔ /streamer-pro/.
+// Version, .zip and SHA-256 come from GitHub on every build (same rule as the in-app updater).
+import SiteShell from '../../../layouts/SiteShell.astro';
+
+const REPO = 'https://github.com/marcosstgo/Streamer';
+const RESPALDO = `${REPO}/releases`;
+const gh = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'corillo-build' };
+let rel: { version: string; url: string; nombre: string; mb: string; sha: string; pagina: string } | null = null;
+try {
+  const r = await fetch('https://api.github.com/repos/marcosstgo/Streamer/releases?per_page=20', { headers: gh, signal: AbortSignal.timeout(8000) });
+  if (r.ok) {
+    const lista = await r.json();
+    const zipDe = (x: any) => (x.assets || []).find((a: any) => String(a.name).endsWith('-win-x64.zip'));
+    const b = (lista || []).find((x: any) => !x.draft && String(x.tag_name).startsWith('v4') && zipDe(x));
+    if (b) {
+      const z = zipDe(b);
+      let sha = '';
+      const s = (b.assets || []).find((a: any) => a.name === `${z.name}.sha256`);
+      if (s) {
+        try {
+          const t = await fetch(s.browser_download_url, { headers: { 'User-Agent': 'corillo-build' }, signal: AbortSignal.timeout(8000) });
+          if (t.ok) { const m = (await t.text()).match(/\b[0-9a-fA-F]{64}\b/); if (m) sha = m[0].toLowerCase(); }
+        } catch {}
+      }
+      rel = { version: String(b.tag_name).replace(/^v/, ''), url: z.browser_download_url, nombre: z.name, mb: (z.size / 1048576).toFixed(0), sha, pagina: b.html_url };
+    }
+  }
+} catch {}
+const DESCARGA = rel ? rel.url : RESPALDO;
+const versionTxt = rel ? rel.version.replace('-beta.', ' beta ') : '4';
+const URL_EN = 'https://corillo.live/en/streamer-pro/';
+const URL_ES = 'https://corillo.live/streamer-pro/';
+
+const benefits = [
+  { i: 'fa-clone', t: 'Horizontal and vertical at once', d: 'Go live on Twitch or YouTube and on TikTok from one app and one scene. Or stream horizontal and record the vertical for your reels.' },
+  { i: 'fa-tower-broadcast', t: 'One or several platforms', d: 'Corillo, Twitch, YouTube, Kick, Facebook, TikTok or your own RTMP server, one at a time or several at once.' },
+  { i: 'fa-scissors', t: 'Clips with one key', d: 'That play just happened: press Ctrl+Alt+C and the last seconds are saved, even while the game is in front.' },
+  { i: 'fa-wifi', t: 'The right bitrate for your internet', d: '«Test connection» measures your upload before you go live and recommends a quality that will not stutter.' },
+  { i: 'fa-wand-magic-sparkles', t: 'Animated titles and backgrounds', d: 'Text that comes in with style, a countdown for your starting screen and moving backgrounds behind your camera, in your colors.' },
+  { i: 'fa-gamepad', t: 'Game capture', d: 'Captures your game directly with the same game capture as OBS Studio, without capturing your whole screen.' },
+  { i: 'fa-video', t: 'A camera with style', d: 'Rounded corners, circle or border with a soft shadow, color looks and LUTs. Crop it from the sides without squashing it.' },
+  { i: 'fa-microchip', t: 'Your graphics card does the work', d: 'Uses your NVIDIA, AMD or Intel GPU so your game stays smooth; without one, the processor does it.' },
+  { i: 'fa-arrows-rotate', t: 'Updates with one click', d: 'Tells you when there is a new version and updates without touching your scenes. Never while you are live.' },
+];
+
+const steps = [
+  { t: 'Download and unzip', d: 'Unzip the .zip into its own folder, for example C:\\StreamerPro4. Nothing is installed and it does not touch your OBS.' },
+  { t: 'Open StreamerPro4.exe', d: 'If Windows warns that the app is unknown (it is not signed yet), click «More info» and «Run anyway». You can switch the app to English in Settings.' },
+  { t: 'Pick your platform and paste your key', d: 'Choose Twitch, YouTube, Kick, Facebook, TikTok or Corillo: the server fills in by itself. Paste your stream key.' },
+  { t: 'Build your scene and go live', d: 'Add your game, your camera and your mic, test your connection and hit GO LIVE.' },
+];
+
+const faq = [
+  { q: 'Is Streamer Pro free?', a: 'Yes. Streamer Pro is free and open source (GPL-3.0 or later), with no account and no ads. The code is on GitHub.' },
+  { q: 'How do I start streaming?', a: 'Download Streamer Pro, unzip it and open it. Pick your platform (Twitch, YouTube, Kick, TikTok or Corillo), paste your stream key, add your game and your camera, and hit GO LIVE. «Test connection» tells you which quality your internet can handle.' },
+  { q: 'How is it different from OBS Studio or Streamlabs?', a: 'Streamer Pro runs the OBS Studio engine inside, the foundation of much of today\'s streaming. The difference is the experience: it comes ready for gamers, with horizontal and vertical at once, clips with one key and a connection test that recommends your quality. If you already use OBS or Streamlabs, you can keep it next to them: it does not touch your OBS.' },
+  { q: 'Do I need OBS installed?', a: 'No. The OBS engine comes inside Streamer Pro, ready to use.' },
+  { q: 'What do I need?', a: 'Windows 10 or 11, 64-bit. A graphics card from NVIDIA, AMD or Intel helps; without one, the processor encodes the stream.' },
+  { q: 'Can I stream to TikTok?', a: 'Yes, as the vertical destination, if TikTok gives your account a server and stream key. TikTok does not give them to every account.' },
+  { q: 'Does it work with games that have anti-cheat?', a: 'Yes. It uses the same game capture as OBS Studio. If a game blocks that capture, like Roblox, the app tells you and offers window capture.' },
+  { q: 'Can I stream from a PS5, Xbox or Switch?', a: 'Yes, with a capture card connected to your PC. Add it as a source; it has a console mode and audio delay adjustment.' },
+  { q: 'Does it work with Stream Deck?', a: 'Yes. The Stream Deck plugin is included: Settings → «Stream Deck and button panels» → «Install on my Stream Deck». You need Elgato\'s Stream Deck app.' },
+  { q: 'It says beta. Is it stable?', a: 'Yes. It is called beta because every week brings something new, not because it breaks. When a new version is out it tells you and updates with one click.' },
+];
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'SoftwareApplication', name: 'Streamer Pro 4', alternateName: 'Streamer Pro', operatingSystem: 'Windows 10, Windows 11 (64-bit)',
+      applicationCategory: 'MultimediaApplication', applicationSubCategory: 'Streaming', softwareVersion: rel ? rel.version : undefined,
+      downloadUrl: DESCARGA, url: URL_EN, image: 'https://corillo.live/streamer-pro/v4/og-sp4-en.jpg', screenshot: 'https://corillo.live/streamer-pro/v4/ui-en-vivo.webp',
+      description: 'Free, open-source streaming software for Windows built on the OBS Studio engine: horizontal and vertical at once, multistreaming, clips with one key, animated titles, a connection test and destinations Twitch, YouTube, TikTok, Kick, Facebook and Corillo.',
+      keywords: 'free streaming software, streaming software for Windows, how to start streaming, live streaming app, OBS alternative, Twitch, YouTube, TikTok Live, Kick, vertical streaming, multistream',
+      license: 'https://www.gnu.org/licenses/gpl-3.0.html', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      author: { '@type': 'Person', name: 'Marcos Santiago' }, publisher: { '@type': 'Organization', name: 'Corillo', url: 'https://corillo.live/' },
+      countryOfOrigin: 'PR', inLanguage: ['en', 'es'] },
+    { '@type': 'FAQPage', inLanguage: 'en', mainEntity: faq.map(p => ({ '@type': 'Question', name: p.q, acceptedAnswer: { '@type': 'Answer', text: p.a } })) },
+  ],
+};
+---
+<SiteShell
+  title="Streamer Pro 4: free streaming software for Windows | CORILLO"
+  description="Free streaming software for Windows: go live on Twitch, YouTube, TikTok and Kick, horizontal and vertical at once, save clips with one key. Built on the OBS engine."
+  canonical={URL_EN}
+  ogImage="/streamer-pro/v4/og-sp4-en.jpg"
+  ogTitle="Streamer Pro 4: free streaming software for Windows"
+  lang="en"
+  alternates={[{ lang: 'es', href: URL_ES }, { lang: 'en', href: URL_EN }, { lang: 'x-default', href: URL_ES }]}
+>
+<Fragment slot="head">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <style is:global>
+    .spe{color:var(--crl-white)}
+    .spe a:not(.spe-btn){color:#ff6a3d}
+    .spe-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    .spe-hero{padding:44px 0 36px}
+    .spe-grid{display:grid;gap:32px;align-items:center}
+    @media (min-width:900px){.spe-grid{grid-template-columns:1fr 1.1fr}}
+    .spe-eyebrow{font-size:.9rem;color:var(--crl-muted);margin:0 0 12px}.spe-eyebrow b{color:#ff6a3d}
+    .spe h1{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(2.2rem,5.6vw,3.6rem);line-height:1;letter-spacing:-.02em;margin:0 0 16px}
+    .spe h1 span{color:#ff6a3d}
+    .spe-lead{font-size:1.12rem;line-height:1.6;color:var(--crl-muted);margin:0 0 22px;max-width:34em}.spe-lead strong{color:var(--crl-white)}
+    .spe-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;min-height:48px;padding:12px 22px;border-radius:14px;border:1px solid rgba(245,248,255,.14);color:var(--crl-white);text-decoration:none;font-weight:700}
+    .spe-btn small{display:block;width:100%;text-align:center;font-weight:500;font-size:.8rem;opacity:.8}
+    .spe-main{background:#ff6a3d;border-color:transparent;color:#06143f;width:100%;max-width:420px;flex-direction:column;gap:2px}
+    .spe-dl{font-size:.86rem;color:var(--crl-muted);margin:10px 0 0;word-break:break-word}
+    .spe-dl code{font-size:.78rem}
+    .spe-shot img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(245,248,255,.09);box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+    .spe-sec{padding:40px 0;border-top:1px solid rgba(245,248,255,.07)}
+    .spe h2{font-family:'Outfit',var(--crl-body);font-weight:800;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1;margin:0 0 18px}
+    .spe-cards{display:grid;gap:14px}@media (min-width:700px){.spe-cards{grid-template-columns:repeat(3,1fr)}}
+    .spe-card{padding:18px;border-radius:16px;border:1px solid rgba(245,248,255,.09);background:rgba(245,248,255,.035)}
+    .spe-card i{color:#ff6a3d;font-size:1.2rem}.spe-card h3{margin:10px 0 6px;font-size:1.05rem}.spe-card p{margin:0;color:var(--crl-muted);line-height:1.55;font-size:.95rem}
+    .spe-steps{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:14px}@media (min-width:800px){.spe-steps{grid-template-columns:repeat(4,1fr)}}
+    .spe-steps li{counter-increment:p;padding:18px;border-radius:16px;border:1px solid rgba(245,248,255,.09)}
+    .spe-steps li::before{content:counter(p);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#ff6a3d;color:#06143f;font-weight:800}
+    .spe-steps h3{margin:10px 0 6px;font-size:1.02rem}.spe-steps p{margin:0;color:var(--crl-muted);line-height:1.55;font-size:.93rem}
+    .spe-faq details{border-bottom:1px solid rgba(245,248,255,.09);padding:14px 0}
+    .spe-faq summary{cursor:pointer;font-weight:700;font-size:1.02rem}.spe-faq p{color:var(--crl-muted);line-height:1.6;margin:10px 0 0}
+    .spe-credit{font-size:.88rem;color:var(--crl-muted);line-height:1.6}
+  </style>
+</Fragment>
+
+<div class="spe">
+  <section class="spe-hero">
+    <div class="spe-wrap spe-grid">
+      <div>
+        <p class="spe-eyebrow"><b>Free</b> · Windows 10 and 11 · Made in Puerto Rico · <a href={URL_ES} hreflang="es" lang="es">En español</a></p>
+        <h1>Streamer Pro <span>4</span>: free streaming software</h1>
+        <p class="spe-lead"><strong>Stream your games live to Twitch, YouTube, TikTok, Kick or Corillo, or record them on your PC to edit later.</strong> Horizontal and vertical at once, clips with one key and a connection test that tells you which quality your internet can handle. Built on the OBS Studio engine, made simple.</p>
+        <a class="spe-btn spe-main" href={DESCARGA}><span><i class="fa-solid fa-download" aria-hidden="true"></i> Download free</span><small>v{versionTxt}{rel && ` · ${rel.mb} MB`} · .zip</small></a>
+        {rel ? (
+          <p class="spe-dl">File: <code>{rel.nombre}</code> · Windows 64-bit{rel.sha && <><br>SHA-256: <code>{rel.sha}</code></>}</p>
+        ) : (
+          <p class="spe-dl">Opens the release on GitHub: download the file ending in <code>-win-x64.zip</code>.</p>
+        )}
+      </div>
+      <div class="spe-shot">
+        <picture><source srcset="/streamer-pro/v4/ui-en-vivo-960.avif 960w, /streamer-pro/v4/ui-en-vivo.avif 1600w" type="image/avif"><source srcset="/streamer-pro/v4/ui-en-vivo-960.webp 960w, /streamer-pro/v4/ui-en-vivo.webp 1600w" type="image/webp"><img src="/streamer-pro/v4/ui-en-vivo.webp" width="1600" height="900" alt="Streamer Pro 4 live on Corillo, horizontal and vertical at once: scenes, preview, audio mixer and stream stats" fetchpriority="high"></picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="spe-sec">
+    <div class="spe-wrap">
+      <h2>Why streamers use it</h2>
+      <div class="spe-cards">
+        {benefits.map(b => <div class="spe-card"><i class={`fa-solid ${b.i}`} aria-hidden="true"></i><h3>{b.t}</h3><p>{b.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="spe-sec" id="how-to-start-streaming">
+    <div class="spe-wrap">
+      <h2>How to start streaming in 4 steps</h2>
+      <ol class="spe-steps">
+        {steps.map(s => <li><h3>{s.t}</h3><p>{s.d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="spe-sec spe-faq">
+    <div class="spe-wrap">
+      <h2>Frequently asked questions</h2>
+      {faq.map(f => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
+  </section>
+
+  <section class="spe-sec">
+    <div class="spe-wrap">
+      <p class="spe-credit">Made in Puerto Rico by Marcos Santiago for Corillo and for any platform. Free and open source (<a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPL-3.0</a>), <a href={REPO} target="_blank" rel="noopener">code on GitHub</a>. Uses <a href="https://obsproject.com" target="_blank" rel="noopener">OBS Studio</a> (libobs, GPL-2.0 or later); Streamer Pro is not affiliated with the OBS Project. Privacy, full features and release notes: <a href={URL_ES} hreflang="es" lang="es">página en español</a>.</p>
+    </div>
+  </section>
+</div>
+</SiteShell>
