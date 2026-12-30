@@ -679,8 +679,9 @@ def main():
     if not deploy():
         for f in made: (POSTS / f).unlink(missing_ok=True)
         telegram('❌ Noticias: el build falló con la nota nueva; se retiró y el sitio quedó como estaba.'); sys.exit(1)
-    portadas = [p for p in (REPO / 'public' / 'noticias' / 'portadas' / (f[:-3] + '.jpg') for f in made) if p.exists()]
-    portadas += [p for p in (REPO / 'public' / 'noticias' / 'compartir' / (f[:-3] + '.jpg') for f in made) if p.exists()]
+    # la portada puede llevar un sufijo si se rehizo (news_cover.portada): stem.jpg o stem-<8 hex>.jpg
+    portadas = [p for d in ('portadas', 'compartir') for f in made
+                for p in (REPO / 'public' / 'noticias' / d).glob(f[:-3] + '*.jpg') if re.fullmatch(re.escape(f[:-3]) + r'(-[0-9a-f]{8})?', p.stem)]
     git_publish([POSTS / f for f in made] + portadas, 'noticias: ' + ', '.join(m[11:-3] for m in made)[:100])
     for f in made:
         t = re.search(r'^heroTitle: "(.*)"', (POSTS / f).read_text(), re.M).group(1)

@@ -24,7 +24,7 @@ sources:
     url: "https://vandal.elespanol.com/noticia/2026362022/sony-utiliza-tus-datos-personales-para-el-desarrollo-y-el-entrenamiento-de-la-ia-desde-finales-de-septiembre/"
   - name: "Hobby Consolas"
     url: "https://www.hobbyconsolas.com/videojuegos/sony-actualiza-las-politicas-privacidad-playstation-para-entrenar-ia-con-los-datos-los-usuarios-no-hay-forma-rechazar-sus-terminos_7078595_0.html"
-image: "/noticias/portadas/2026-12-29-playstation-actualiza-su-politica-para-entrenar-ia-con-tus-datos.jpg"
+image: "/noticias/portadas/2026-12-29-playstation-actualiza-su-politica-para-entrenar-ia-con-tus-datos-64e6da81.jpg"
 imageCredit: "Ilustración generada para Corillo"
 ---
 

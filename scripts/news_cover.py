@@ -12,6 +12,7 @@ Escribe public/noticias/portadas/<slug>.jpg (1600x900) y añade al frontmatter `
 
 Uso: python scripts/news_cover.py [--forzar] [--sin-ia] [--solo-diseno] notas.md...   (sin notas: las 9 más nuevas)
 """
+import hashlib
 import io, json, os, re, sys, unicodedata
 from pathlib import Path
 import httpx
@@ -193,9 +194,16 @@ def portada(path, forzar=False, sin_ia=False, solo_diseno=False):
         res, tipo = diseno(meta), 'diseno'
     jpeg, credito = res
     SALIDA.mkdir(parents=True, exist_ok=True)
-    destino.write_bytes(a_16x9(jpeg) if tipo != 'diseno' else jpeg)
+    datos = a_16x9(jpeg) if tipo != 'diseno' else jpeg
+    # Si reemplaza una portada que ya estaba publicada, el archivo nuevo lleva otro nombre: Cloudflare y los navegadores
+    # guardan las imágenes 7 días por su dirección, y con el mismo nombre seguían enseñando la vieja (29-dic-2026, PlayStation).
+    viejas = [v for v in SALIDA.glob(f'{path.stem}*.jpg') if re.fullmatch(rf'{re.escape(path.stem)}(-[0-9a-f]{{8}})?', v.stem)]
+    if viejas:
+        destino = SALIDA / f'{path.stem}-{hashlib.md5(datos).hexdigest()[:8]}.jpg'
+        for v in viejas: v.unlink()
+    destino.write_bytes(datos)
     fm2 = re.sub(r'^(image|imageCredit):.*\n', '', fm, flags=re.M).rstrip('\n') + \
-        f'\nimage: "/noticias/portadas/{path.stem}.jpg"\nimageCredit: {json.dumps(credito, ensure_ascii=False)}\n'
+        f'\nimage: "/noticias/portadas/{destino.name}"\nimageCredit: {json.dumps(credito, ensure_ascii=False)}\n'
     path.write_text(texto.replace(fm, fm2, 1), encoding='utf-8', newline='\n')
     return f'{tipo}: {credito}'
 
@@ -249,7 +257,7 @@ def compartir(path):
     d.text((OW / 2, yy), cat[0], font=fc, fill=cat[1], anchor='ma'); yy += 34 + 16
     for l in ls:
         d.text((OW / 2, yy), l, font=f, fill=BONE, anchor='ma'); yy += alto_l
-    salida = REPO / 'public' / 'noticias' / 'compartir' / f'{path.stem}.jpg'
+    salida = REPO / 'public' / 'noticias' / 'compartir' / Path(campo('image')).name   # mismo nombre que la portada: cambia si se rehace
     salida.parent.mkdir(parents=True, exist_ok=True)
     im.save(salida, 'JPEG', quality=84, optimize=True, progressive=True)
     return f'{tam} px, {len(ls)} líneas'
