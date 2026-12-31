@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T01:23:05+00:00",
+ "actualizado": "2026-12-31T02:49:28+00:00",
  "noticias": [
   {
    "gid": "1852363463748298",
@@ -139,8 +139,15 @@
    "id": "UCkMIq70Im_rSUo8KXMVDlXQ",
    "pr": true,
    "url": "https://www.youtube.com/@CaptMatojo07",
-   "en_vivo": null,
+   "en_vivo": "622eMGMA90M",
    "videos": [
+    {
+     "id": "622eMGMA90M",
+     "titulo": "🎮 BF6 | 💀 ¡EL COMBATE NO SE DETIENE! 🔥 ¡LET'S GO, CHANCLETEROS! 🎮🔫🔥 ¡LET’S GO!",
+     "detalle": "11 lo están viendo",
+     "vivo": true,
+     "directo": true
+    },
     {
      "id": "rAaB4H7U0ec",
      "titulo": "🎮 BF6 | 💀 ¡EL COMBATE NO SE DETIENE! 🔥 ¡LET'S GO, CHANCLETEROS! 🎮🔫🔥 ¡LET’S GO!",
@@ -151,7 +158,7 @@
     {
      "id": "7t3sUXx8LLs",
      "titulo": "🎮 BF6 | 💀 ¡EL COMBATE NO SE DETIENE! 🔥 ¡LET'S GO, CHANCLETEROS! 🎮🔫🔥 ¡LET’S GO!",
-     "detalle": "705 · Transmitido hace 3 días",
+     "detalle": "706 · Transmitido hace 3 días",
      "vivo": false,
      "directo": true
     },
@@ -172,7 +179,7 @@
     {
      "id": "u83Sg4a6S1Q",
      "titulo": "🎮 BF6 | 🚨 ¡LA BATALLA NOS ESPERA! HOY TOCA DISFRUTAR EN ZONA DE COMBATE ⚔️",
-     "detalle": "1.2 K · Transmitido hace 8 días",
+     "detalle": "1.2 K · Transmitido hace 9 días",
      "vivo": false,
      "directo": true
     },
@@ -187,13 +194,6 @@
      "id": "B4-dPQI69wk",
      "titulo": "🎮 BF6 | 🚨 ¡OPERACIÓN DIVERSIÓN ACTIVADA! HOY NOS VEMOS EN ZONA DE COMBATE ⚔️",
      "detalle": "1.2 K · Transmitido hace 11 días",
-     "vivo": false,
-     "directo": true
-    },
-    {
-     "id": "3fyfHNaCUVc",
-     "titulo": "🎮 BF6 | 🔥 ¡HABLEMOS Y JUGUEMOS! HOY SE ACTIVA LA ZONA DE COMBATE ⚔️",
-     "detalle": "1.1 K · Transmitido hace 2 sem.",
      "vivo": false,
      "directo": true
     }
