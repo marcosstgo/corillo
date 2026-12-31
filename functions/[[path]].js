@@ -87,6 +87,24 @@ export function conVideo(html, { vod, autor }) {
 
 export async function onRequest({ request, env }) {
   const url = new URL(request.url);
+  // /vods/<canal>/<archivo>.mp4: el video de R2 servido desde corillo.live (mismo dominio). Lo usa /perfil/ para sacar
+  // un cuadro como portada con <canvas>, que no deja leer un video de otro dominio sin CORS (vods.corillo.live no lo da).
+  const vod = url.pathname.match(/^\/vods\/([a-z0-9][a-z0-9_-]{0,39})\/([A-Za-z0-9_-]{1,60}\.mp4)$/);
+  if (vod && (request.method === 'GET' || request.method === 'HEAD')) {
+    const cab = {};
+    const rango = request.headers.get('range');
+    if (rango) cab.range = rango;
+    let r = await fetch(`https://vods.corillo.live/${vod[1]}/${vod[2]}`, { method: request.method, headers: cab });
+    if (r.status === 404) r = await fetch(`https://media.corillo.live/vods/${vod[1]}/${vod[2]}`, { method: request.method, headers: cab });
+    if (!r.ok) return new Response('No encontrado', { status: 404 });
+    const h = new Headers();
+    for (const k of ['content-type', 'content-length', 'content-range', 'accept-ranges', 'etag', 'last-modified']) {
+      const v = r.headers.get(k); if (v) h.set(k, v);
+    }
+    h.set('cache-control', 'public, max-age=3600');
+    h.set('x-content-type-options', 'nosniff');
+    return new Response(r.body, { status: r.status, headers: h });
+  }
   if (url.pathname === '/vods/v/') {
     const pagina = await env.ASSETS.fetch(request);
     const id = url.searchParams.get('id') || '';

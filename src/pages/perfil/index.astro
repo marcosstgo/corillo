@@ -1522,7 +1522,8 @@ function populateDashboard(rec) {
   // Portada
   const thumbPreview = document.getElementById('thumbPreview');
   if (thumbPreview && rec.key) {
-    thumbPreview.src = `https://media.corillo.live/assets/thumbs/${rec.key}.jpg?t=${Date.now()}`;
+    thumbPreview.src = rec.portada ? pb.files.getURL(rec, rec.portada)
+                                   : `https://media.corillo.live/assets/thumbs/${rec.key}.jpg?t=${Date.now()}`;
     thumbPreview.style.opacity = '1';
   }
   if (pfSideAva) updateHeroAva(rec, pfSideAva);
@@ -2644,34 +2645,41 @@ function thumbSetStatus(msg, ok) {
 }
 
 function thumbRefresh() {
-  if (thumbPreviewEl && currentRecord && currentRecord.key) {
-    thumbPreviewEl.src = 'https://media.corillo.live/assets/thumbs/' + currentRecord.key + '.jpg?t=' + Date.now();
-    thumbPreviewEl.style.opacity = '1';
-  }
+  if (!thumbPreviewEl || !currentRecord || !currentRecord.key) return;
+  // Si guardó una portada, se enseña esa; si no, la última miniatura del canal.
+  thumbPreviewEl.src = currentRecord.portada
+    ? pb.files.getURL(currentRecord, currentRecord.portada)
+    : 'https://media.corillo.live/assets/thumbs/' + currentRecord.key + '.jpg?t=' + Date.now();
+  thumbPreviewEl.style.opacity = '1';
+}
+
+// Portada del canal (30-dic-2026): se guarda en el registro del streamer (campo portada, como la foto de perfil).
+// thumb-gen.py en corillo-server la pone en el canal cada vez que no está en vivo. Antes iba a /api/upload-thumb,
+// que se perdió con el disco viejo y daba «Not Found».
+const PORTADA_TIPOS = ['image/jpeg', 'image/png', 'image/webp'];
+async function guardarPortada(archivo) {
+  const fd = new FormData();
+  fd.append('portada', archivo);
+  currentRecord = await pb.collection('streamers').update(currentRecord.id, fd);
+  thumbRefresh();
+  thumbSetStatus('Portada guardada. Sale en tu canal en un par de minutos, cuando no estés en vivo.');
+  showToast('Portada guardada');
 }
 
 if (thumbUploadBtn) thumbUploadBtn.addEventListener('click', function() { if (thumbFile) thumbFile.click(); });
 if (thumbFile) thumbFile.addEventListener('change', async function() {
   const file = thumbFile.files && thumbFile.files[0];
   if (!file) return;
-  if (file.size > 10 * 1024 * 1024) { thumbSetStatus('Imagen demasiado grande (máx 10 MB)', false); return; }
+  if (/\.hei[cf]$/i.test(file.name) || /heic|heif/i.test(file.type)) { thumbSetStatus('Las fotos HEIC del iPhone no se aceptan. Guárdala como JPG o PNG y súbela otra vez.', false); thumbFile.value = ''; return; }
+  if (!PORTADA_TIPOS.includes(file.type)) { thumbSetStatus('Ese archivo no es una imagen aceptada. Usa JPG, PNG o WebP.', false); thumbFile.value = ''; return; }
+  if (file.size > 10 * 1024 * 1024) { thumbSetStatus('Imagen demasiado grande (máx 10 MB)', false); thumbFile.value = ''; return; }
   thumbUploadBtn.disabled = true;
   thumbUploadBtn.innerHTML = '<span class="spinner"></span> Subiendo…';
   thumbSetStatus('');
   try {
-    const fd = new FormData();
-    fd.append('file', file);
-    const r = await fetch('https://api.corillo.live/api/upload-thumb', {
-      method: 'POST',
-      headers: { 'Authorization': pb.authStore.token },
-      body: fd,
-    });
-    if (!r.ok) throw new Error(((await r.json()).detail) || 'Error');
-    thumbSetStatus('Portada actualizada');
-    setTimeout(thumbRefresh, 500);
-    showToast('Portada actualizada');
+    await guardarPortada(file);
   } catch(e) {
-    thumbSetStatus((e && e.message) || 'Error subiendo imagen', false);
+    thumbSetStatus(pbFallo(e, 'No pudimos subir la portada. Intenta otra vez.'), false);
   } finally {
     thumbUploadBtn.disabled = false;
     thumbUploadBtn.innerHTML = '<i class="fa-solid fa-upload"></i> Subir imagen';
@@ -2731,18 +2739,20 @@ if (thumbCaptureBtn) thumbCaptureBtn.addEventListener('click', async function() 
   thumbCaptureBtn.innerHTML = '<span class="spinner"></span> Capturando…';
   thumbSetStatus('');
   try {
-    const r = await fetch('https://api.corillo.live/api/capture-thumb', {
-      method: 'POST',
-      headers: { 'Authorization': pb.authStore.token, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ vod_id: opt.value, time: parseInt(thumbVodSeek.value) }),
-    });
-    if (!r.ok) throw new Error(((await r.json()).detail) || 'Error');
-    thumbSetStatus('Portada actualizada con el frame seleccionado');
-    setTimeout(thumbRefresh, 500);
-    showToast('Portada actualizada');
+    // El cuadro se saca aquí mismo del video (mismo dominio: /vods/ lo sirve la función de Pages desde R2).
+    const v = thumbVodVideo;
+    if (!v.videoWidth) throw new Error('El video todavía no cargó. Espera un momento y vuelve a intentar.');
+    const c = document.createElement('canvas');
+    c.width = 1280; c.height = 720;
+    const esc = Math.max(c.width / v.videoWidth, c.height / v.videoHeight);
+    const w = v.videoWidth * esc, h = v.videoHeight * esc;
+    c.getContext('2d').drawImage(v, (c.width - w) / 2, (c.height - h) / 2, w, h);
+    const blob = await new Promise(function(ok) { c.toBlob(ok, 'image/jpeg', 0.9); });
+    if (!blob) throw new Error('No se pudo sacar el cuadro del video.');
+    await guardarPortada(new File([blob], 'portada.jpg', { type: 'image/jpeg' }));
     thumbVodPicker.style.display = 'none';
   } catch(e) {
-    thumbSetStatus((e && e.message) || 'Error capturando frame', false);
+    thumbSetStatus((e && e.message && !e.status) ? e.message : pbFallo(e, 'No pudimos guardar el cuadro. Intenta otra vez.'), false);
   } finally {
     thumbCaptureBtn.disabled = false;
     thumbCaptureBtn.innerHTML = '<i class="fa-solid fa-camera"></i> Usar este frame como portada';

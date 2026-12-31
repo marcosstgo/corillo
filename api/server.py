@@ -151,7 +151,7 @@ async def get_streamers():
                 # Sin first_live_at = cuenta que nunca ha transmitido (p. ej. solo vende en el
                 # Mercado): no aparece como canal. Ver pb/migrations/1790300000_*.
                 "filter": 'active=true && first_live_at!=""',
-                "fields": "id,key,display_name,sub,bio,color,twitch,instagram,tiktok,avatar,stream_title",
+                "fields": "id,key,display_name,sub,bio,color,twitch,instagram,tiktok,avatar,stream_title,portada",
                 "perPage": "200",
             },
         )
@@ -161,6 +161,8 @@ async def get_streamers():
             rec["ava"]  = (rec["name"][0] if rec["name"] else "?").upper()
             if rec.get("avatar"):
                 rec["avatar_url"] = f"{PB_PUBLIC_URL}/api/files/streamers/{rec['id']}/{rec['avatar']}"
+            if rec.get("portada"):   # portada del canal (30-dic-2026): thumb-gen.py la pone cuando no está en vivo
+                rec["portada_url"] = f"{PB_PUBLIC_URL}/api/files/streamers/{rec['id']}/{rec['portada']}"
         _streamers_cache.update({"data": items, "ts": now})
         return items
     except Exception:

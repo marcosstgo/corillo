@@ -18,10 +18,15 @@ Sale en https://media.corillo.live/assets/thumbs/<canal>.jpg (portada, /streamer
 Vertical (live/<canal>_v, 19-dic-2026): <canal>_v.jpg en 720x1280 (póster del reproductor vertical). Si el canal SOLO
 tiene vertical, también <canal>.jpg (1280x720, el centro del cuadro) para que las tarjetas de siempre tengan imagen.
 
+Portada (30-dic-2026): si el streamer guardó una portada en /perfil/ (campo streamers.portada de PocketBase), cada vez
+que el canal NO está en vivo su <canal>.jpg vuelve a ser esa portada (1280x720). Así la portada no se pierde con la
+miniatura del próximo directo. Se lee de https://api.corillo.live/api/streamers cada PORTADA_CADA segundos. Si la API
+de mediamtx falla no se toca nada (no se sabe quién está en vivo).
+
 Variables: MEDIAMTX_API (http://127.0.0.1:9997), SRC_BASE (rtsp://127.0.0.1:8554),
            THUMB_DIR (/var/www/stream/assets/thumbs), THUMB_INTERVAL (60).
 """
-import json, logging, os, shutil, subprocess, sys, tempfile, time, urllib.request
+import json, logging, os, re, shutil, subprocess, sys, tempfile, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -29,6 +34,9 @@ MEDIAMTX_API = os.environ.get("MEDIAMTX_API", "http://127.0.0.1:9997")
 SRC_BASE     = os.environ.get("SRC_BASE", "rtsp://127.0.0.1:8554")   # el HLS de mediamtx 1.21 pide sesión; el RTSP interno no
 THUMB_DIR    = Path(os.environ.get("THUMB_DIR", "/var/www/stream/assets/thumbs"))
 INTERVAL     = int(os.environ.get("THUMB_INTERVAL", "60"))
+STREAMERS_API = os.environ.get("STREAMERS_API", "https://api.corillo.live/api/streamers")
+PORTADA_CADA = int(os.environ.get("PORTADA_CADA", "60"))
+CANAL_OK     = re.compile(r"^[a-z0-9][a-z0-9_-]{0,39}$")
 REVISAR      = 15          # cada cuánto se mira quién está en vivo (para que un canal nuevo no espere un minuto)
 MUESTRA      = 6           # segundos de video que se miran → 6 cuadros candidatos
 SALIDA       = (1280, 720)
@@ -41,13 +49,14 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [thumbs] %(levelname
 log = logging.getLogger("thumbs")
 
 
-def en_vivo() -> list[str]:
+def en_vivo() -> list[str] | None:
+    """Canales en vivo, o None si la API de mediamtx no contestó (no se sabe)."""
     try:
         with urllib.request.urlopen(f"{MEDIAMTX_API}/v3/paths/list", timeout=5) as r:
             items = json.load(r).get("items", [])
     except Exception as e:
         log.warning(f"API de mediamtx: {e}")
-        return []
+        return None
     return [i["name"].removeprefix("live/") for i in items
             if i.get("ready") and i["name"].startswith("live/")
             and not i["name"].endswith(("_rtc", "_low"))]   # _rtc es solo audio; _low es la copia 720p del mismo canal
@@ -137,16 +146,68 @@ def capturar(key: str, tambien_canal: bool = False) -> bool:
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def poner_portadas(vivos: list[str], estado: dict) -> None:
+    """Pone la portada guardada como <canal>.jpg en los canales que no están en vivo. estado: canal → (archivo de la
+    portada, mtime del <canal>.jpg que se escribió). Se vuelve a escribir si cambió la portada o si otra cosa (la
+    miniatura de un directo) reemplazó el <canal>.jpg."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(STREAMERS_API, headers={"User-Agent": "corillo-thumbs"}), timeout=10) as r:
+            lista = json.load(r)
+    except Exception as e:
+        log.warning(f"lista de streamers: {e}")
+        return
+    en_aire = set(vivos) | {k[:-2] for k in vivos if k.endswith("_v")}
+    for s in lista if isinstance(lista, list) else []:
+        key, archivo, url = s.get("key", ""), s.get("portada") or "", s.get("portada_url") or ""
+        if not CANAL_OK.match(key) or not archivo or not url.startswith("https://") or key in en_aire:
+            continue
+        destino = THUMB_DIR / f"{key}.jpg"
+        mtime = destino.stat().st_mtime if destino.exists() else 0
+        if estado.get(key) == (archivo, mtime):
+            continue
+        tmp = Path(tempfile.mkdtemp(prefix=f"portada-{key}-"))
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "corillo-thumbs"}), timeout=20) as r:
+                datos = r.read(11 * 1024 * 1024)
+            (tmp / "original").write_bytes(datos)
+            tmp_jpg = THUMB_DIR / f".{key}.portada.tmp.jpg"
+            W, H = SALIDA
+            r = subprocess.run(
+                ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(tmp / "original"), "-frames:v", "1", "-vf",
+                 f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}",
+                 "-q:v", "2", "-map_metadata", "-1", str(tmp_jpg)],
+                capture_output=True, timeout=30)
+            if r.returncode != 0 or not tmp_jpg.exists():
+                log.warning(f"{key}: la portada no se pudo convertir ({r.stderr.decode(errors='replace').strip()[-200:]})")
+                estado[key] = (archivo, mtime)      # no reintentar cada minuto la misma imagen rota
+                continue
+            tmp_jpg.replace(destino)
+            estado[key] = (archivo, destino.stat().st_mtime)
+            log.info(f"{key}: portada puesta ({archivo})")
+        except Exception as e:
+            log.warning(f"{key}: portada: {e}")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
 def run():
     THUMB_DIR.mkdir(parents=True, exist_ok=True)
     for viejo in THUMB_DIR.glob("*-preview*.mp4"):   # el generador anterior hacía videos de muestra que nadie usa
         viejo.unlink(missing_ok=True)
     log.info(f"corillo-thumbs: cada {INTERVAL}s, {MUESTRA} cuadros por canal → {THUMB_DIR}")
     ultima: dict[str, float] = {}
+    portadas: dict = {}
+    ultima_portada = 0.0
     with ThreadPoolExecutor(max_workers=4) as pool:
         while True:
             ahora = time.time()
             vivos = en_vivo()
+            if vivos is None:
+                time.sleep(REVISAR)
+                continue
+            if ahora - ultima_portada >= PORTADA_CADA:
+                ultima_portada = ahora
+                poner_portadas(vivos, portadas)
             toca = [k for k in vivos if ahora - ultima.get(k, 0) >= INTERVAL]
             for k in toca:
                 ultima[k] = ahora
