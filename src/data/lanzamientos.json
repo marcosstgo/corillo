@@ -1,43 +1,7 @@
 {
- "actualizado": "2026-12-31T05:25-04:00",
+ "actualizado": "2027-01-01T05:23-04:00",
  "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
-  {
-   "titulo": "Dungeon Artifact",
-   "slug": "dungeon-artifact",
-   "fecha": "2026-12-24",
-   "plataformas": [
-    "ps4",
-    "switch"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Cartas",
-    "Roguelike"
-   ],
-   "estudio": "itokon",
-   "editora": "Entergram, ExertionGame",
-   "grande": false,
-   "region": "JP"
-  },
-  {
-   "titulo": "Vivid World",
-   "slug": "vivid-world",
-   "fecha": "2026-12-24",
-   "plataformas": [
-    "switch",
-    "switch2"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Cartas",
-    "Roguelike"
-   ],
-   "estudio": "Asobism",
-   "editora": "",
-   "grande": false,
-   "region": "JP"
-  },
   {
    "titulo": "Rhythm Doctor",
    "slug": "rhythm-doctor",
@@ -1470,26 +1434,6 @@
    "imagen": "https://images.igdb.com/igdb/image/upload/t_screenshot_big/ar6kob.jpg"
   },
   {
-   "titulo": "Warhammer 40,000: Dark Heresy",
-   "slug": "warhammer-40-000-dark-heresy",
-   "fecha": "2027-01-28",
-   "plataformas": [
-    "pc",
-    "ps5",
-    "xbox"
-   ],
-   "tipo": "Nuevo",
-   "generos": [
-    "RPG"
-   ],
-   "estudio": "Owlcat Games",
-   "editora": "",
-   "grande": true,
-   "region": "",
-   "appid": 3710600,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3710600/c9cff4a2e091c0590909762a6d4296eeee5859a1/header.jpg"
-  },
-  {
    "titulo": "Witchbrook",
    "slug": "witchbrook",
    "fecha": "2027-01-28",
@@ -2042,7 +1986,9 @@
    "estudio": "Carry Castle",
    "editora": "",
    "grande": false,
-   "region": ""
+   "region": "",
+   "appid": 864170,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/864170/e894509c1117117aba51b89c9b187a315b773de1/header.jpg"
   },
   {
    "titulo": "Witchfire",
