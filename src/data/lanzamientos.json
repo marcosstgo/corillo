@@ -1,27 +1,7 @@
 {
- "actualizado": "2027-01-01T05:23-04:00",
+ "actualizado": "2027-01-02T05:23-04:00",
  "fuente": "Wikipedia (List of video games released in …), Steam e IGDB",
  "juegos": [
-  {
-   "titulo": "Rhythm Doctor",
-   "slug": "rhythm-doctor",
-   "fecha": "2026-12-25",
-   "plataformas": [
-    "switch",
-    "switch2"
-   ],
-   "tipo": "Llega a otra consola",
-   "generos": [
-    "Cartas",
-    "Roguelike"
-   ],
-   "estudio": "Asobism",
-   "editora": "",
-   "grande": true,
-   "region": "JP",
-   "appid": 774181,
-   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/774181/header.jpg"
-  },
   {
    "titulo": "Vivid World",
    "slug": "vivid-world",
@@ -739,6 +719,7 @@
     "pc",
     "ps5",
     "switch",
+    "switch2",
     "xbox"
    ],
    "tipo": "Remaster",
@@ -2043,7 +2024,9 @@
    "estudio": "Sile",
    "editora": "",
    "grande": false,
-   "region": ""
+   "region": "",
+   "appid": 2895410,
+   "imagen": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2895410/4e423c9db4db23657c957ef3b37d91f23a2c3ac1/header.jpg"
   },
   {
    "titulo": "Among Us Story: On Guard",
